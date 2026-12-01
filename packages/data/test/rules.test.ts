@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { TERRAIN, applyCommand, createGame, step } from "@odin/core";
-import { defaultRules, validateRules } from "../src";
+import { createGame, step } from "@odin/core";
+import { ReferenceBuilder, defaultRules, prepareReferenceMap, validateRules } from "../src";
 
 describe("règles par défaut", () => {
   it("sont valides", () => {
@@ -15,25 +15,21 @@ describe("règles par défaut", () => {
     expect(validateRules(broken).length).toBeGreaterThan(0);
   });
 
-  it("supportent 3 ans de simulation d'un village type", () => {
-    const rules = defaultRules;
-    const state = createGame(rules, { seed: 1 });
-    state.terrain = state.terrain.map(() => TERRAIN.Grass);
-    const build = (building: string, x: number, y: number): void => {
-      applyCommand(state, rules, { type: "build", building, x, y });
-    };
-    for (let x = 0; x < 30; x++) build("road", x, 10);
-    for (let i = 0; i < 8; i++) build("house", i * 2, 8);
-    build("well", 16, 9);
-    build("market", 18, 8);
-    build("barley_farm", 0, 11);
-    build("barley_farm", 3, 11);
-    build("healer_hut", 20, 8);
-
-    const ticks = rules.time.ticksPerDay * rules.time.daysPerMonth * rules.time.monthsPerYear * 3;
-    for (let i = 0; i < ticks; i++) step(state, rules);
-
-    expect(state.city.population).toBeGreaterThan(0);
-    expect(state.buildings.some((b) => b.type === "house" && b.level >= 2)).toBe(true);
+  it("permettent à la cité de référence de prospérer 5 ans (graines 1, 7 et 42)", () => {
+    for (const seed of [1, 7, 42]) {
+      const rules = defaultRules;
+      const state = createGame(rules, { seed });
+      prepareReferenceMap(state);
+      const builder = new ReferenceBuilder();
+      const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
+      for (let d = 0; d < days; d++) {
+        builder.buildAffordable(state, rules);
+        for (let t = 0; t < rules.time.ticksPerDay; t++) step(state, rules);
+      }
+      expect(state.city.population).toBeGreaterThan(600);
+      expect(state.city.mood).toBeGreaterThanOrEqual(45);
+      expect(state.outcome).not.toBe("lost");
+      expect(state.buildings.filter((b) => b.type === "house" && b.level >= 3).length).toBe(24);
+    }
   });
 });

@@ -4,7 +4,7 @@
  */
 
 import { buildingAt, canPlace, createGame, getBuildingRule } from "@odin/core";
-import type { Building, GameState, Rules } from "@odin/core";
+import type { Building, GameEvent, GameState, Rules } from "@odin/core";
 import { createTranslator, detectLocale } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
 import { INSPECT } from "./input/tools";
@@ -12,7 +12,7 @@ import type { Tool } from "./input/tools";
 import { PointerController } from "./input/PointerController";
 import { FixedLoop } from "./loop/FixedLoop";
 import type { Vec } from "./render/iso";
-import { WorldRenderer } from "./render/WorldRenderer";
+import { WorldRenderer, actionRadius } from "./render/WorldRenderer";
 import type { Preview } from "./render/WorldRenderer";
 import { GameSession } from "./session/GameSession";
 import { LocalCommandSource } from "./session/LocalCommandSource";
@@ -22,9 +22,13 @@ import { byId } from "./ui/dom";
 import { Hud } from "./ui/Hud";
 import { InfoPanel } from "./ui/InfoPanel";
 import { MessageLog } from "./ui/MessageLog";
+import { Modal } from "./ui/Modal";
+import { endScreen, gameMenu, godsPanel, mainMenu, objectivesPanel } from "./ui/screens";
 import { Toolbar } from "./ui/Toolbar";
+import { Tutorial } from "./ui/Tutorial";
 
 const HUD_REFRESH_MS = 250;
+type OpenPanel = "gods" | "objectives" | null;
 
 export class App {
   private i18n: Translator;
@@ -34,16 +38,24 @@ export class App {
   private readonly hud: Hud;
   private readonly toolbar: Toolbar;
   private readonly info: InfoPanel;
+  private readonly modal = new Modal(byId("modal"));
+  private readonly tutorial: Tutorial;
   private readonly messages = new MessageLog(byId("messages"));
   private tool: Tool = INSPECT;
   private hover: Vec | null = null;
   private selectedId: number | null = null;
   private lastHudRefresh = 0;
+  private openPanel: OpenPanel = null;
+  /** Vitesse à restaurer quand une fenêtre se ferme. */
+  private resumeSpeed = 1;
+  /** Faux tant que le joueur n'a pas quitté le menu principal : rien à sauvegarder. */
+  private playing = false;
 
   constructor(private readonly rules: Rules) {
     const locale: Locale = SaveStore.loadLocale() ?? detectLocale(navigator.languages);
     this.i18n = createTranslator(locale);
-    this.session = this.createSession(SaveStore.load() ?? this.newState());
+    document.documentElement.lang = locale;
+    this.session = this.createSession(SaveStore.latest() ?? this.newState());
     this.loop = new FixedLoop(
       () => this.session.advance(),
       () => this.frame(),
@@ -51,13 +63,13 @@ export class App {
     this.hud = new Hud(byId("hud"), {
       onTax: (setting) => this.session.issue({ type: "setTax", setting }),
       onSpeed: (speed) => this.setSpeed(speed),
-      onSave: () => this.save(),
-      onLoad: () => this.load(),
-      onNewGame: () => this.newGame(),
-      onLocale: (l) => this.setLocale(l),
+      onMenu: () => this.showGameMenu(),
+      onGods: () => this.showPanel("gods"),
+      onObjectives: () => this.showPanel("objectives"),
     });
     this.toolbar = new Toolbar(byId("toolbar"), (tool) => this.selectTool(tool));
     this.info = new InfoPanel(byId("info"), () => this.select(null));
+    this.tutorial = new Tutorial(byId("tutorial"), () => SaveStore.setTutorial(false));
   }
 
   async start(): Promise<void> {
@@ -70,12 +82,24 @@ export class App {
         this.tool.kind === "build" && this.tool.building === this.rules.roadBuildingId,
     });
     this.buildUi();
-    this.renderer.centerOn(this.rules.map.width / 2, this.rules.map.height / 2);
+    this.centerOnCity();
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") this.selectTool(INSPECT);
-      if (e.key === " ") this.setSpeed(this.loop.speed === 0 ? 1 : 0);
+      if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
+      if (e.key === "Escape") {
+        if (this.modal.isOpen) this.modal.close();
+        else this.selectTool(INSPECT);
+      }
+      if (e.key === " ") {
+        e.preventDefault();
+        this.setSpeed(this.loop.speed === 0 ? 1 : 0);
+      }
+    });
+    window.addEventListener("beforeunload", () => this.autosave());
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) this.autosave();
     });
     this.loop.start();
+    this.showMainMenu();
   }
 
   // --- Session -------------------------------------------------------------
@@ -87,15 +111,36 @@ export class App {
   private createSession(state: GameState): GameSession {
     const session = new GameSession(this.rules, state, new LocalCommandSource());
     session.subscribe({
-      onEvents: (events) => {
-        for (const e of events) {
-          const message = describeEvent(e, this.rules, this.i18n);
-          if (message) this.messages.push(message.text, message.tone);
-        }
-      },
+      onEvents: (events) => this.onEvents(events),
       onCommandRejected: (error) => this.messages.push(this.i18n.t(`error.${error}`), "bad"),
     });
     return session;
+  }
+
+  private onEvents(events: GameEvent[]): void {
+    for (const e of events) {
+      const message = describeEvent(e, this.rules, this.i18n);
+      if (message) this.messages.push(message.text, message.tone);
+      if (e.type === "newMonth") this.autosave();
+      if (e.type === "victory" || e.type === "defeat") this.showEnd(e.type === "victory");
+    }
+  }
+
+  private startNewGame(tutorial: boolean): void {
+    SaveStore.setTutorial(tutorial);
+    this.tutorial.setEnabled(tutorial);
+    this.session.replaceState(this.newState());
+    SaveStore.clearAutosave();
+    this.playing = true;
+    this.select(null);
+    this.selectTool(INSPECT);
+    this.centerOnCity();
+    this.modal.close();
+    this.setSpeed(1);
+  }
+
+  private autosave(): void {
+    if (this.playing) SaveStore.autosave(this.session.state);
   }
 
   private save(): void {
@@ -107,14 +152,134 @@ export class App {
     const state = SaveStore.load();
     if (!state) return this.messages.push(this.i18n.t("hud.noSave"), "bad");
     this.session.replaceState(state);
+    this.playing = true;
     this.select(null);
+    this.centerOnCity();
     this.messages.push(this.i18n.t("hud.loaded"), "good");
   }
 
-  private newGame(): void {
-    this.session.replaceState(this.newState());
-    this.select(null);
-    this.renderer.centerOn(this.rules.map.width / 2, this.rules.map.height / 2);
+  /** Centre sur les bâtiments existants, sinon sur le milieu de la carte. */
+  private centerOnCity(): void {
+    const buildings = this.session.state.buildings;
+    if (buildings.length === 0) {
+      this.renderer.centerOn(this.rules.map.width / 2, this.rules.map.height / 2);
+      return;
+    }
+    const x = buildings.reduce((s, b) => s + b.x, 0) / buildings.length;
+    const y = buildings.reduce((s, b) => s + b.y, 0) / buildings.length;
+    this.renderer.centerOn(x, y);
+  }
+
+  // --- Fenêtres --------------------------------------------------------------
+
+  /** Met le jeu en pause pendant une fenêtre et restaure la vitesse ensuite. */
+  private openModal(
+    content: Node[],
+    options: { wide?: boolean; dismissable?: boolean } = {},
+  ): void {
+    if (!this.modal.isOpen) this.resumeSpeed = this.loop.speed || 1;
+    this.setSpeed(0);
+    this.modal.open(content, {
+      ...options,
+      onClose: () => {
+        this.openPanel = null;
+        this.setSpeed(this.resumeSpeed);
+      },
+    });
+  }
+
+  private showMainMenu(): void {
+    const hasSave = this.session.state.tick > 0 || this.session.state.buildings.length > 0;
+    this.openModal(
+      mainMenu(this.i18n, {
+        hasSave,
+        tutorial: SaveStore.tutorialEnabled(),
+        onContinue: () => {
+          this.playing = true;
+          this.tutorial.setEnabled(SaveStore.tutorialEnabled());
+          this.modal.close();
+        },
+        onNewGame: (tutorial) => this.startNewGame(tutorial),
+        onLocale: (l) => {
+          this.setLocale(l);
+          this.showMainMenu();
+        },
+      }),
+      { dismissable: false },
+    );
+  }
+
+  private showGameMenu(): void {
+    this.openModal(
+      gameMenu(this.i18n, {
+        onResume: () => this.modal.close(),
+        onSave: () => {
+          this.save();
+          this.modal.close();
+        },
+        onLoad: () => {
+          this.load();
+          this.modal.close();
+        },
+        onNewGame: () => {
+          if (window.confirm(this.i18n.t("menu.confirmNew")))
+            this.startNewGame(SaveStore.tutorialEnabled());
+        },
+        onMainMenu: () => {
+          this.autosave();
+          this.playing = false;
+          this.modal.close();
+          this.showMainMenu();
+        },
+        onLocale: (l) => {
+          this.setLocale(l);
+          this.showGameMenu();
+        },
+      }),
+    );
+  }
+
+  private showPanel(panel: Exclude<OpenPanel, null>): void {
+    this.openPanel = panel;
+    this.refreshPanel();
+  }
+
+  private refreshPanel(): void {
+    const state = this.session.state;
+    if (this.openPanel === "gods") {
+      const keep = this.openPanel;
+      this.openModal(
+        godsPanel(state, this.rules, this.i18n, (god) => {
+          this.session.issue({ type: "festival", god });
+          // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
+          this.session.advance();
+          this.messages.push(
+            this.i18n.t("panel.festivalHeld", { god: this.i18n.t(`god.${god}.name`) }),
+            "good",
+          );
+          this.openPanel = keep;
+          this.refreshPanel();
+        }),
+        { wide: true },
+      );
+      this.openPanel = keep;
+    } else if (this.openPanel === "objectives") {
+      const keep = this.openPanel;
+      this.openModal(objectivesPanel(state, this.rules, this.i18n), { wide: true });
+      this.openPanel = keep;
+    }
+  }
+
+  private showEnd(won: boolean): void {
+    this.openModal(
+      endScreen(
+        won,
+        this.i18n,
+        () => this.modal.close(),
+        () => this.startNewGame(false),
+      ),
+      { dismissable: false },
+    );
   }
 
   // --- Outils --------------------------------------------------------------
@@ -139,8 +304,10 @@ export class App {
         const origin = this.buildOrigin(tile, this.tool.building);
         const check = canPlace(state, this.rules, this.tool.building, origin.x, origin.y);
         if (!check.ok) {
-          if (painting && check.error !== "notEnoughMoney") return;
-          return this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+          const silent =
+            painting && check.error !== "notEnoughMoney" && check.error !== "notEnoughMaterials";
+          if (!silent) this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+          return;
         }
         this.session.issue({
           type: "build",
@@ -162,6 +329,7 @@ export class App {
   private select(building: Building | null): void {
     this.selectedId = building?.id ?? null;
     if (!building) this.info.hide();
+    else this.info.show(building, this.session.state, this.rules, this.i18n);
   }
 
   private setSpeed(speed: number): void {
@@ -199,12 +367,13 @@ export class App {
     if (now - this.lastHudRefresh > HUD_REFRESH_MS) {
       this.lastHudRefresh = now;
       this.hud.update(state, this.rules, this.i18n);
-      if (selected) this.info.show(selected, this.rules, this.i18n);
+      this.tutorial.update(state, this.rules, this.i18n);
+      if (selected) this.info.show(selected, state, this.rules, this.i18n);
     }
   }
 
   private preview(): Preview | null {
-    if (!this.hover) return null;
+    if (!this.hover || this.modal.isOpen) return null;
     if (this.tool.kind === "build") {
       const size = getBuildingRule(this.rules, this.tool.building).size;
       const origin = this.buildOrigin(this.hover, this.tool.building);
@@ -215,7 +384,8 @@ export class App {
         origin.x,
         origin.y,
       ).ok;
-      return { ...origin, size, valid };
+      const radius = actionRadius(this.rules, this.tool.building);
+      return { ...origin, size, valid, ...(radius ? { radius } : {}) };
     }
     if (this.tool.kind === "demolish") {
       const target = buildingAt(this.session.state, this.hover.x, this.hover.y);

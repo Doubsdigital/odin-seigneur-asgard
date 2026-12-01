@@ -1,43 +1,34 @@
 /**
- * Nourriture : production des fermes et pêcheries vers le grenier commun,
- * puis distribution aux maisons desservies par un marché.
+ * Nourriture et besoins des maisons.
  *
- * Grenier vide + maisons desservies affamées = FAMINE (moral, maladies).
+ * Le grenier commun (stock « food ») est distribué aux maisons desservies par
+ * un marché. Grenier vide + maisons desservies affamées = FAMINE (moral, maladies).
+ * Les autres services reçus (eau, soins, loisirs, sécurité, foi) deviennent des
+ * besoins couverts.
  */
 
-import { getBuildingRule } from "../rules";
-import type { Need, Rules } from "../rules";
+import type { Need, Rules, ServiceKind } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
-import { efficiencyPercent } from "./labour";
 
-export function produceFood(state: GameState, rules: Rules): void {
-  for (const b of state.buildings) {
-    const production = getBuildingRule(rules, b.type).production;
-    if (!production || b.onStrike) continue;
-    state.city.foodStock += Math.floor((production.perDay * efficiencyPercent(b, rules)) / 100);
-  }
-}
+const DIRECT_NEEDS: readonly Need[] = ["water", "health", "leisure", "security", "faith"];
 
 /** Distribue la nourriture et calcule les besoins couverts de chaque maison. */
 export function distributeFoodAndNeeds(state: GameState, rules: Rules, ctx: DayContext): void {
   const wasFamine = state.city.famine;
+  const stock = state.city.stock;
   let hungry = false;
 
   for (const house of state.buildings) {
     if (!isHouse(house, rules.houseBuildingId)) continue;
     const services = ctx.coverage.get(house.id) ?? new Set();
-    const met: Need[] = [];
-    if (services.has("water")) met.push("water");
-    if (services.has("health")) met.push("health");
-    if (services.has("leisure")) met.push("leisure");
-    if (services.has("security")) met.push("security");
+    const met: Need[] = DIRECT_NEEDS.filter((n) => services.has(n as ServiceKind));
 
     if (services.has("market") && house.residents > 0) {
       const need = Math.ceil(house.residents / rules.food.residentsPerFoodUnit);
-      if (state.city.foodStock >= need) {
-        state.city.foodStock -= need;
+      if (stock.food >= need) {
+        stock.food -= need;
         met.push("food");
       } else {
         hungry = true;

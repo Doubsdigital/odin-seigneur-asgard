@@ -38,6 +38,34 @@ export function validateRules(rules: Rules): string[] {
   if (rules.time.ticksPerDay < 1 || rules.time.daysPerMonth < 1 || rules.time.monthsPerYear < 1) {
     errors.push("Calendrier invalide");
   }
+  for (const m of rules.seasons.winterMonths) {
+    if (m < 0 || m >= rules.time.monthsPerYear) errors.push(`Mois d'hiver invalide : ${m}`);
+  }
+
+  // Références croisées : dieux des temples, entrepôts, objectifs.
+  const gods = new Set(rules.gods.map((g) => g.id));
+  if (gods.size !== rules.gods.length) errors.push("Dieu en double");
+  const stored = new Set(rules.buildings.flatMap((b) => b.storage?.resources ?? []));
+  for (const b of rules.buildings) {
+    if (b.temple && !gods.has(b.temple.god)) errors.push(`${b.id} : dieu inconnu ${b.temple.god}`);
+    if (b.production && !stored.has(b.production.resource)) {
+      errors.push(`${b.id} : aucun entrepôt n'accepte ${b.production.resource}`);
+    }
+  }
+  const monsterIds = new Set(rules.monsters.map((m) => m.id));
+  if (monsterIds.size !== rules.monsters.length) errors.push("Monstre en double");
+  const objectiveIds = new Set<string>();
+  for (const o of rules.objectives) {
+    if (objectiveIds.has(o.id)) errors.push(`Objectif en double : ${o.id}`);
+    objectiveIds.add(o.id);
+    if (o.kind === "favor" && !gods.has(o.god)) errors.push(`Objectif ${o.id} : dieu inconnu`);
+    if (o.kind === "building" && !ids.has(o.building)) {
+      errors.push(`Objectif ${o.id} : bâtiment inconnu`);
+    }
+    if (o.kind === "housingLevel" && !rules.housingLevels[o.level]) {
+      errors.push(`Objectif ${o.id} : niveau inconnu`);
+    }
+  }
   return errors;
 }
 

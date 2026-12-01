@@ -8,16 +8,28 @@
  * Toutes les valeurs sont des entiers (déterminisme).
  */
 
-/** Besoins qu'une maison peut exiger pour évoluer. */
-export type Need = "water" | "food" | "health" | "leisure" | "security";
+/** Ressources stockées par la cité. */
+export type Resource = "food" | "wood" | "stone" | "iron";
+export const RESOURCES: readonly Resource[] = ["food", "wood", "stone", "iron"];
+
+/** Quantités de ressources (coût en matériaux, stock de départ…). */
+export type ResourceAmounts = Partial<Record<Resource, number>>;
+
+/** Besoins qu'une maison peut exiger pour évoluer. `heat` : bois de chauffage en hiver. */
+export type Need = "water" | "food" | "health" | "leisure" | "security" | "faith" | "heat";
 
 /** Services diffusés par un bâtiment dans un rayon. */
-export type ServiceKind = "water" | "market" | "health" | "leisure" | "security";
+export type ServiceKind = "water" | "market" | "health" | "leisure" | "security" | "faith";
 
-export type BuildingCategory = "road" | "housing" | "food" | "service" | "civic";
+export type BuildingCategory =
+  "road" | "housing" | "food" | "industry" | "storage" | "service" | "religion" | "civic";
 
-/** "land" : terrain constructible ; "shore" : doit toucher l'eau (pêcherie, port…). */
-export type Placement = "land" | "shore";
+/**
+ * - "land" : terrain constructible ;
+ * - "shore" : doit toucher l'eau (pêcherie, comptoir…) ;
+ * - "nearForest" / "nearRock" : une forêt / un rocher à 2 cases au plus (bûcheron, carrière…).
+ */
+export type Placement = "land" | "shore" | "nearForest" | "nearRock";
 
 export interface BuildingRule {
   /** Identifiant stable, utilisé dans les sauvegardes et les clés de traduction. */
@@ -31,9 +43,69 @@ export interface BuildingRule {
   /** Doit toucher une route pour fonctionner / être habité. */
   needsRoad: boolean;
   placement: Placement;
-  production?: { resource: "food"; perDay: number };
+  /** Matériaux consommés à la construction, en plus de l'or. */
+  materials?: ResourceAmounts;
+  /**
+   * Production quotidienne. Elle n'est livrée que si un entrepôt acceptant
+   * cette ressource est à portée (les porteurs font le trajet).
+   * `winterPercent` : rendement en hiver (0 = à l'arrêt, défaut 100).
+   */
+  production?: { resource: Resource; perDay: number; winterPercent?: number };
   service?: { kind: ServiceKind; radius: number };
+  /** Entrepôt : reçoit les ressources listées des producteurs situés dans le rayon. */
+  storage?: { resources: Resource[]; radius: number };
+  /** Temple : faveur gagnée chaque jour par le dieu, à pleine efficacité. */
+  temple?: { god: string; favorPerDay: number };
+  /** Défense contre les monstres : dégâts infligés chaque jour dans le rayon. */
+  defense?: { power: number; radius: number };
+  /** Comptoir : unités vendues au maximum chaque mois. */
+  trade?: { unitsPerMonth: number };
 }
+
+/** Effet d'une bénédiction ou d'une colère divine. */
+export type DivineEffect =
+  | { kind: "gold"; amount: number }
+  | { kind: "food"; amount: number }
+  | { kind: "heal" }
+  | { kind: "slayMonsters" }
+  | { kind: "loseGold"; percent: number }
+  | { kind: "blight"; percent: number }
+  | { kind: "lightning" };
+
+export interface GodRule {
+  id: string;
+  /** Faveur perdue chaque jour (les dieux oublient vite). */
+  decayPerDay: number;
+  /** Au-dessus : chance de bénédiction chaque mois. */
+  blessingAbove: number;
+  /** En dessous : chance de colère chaque mois (si la cité est assez grande). */
+  wrathBelow: number;
+  blessing: DivineEffect;
+  wrath: DivineEffect;
+  /** Un dieu très favorable intervient contre les monstres dès leur arrivée. */
+  slaysMonstersAbove?: number;
+}
+
+export interface MonsterRule {
+  id: string;
+  hp: number;
+  /** Ticks entre deux déplacements d'une case. */
+  moveEveryTicks: number;
+  /** Ticks passés au contact d'un bâtiment pour le détruire. */
+  ticksToDestroy: number;
+  /** Après autant de destructions, le monstre repart, repu. */
+  maxDestroyed: number;
+  /** N'apparaît qu'en hiver. */
+  winterOnly: boolean;
+}
+
+export type Objective =
+  | { id: string; kind: "population"; target: number }
+  | { id: string; kind: "treasury"; target: number }
+  | { id: string; kind: "housingLevel"; level: number; count: number }
+  | { id: string; kind: "favor"; god: string; target: number }
+  | { id: string; kind: "monstersSlain"; target: number }
+  | { id: string; kind: "building"; building: string; count: number };
 
 export interface HousingLevelRule {
   id: string;
@@ -61,11 +133,14 @@ export interface Rules {
   time: { ticksPerDay: number; daysPerMonth: number; monthsPerYear: number };
   map: { width: number; height: number };
   startingTreasury: number;
+  startingStock: ResourceAmounts;
   startingMood: number;
   houseBuildingId: string;
   roadBuildingId: string;
   economy: {
     wagePerWorkerPerMonth: number;
+    /** Ordre d'affectation des ouvriers quand il en manque (puis ordre de construction). */
+    labourPriority: BuildingCategory[];
     /** Part des habitants en âge de travailler, en %. */
     workforcePercent: number;
     defaultTaxSetting: number;
@@ -121,8 +196,51 @@ export interface Rules {
     /** Jours de manque avant qu'une maison ne régresse. */
     devolveAfterDays: number;
   };
+  seasons: {
+    /** Mois d'hiver (0 = premier mois). */
+    winterMonths: number[];
+    /** Habitants chauffés par unité de bois et par jour. */
+    firewoodResidentsPerUnit: number;
+    /** Malus de moral maximum quand toute la cité a froid. */
+    coldMoodPenalty: number;
+    coldDiseaseRisk: number;
+  };
+  trade: {
+    /** Prix de vente par unité. */
+    prices: ResourceAmounts;
+    /** Stock gardé en réserve, jamais vendu. */
+    reserve: number;
+  };
+  religion: {
+    startingFavor: number;
+    maxFavor: number;
+    /** Coût d'une fête et faveur gagnée. */
+    festivalCost: number;
+    festivalFavor: number;
+    /** Les grandes cités lassent les dieux : +1 d'érosion par tranche de N habitants. */
+    residentsPerExtraDecay: number;
+    /** Chance mensuelle (pour mille) de bénédiction ou de colère. */
+    eventPerMille: number;
+    /** Les dieux ignorent les hameaux plus petits. */
+    minPopulationForWrath: number;
+    /** Bonus de moral max quand la faveur moyenne est au maximum. */
+    favorMoodBonus: number;
+  };
+  monsterSettings: {
+    /** Pas de monstre avant cette année. */
+    firstYear: number;
+    minPopulation: number;
+    /** Chance mensuelle (pour mille) d'attaque. */
+    attackPerMille: number;
+  };
+  /** Objectifs du scénario : tous atteints = victoire. */
+  objectives: Objective[];
+  /** Une cité qui a atteint cette population puis tombe à 0 est perdue. */
+  defeatAfterPopulation: number;
   buildings: BuildingRule[];
   housingLevels: HousingLevelRule[];
+  gods: GodRule[];
+  monsters: MonsterRule[];
 }
 
 export function getBuildingRule(rules: Rules, id: string): BuildingRule {
@@ -133,6 +251,14 @@ export function getBuildingRule(rules: Rules, id: string): BuildingRule {
 
 export function findBuildingRule(rules: Rules, id: string): BuildingRule | undefined {
   return rules.buildings.find((b) => b.id === id);
+}
+
+export function findGodRule(rules: Rules, id: string): GodRule | undefined {
+  return rules.gods.find((g) => g.id === id);
+}
+
+export function isWinterMonth(rules: Rules, month: number): boolean {
+  return rules.seasons.winterMonths.includes(month);
 }
 
 export function getHousingLevel(rules: Rules, level: number): HousingLevelRule {

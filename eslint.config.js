@@ -38,4 +38,11 @@ export default tseslint.config(
       "no-restricted-globals": ["error", "window", "document", "localStorage"],
     },
   },
+  {
+    // Service worker du client (JavaScript simple, exécuté par le navigateur).
+    files: ["apps/client/public/**/*.js"],
+    languageOptions: {
+      globals: { self: "readonly", caches: "readonly", fetch: "readonly", Response: "readonly" },
+    },
+  },
 );

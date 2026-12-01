@@ -18,6 +18,20 @@ const EVENT_TYPES = [
   "labourShortage",
   "highUnemployment",
   "bankrupt",
+  "winterStarted",
+  "winterEnded",
+  "cold",
+  "trade",
+  "blessing",
+  "wrath",
+  "monsterAppeared",
+  "monsterSlain",
+  "monsterSlainByGod",
+  "monsterDestroyed",
+  "monsterLeft",
+  "objectiveCompleted",
+  "victory",
+  "defeat",
 ];
 
 describe("i18n", () => {
@@ -30,13 +44,23 @@ describe("i18n", () => {
     },
   );
 
-  it("traduit chaque bâtiment, niveau, taux et événement du jeu", () => {
+  it("traduit chaque bâtiment, niveau, taux, dieu, monstre, objectif et événement du jeu", () => {
     const { has } = createTranslator("fr");
     const keys = [
       ...defaultRules.buildings.flatMap((b) => [`building.${b.id}.name`, `building.${b.id}.desc`]),
       ...defaultRules.housingLevels.map((h) => `housing.${h.id}`),
       ...defaultRules.economy.taxSettings.map((t) => `tax.${t.id}`),
       ...EVENT_TYPES.map((e) => `event.${e}`),
+      ...defaultRules.buildings.map((b) => `category.${b.category}`),
+      ...defaultRules.gods.flatMap((g) => [
+        `god.${g.id}.name`,
+        `god.${g.id}.title`,
+        `god.${g.id}.blessing`,
+        `god.${g.id}.wrath`,
+      ]),
+      ...defaultRules.monsters.map((m) => `monster.${m.id}`),
+      ...defaultRules.objectives.map((o) => `objective.${o.id}`),
+      ...Array.from({ length: defaultRules.time.monthsPerYear }, (_, i) => `month.${i}`),
     ];
     expect(keys.filter((k) => !has(k))).toEqual([]);
   });

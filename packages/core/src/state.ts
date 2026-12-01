@@ -6,9 +6,9 @@
  * réseau ou haché pour détecter une désynchronisation.
  */
 
-import type { Need } from "./rules";
+import type { Need, Resource } from "./rules";
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const TERRAIN = {
   Grass: 0,
@@ -37,13 +37,29 @@ export interface Building {
   neglectDays: number;
   /** Besoins couverts lors du dernier calcul quotidien. */
   needsMet: Need[];
+  /** Producteurs : un entrepôt est à portée, les porteurs livrent. */
+  delivering: boolean;
+}
+
+export interface Monster {
+  id: number;
+  type: string;
+  x: number;
+  y: number;
+  hp: number;
+  /** Ticks passés à frapper le bâtiment visé. */
+  progress: number;
+  destroyed: number;
 }
 
 export interface MonthReport {
   taxes: number;
   wages: number;
+  trade: number;
   balance: number;
 }
+
+export type Outcome = "playing" | "won" | "lost";
 
 export interface CityState {
   treasury: number;
@@ -52,7 +68,8 @@ export interface CityState {
   mood: number;
   /** Moral vers lequel la cité tend (affiché comme tendance). */
   moodTarget: number;
-  foodStock: number;
+  /** Stock de chaque ressource. */
+  stock: Record<Resource, number>;
   population: number;
   sick: number;
   workforce: number;
@@ -61,6 +78,8 @@ export interface CityState {
   unemployed: number;
   strikingBuildings: number;
   famine: boolean;
+  /** Des maisons manquent de bois de chauffage (hiver). */
+  cold: boolean;
   lastMonth: MonthReport;
 }
 
@@ -78,6 +97,15 @@ export interface GameState {
   buildings: Building[];
   nextBuildingId: number;
   city: CityState;
+  /** Faveur de chaque dieu (0 à maxFavor). */
+  gods: Record<string, number>;
+  monsters: Monster[];
+  nextMonsterId: number;
+  monstersSlain: number;
+  peakPopulation: number;
+  /** Ids des objectifs du scénario déjà atteints. */
+  objectivesDone: string[];
+  outcome: Outcome;
   /** Incrémenté à chaque changement de bâtiments (utile au rendu). */
   revision: number;
 }

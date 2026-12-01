@@ -3,20 +3,39 @@
     "title": "Odin: Lord of Asgard",
     "subtitle": "Build the city of Odin's sons"
   },
+  "menu": {
+    "continue": "Continue",
+    "newGame": "New game",
+    "tutorial": "With the völva's advice (tutorial)",
+    "scenario": "Scenario: The Fjord of Origins",
+    "scenarioDesc": "Found a city on the fjord, survive the winters and the monsters, win the favour of the gods.",
+    "language": "Language",
+    "credits": "Original game — Norse mythology. Inspired by the spirit of ancient city-builders.",
+    "close": "Close",
+    "menu": "Menu",
+    "resume": "Resume",
+    "quitToMenu": "Main menu",
+    "confirmNew": "Start a new game? The current game will be lost if it is not saved."
+  },
   "hud": {
     "treasury": "Treasury",
     "population": "Population",
     "mood": "Mood",
-    "moodTrend": "trending to {target}",
-    "food": "Granary",
+    "moodTrend": "Mood is heading to {target}",
+    "food": "Food",
+    "wood": "Wood",
+    "stone": "Stone",
+    "iron": "Iron",
     "workers": "Workers",
     "unemployed": "Unemployed",
     "jobsVacant": "Vacant jobs",
     "sick": "Sick",
     "strikes": "On strike",
     "date": "Day {day}, {month}, year {year}",
+    "winter": "Winter",
+    "summer": "Summer",
     "tax": "Tax",
-    "lastMonth": "Last month: +{taxes} taxes, −{wages} wages",
+    "lastMonth": "Last month: +{taxes} taxes, +{trade} trade, −{wages} wages",
     "speed": "Speed",
     "pause": "Pause",
     "save": "Save",
@@ -25,7 +44,49 @@
     "language": "Language",
     "saved": "Game saved.",
     "loaded": "Game loaded.",
-    "noSave": "No saved game found."
+    "noSave": "No saved game found.",
+    "details": "Details",
+    "gods": "Gods",
+    "objectives": "Objectives",
+    "monsters": "{count} monster(s) approaching!"
+  },
+  "panel": {
+    "godsTitle": "The gods of Asgard",
+    "favor": "Favour: {favor} / {max}",
+    "festival": "Feast ({cost} ⛁)",
+    "festivalHeld": "A feast is held in honour of {god}.",
+    "templesHint": "Build temples: favour fades every day, faster in large cities.",
+    "blessingHint": "Above {above}: blessings. Below {below}: wrath.",
+    "objectivesTitle": "Scenario objectives",
+    "objectiveDone": "Done",
+    "victoryTitle": "Victory!",
+    "victoryText": "The skalds will sing your name: the fjord city is worthy of Asgard. You may keep building it.",
+    "defeatTitle": "The city has fallen",
+    "defeatText": "The last inhabitant has left the ruins. Odin's ravens saw it all. Start again, wiser.",
+    "keepPlaying": "Keep playing",
+    "restart": "New game"
+  },
+  "objective": {
+    "population": "Reach {target} inhabitants",
+    "halls": "Have {target} houses at Hall level",
+    "odinFavor": "Gain {target} favour from Odin",
+    "monster": "Slay {target} monster",
+    "treasury": "Gather {target} gold in the treasury"
+  },
+  "tutorial": {
+    "title": "The völva's advice",
+    "skip": "Hide advice",
+    "done": "The advice is over. May the gods keep you!",
+    "road": "Lay a road: pick “Road” below and drag on the map. Every building must touch a road.",
+    "houses": "Place 4 houses along the road. Settlers will move in.",
+    "well": "Build a well near the houses: with water they become cottages.",
+    "woodcutter": "Wood is used to build and to keep warm in winter. Build a woodcutter near a forest.",
+    "storehouse": "Carriers must deliver the wood: build a storehouse within reach of the woodcutter.",
+    "farm": "Build a barley farm to feed the city.",
+    "granary": "The harvest must be delivered: build a granary within reach of the farm.",
+    "market": "A market hands out food to nearby houses.",
+    "temple": "Honour the gods: build a temple (stone needed: a quarry near the rocks).",
+    "guard": "Monsters will come: a guard post stops riots and wounds monsters."
   },
   "tool": {
     "inspect": "Inspect",
@@ -35,19 +96,99 @@
     "road": "Roads",
     "housing": "Housing",
     "food": "Food",
+    "industry": "Industry",
+    "storage": "Storage & trade",
     "service": "Services",
-    "civic": "Order"
+    "religion": "Temples",
+    "civic": "Defence"
+  },
+  "resource": {
+    "food": "food",
+    "wood": "wood",
+    "stone": "stone",
+    "iron": "iron"
   },
   "building": {
-    "road": { "name": "Path", "desc": "Connects buildings. Every building must touch a path." },
-    "house": { "name": "Dwelling", "desc": "Houses settlers. Evolves when its needs are met." },
-    "barley_farm": { "name": "Barley farm", "desc": "Produces food for the granary." },
-    "fishing_hut": { "name": "Fishing hut", "desc": "Must touch water. Produces fish." },
-    "market": { "name": "Market", "desc": "Distributes food to nearby houses." },
-    "well": { "name": "Well", "desc": "Supplies water to nearby houses. No workers needed." },
-    "healer_hut": { "name": "Healer's hut", "desc": "Treats the sick and prevents epidemics." },
-    "mead_hall": { "name": "Mead hall", "desc": "Entertains the people and lifts mood." },
-    "guard_post": { "name": "Guard post", "desc": "Protects nearby buildings from riots." }
+    "road": {
+      "name": "Road",
+      "desc": "Connects buildings. Every building must touch a road."
+    },
+    "house": {
+      "name": "House",
+      "desc": "Shelters settlers. Grows when its needs are met."
+    },
+    "barley_farm": {
+      "name": "Barley farm",
+      "desc": "Produces plenty of food, but nothing in winter. Delivers to the granary."
+    },
+    "fishing_hut": {
+      "name": "Fishing hut",
+      "desc": "On the shore. Fishes all year round (less in winter)."
+    },
+    "hunting_lodge": {
+      "name": "Hunting lodge",
+      "desc": "Near a forest. Some game, even in winter."
+    },
+    "woodcutter": {
+      "name": "Woodcutter",
+      "desc": "Near a forest. Produces wood for building and heating."
+    },
+    "quarry": {
+      "name": "Quarry",
+      "desc": "Near rocks. Cuts the stone for temples and wells."
+    },
+    "iron_mine": {
+      "name": "Iron mine",
+      "desc": "Near rocks. Iron arms the warriors."
+    },
+    "granary": {
+      "name": "Granary",
+      "desc": "Carriers bring food from farms within reach."
+    },
+    "storehouse": {
+      "name": "Storehouse",
+      "desc": "Carriers bring wood, stone and iron from workshops within reach."
+    },
+    "trading_post": {
+      "name": "Trading post",
+      "desc": "On the shore. Sells surplus wood, stone and iron to merchants each month."
+    },
+    "market": {
+      "name": "Market",
+      "desc": "Hands out food to nearby houses."
+    },
+    "well": {
+      "name": "Well",
+      "desc": "Supplies water to nearby houses. No workers."
+    },
+    "healer_hut": {
+      "name": "Healer's hut",
+      "desc": "Heals the sick and prevents epidemics."
+    },
+    "mead_hall": {
+      "name": "Mead hall",
+      "desc": "Entertains the people and raises mood."
+    },
+    "temple_odin": {
+      "name": "Temple of Odin",
+      "desc": "Feeds Odin's favour and brings faith to houses."
+    },
+    "temple_thor": {
+      "name": "Temple of Thor",
+      "desc": "Feeds the favour of Thor, who strikes monsters down."
+    },
+    "temple_freyja": {
+      "name": "Temple of Freyja",
+      "desc": "Feeds the favour of Freyja, lady of harvests."
+    },
+    "guard_post": {
+      "name": "Guard post",
+      "desc": "Quells riots and wounds nearby monsters."
+    },
+    "warrior_hall": {
+      "name": "Warriors' hall",
+      "desc": "The jarl's hird: strong defence against monsters."
+    }
   },
   "housing": {
     "hut": "Hut",
@@ -59,9 +200,11 @@
   "need": {
     "water": "water",
     "food": "food",
-    "health": "healing",
+    "health": "care",
     "leisure": "leisure",
-    "security": "security"
+    "security": "security",
+    "faith": "faith",
+    "heat": "heating"
   },
   "tax": {
     "none": "None",
@@ -71,56 +214,107 @@
     "veryHigh": "Very high",
     "outrageous": "Crushing"
   },
+  "god": {
+    "odin": {
+      "name": "Odin",
+      "title": "The All-Father",
+      "blessing": "gold",
+      "wrath": "treasury plundered"
+    },
+    "thor": {
+      "name": "Thor",
+      "title": "God of thunder",
+      "blessing": "strikes monsters down",
+      "wrath": "lightning strikes a building"
+    },
+    "freyja": {
+      "name": "Freyja",
+      "title": "Lady of harvests",
+      "blessing": "bountiful harvest",
+      "wrath": "the crops rot"
+    }
+  },
+  "monster": {
+    "frost_giant": "A frost giant",
+    "draugr": "A draugr",
+    "fenrir_wolf": "A wolf of Fenrir"
+  },
   "month": {
-    "0": "Mörsugur",
-    "1": "Þorri",
-    "2": "Góa",
-    "3": "Einmánuður",
-    "4": "Harpa",
-    "5": "Skerpla",
-    "6": "Sólmánuður",
-    "7": "Heyannir",
-    "8": "Tvímánuður",
-    "9": "Haustmánuður",
-    "10": "Gormánuður",
-    "11": "Ýlir"
+    "0": "Harpa",
+    "1": "Skerpla",
+    "2": "Sólmánuður",
+    "3": "Heyannir",
+    "4": "Tvímánuður",
+    "5": "Haustmánuður",
+    "6": "Gormánuður",
+    "7": "Ýlir",
+    "8": "Mörsugur",
+    "9": "Þorri",
+    "10": "Góa",
+    "11": "Einmánuður"
   },
   "inspect": {
-    "residents": "Residents: {residents} / {capacity}",
+    "residents": "Inhabitants: {residents} / {capacity}",
     "level": "Level: {level}",
     "needsMet": "Needs met: {needs}",
-    "needsMissing": "To evolve: {needs}",
+    "needsMissing": "To grow: {needs}",
     "workers": "Workers: {workers} / {employees}",
-    "noRoad": "No access to a path!",
+    "noRoad": "No road access!",
     "onStrike": "On strike!",
     "sick": "Sick: {sick}",
-    "none": "none"
+    "none": "none",
+    "production": "Production: {amount} {resource} per day",
+    "noStorage": "No storage within reach: production is lost!",
+    "delivering": "Carriers deliver to the storehouse.",
+    "storage": "Receives: {resources} (radius {radius})",
+    "temple": "Favour of {god}: {favor}",
+    "defense": "Defence: {power} (radius {radius})",
+    "winterStop": "Idle in winter.",
+    "cost": "Cost: {cost}"
   },
   "event": {
-    "newMonth": "New month: +{taxes} taxes, −{wages} wages.",
-    "houseEvolved": "A dwelling becomes a {levelName}.",
-    "houseDevolved": "A dwelling declines into a {levelName}.",
-    "epidemic": "Epidemic! {sick} sick in a dwelling.",
+    "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
+    "houseEvolved": "A house becomes a {levelName}.",
+    "houseDevolved": "A house falls back to a {levelName}.",
+    "epidemic": "Epidemic! {sick} sick in a house.",
     "deaths": "{count} residents died of disease.",
     "famine": "Famine! The granary is empty.",
     "famineEnded": "The famine is over.",
     "strikeStarted": "Strike! {buildings} buildings stop working.",
     "strikeEnded": "The strikes are over.",
     "riot": "Riot! A building ({buildingName}) was destroyed.",
-    "riotQuelled": "A riot was put down by the guard.",
-    "emigration": "{count} unhappy residents leave the city.",
+    "riotQuelled": "A riot was quelled by the guard.",
+    "emigration": "{count} residents leave the city, unhappy.",
     "labourShortage": "Labour shortage: {missing} vacant jobs.",
     "highUnemployment": "High unemployment: {percent}% of the workforce.",
-    "bankrupt": "The treasury is empty ({treasury})! Wages are no longer paid."
+    "bankrupt": "The treasury is empty ({treasury})! Wages are no longer paid.",
+    "winterStarted": "Winter is coming: farms stop, houses burn wood.",
+    "winterEnded": "Spring is back: the fields come alive.",
+    "cold": "Wood is running out: families are cold!",
+    "trade": "Merchants bought goods for {income} gold.",
+    "blessing": "{godName} blesses you: {effectName} ({amount})!",
+    "wrath": "{godName} is angry: {effectName}!",
+    "monsterAppeared": "{monsterName} is approaching the city!",
+    "monsterSlain": "{monsterName} has been slain!",
+    "monsterSlainByGod": "{godName} struck down {monsterName}!",
+    "monsterDestroyed": "{monsterName} destroyed a building ({buildingName})!",
+    "monsterLeft": "{monsterName} leaves, sated.",
+    "objectiveCompleted": "Objective completed: {objectiveName}",
+    "victory": "Victory! All objectives are completed.",
+    "defeat": "The city has fallen…"
   },
   "error": {
     "unknownBuilding": "Unknown building.",
     "outOfBounds": "Off the map.",
     "blockedTerrain": "Impassable terrain.",
-    "occupied": "Space already occupied.",
+    "occupied": "Spot occupied.",
     "notOnShore": "Must be built on the shore.",
-    "notEnoughMoney": "Not enough money.",
+    "notNearForest": "Must be built near a forest.",
+    "notNearRock": "Must be built near rocks.",
+    "notEnoughMoney": "Not enough gold.",
+    "notEnoughMaterials": "Not enough materials.",
     "nothingToDemolish": "Nothing to demolish here.",
-    "invalidTaxSetting": "Invalid tax rate."
+    "invalidTaxSetting": "Invalid tax rate.",
+    "unknownGod": "Unknown god."
   }
 }

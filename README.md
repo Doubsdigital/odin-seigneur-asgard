@@ -47,10 +47,20 @@ Pour comprendre le projet, lire dans l'ordre :
 [vision](docs/vision.md) → [architecture](docs/architecture.md) →
 [simulation](docs/simulation.md) → [conventions](docs/conventions.md) → [feuille de route](docs/roadmap.md).
 
-## Jouer (prototype)
+## Jouer
 
-- Choisir un outil en bas, cliquer/toucher la carte pour construire.
+Scénario **« Le Fjord des Origines »** : atteindre 300 habitants, 6 halles,
+60 de faveur d'Odin, abattre un monstre et réunir 5 000 pièces d'or.
+
+- Choisir une catégorie puis un bâtiment en bas, toucher la carte pour construire.
 - **Chemin** : glisser pour tracer. Tout bâtiment doit toucher un chemin.
+- Les ateliers ont besoin d'un **grenier** ou d'un **entrepôt** à portée (le
+  rayon s'affiche pendant la pose) : les porteurs y livrent la production.
+- L'hiver (4 mois) arrête les fermes et réclame du bois de chauffage : stockez.
+- **ᛟ Dieux** : faveur d'Odin, Thor et Freyja, fêtes. **🎯 Objectifs** : progression.
 - Glisser (ou clic droit) pour déplacer la carte, molette ou pincement pour zoomer.
 - **Observer** un bâtiment explique ce qui lui manque.
-- `Espace` = pause, `Échap` = outil Observer.
+- `Espace` = pause, `Échap` = fermer / outil Observer.
+- Sauvegarde automatique chaque mois de jeu ; « Continuer » reprend la partie.
+- Sur téléphone : ouvrir la version publiée puis « Ajouter à l'écran d'accueil »
+  (jouable hors ligne).

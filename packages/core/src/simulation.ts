@@ -5,10 +5,12 @@
  * - Déterministe : même état + mêmes commandes = même résultat, sur toute machine.
  * - Indépendante de l'affichage et de l'horloge réelle (le client décide du rythme).
  *
+ * Chaque tick : les monstres se déplacent.
  * Ordre d'une journée (chaque maillon nourrit le suivant) :
- *   accès routier → main-d'œuvre → production → services → nourriture
- *   → santé → logements → migrations → moral → grèves → émeutes → stats
- * puis, en fin de mois : impôts et salaires.
+ *   accès routier → main-d'œuvre → production (porteurs) → services → nourriture
+ *   → chauffage → santé → logements → migrations → faveur des dieux → moral
+ *   → grèves → émeutes → défense → objectifs
+ * et, en début de mois : impôts, salaires, commerce, dieux, monstres.
  */
 
 import { applyCommand } from "./commands";
@@ -16,17 +18,23 @@ import type { Command, CommandResult } from "./commands";
 import type { GameEvent } from "./events";
 import type { Rules } from "./rules";
 import type { GameState } from "./state";
+import { isWinterMonth } from "./rules";
 import { dateFromTick } from "./time";
 import { refreshRoadAccess } from "./systems/access";
 import { createDayContext } from "./systems/context";
 import { computeCoverage } from "./systems/coverage";
 import { runMonthlyEconomy } from "./systems/economy";
-import { distributeFoodAndNeeds, produceFood } from "./systems/food";
+import { distributeFoodAndNeeds } from "./systems/food";
 import { updateHealth } from "./systems/health";
 import { updateHousing } from "./systems/housing";
 import { allocateLabour } from "./systems/labour";
+import { defendCity, maybeSpawnMonster, moveMonsters } from "./systems/monsters";
 import { updateMood } from "./systems/mood";
+import { updateObjectives } from "./systems/objectives";
 import { updatePopulation } from "./systems/population";
+import { produceResources } from "./systems/production";
+import { monthlyDivineEvents, updateFavor } from "./systems/religion";
+import { announceSeason, heatHouses } from "./systems/seasons";
 import { refreshCityStats } from "./systems/stats";
 import { updateRiots, updateStrikes } from "./systems/unrest";
 
@@ -44,6 +52,7 @@ export function step(
   const events: GameEvent[] = [];
 
   state.tick++;
+  if (state.monsters.length > 0) moveMonsters(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {
     runDay(state, rules, events);
   }
@@ -52,22 +61,32 @@ export function step(
 
 function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   const ctx = createDayContext(events);
+  const date = dateFromTick(state.tick, rules);
+  const winter = isWinterMonth(rules, date.month);
 
+  announceSeason(rules, date, ctx);
   refreshCityStats(state, rules);
   refreshRoadAccess(state, rules);
   allocateLabour(state, rules);
-  produceFood(state, rules);
+  produceResources(state, rules, winter);
   computeCoverage(state, rules, ctx);
   distributeFoodAndNeeds(state, rules, ctx);
+  heatHouses(state, rules, winter, ctx);
   updateHealth(state, rules, ctx);
   updateHousing(state, rules, ctx);
   updatePopulation(state, rules, ctx);
   refreshCityStats(state, rules);
+  updateFavor(state, rules);
   updateMood(state, rules);
   updateStrikes(state, rules, ctx);
   updateRiots(state, rules, ctx);
+  defendCity(state, rules, ctx);
   refreshCityStats(state, rules);
 
-  const date = dateFromTick(state.tick, rules);
-  if (date.day === 0) runMonthlyEconomy(state, rules, ctx, date);
+  if (date.day === 0) {
+    runMonthlyEconomy(state, rules, ctx, date);
+    monthlyDivineEvents(state, rules, ctx);
+    maybeSpawnMonster(state, rules, date, ctx);
+  }
+  updateObjectives(state, rules, ctx);
 }

@@ -1,26 +1,60 @@
 {
   "version": 1,
-  "time": { "ticksPerDay": 5, "daysPerMonth": 20, "monthsPerYear": 12 },
-  "map": { "width": 64, "height": 64 },
+  "time": {
+    "ticksPerDay": 5,
+    "daysPerMonth": 20,
+    "monthsPerYear": 12
+  },
+  "map": {
+    "width": 64,
+    "height": 64
+  },
   "startingTreasury": 3000,
   "startingMood": 60,
   "houseBuildingId": "house",
   "roadBuildingId": "road",
   "economy": {
-    "wagePerWorkerPerMonth": 2,
+    "wagePerWorkerPerMonth": 8,
     "workforcePercent": 40,
     "defaultTaxSetting": 2,
     "bankruptcyThreshold": -500,
     "taxSettings": [
-      { "id": "none", "percent": 0, "mood": 6 },
-      { "id": "low", "percent": 50, "mood": 3 },
-      { "id": "normal", "percent": 100, "mood": 0 },
-      { "id": "high", "percent": 150, "mood": -4 },
-      { "id": "veryHigh", "percent": 200, "mood": -8 },
-      { "id": "outrageous", "percent": 300, "mood": -14 }
-    ]
+      {
+        "id": "none",
+        "percent": 0,
+        "mood": 6
+      },
+      {
+        "id": "low",
+        "percent": 50,
+        "mood": 3
+      },
+      {
+        "id": "normal",
+        "percent": 100,
+        "mood": 0
+      },
+      {
+        "id": "high",
+        "percent": 150,
+        "mood": -4
+      },
+      {
+        "id": "veryHigh",
+        "percent": 200,
+        "mood": -8
+      },
+      {
+        "id": "outrageous",
+        "percent": 300,
+        "mood": -14
+      }
+    ],
+    "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"]
   },
-  "food": { "residentsPerFoodUnit": 8 },
+  "food": {
+    "residentsPerFoodUnit": 10
+  },
   "population": {
     "immigrationPerDay": 8,
     "immigrationMinMood": 40,
@@ -60,5 +94,42 @@
     "riotBelowMood": 20,
     "riotPerMille": 150
   },
-  "housing": { "devolveAfterDays": 10 }
+  "housing": {
+    "devolveAfterDays": 10
+  },
+  "startingStock": {
+    "food": 100,
+    "wood": 120,
+    "stone": 60,
+    "iron": 0
+  },
+  "seasons": {
+    "winterMonths": [7, 8, 9, 10],
+    "firewoodResidentsPerUnit": 20,
+    "coldMoodPenalty": 20,
+    "coldDiseaseRisk": 15
+  },
+  "trade": {
+    "prices": {
+      "wood": 1,
+      "stone": 2,
+      "iron": 4
+    },
+    "reserve": 200
+  },
+  "religion": {
+    "startingFavor": 50,
+    "maxFavor": 100,
+    "festivalCost": 150,
+    "festivalFavor": 20,
+    "eventPerMille": 250,
+    "minPopulationForWrath": 150,
+    "favorMoodBonus": 6,
+    "residentsPerExtraDecay": 300
+  },
+  "monsterSettings": {
+    "firstYear": 2,
+    "minPopulation": 150,
+    "attackPerMille": 150
+  }
 }

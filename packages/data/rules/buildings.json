@@ -25,7 +25,11 @@
     "employees": 6,
     "needsRoad": true,
     "placement": "land",
-    "production": { "resource": "food", "perDay": 12 }
+    "production": {
+      "resource": "food",
+      "perDay": 24,
+      "winterPercent": 0
+    }
   },
   {
     "id": "fishing_hut",
@@ -35,7 +39,122 @@
     "employees": 5,
     "needsRoad": true,
     "placement": "shore",
-    "production": { "resource": "food", "perDay": 10 }
+    "materials": {
+      "wood": 10
+    },
+    "production": {
+      "resource": "food",
+      "perDay": 14,
+      "winterPercent": 50
+    }
+  },
+  {
+    "id": "hunting_lodge",
+    "category": "food",
+    "size": 2,
+    "cost": 35,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "nearForest",
+    "materials": {
+      "wood": 5
+    },
+    "production": {
+      "resource": "food",
+      "perDay": 8
+    }
+  },
+  {
+    "id": "woodcutter",
+    "category": "industry",
+    "size": 2,
+    "cost": 25,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "nearForest",
+    "production": {
+      "resource": "wood",
+      "perDay": 10
+    }
+  },
+  {
+    "id": "quarry",
+    "category": "industry",
+    "size": 2,
+    "cost": 40,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "nearRock",
+    "materials": {
+      "wood": 10
+    },
+    "production": {
+      "resource": "stone",
+      "perDay": 4
+    }
+  },
+  {
+    "id": "iron_mine",
+    "category": "industry",
+    "size": 2,
+    "cost": 60,
+    "employees": 8,
+    "needsRoad": true,
+    "placement": "nearRock",
+    "materials": {
+      "wood": 20
+    },
+    "production": {
+      "resource": "iron",
+      "perDay": 2
+    }
+  },
+  {
+    "id": "granary",
+    "category": "storage",
+    "size": 3,
+    "cost": 60,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20
+    },
+    "storage": {
+      "resources": ["food"],
+      "radius": 14
+    }
+  },
+  {
+    "id": "storehouse",
+    "category": "storage",
+    "size": 2,
+    "cost": 40,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10
+    },
+    "storage": {
+      "resources": ["wood", "stone", "iron"],
+      "radius": 14
+    }
+  },
+  {
+    "id": "trading_post",
+    "category": "storage",
+    "size": 2,
+    "cost": 80,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "shore",
+    "materials": {
+      "wood": 20
+    },
+    "trade": {
+      "unitsPerMonth": 60
+    }
   },
   {
     "id": "market",
@@ -45,7 +164,13 @@
     "employees": 4,
     "needsRoad": true,
     "placement": "land",
-    "service": { "kind": "market", "radius": 8 }
+    "materials": {
+      "wood": 5
+    },
+    "service": {
+      "kind": "market",
+      "radius": 8
+    }
   },
   {
     "id": "well",
@@ -55,7 +180,13 @@
     "employees": 0,
     "needsRoad": false,
     "placement": "land",
-    "service": { "kind": "water", "radius": 4 }
+    "materials": {
+      "stone": 2
+    },
+    "service": {
+      "kind": "water",
+      "radius": 4
+    }
   },
   {
     "id": "healer_hut",
@@ -65,7 +196,13 @@
     "employees": 3,
     "needsRoad": true,
     "placement": "land",
-    "service": { "kind": "health", "radius": 8 }
+    "materials": {
+      "wood": 10
+    },
+    "service": {
+      "kind": "health",
+      "radius": 8
+    }
   },
   {
     "id": "mead_hall",
@@ -75,7 +212,76 @@
     "employees": 6,
     "needsRoad": true,
     "placement": "land",
-    "service": { "kind": "leisure", "radius": 10 }
+    "materials": {
+      "wood": 30
+    },
+    "service": {
+      "kind": "leisure",
+      "radius": 10
+    }
+  },
+  {
+    "id": "temple_odin",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "odin",
+      "favorPerDay": 3
+    },
+    "service": {
+      "kind": "faith",
+      "radius": 10
+    }
+  },
+  {
+    "id": "temple_thor",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "thor",
+      "favorPerDay": 3
+    },
+    "service": {
+      "kind": "faith",
+      "radius": 10
+    }
+  },
+  {
+    "id": "temple_freyja",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "freyja",
+      "favorPerDay": 3
+    },
+    "service": {
+      "kind": "faith",
+      "radius": 10
+    }
   },
   {
     "id": "guard_post",
@@ -85,6 +291,37 @@
     "employees": 2,
     "needsRoad": true,
     "placement": "land",
-    "service": { "kind": "security", "radius": 8 }
+    "materials": {
+      "wood": 5
+    },
+    "service": {
+      "kind": "security",
+      "radius": 8
+    },
+    "defense": {
+      "power": 4,
+      "radius": 7
+    }
+  },
+  {
+    "id": "warrior_hall",
+    "category": "civic",
+    "size": 3,
+    "cost": 150,
+    "employees": 10,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 40,
+      "iron": 20
+    },
+    "service": {
+      "kind": "security",
+      "radius": 10
+    },
+    "defense": {
+      "power": 12,
+      "radius": 10
+    }
   }
 ]

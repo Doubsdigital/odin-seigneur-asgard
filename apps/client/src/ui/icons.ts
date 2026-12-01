@@ -1,0 +1,52 @@
+/** Pictogrammes de l'interface (emoji : aucun fichier à charger, lisibles sur mobile). */
+
+import type { BuildingCategory, Resource } from "@odin/core";
+
+export const RESOURCE_ICONS: Record<Resource, string> = {
+  food: "🌾",
+  wood: "🪵",
+  stone: "🪨",
+  iron: "⛓️",
+};
+
+export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
+  road: "🛤️",
+  housing: "🏠",
+  food: "🌾",
+  industry: "🪓",
+  storage: "📦",
+  service: "⛲",
+  religion: "ᛟ",
+  civic: "🛡️",
+};
+
+export const BUILDING_ICONS: Record<string, string> = {
+  road: "🛤️",
+  house: "🏠",
+  barley_farm: "🌾",
+  fishing_hut: "🐟",
+  hunting_lodge: "🦌",
+  woodcutter: "🪓",
+  quarry: "🪨",
+  iron_mine: "⛏️",
+  granary: "🛖",
+  storehouse: "📦",
+  trading_post: "⛵",
+  market: "🧺",
+  well: "💧",
+  healer_hut: "🌿",
+  mead_hall: "🍺",
+  temple_odin: "🐦‍⬛",
+  temple_thor: "⚡",
+  temple_freyja: "🌸",
+  guard_post: "🗼",
+  warrior_hall: "⚔️",
+};
+
+export const GOD_ICONS: Record<string, string> = {
+  odin: "🐦‍⬛",
+  thor: "⚡",
+  freyja: "🌸",
+};
+
+export const GOLD = "⛁";

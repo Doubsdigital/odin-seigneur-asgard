@@ -5,8 +5,17 @@
  * L'interface traduit avec la clé i18n `event.<type>`.
  */
 
+import type { DivineEffect } from "./rules";
+
 export type GameEvent =
-  | { type: "newMonth"; year: number; month: number; taxes: number; wages: number }
+  | {
+      type: "newMonth";
+      year: number;
+      month: number;
+      taxes: number;
+      wages: number;
+      trade: number;
+    }
   | { type: "houseEvolved"; buildingId: number; level: number }
   | { type: "houseDevolved"; buildingId: number; level: number }
   | { type: "epidemic"; buildingId: number; sick: number }
@@ -20,6 +29,19 @@ export type GameEvent =
   | { type: "emigration"; count: number }
   | { type: "labourShortage"; missing: number }
   | { type: "highUnemployment"; percent: number }
-  | { type: "bankrupt"; treasury: number };
+  | { type: "bankrupt"; treasury: number }
+  | { type: "winterStarted" }
+  | { type: "winterEnded" }
+  | { type: "cold" }
+  | { type: "trade"; income: number }
+  | { type: "blessing"; god: string; effect: DivineEffect["kind"]; amount: number }
+  | { type: "wrath"; god: string; effect: DivineEffect["kind"]; amount: number }
+  | { type: "monsterAppeared"; monster: string }
+  | { type: "monsterSlain"; monster: string; by: "warriors" | "god"; god?: string }
+  | { type: "monsterDestroyed"; monster: string; buildingType: string }
+  | { type: "monsterLeft"; monster: string }
+  | { type: "objectiveCompleted"; objective: string }
+  | { type: "victory" }
+  | { type: "defeat" };
 
 export type GameEventType = GameEvent["type"];

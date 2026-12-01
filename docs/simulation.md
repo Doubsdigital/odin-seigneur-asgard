@@ -7,28 +7,57 @@ Tous les chiffres sont dans `packages/data/rules/`. Ce document explique les lie
 1. **Accès routier** — un bâtiment qui ne touche pas un chemin ne fonctionne pas
    et une maison isolée n'accueille personne.
 2. **Main-d'œuvre** — population active = (habitants − malades) × 40 %. Les
-   ouvriers sont affectés par ordre de construction.
+   ouvriers sont affectés par priorité (nourriture, stockage, services, défense,
+   temples, industrie), puis par ordre de construction.
    - Trop peu d'ouvriers → bâtiments au ralenti ; un service sous 50 % s'arrête.
    - Trop peu d'emplois → **chômage**.
-3. **Production** — fermes et pêcheries remplissent le grenier, selon leurs ouvriers.
+3. **Production et porteurs** — fermes, pêcheries, chasseurs, bûcherons,
+   carrières et mines produisent selon leurs ouvriers. La production n'arrive au
+   stock que si un **grenier** (nourriture) ou un **entrepôt** (bois, pierre,
+   fer) est à portée ; sinon elle est perdue (alerte orange sur la carte).
 4. **Services** — puits (eau), marché (distribution), guérisseuse (soins), salle
-   d'hydromel (loisirs), poste de garde (sécurité), chacun dans un rayon.
-5. **Nourriture** — les maisons desservies par un marché mangent dans le grenier.
-   Grenier vide → **famine**.
-6. **Santé** — risque d'épidémie par maison : plus élevé sans eau, sans
-   guérisseuse, en famine, en surpopulation. Sans guérisseuse, des malades meurent.
-7. **Logement** — une maison monte de niveau si les besoins du niveau suivant
+   d'hydromel (loisirs), poste de garde (sécurité), temples (foi), dans un rayon.
+5. **Nourriture** — les maisons desservies par un marché mangent dans le stock.
+   Stock vide → **famine**.
+6. **Chauffage** — en hiver, chaque maison brûle du bois (1 par 20 habitants et
+   par jour). Sans bois → **froid** : maladies et moral en baisse.
+7. **Santé** — risque d'épidémie par maison : plus élevé sans eau, sans
+   guérisseuse, en famine, en surpopulation, dans le froid. Sans guérisseuse,
+   des malades meurent.
+8. **Logement** — une maison monte de niveau si les besoins du niveau suivant
    sont couverts et si le moral est suffisant ; elle redescend après 10 jours de
    manque (les habitants en trop partent).
-8. **Migrations** — arrivées si moral ≥ 40, départs si moral < 30.
-9. **Moral** — voir ci-dessous.
-10. **Grèves** — moral < 35 : des ateliers cessent le travail (ni production, ni
+9. **Migrations** — arrivées si moral ≥ 40, départs si moral < 30.
+10. **Faveur des dieux** — chaque temple actif ajoute de la faveur ; elle baisse
+    chaque jour, d'autant plus vite que la cité est grande (+1 par 300 habitants).
+11. **Moral** — voir ci-dessous.
+12. **Grèves** — moral < 35 : des ateliers cessent le travail (ni production, ni
     service, ni salaire).
-11. **Émeutes** — moral < 20 : un bâtiment peut être détruit, sauf s'il est
+13. **Émeutes** — moral < 20 : un bâtiment peut être détruit, sauf s'il est
     protégé par un poste de garde.
+14. **Défense** — postes de garde et salle des guerriers blessent les monstres
+    dans leur rayon.
+15. **Objectifs** — victoire quand tous les objectifs du scénario sont atteints ;
+    défaite si une cité qui a compté plus de 60 habitants se vide.
 
-Chaque mois : **impôts** (habitants × taux du niveau × taux choisi) moins
-**salaires** (ouvriers × 2). Trésor négatif → salaires impayés → moral en chute.
+À chaque tick, les **monstres** marchent vers le bâtiment le plus proche, le
+frappent quelques jours puis le détruisent ; repus après quelques ravages, ils
+repartent.
+
+Chaque mois :
+
+- **impôts** (habitants × taux du niveau × taux choisi) + **commerce** (le
+  comptoir vend le bois, la pierre et le fer au-delà d'une réserve de 200)
+  − **salaires** (ouvriers × 8). Trésor négatif → salaires impayés → moral en chute ;
+- un dieu très favorable (≥ 75) peut **bénir** la cité (Odin : or ; Thor :
+  foudroie les monstres ; Freyja : moisson) ; un dieu délaissé (≤ 15) peut la
+  frapper de sa **colère** (pillage du trésor, foudre, récoltes pourries) ;
+- à partir de l'an 2 et de 150 habitants, un **monstre** peut attaquer (le géant
+  du givre seulement en hiver). Si la faveur de Thor est ≥ 85, il le foudroie aussitôt.
+
+L'année commence au premier jour de l'été (Harpa). L'hiver dure 4 mois (Ýlir,
+Mörsugur, Þorri, Góa) : les fermes d'orge s'arrêtent, la pêche ralentit de
+moitié, la chasse continue. Il faut donc stocker avant l'hiver.
 
 ## Le moral
 
@@ -42,6 +71,8 @@ Moral cible = 50
 - jusqu'à +10 selon la part d'habitants divertis
   −15 si salaires impayés
 - 3 × niveau moyen des maisons
+  − jusqu'à 20 selon la part d'habitants qui ont froid
+- jusqu'à +6 selon la faveur moyenne des dieux
 
 Le moral réel se rapproche de la cible de 2 points par jour : le joueur voit la
 tendance (↗ ↘) et peut réagir avant la crise.
@@ -53,13 +84,17 @@ tendance (↗ ↘) et peut réagir avant la crise.
 - **Spirale de la pénurie** : trop d'ateliers → services à l'arrêt → maisons qui
   régressent → moins d'impôts → trésor négatif → salaires impayés → grèves.
 - **Spirale fiscale** : impôts trop élevés → moral ↓ → émeutes → destructions.
+- **Spirale de l'hiver** : pas assez de bois ou de réserves → froid et famine →
+  épidémies → moins d'ouvriers → encore moins de bois.
+- **Spirale divine** : temples délaissés → colère des dieux → destructions,
+  pillage, récoltes perdues.
 
 ## Les niveaux de maison
 
 | Niveau        | Capacité | Impôt/hab. | Besoins         | Moral min. |
 | ------------- | -------- | ---------- | --------------- | ---------- |
 | Hutte         | 6        | 1          | —               | 0          |
-| Chaumière     | 12       | 2          | eau             | 30         |
-| Maison longue | 20       | 3          | eau, nourriture | 40         |
-| Halle         | 30       | 4          | + soins         | 50         |
-| Grande halle  | 42       | 6          | + loisirs       | 60         |
+| Chaumière     | 12       | 1          | eau             | 30         |
+| Maison longue | 20       | 1          | eau, nourriture | 40         |
+| Halle         | 30       | 2          | + soins         | 50         |
+| Grande halle  | 42       | 2          | + loisirs, foi  | 60         |

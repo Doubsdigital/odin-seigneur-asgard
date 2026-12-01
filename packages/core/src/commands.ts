@@ -6,16 +6,17 @@
  * les applique au même tick et obtient le même résultat.
  */
 
-import { getBuildingRule, findBuildingRule } from "./rules";
+import { RESOURCES, findBuildingRule, findGodRule, getBuildingRule } from "./rules";
 import type { BuildingRule, Rules } from "./rules";
 import { TERRAIN, buildingAt, inBounds, terrainAt, tileIndex } from "./state";
-import type { Building, GameState } from "./state";
+import type { Building, GameState, Terrain } from "./state";
 import { refreshRoadAccess } from "./systems/access";
 
 export type Command =
   | { type: "build"; building: string; x: number; y: number }
   | { type: "demolish"; x: number; y: number }
-  | { type: "setTax"; setting: number };
+  | { type: "setTax"; setting: number }
+  | { type: "festival"; god: string };
 
 export type CommandError =
   | "unknownBuilding"
@@ -23,7 +24,11 @@ export type CommandError =
   | "blockedTerrain"
   | "occupied"
   | "notOnShore"
+  | "notNearForest"
+  | "notNearRock"
   | "notEnoughMoney"
+  | "notEnoughMaterials"
+  | "unknownGod"
   | "nothingToDemolish"
   | "invalidTaxSetting";
 
@@ -51,20 +56,34 @@ export function canPlace(
       if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
     }
   }
-  if (rule.placement === "shore" && !touchesWater(state, rule, x, y)) return fail("notOnShore");
+  if (rule.placement === "shore" && !terrainNear(state, rule, x, y, TERRAIN.Water, 1))
+    return fail("notOnShore");
+  if (rule.placement === "nearForest" && !terrainNear(state, rule, x, y, TERRAIN.Forest, 2))
+    return fail("notNearForest");
+  if (rule.placement === "nearRock" && !terrainNear(state, rule, x, y, TERRAIN.Rock, 2))
+    return fail("notNearRock");
   if (state.city.treasury < rule.cost) return fail("notEnoughMoney");
+  if (!hasMaterials(state, rule)) return fail("notEnoughMaterials");
   return OK;
 }
 
-function touchesWater(state: GameState, rule: BuildingRule, x: number, y: number): boolean {
-  for (let i = -1; i <= rule.size; i++) {
-    const border: Array<[number, number]> = [
-      [x + i, y - 1],
-      [x + i, y + rule.size],
-      [x - 1, y + i],
-      [x + rule.size, y + i],
-    ];
-    if (border.some(([bx, by]) => terrainAt(state, bx, by) === TERRAIN.Water)) return true;
+function hasMaterials(state: GameState, rule: BuildingRule): boolean {
+  return RESOURCES.every((r) => state.city.stock[r] >= (rule.materials?.[r] ?? 0));
+}
+
+/** Un terrain donné se trouve-t-il à `reach` cases au plus de l'emprise ? */
+function terrainNear(
+  state: GameState,
+  rule: BuildingRule,
+  x: number,
+  y: number,
+  terrain: Terrain,
+  reach: number,
+): boolean {
+  for (let ty = y - reach; ty < y + rule.size + reach; ty++) {
+    for (let tx = x - reach; tx < x + rule.size + reach; tx++) {
+      if (terrainAt(state, tx, ty) === terrain) return true;
+    }
   }
   return false;
 }
@@ -81,6 +100,9 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
         command.setting < rules.economy.taxSettings.length
         ? OK
         : fail("invalidTaxSetting");
+    case "festival":
+      if (!findGodRule(rules, command.god)) return fail("unknownGod");
+      return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
   }
 }
 
@@ -102,6 +124,15 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
     case "setTax":
       state.city.taxSetting = command.setting;
       break;
+    case "festival": {
+      const r = rules.religion;
+      state.city.treasury -= r.festivalCost;
+      state.gods[command.god] = Math.min(
+        r.maxFavor,
+        (state.gods[command.god] ?? 0) + r.festivalFavor,
+      );
+      break;
+    }
   }
   return OK;
 }
@@ -122,6 +153,7 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     sick: 0,
     neglectDays: 0,
     needsMet: [],
+    delivering: false,
   };
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {
@@ -130,6 +162,7 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     }
   }
   state.city.treasury -= rule.cost;
+  for (const r of RESOURCES) state.city.stock[r] -= rule.materials?.[r] ?? 0;
   state.revision++;
   refreshRoadAccess(state, rules);
 }

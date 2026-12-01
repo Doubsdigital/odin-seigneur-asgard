@@ -1,0 +1,19 @@
+{
+  "name": "Odin : Seigneur d'Asgard",
+  "short_name": "Odin",
+  "description": "City-builder mythologique nordique.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#14202b",
+  "theme_color": "#14202b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

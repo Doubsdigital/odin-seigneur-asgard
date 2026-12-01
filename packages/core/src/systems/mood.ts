@@ -2,7 +2,7 @@
  * Moral de la cité : le pivot de tout l'équilibre.
  *
  * Le moral « cible » additionne impôts, chômage, nourriture, maladies, loisirs,
- * salaires impayés et qualité des logements. Le moral réel s'en rapproche de
+ * salaires impayés, qualité des logements, froid de l'hiver et faveur des dieux. Le moral réel s'en rapproche de
  * quelques points par jour : le joueur voit venir la crise et peut réagir.
  *
  * Moral bas → grèves, émigration ; très bas → émeutes (voir unrest.ts).
@@ -12,6 +12,7 @@ import { getTaxSetting } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
+import { averageFavor } from "./religion";
 
 export function computeMoodTarget(state: GameState, rules: Rules): number {
   const m = rules.mood;
@@ -52,6 +53,14 @@ export function computeMoodTarget(state: GameState, rules: Rules): number {
 
   const levels = houses.reduce((s, h) => s + h.level * h.residents, 0);
   target += Math.floor((levels * m.housingLevelBonus) / population);
+
+  const cold = houses.reduce((s, h) => s + (h.needsMet.includes("heat") ? 0 : h.residents), 0);
+  target -= Math.floor((cold * rules.seasons.coldMoodPenalty) / population);
+
+  const r = rules.religion;
+  if (r.maxFavor > 0) {
+    target += Math.floor((averageFavor(state, rules) * r.favorMoodBonus) / r.maxFavor);
+  }
 
   return clamp(target, 0, 100);
 }

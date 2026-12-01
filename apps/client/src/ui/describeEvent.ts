@@ -2,6 +2,7 @@
 
 import type { GameEvent, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
+import { objectiveLabel } from "./screens";
 
 export type Tone = "info" | "good" | "bad";
 
@@ -26,10 +27,23 @@ const TONES: Record<GameEvent["type"], Tone> = {
   labourShortage: "bad",
   highUnemployment: "bad",
   bankrupt: "bad",
+  winterStarted: "info",
+  winterEnded: "good",
+  cold: "bad",
+  trade: "good",
+  blessing: "good",
+  wrath: "bad",
+  monsterAppeared: "bad",
+  monsterSlain: "good",
+  monsterDestroyed: "bad",
+  monsterLeft: "info",
+  objectiveCompleted: "good",
+  victory: "good",
+  defeat: "bad",
 };
 
 /** Événements trop fréquents pour être affichés un par un. */
-const QUIET: ReadonlySet<GameEvent["type"]> = new Set(["houseEvolved"]);
+const QUIET: ReadonlySet<GameEvent["type"]> = new Set(["houseEvolved", "emigration"]);
 
 export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator): Message | null {
   if (QUIET.has(event.type)) return null;
@@ -37,11 +51,46 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
   for (const [key, value] of Object.entries(event)) {
     if (typeof value === "number" || typeof value === "string") params[key] = value;
   }
-  if (event.type === "houseDevolved") {
-    const level = rules.housingLevels[event.level];
-    params.levelName = level ? i18n.t(`housing.${level.id}`) : "";
+  let key = `event.${event.type}`;
+  switch (event.type) {
+    case "houseDevolved": {
+      const level = rules.housingLevels[event.level];
+      params.levelName = level ? i18n.t(`housing.${level.id}`) : "";
+      break;
+    }
+    case "riot":
+      params.buildingName = i18n.t(`building.${event.buildingType}.name`);
+      break;
+    case "newMonth":
+      params.month = i18n.t(`month.${event.month}`);
+      break;
+    case "blessing":
+    case "wrath":
+      params.godName = i18n.t(`god.${event.god}.name`);
+      params.effectName = i18n.t(`god.${event.god}.${event.type}`);
+      break;
+    case "monsterAppeared":
+    case "monsterLeft":
+      params.monsterName = i18n.t(`monster.${event.monster}`);
+      break;
+    case "monsterSlain":
+      params.monsterName = i18n.t(`monster.${event.monster}`);
+      if (event.god) {
+        key = "event.monsterSlainByGod";
+        params.godName = i18n.t(`god.${event.god}.name`);
+      }
+      break;
+    case "monsterDestroyed":
+      params.monsterName = i18n.t(`monster.${event.monster}`);
+      params.buildingName = i18n.t(`building.${event.buildingType}.name`);
+      break;
+    case "objectiveCompleted": {
+      const objective = rules.objectives.find((o) => o.id === event.objective);
+      params.objectiveName = objective ? objectiveLabel(objective, rules, i18n) : event.objective;
+      break;
+    }
+    default:
+      break;
   }
-  if (event.type === "riot") params.buildingName = i18n.t(`building.${event.buildingType}.name`);
-  if (event.type === "newMonth") params.month = i18n.t(`month.${event.month}`);
-  return { text: i18n.t(`event.${event.type}`, params), tone: TONES[event.type] };
+  return { text: i18n.t(key, params), tone: TONES[event.type] };
 }

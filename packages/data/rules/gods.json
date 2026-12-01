@@ -1,0 +1,43 @@
+[
+  {
+    "id": "odin",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "gold",
+      "amount": 400
+    },
+    "wrath": {
+      "kind": "loseGold",
+      "percent": 20
+    }
+  },
+  {
+    "id": "thor",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "slayMonsters"
+    },
+    "wrath": {
+      "kind": "lightning"
+    },
+    "slaysMonstersAbove": 85
+  },
+  {
+    "id": "freyja",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "food",
+      "amount": 300
+    },
+    "wrath": {
+      "kind": "blight",
+      "percent": 50
+    }
+  }
+]

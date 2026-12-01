@@ -1,0 +1,182 @@
+/**
+ * Contenu des fenêtres : menu principal, menu de jeu, dieux, objectifs, fin de
+ * partie. Fonctions pures de construction DOM : les actions sont injectées.
+ */
+
+import { objectiveProgress } from "@odin/core";
+import type { GameState, Objective, Rules } from "@odin/core";
+import { AVAILABLE_LOCALES, LOCALES } from "@odin/i18n";
+import type { Locale, Translator } from "@odin/i18n";
+import { el } from "./dom";
+import { GOD_ICONS, GOLD } from "./icons";
+
+function button(label: string, action: () => void, cls = ""): HTMLButtonElement {
+  const b = el("button", { class: cls }, label);
+  b.addEventListener("click", action);
+  return b;
+}
+
+function localeSelect(i18n: Translator, onLocale: (l: Locale) => void): HTMLLabelElement {
+  const select = el("select", { "aria-label": i18n.t("menu.language") });
+  for (const code of AVAILABLE_LOCALES) {
+    select.append(
+      el("option", { value: code, selected: code === i18n.locale }, LOCALES[code].label),
+    );
+  }
+  select.addEventListener("change", () => onLocale(select.value as Locale));
+  return el("label", { class: "row" }, `🌐 ${i18n.t("menu.language")} `, select);
+}
+
+export interface MainMenuActions {
+  hasSave: boolean;
+  tutorial: boolean;
+  onContinue(): void;
+  onNewGame(tutorial: boolean): void;
+  onLocale(locale: Locale): void;
+}
+
+export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
+  const tutorial = el("input", { type: "checkbox", checked: a.tutorial });
+  return [
+    el("div", { class: "logo" }, "ᚩ"),
+    el("h1", {}, i18n.t("app.title")),
+    el("p", { class: "subtitle" }, i18n.t("app.subtitle")),
+    el(
+      "div",
+      { class: "scenario" },
+      el("h3", {}, i18n.t("menu.scenario")),
+      el("p", {}, i18n.t("menu.scenarioDesc")),
+    ),
+    ...(a.hasSave ? [button(`▶ ${i18n.t("menu.continue")}`, a.onContinue, "primary big")] : []),
+    button(
+      `✦ ${i18n.t("menu.newGame")}`,
+      () => a.onNewGame(tutorial.checked),
+      a.hasSave ? "big" : "primary big",
+    ),
+    el("label", { class: "row" }, tutorial, ` ${i18n.t("menu.tutorial")}`),
+    localeSelect(i18n, a.onLocale),
+    el("p", { class: "credits" }, i18n.t("menu.credits")),
+  ];
+}
+
+export interface GameMenuActions {
+  onResume(): void;
+  onSave(): void;
+  onLoad(): void;
+  onNewGame(): void;
+  onMainMenu(): void;
+  onLocale(locale: Locale): void;
+}
+
+export function gameMenu(i18n: Translator, a: GameMenuActions): Node[] {
+  return [
+    el("h2", {}, i18n.t("menu.menu")),
+    button(`▶ ${i18n.t("menu.resume")}`, a.onResume, "primary big"),
+    button(`💾 ${i18n.t("hud.save")}`, a.onSave, "big"),
+    button(`📂 ${i18n.t("hud.load")}`, a.onLoad, "big"),
+    button(`✦ ${i18n.t("hud.newGame")}`, a.onNewGame, "big"),
+    button(`🏠 ${i18n.t("menu.quitToMenu")}`, a.onMainMenu, "big"),
+    localeSelect(i18n, a.onLocale),
+  ];
+}
+
+export function godsPanel(
+  state: GameState,
+  rules: Rules,
+  i18n: Translator,
+  onFestival: (god: string) => void,
+): Node[] {
+  const max = rules.religion.maxFavor;
+  const cards = rules.gods.map((god) => {
+    const favor = state.gods[god.id] ?? 0;
+    const percent = Math.round((favor * 100) / max);
+    const tone = favor >= god.blessingAbove ? "good" : favor <= god.wrathBelow ? "warn" : "";
+    const festival = button(
+      `🎉 ${i18n.t("panel.festival", { cost: rules.religion.festivalCost })}`,
+      () => onFestival(god.id),
+    );
+    festival.disabled = state.city.treasury < rules.religion.festivalCost;
+    return el(
+      "div",
+      { class: "god" },
+      el("div", { class: "god-icon" }, GOD_ICONS[god.id] ?? "ᛟ"),
+      el(
+        "div",
+        { class: "god-body" },
+        el(
+          "h3",
+          {},
+          `${i18n.t(`god.${god.id}.name`)} `,
+          el("small", {}, i18n.t(`god.${god.id}.title`)),
+        ),
+        el("div", { class: `bar ${tone}` }, el("span", { style: `width:${percent}%` })),
+        el("p", {}, i18n.t("panel.favor", { favor, max })),
+        el(
+          "p",
+          { class: "muted" },
+          `✨ ${i18n.t(`god.${god.id}.blessing`)} · ⚠️ ${i18n.t(`god.${god.id}.wrath`)}`,
+        ),
+        festival,
+      ),
+    );
+  });
+  const first = rules.gods[0];
+  return [
+    el("h2", {}, `ᛟ ${i18n.t("panel.godsTitle")}`),
+    el("p", { class: "muted" }, i18n.t("panel.templesHint")),
+    ...(first
+      ? [
+          el(
+            "p",
+            { class: "muted" },
+            i18n.t("panel.blessingHint", { above: first.blessingAbove, below: first.wrathBelow }),
+          ),
+        ]
+      : []),
+    ...cards,
+  ];
+}
+
+export function objectiveLabel(o: Objective, rules: Rules, i18n: Translator): string {
+  const target = o.kind === "housingLevel" || o.kind === "building" ? o.count : o.target;
+  return i18n.t(`objective.${o.id}`, { target });
+}
+
+export function objectivesPanel(state: GameState, rules: Rules, i18n: Translator): Node[] {
+  const rows = rules.objectives.map((o) => {
+    const done = state.objectivesDone.includes(o.id);
+    const { value, target } = objectiveProgress(state, rules, o);
+    const percent = done
+      ? 100
+      : Math.max(0, Math.min(100, Math.round((value * 100) / Math.max(1, target))));
+    return el(
+      "div",
+      { class: done ? "objective done" : "objective" },
+      el("p", {}, `${done ? "✅" : "⬜"} ${objectiveLabel(o, rules, i18n)}`),
+      el("div", { class: "bar good" }, el("span", { style: `width:${percent}%` })),
+      el(
+        "p",
+        { class: "muted" },
+        done ? i18n.t("panel.objectiveDone") : `${Math.min(value, target)} / ${target}`,
+      ),
+    );
+  });
+  return [el("h2", {}, `🎯 ${i18n.t("panel.objectivesTitle")}`), ...rows];
+}
+
+export function endScreen(
+  won: boolean,
+  i18n: Translator,
+  onKeepPlaying: () => void,
+  onRestart: () => void,
+): Node[] {
+  return [
+    el("div", { class: "logo" }, won ? "🏆" : "🐦‍⬛"),
+    el("h1", {}, i18n.t(won ? "panel.victoryTitle" : "panel.defeatTitle")),
+    el("p", {}, i18n.t(won ? "panel.victoryText" : "panel.defeatText")),
+    ...(won ? [button(`▶ ${i18n.t("panel.keepPlaying")}`, onKeepPlaying, "primary big")] : []),
+    button(`✦ ${i18n.t("panel.restart")}`, onRestart, won ? "big" : "primary big"),
+  ];
+}
+
+export { GOLD };

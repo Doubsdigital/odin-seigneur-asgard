@@ -3,20 +3,39 @@
     "title": "Odin : Seigneur d'Asgard",
     "subtitle": "Bâtissez la cité des fils d'Odin"
   },
+  "menu": {
+    "continue": "Continuer la partie",
+    "newGame": "Nouvelle partie",
+    "tutorial": "Avec les conseils de la völva (tutoriel)",
+    "scenario": "Scénario : Le Fjord des Origines",
+    "scenarioDesc": "Fondez une cité au bord du fjord, survivez aux hivers et aux monstres, gagnez la faveur des dieux.",
+    "language": "Langue",
+    "credits": "Jeu original — mythologie nordique. Inspiré de l'esprit des city-builders antiques.",
+    "close": "Fermer",
+    "menu": "Menu",
+    "resume": "Reprendre",
+    "quitToMenu": "Menu principal",
+    "confirmNew": "Commencer une nouvelle partie ? La partie en cours sera perdue si elle n'est pas sauvegardée."
+  },
   "hud": {
     "treasury": "Trésor",
     "population": "Population",
     "mood": "Moral",
-    "moodTrend": "tend vers {target}",
-    "food": "Grenier",
+    "moodTrend": "Le moral tend vers {target}",
+    "food": "Nourriture",
+    "wood": "Bois",
+    "stone": "Pierre",
+    "iron": "Fer",
     "workers": "Ouvriers",
     "unemployed": "Chômeurs",
     "jobsVacant": "Postes vacants",
     "sick": "Malades",
     "strikes": "En grève",
     "date": "Jour {day}, {month}, an {year}",
+    "winter": "Hiver",
+    "summer": "Été",
     "tax": "Impôt",
-    "lastMonth": "Mois dernier : +{taxes} impôts, −{wages} salaires",
+    "lastMonth": "Mois dernier : +{taxes} impôts, +{trade} commerce, −{wages} salaires",
     "speed": "Vitesse",
     "pause": "Pause",
     "save": "Sauvegarder",
@@ -25,7 +44,49 @@
     "language": "Langue",
     "saved": "Partie sauvegardée.",
     "loaded": "Partie chargée.",
-    "noSave": "Aucune sauvegarde trouvée."
+    "noSave": "Aucune sauvegarde trouvée.",
+    "details": "Détails",
+    "gods": "Dieux",
+    "objectives": "Objectifs",
+    "monsters": "{count} monstre(s) en approche !"
+  },
+  "panel": {
+    "godsTitle": "Les dieux d'Asgard",
+    "favor": "Faveur : {favor} / {max}",
+    "festival": "Fête ({cost} ⛁)",
+    "festivalHeld": "Une fête est donnée en l'honneur de {god}.",
+    "templesHint": "Bâtissez des temples : la faveur s'érode chaque jour, plus vite dans les grandes cités.",
+    "blessingHint": "Au-dessus de {above} : bénédictions. En dessous de {below} : colère.",
+    "objectivesTitle": "Objectifs du scénario",
+    "objectiveDone": "Accompli",
+    "victoryTitle": "Victoire !",
+    "victoryText": "Les skaldes chanteront votre nom : la cité du fjord est digne d'Asgard. Vous pouvez continuer à la faire grandir.",
+    "defeatTitle": "La cité est tombée",
+    "defeatText": "Le dernier habitant a quitté les ruines. Les corbeaux d'Odin ont tout vu. Recommencez, plus sage.",
+    "keepPlaying": "Continuer à jouer",
+    "restart": "Nouvelle partie"
+  },
+  "objective": {
+    "population": "Atteindre {target} habitants",
+    "halls": "Avoir {target} maisons au niveau Halle",
+    "odinFavor": "Obtenir {target} de faveur d'Odin",
+    "monster": "Abattre {target} monstre",
+    "treasury": "Réunir {target} pièces d'or au trésor"
+  },
+  "tutorial": {
+    "title": "Conseil de la völva",
+    "skip": "Masquer les conseils",
+    "done": "Les conseils sont terminés. Que les dieux vous gardent !",
+    "road": "Tracez un chemin : choisissez « Chemin » en bas et glissez sur la carte. Tout bâtiment doit toucher un chemin.",
+    "houses": "Placez 4 habitations le long du chemin. Les colons viendront s'y installer.",
+    "well": "Construisez un puits près des maisons : avec l'eau, elles deviennent des chaumières.",
+    "woodcutter": "Le bois sert à bâtir et à se chauffer l'hiver. Construisez un bûcheron près d'une forêt.",
+    "storehouse": "Les porteurs doivent livrer le bois : construisez un entrepôt à portée du bûcheron.",
+    "farm": "Construisez une ferme d'orge pour nourrir la cité.",
+    "granary": "La récolte doit être livrée : construisez un grenier à portée de la ferme.",
+    "market": "Un marché distribue la nourriture aux maisons voisines.",
+    "temple": "Honorez les dieux : bâtissez un temple (pierre nécessaire : une carrière près des rochers).",
+    "guard": "Les monstres viendront : un poste de garde protège des émeutes et blesse les monstres."
   },
   "tool": {
     "inspect": "Observer",
@@ -35,8 +96,17 @@
     "road": "Routes",
     "housing": "Habitat",
     "food": "Nourriture",
+    "industry": "Industrie",
+    "storage": "Stock et commerce",
     "service": "Services",
-    "civic": "Ordre"
+    "religion": "Temples",
+    "civic": "Défense"
+  },
+  "resource": {
+    "food": "nourriture",
+    "wood": "bois",
+    "stone": "pierre",
+    "iron": "fer"
   },
   "building": {
     "road": {
@@ -47,19 +117,78 @@
       "name": "Habitation",
       "desc": "Accueille les colons. Évolue si ses besoins sont couverts."
     },
-    "barley_farm": { "name": "Ferme d'orge", "desc": "Produit de la nourriture pour le grenier." },
+    "barley_farm": {
+      "name": "Ferme d'orge",
+      "desc": "Produit beaucoup de nourriture, mais rien en hiver. Livre au grenier."
+    },
     "fishing_hut": {
       "name": "Cabane de pêcheur",
-      "desc": "Doit toucher l'eau. Produit du poisson."
+      "desc": "Au bord de l'eau. Pêche toute l'année (moins en hiver)."
     },
-    "market": { "name": "Marché", "desc": "Distribue la nourriture aux maisons proches." },
-    "well": { "name": "Puits", "desc": "Fournit l'eau aux maisons proches. Sans ouvriers." },
+    "hunting_lodge": {
+      "name": "Pavillon de chasse",
+      "desc": "Près d'une forêt. Un peu de gibier, même en hiver."
+    },
+    "woodcutter": {
+      "name": "Bûcheron",
+      "desc": "Près d'une forêt. Produit le bois de construction et de chauffage."
+    },
+    "quarry": {
+      "name": "Carrière",
+      "desc": "Près des rochers. Extrait la pierre des temples et des puits."
+    },
+    "iron_mine": {
+      "name": "Mine de fer",
+      "desc": "Près des rochers. Le fer arme les guerriers."
+    },
+    "granary": {
+      "name": "Grenier",
+      "desc": "Les porteurs y livrent la nourriture des fermes à portée."
+    },
+    "storehouse": {
+      "name": "Entrepôt",
+      "desc": "Les porteurs y livrent bois, pierre et fer des ateliers à portée."
+    },
+    "trading_post": {
+      "name": "Comptoir",
+      "desc": "Au bord de l'eau. Vend chaque mois aux marchands le surplus de bois, pierre et fer."
+    },
+    "market": {
+      "name": "Marché",
+      "desc": "Distribue la nourriture aux maisons proches."
+    },
+    "well": {
+      "name": "Puits",
+      "desc": "Fournit l'eau aux maisons proches. Sans ouvriers."
+    },
     "healer_hut": {
       "name": "Hutte de guérisseuse",
       "desc": "Soigne les malades et prévient les épidémies."
     },
-    "mead_hall": { "name": "Salle d'hydromel", "desc": "Divertit le peuple et améliore le moral." },
-    "guard_post": { "name": "Poste de garde", "desc": "Protège les bâtiments proches des émeutes." }
+    "mead_hall": {
+      "name": "Salle d'hydromel",
+      "desc": "Divertit le peuple et améliore le moral."
+    },
+    "temple_odin": {
+      "name": "Temple d'Odin",
+      "desc": "Nourrit la faveur d'Odin et apporte la foi aux maisons."
+    },
+    "temple_thor": {
+      "name": "Temple de Thor",
+      "desc": "Nourrit la faveur de Thor, qui foudroie les monstres."
+    },
+    "temple_freyja": {
+      "name": "Temple de Freyja",
+      "desc": "Nourrit la faveur de Freyja, déesse des moissons."
+    },
+    "guard_post": {
+      "name": "Poste de garde",
+      "desc": "Matte les émeutes et blesse les monstres proches."
+    },
+    "warrior_hall": {
+      "name": "Salle des guerriers",
+      "desc": "Le hird du jarl : défense puissante contre les monstres."
+    }
   },
   "housing": {
     "hut": "Hutte",
@@ -73,7 +202,9 @@
     "food": "nourriture",
     "health": "soins",
     "leisure": "loisirs",
-    "security": "sécurité"
+    "security": "sécurité",
+    "faith": "foi",
+    "heat": "chauffage"
   },
   "tax": {
     "none": "Aucun",
@@ -83,19 +214,44 @@
     "veryHigh": "Très élevé",
     "outrageous": "Écrasant"
   },
+  "god": {
+    "odin": {
+      "name": "Odin",
+      "title": "Le Père de Tout",
+      "blessing": "or",
+      "wrath": "pillage du trésor"
+    },
+    "thor": {
+      "name": "Thor",
+      "title": "Le dieu du tonnerre",
+      "blessing": "foudroie les monstres",
+      "wrath": "la foudre frappe un bâtiment"
+    },
+    "freyja": {
+      "name": "Freyja",
+      "title": "La dame des moissons",
+      "blessing": "moisson abondante",
+      "wrath": "les récoltes pourrissent"
+    }
+  },
+  "monster": {
+    "frost_giant": "Un géant du givre",
+    "draugr": "Un draugr",
+    "fenrir_wolf": "Un loup de Fenrir"
+  },
   "month": {
-    "0": "Mörsugur",
-    "1": "Þorri",
-    "2": "Góa",
-    "3": "Einmánuður",
-    "4": "Harpa",
-    "5": "Skerpla",
-    "6": "Sólmánuður",
-    "7": "Heyannir",
-    "8": "Tvímánuður",
-    "9": "Haustmánuður",
-    "10": "Gormánuður",
-    "11": "Ýlir"
+    "0": "Harpa",
+    "1": "Skerpla",
+    "2": "Sólmánuður",
+    "3": "Heyannir",
+    "4": "Tvímánuður",
+    "5": "Haustmánuður",
+    "6": "Gormánuður",
+    "7": "Ýlir",
+    "8": "Mörsugur",
+    "9": "Þorri",
+    "10": "Góa",
+    "11": "Einmánuður"
   },
   "inspect": {
     "residents": "Habitants : {residents} / {capacity}",
@@ -106,10 +262,18 @@
     "noRoad": "Pas d'accès à un chemin !",
     "onStrike": "En grève !",
     "sick": "Malades : {sick}",
-    "none": "aucun"
+    "none": "aucun",
+    "production": "Production : {amount} {resource} par jour",
+    "noStorage": "Aucun entrepôt à portée : la production est perdue !",
+    "delivering": "Les porteurs livrent à l'entrepôt.",
+    "storage": "Reçoit : {resources} (rayon {radius})",
+    "temple": "Faveur de {god} : {favor}",
+    "defense": "Défense : {power} (rayon {radius})",
+    "winterStop": "À l'arrêt en hiver.",
+    "cost": "Coût : {cost}"
   },
   "event": {
-    "newMonth": "Nouveau mois : +{taxes} d'impôts, −{wages} de salaires.",
+    "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
     "houseEvolved": "Une habitation devient {levelName}.",
     "houseDevolved": "Une habitation se dégrade en {levelName}.",
     "epidemic": "Épidémie ! {sick} malades dans une habitation.",
@@ -123,7 +287,21 @@
     "emigration": "{count} habitants quittent la cité, mécontents.",
     "labourShortage": "Pénurie d'ouvriers : {missing} postes vacants.",
     "highUnemployment": "Chômage élevé : {percent} % de la population active.",
-    "bankrupt": "Le trésor est à sec ({treasury}) ! Les salaires ne sont plus payés."
+    "bankrupt": "Le trésor est à sec ({treasury}) ! Les salaires ne sont plus payés.",
+    "winterStarted": "L'hiver arrive : les fermes s'arrêtent, les maisons brûlent du bois.",
+    "winterEnded": "Le printemps revient : les champs reprennent vie.",
+    "cold": "Le bois manque : des familles ont froid !",
+    "trade": "Les marchands ont acheté pour {income} d'or.",
+    "blessing": "{godName} vous bénit : {effectName} ({amount}) !",
+    "wrath": "{godName} est en colère : {effectName} !",
+    "monsterAppeared": "{monsterName} approche de la cité !",
+    "monsterSlain": "{monsterName} a été abattu !",
+    "monsterSlainByGod": "{godName} a foudroyé {monsterName} !",
+    "monsterDestroyed": "{monsterName} a détruit un bâtiment ({buildingName}) !",
+    "monsterLeft": "{monsterName} repart, repu.",
+    "objectiveCompleted": "Objectif accompli : {objectiveName}",
+    "victory": "Victoire ! Tous les objectifs sont accomplis.",
+    "defeat": "La cité est tombée…"
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -131,8 +309,12 @@
     "blockedTerrain": "Terrain impraticable.",
     "occupied": "Emplacement occupé.",
     "notOnShore": "Doit être construit au bord de l'eau.",
+    "notNearForest": "Doit être construit près d'une forêt.",
+    "notNearRock": "Doit être construit près des rochers.",
     "notEnoughMoney": "Trésor insuffisant.",
+    "notEnoughMaterials": "Matériaux insuffisants.",
     "nothingToDemolish": "Rien à démolir ici.",
-    "invalidTaxSetting": "Taux d'impôt invalide."
+    "invalidTaxSetting": "Taux d'impôt invalide.",
+    "unknownGod": "Dieu inconnu."
   }
 }

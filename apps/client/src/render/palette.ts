@@ -1,49 +1,24 @@
-/**
- * Apparence provisoire (formes et couleurs). Sera remplacée par de vrais
- * sprites/modèles sans toucher au reste : seul ce fichier et le renderer changent.
- */
+/** Couleurs du monde et petits outils de couleur. */
 
 import { TERRAIN } from "@odin/core";
 import type { Terrain } from "@odin/core";
 
-export const TERRAIN_COLORS: Record<Terrain, number> = {
-  [TERRAIN.Grass]: 0x6f8f4e,
+export const SUMMER: Record<Terrain, number> = {
+  [TERRAIN.Grass]: 0x6f9a4e,
   [TERRAIN.Water]: 0x2f6f9f,
-  [TERRAIN.Forest]: 0x2f5a35,
-  [TERRAIN.Rock]: 0x8a8a84,
+  [TERRAIN.Forest]: 0x4f7a3c,
+  [TERRAIN.Rock]: 0x80876a,
 };
 
-export interface BuildingLook {
-  color: number;
-  /** Hauteur du bloc en pixels. */
-  height: number;
-}
-
-const LOOKS: Record<string, BuildingLook> = {
-  road: { color: 0xa08b6a, height: 0 },
-  barley_farm: { color: 0xd8c26a, height: 6 },
-  fishing_hut: { color: 0x7c9fb0, height: 16 },
-  market: { color: 0xc77d3e, height: 18 },
-  well: { color: 0x5aa7d6, height: 10 },
-  healer_hut: { color: 0x9fd3a1, height: 18 },
-  mead_hall: { color: 0xb5523b, height: 30 },
-  guard_post: { color: 0x6b6f8a, height: 34 },
+export const WINTER: Record<Terrain, number> = {
+  [TERRAIN.Grass]: 0xe4ebef,
+  [TERRAIN.Water]: 0x5f8fae,
+  [TERRAIN.Forest]: 0xd6dfe3,
+  [TERRAIN.Rock]: 0xc9cfd2,
 };
 
-/** Les maisons grandissent et se colorent selon leur niveau. */
-const HOUSE_LEVELS: BuildingLook[] = [
-  { color: 0x8c6b4a, height: 10 },
-  { color: 0x9c7b52, height: 16 },
-  { color: 0xb08a5a, height: 22 },
-  { color: 0xc49a62, height: 28 },
-  { color: 0xd9b36b, height: 36 },
-];
-
-export function lookFor(type: string, level: number, houseId: string): BuildingLook {
-  if (type === houseId)
-    return HOUSE_LEVELS[Math.min(level, HOUSE_LEVELS.length - 1)] ?? HOUSE_LEVELS[0]!;
-  return LOOKS[type] ?? { color: 0xcccccc, height: 12 };
-}
+export const SAND = 0xcbb98a;
+export const PINE = 0x2f5a35;
 
 export function shade(color: number, factor: number): number {
   const r = Math.min(255, Math.floor(((color >> 16) & 0xff) * factor));
@@ -52,6 +27,27 @@ export function shade(color: number, factor: number): number {
   return (r << 16) | (g << 8) | b;
 }
 
+/** Mélange linéaire de deux couleurs (t = 0 → a, t = 1 → b). */
+export function mix(a: number, b: number, t: number): number {
+  const ch = (c: number, s: number): number => (c >> s) & 0xff;
+  const m = (s: number): number => Math.round(ch(a, s) + (ch(b, s) - ch(a, s)) * t) << s;
+  return m(16) | m(8) | m(0);
+}
+
+/** Bruit pseudo-aléatoire stable par tuile (affichage uniquement). */
+export function hash2(x: number, y: number): number {
+  let h = (x * 374761393 + y * 668265263) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
 export function toCss(color: number): string {
   return `#${color.toString(16).padStart(6, "0")}`;
 }
+
+export const RESOURCE_COLORS: Record<string, number> = {
+  food: 0xe0c050,
+  wood: 0x9b6a3c,
+  stone: 0xb8b5ac,
+  iron: 0x6a7a8a,
+};

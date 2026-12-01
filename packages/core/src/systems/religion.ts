@@ -1,0 +1,128 @@
+/**
+ * Les dieux d'Asgard.
+ *
+ * - Chaque temple actif nourrit la faveur de son dieu ; elle s'érode chaque jour,
+ *   d'autant plus vite que la cité est grande (il faut bâtir plus de temples).
+ * - Une fête (commande `festival`) achète un regain de faveur.
+ * - Chaque mois, un dieu très favorable peut bénir la cité, un dieu délaissé
+ *   peut la frapper de sa colère (seulement si la cité est assez grande pour
+ *   attirer son regard).
+ */
+
+import { chancePerMille, nextInt } from "../rng";
+import { getBuildingRule } from "../rules";
+import type { DivineEffect, GodRule, Rules } from "../rules";
+import { isHouse } from "../state";
+import type { GameState } from "../state";
+import { removeBuilding } from "../commands";
+import { refreshRoadAccess } from "./access";
+import type { DayContext } from "./context";
+import { efficiencyPercent } from "./labour";
+import { isCoveredBy } from "./services";
+
+export function updateFavor(state: GameState, rules: Rules): void {
+  const { maxFavor: max, residentsPerExtraDecay } = rules.religion;
+  const extraDecay =
+    residentsPerExtraDecay > 0 ? Math.floor(state.city.population / residentsPerExtraDecay) : 0;
+  for (const god of rules.gods) {
+    let gain = 0;
+    for (const b of state.buildings) {
+      const temple = getBuildingRule(rules, b.type).temple;
+      if (!temple || temple.god !== god.id || b.onStrike || !b.hasRoad) continue;
+      gain += Math.floor((temple.favorPerDay * efficiencyPercent(b, rules)) / 100);
+    }
+    const favor = (state.gods[god.id] ?? 0) + gain - god.decayPerDay - extraDecay;
+    state.gods[god.id] = Math.max(0, Math.min(max, favor));
+  }
+}
+
+/** Faveur moyenne de tous les dieux (0 à maxFavor). */
+export function averageFavor(state: GameState, rules: Rules): number {
+  if (rules.gods.length === 0) return 0;
+  const total = rules.gods.reduce((s, g) => s + (state.gods[g.id] ?? 0), 0);
+  return Math.floor(total / rules.gods.length);
+}
+
+export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayContext): void {
+  const r = rules.religion;
+  for (const god of rules.gods) {
+    const favor = state.gods[god.id] ?? 0;
+    if (favor >= god.blessingAbove && chancePerMille(state, r.eventPerMille)) {
+      const amount = applyEffect(state, rules, god.blessing, ctx);
+      ctx.events.push({ type: "blessing", god: god.id, effect: god.blessing.kind, amount });
+    } else if (
+      favor <= god.wrathBelow &&
+      state.city.population >= r.minPopulationForWrath &&
+      chancePerMille(state, r.eventPerMille)
+    ) {
+      const amount = applyEffect(state, rules, god.wrath, ctx);
+      ctx.events.push({ type: "wrath", god: god.id, effect: god.wrath.kind, amount });
+    }
+  }
+}
+
+/** Applique un effet divin ; renvoie la quantité concernée (or, nourriture, monstres…). */
+function applyEffect(
+  state: GameState,
+  rules: Rules,
+  effect: DivineEffect,
+  ctx: DayContext,
+): number {
+  const city = state.city;
+  switch (effect.kind) {
+    case "gold":
+      city.treasury += effect.amount;
+      return effect.amount;
+    case "food":
+      city.stock.food += effect.amount;
+      return effect.amount;
+    case "heal": {
+      let healed = 0;
+      for (const h of state.buildings) {
+        healed += h.sick;
+        h.sick = 0;
+      }
+      return healed;
+    }
+    case "slayMonsters": {
+      const slain = state.monsters.length;
+      for (const m of state.monsters) {
+        ctx.events.push({ type: "monsterSlain", monster: m.type, by: "god" });
+      }
+      state.monstersSlain += slain;
+      state.monsters = [];
+      return slain;
+    }
+    case "loseGold": {
+      const lost = Math.max(0, Math.floor((city.treasury * effect.percent) / 100));
+      city.treasury -= lost;
+      return lost;
+    }
+    case "blight": {
+      const lost = Math.floor((city.stock.food * effect.percent) / 100);
+      city.stock.food -= lost;
+      return lost;
+    }
+    case "lightning": {
+      // La foudre épargne les maisons, les chemins et ce qui est sous la protection d'un temple.
+      const targets = state.buildings.filter(
+        (b) =>
+          b.type !== rules.roadBuildingId &&
+          !isHouse(b, rules.houseBuildingId) &&
+          !isCoveredBy(state, rules, b, "faith"),
+      );
+      const target = targets.length > 0 ? targets[nextInt(state, targets.length)] : undefined;
+      if (!target) return 0;
+      removeBuilding(state, target);
+      refreshRoadAccess(state, rules);
+      return 1;
+    }
+  }
+}
+
+/** Dieu prêt à abattre un monstre dès son arrivée (faveur suffisante), s'il y en a un. */
+export function championGod(state: GameState, rules: Rules): GodRule | undefined {
+  return rules.gods.find(
+    (g) => g.slaysMonstersAbove !== undefined && (state.gods[g.id] ?? 0) >= g.slaysMonstersAbove,
+  );
+}

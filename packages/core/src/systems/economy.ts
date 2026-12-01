@@ -2,14 +2,16 @@
  * Économie mensuelle : impôts encaissés, salaires versés, alertes.
  *
  * Trésor négatif → salaires impayés → moral en chute (voir mood.ts).
+ * Les comptoirs vendent aux marchands de passage le surplus au-delà de la réserve.
  */
 
-import { getHousingLevel, getTaxSetting } from "../rules";
+import { RESOURCES, getBuildingRule, getHousingLevel, getTaxSetting } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
 import type { GameDate } from "../time";
 import type { DayContext } from "./context";
+import { efficiencyPercent } from "./labour";
 
 export function runMonthlyEconomy(
   state: GameState,
@@ -27,10 +29,11 @@ export function runMonthlyEconomy(
     taxes += Math.floor((house.residents * perResident * percent) / 100);
   }
   const wages = city.employed * rules.economy.wagePerWorkerPerMonth;
+  const trade = sellSurplus(state, rules);
 
-  city.treasury += taxes - wages;
-  city.lastMonth = { taxes, wages, balance: taxes - wages };
-  ctx.events.push({ type: "newMonth", year: date.year, month: date.month, taxes, wages });
+  city.treasury += taxes + trade - wages;
+  city.lastMonth = { taxes, wages, trade, balance: taxes + trade - wages };
+  ctx.events.push({ type: "newMonth", year: date.year, month: date.month, taxes, wages, trade });
 
   if (city.jobs > 0) {
     const missing = city.jobs - city.employed;
@@ -44,4 +47,24 @@ export function runMonthlyEconomy(
   if (city.treasury < rules.economy.bankruptcyThreshold) {
     ctx.events.push({ type: "bankrupt", treasury: city.treasury });
   }
+}
+
+/** Vend le surplus de ressources via les comptoirs actifs ; renvoie le revenu. */
+function sellSurplus(state: GameState, rules: Rules): number {
+  let capacity = 0;
+  for (const b of state.buildings) {
+    const trade = getBuildingRule(rules, b.type).trade;
+    if (!trade || b.onStrike || !b.hasRoad) continue;
+    capacity += Math.floor((trade.unitsPerMonth * efficiencyPercent(b, rules)) / 100);
+  }
+  let income = 0;
+  for (const resource of RESOURCES) {
+    const price = rules.trade.prices[resource] ?? 0;
+    if (price <= 0 || capacity <= 0) continue;
+    const sold = Math.min(capacity, Math.max(0, state.city.stock[resource] - rules.trade.reserve));
+    state.city.stock[resource] -= sold;
+    capacity -= sold;
+    income += sold * price;
+  }
+  return income;
 }

@@ -1,0 +1,32 @@
+{
+  "objectives": [
+    {
+      "id": "population",
+      "kind": "population",
+      "target": 300
+    },
+    {
+      "id": "halls",
+      "kind": "housingLevel",
+      "level": 3,
+      "count": 6
+    },
+    {
+      "id": "odinFavor",
+      "kind": "favor",
+      "god": "odin",
+      "target": 60
+    },
+    {
+      "id": "monster",
+      "kind": "monstersSlain",
+      "target": 1
+    },
+    {
+      "id": "treasury",
+      "kind": "treasury",
+      "target": 5000
+    }
+  ],
+  "defeatAfterPopulation": 60
+}

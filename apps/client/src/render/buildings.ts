@@ -1,0 +1,317 @@
+/**
+ * Apparence des bâtiments, dessinée par code (aucune image à charger : le jeu
+ * reste léger sur mobile). Un bâtiment inconnu reçoit un bloc neutre, donc
+ * ajouter un bâtiment dans @odin/data ne casse jamais l'affichage.
+ */
+
+import type { Graphics } from "pixi.js";
+import type { Building } from "@odin/core";
+import { tileToWorld } from "./iso";
+import { shade } from "./palette";
+import { cylinder, flat, gableRoof, prism, pt, pyramidRoof } from "./shapes";
+
+export interface DrawEnv {
+  winter: boolean;
+  houseId: string;
+}
+
+const WOOD = 0x7a5233;
+const DARK_WOOD = 0x553820;
+const THATCH = 0xc9a45c;
+const TURF = 0x5f8a3e;
+const STONE = 0x9a9890;
+const SNOW = 0xeef3f6;
+const GOLD = 0xd9a441;
+
+type Painter = (g: Graphics, b: Building, env: DrawEnv) => void;
+
+/** Toit enneigé en hiver. */
+const roofColor = (color: number, env: DrawEnv): number => (env.winter ? SNOW : color);
+
+/** Maison longue générique (le cœur de l'architecture viking). */
+function longhouse(
+  g: Graphics,
+  x: number,
+  y: number,
+  w: number,
+  d: number,
+  wallH: number,
+  rise: number,
+  wall: number,
+  roof: number,
+  env: DrawEnv,
+  ridgeAlongX = true,
+): void {
+  prism(g, x, y, w, d, wallH, wall);
+  // Porte sur la face gauche.
+  const door = 0.22;
+  const mid = x + w / 2;
+  g.poly([
+    ...pt(mid - door / 2, y + d, 0),
+    ...pt(mid + door / 2, y + d, 0),
+    ...pt(mid + door / 2, y + d, wallH * 0.7),
+    ...pt(mid - door / 2, y + d, wallH * 0.7),
+  ]).fill({
+    color: 0x2b1c10,
+  });
+  gableRoof(g, x, y, w, d, wallH, rise, roofColor(roof, env), wall, ridgeAlongX);
+}
+
+/** Une maison sur deux est tournée d'un quart de tour : les rues ne forment pas un seul long toit. */
+const turned = (b: Building): boolean => b.id % 2 === 0;
+
+const HOUSES: Painter[] = [
+  // Hutte : petite, chaume.
+  (g, b, env) => longhouse(g, b.x + 0.45, b.y + 0.5, 1.1, 1.0, 7, 12, WOOD, THATCH, env, turned(b)),
+  // Chaumière.
+  (g, b, env) => longhouse(g, b.x + 0.3, b.y + 0.35, 1.4, 1.3, 9, 15, WOOD, THATCH, env, turned(b)),
+  // Maison longue : toit de tourbe.
+  (g, b, env) =>
+    longhouse(g, b.x + 0.2, b.y + 0.25, 1.6, 1.45, 10, 18, DARK_WOOD, TURF, env, turned(b)),
+  // Halle : plus haute, avec appentis.
+  (g, b, env) => {
+    prism(g, b.x + 0.15, b.y + 1.4, 0.7, 0.45, 6, WOOD);
+    longhouse(g, b.x + 0.18, b.y + 0.15, 1.64, 1.25, 13, 20, DARK_WOOD, TURF, env, turned(b));
+  },
+  // Grande halle : pignons dorés.
+  (g, b, env) => {
+    longhouse(g, b.x + 0.15, b.y + 0.12, 1.7, 1.6, 15, 24, 0x6b4426, 0x4f7a35, env, turned(b));
+    const tip = turned(b)
+      ? pt(b.x + 1.0, b.y + 1.72, 15 + 24)
+      : pt(b.x + 1.85, b.y + 0.92, 15 + 24);
+    g.circle(tip[0]!, tip[1]!, 3).fill({ color: GOLD });
+  },
+];
+
+const PAINTERS: Record<string, Painter> = {
+  road: (g, b, env) => {
+    flat(g, b.x, b.y, 1, 1, env.winter ? 0xc9c4b8 : 0xa88b62);
+    flat(g, b.x + 0.15, b.y + 0.15, 0.7, 0.7, env.winter ? 0xd8d4cb : 0xb59a70);
+  },
+
+  barley_farm: (g, b, env) => {
+    const ground = env.winter ? 0xdfe5e8 : 0x8a6a3e;
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, ground);
+    if (!env.winter) {
+      for (let i = 0; i < 5; i++) {
+        flat(g, b.x + 0.2 + i * 0.55, b.y + 0.15, 0.3, 1.9, b.workers > 0 ? 0xd9c25c : 0xa89a55, 2);
+      }
+    }
+    longhouse(g, b.x + 1.9, b.y + 2.0, 1.0, 0.9, 7, 10, WOOD, THATCH, env);
+  },
+
+  fishing_hut: (g, b, env) => {
+    flat(g, b.x, b.y, 2, 2, 0x9c7a50);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.2, 1.0, 8, 12, WOOD, THATCH, env);
+    // Filets qui sèchent.
+    for (let i = 0; i < 3; i++) prism(g, b.x + 1.5, b.y + 0.3 + i * 0.5, 0.05, 0.05, 12, DARK_WOOD);
+    flat(g, b.x + 1.3, b.y + 1.4, 0.6, 0.5, 0x4a6a7a, 1);
+  },
+
+  hunting_lodge: (g, b, env) => {
+    longhouse(g, b.x + 0.2, b.y + 0.3, 1.5, 1.2, 8, 13, DARK_WOOD, TURF, env);
+    prism(g, b.x + 1.4, b.y + 1.5, 0.4, 0.4, 3, 0x8a6a4a);
+  },
+
+  woodcutter: (g, b, env) => {
+    longhouse(g, b.x + 0.15, b.y + 0.2, 1.2, 1.0, 8, 12, WOOD, THATCH, env);
+    // Pile de rondins.
+    for (let i = 0; i < 3; i++)
+      cylinder(g, b.x + 1.45, b.y + 1.0 + i * 0.25, 0.1, 3, 0x9b6a3c, i * 3);
+    flat(g, b.x + 1.2, b.y + 1.5, 0.6, 0.4, 0xc49660, 1);
+  },
+
+  quarry: (g, b) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, 0x8f8a80);
+    prism(g, b.x + 0.2, b.y + 0.2, 0.6, 0.6, 10, STONE);
+    prism(g, b.x + 1.0, b.y + 0.3, 0.7, 0.5, 6, 0xb0ada4);
+    prism(g, b.x + 0.5, b.y + 1.1, 0.5, 0.5, 4, 0xb8b5ac);
+    prism(g, b.x + 1.3, b.y + 1.2, 0.1, 0.1, 16, DARK_WOOD);
+  },
+
+  iron_mine: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, 0x6e665e);
+    prism(g, b.x + 0.2, b.y + 0.2, 1.5, 1.0, 12, 0x7d7a74);
+    g.poly([
+      ...pt(b.x + 0.7, b.y + 1.2, 0),
+      ...pt(b.x + 1.2, b.y + 1.2, 0),
+      ...pt(b.x + 1.2, b.y + 1.2, 8),
+      ...pt(b.x + 0.7, b.y + 1.2, 8),
+    ]).fill({
+      color: 0x1a1512,
+    });
+    pyramidRoof(g, b.x + 0.2, b.y + 0.2, 1.5, 1.0, 12, 8, roofColor(0x5a5048, env));
+    prism(g, b.x + 1.3, b.y + 1.5, 0.4, 0.3, 4, 0x8a4a30);
+  },
+
+  granary: (g, b, env) => {
+    // Grenier sur pilotis.
+    for (const [dx, dy] of [
+      [0.4, 0.4],
+      [2.4, 0.4],
+      [0.4, 2.4],
+      [2.4, 2.4],
+    ] as const) {
+      prism(g, b.x + dx, b.y + dy, 0.15, 0.15, 6, DARK_WOOD);
+    }
+    prism(g, b.x + 0.3, b.y + 0.3, 2.4, 2.3, 14, 0x8c6238, 6);
+    gableRoof(g, b.x + 0.3, b.y + 0.3, 2.4, 2.3, 20, 18, roofColor(THATCH, env), 0x8c6238, true);
+  },
+
+  storehouse: (g, b, env) => {
+    longhouse(g, b.x + 0.1, b.y + 0.15, 1.8, 1.3, 11, 14, 0x6e4a2c, 0x7a5a3a, env);
+    cylinder(g, b.x + 1.6, b.y + 1.7, 0.12, 5, 0x8a5a30);
+  },
+
+  trading_post: (g, b, env) => {
+    flat(g, b.x, b.y, 2, 2, 0x8a6a44);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.4, 1.1, 10, 14, WOOD, TURF, env);
+    // Ballots de marchandises colorés.
+    prism(g, b.x + 1.4, b.y + 1.4, 0.3, 0.3, 4, 0xa03a2a);
+    prism(g, b.x + 1.0, b.y + 1.5, 0.3, 0.3, 4, 0x2f5a8a);
+    prism(g, b.x + 1.65, b.y + 1.05, 0.08, 0.08, 24, DARK_WOOD);
+    g.poly([
+      ...pt(b.x + 1.7, b.y + 1.05, 24),
+      ...pt(b.x + 1.7, b.y + 1.6, 18),
+      ...pt(b.x + 1.7, b.y + 1.05, 14),
+    ]).fill({
+      color: 0xd9d0b8,
+    });
+  },
+
+  market: (g, b, env) => {
+    flat(g, b.x, b.y, 2, 2, env.winter ? 0xd5d8d6 : 0xb09670);
+    const stripes = [0xb5402e, 0xe8d8b0, 0x2f6a9a];
+    const stalls: Array<[number, number]> = [
+      [0.15, 0.15],
+      [1.05, 0.15],
+      [0.15, 1.05],
+      [1.05, 1.05],
+    ];
+    stalls.forEach(([dx, dy], i) => {
+      prism(g, b.x + dx, b.y + dy, 0.8, 0.8, 5, WOOD);
+      pyramidRoof(
+        g,
+        b.x + dx - 0.05,
+        b.y + dy - 0.05,
+        0.9,
+        0.9,
+        9,
+        6,
+        roofColor(stripes[i % 3]!, env),
+      );
+    });
+  },
+
+  well: (g, b) => {
+    cylinder(g, b.x + 0.5, b.y + 0.5, 0.28, 6, STONE);
+    const c = tileToWorld(b.x + 0.5, b.y + 0.5);
+    g.ellipse(c.x, c.y - 6, 9, 4.5).fill({ color: 0x3f7fb0 });
+    prism(g, b.x + 0.2, b.y + 0.45, 0.06, 0.06, 16, DARK_WOOD);
+    prism(g, b.x + 0.74, b.y + 0.45, 0.06, 0.06, 16, DARK_WOOD);
+    prism(g, b.x + 0.2, b.y + 0.45, 0.6, 0.06, 2, DARK_WOOD, 16);
+  },
+
+  healer_hut: (g, b, env) => {
+    flat(g, b.x + 1.1, b.y + 1.1, 0.8, 0.8, env.winter ? 0xdfe5e8 : 0x4f7a3a);
+    if (!env.winter) {
+      for (let i = 0; i < 4; i++) {
+        const c = tileToWorld(b.x + 1.25 + (i % 2) * 0.4, b.y + 1.25 + Math.floor(i / 2) * 0.4);
+        g.circle(c.x, c.y - 2, 2.5).fill({ color: i % 2 ? 0xc96fb0 : 0xe8e070 });
+      }
+    }
+    longhouse(g, b.x + 0.15, b.y + 0.15, 1.2, 1.0, 8, 13, WOOD, TURF, env);
+  },
+
+  mead_hall: (g, b, env) => {
+    longhouse(g, b.x + 0.15, b.y + 0.3, 2.7, 2.0, 14, 24, 0x6b4426, 0x4f7a35, env);
+    const tip = pt(b.x + 2.95, b.y + 1.3, 14 + 24);
+    g.circle(tip[0]!, tip[1]!, 3.5).fill({ color: GOLD });
+    cylinder(g, b.x + 0.4, b.y + 2.6, 0.12, 6, 0x8a5a30);
+  },
+
+  temple_odin: (g, b, env) => staveChurch(g, b, 0x5a3a22, 0x3a2a1e, 0x8fb6d9, env),
+  temple_thor: (g, b, env) => staveChurch(g, b, 0x6b3a22, 0x2e2a2a, 0xe0c040, env),
+  temple_freyja: (g, b, env) => staveChurch(g, b, 0x7a5233, 0x3d5a2e, 0xd98aa8, env),
+
+  guard_post: (g, b, env) => {
+    prism(g, b.x + 0.15, b.y + 0.15, 0.7, 0.7, 30, WOOD);
+    prism(g, b.x + 0.08, b.y + 0.08, 0.84, 0.84, 4, DARK_WOOD, 30);
+    pyramidRoof(g, b.x + 0.05, b.y + 0.05, 0.9, 0.9, 34, 12, roofColor(0x6a3a2a, env));
+    const top = pt(b.x + 0.5, b.y + 0.5, 46);
+    g.rect(top[0]! - 0.5, top[1]! - 10, 1.5, 10).fill({ color: DARK_WOOD });
+    g.poly([top[0]! + 1, top[1]! - 10, top[0]! + 9, top[1]! - 7, top[0]! + 1, top[1]! - 4]).fill({
+      color: 0xb5402e,
+    });
+  },
+
+  warrior_hall: (g, b, env) => {
+    longhouse(g, b.x + 0.1, b.y + 0.4, 2.8, 2.0, 14, 22, 0x4a3020, 0x4a4a4a, env);
+    // Boucliers peints le long du mur.
+    const colors = [0xb5402e, 0xe8d8b0, 0x2f5a8a, 0xd9a441];
+    for (let i = 0; i < 5; i++) {
+      const p = pt(b.x + 0.4 + i * 0.5, b.y + 2.4, 7);
+      g.circle(p[0]!, p[1]!, 4)
+        .fill({ color: colors[i % colors.length]! })
+        .stroke({ width: 1, color: 0x2a1a10 });
+    }
+    prism(g, b.x + 0.15, b.y + 0.05, 0.5, 0.35, 6, STONE);
+  },
+};
+
+/** Église en bois debout (stavkirke) : trois étages de toits pointus. */
+function staveChurch(
+  g: Graphics,
+  b: Building,
+  wall: number,
+  roof: number,
+  accent: number,
+  env: DrawEnv,
+): void {
+  const r = roofColor(roof, env);
+  flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x7d8a5a);
+  prism(g, b.x + 0.4, b.y + 0.4, 2.2, 2.2, 12, wall);
+  pyramidRoof(g, b.x + 0.3, b.y + 0.3, 2.4, 2.4, 12, 10, r);
+  prism(g, b.x + 0.85, b.y + 0.85, 1.3, 1.3, 12, shade(wall, 1.1), 16);
+  pyramidRoof(g, b.x + 0.75, b.y + 0.75, 1.5, 1.5, 28, 10, r);
+  prism(g, b.x + 1.2, b.y + 1.2, 0.6, 0.6, 10, shade(wall, 1.2), 34);
+  pyramidRoof(g, b.x + 1.12, b.y + 1.12, 0.76, 0.76, 44, 22, r);
+  // Têtes de dragon et symbole du dieu.
+  for (const [dx, dy] of [
+    [0.3, 2.7],
+    [2.7, 2.7],
+    [2.7, 0.3],
+  ] as const) {
+    const p = pt(b.x + dx, b.y + dy, 12);
+    g.circle(p[0]!, p[1]! - 2, 2.5).fill({ color: accent });
+  }
+  const spire = pt(b.x + 1.5, b.y + 1.5, 68);
+  g.circle(spire[0]!, spire[1]!, 3.5).fill({ color: accent });
+}
+
+export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
+  if (b.type === env.houseId) {
+    if (b.residents === 0) {
+      // Parcelle vide en attente de colons.
+      flat(g, b.x + 0.15, b.y + 0.15, 1.7, 1.7, 0x9a7a52);
+      prism(g, b.x + 0.4, b.y + 0.5, 0.5, 0.2, 3, WOOD);
+      return;
+    }
+    const painter = HOUSES[Math.min(b.level, HOUSES.length - 1)] ?? HOUSES[0]!;
+    painter(g, b, env);
+    return;
+  }
+  const painter = PAINTERS[b.type];
+  if (painter) painter(g, b, env);
+  else prism(g, b.x + 0.1, b.y + 0.1, b.size - 0.2, b.size - 0.2, 14, 0xb0b0b0);
+}
+
+/** Hauteur approximative du toit (pour placer fumées et marqueurs). */
+export function roofHeight(b: Building, houseId: string): number {
+  if (b.type === houseId) return [19, 24, 28, 33, 39][b.level] ?? 20;
+  return (
+    { guard_post: 46, mead_hall: 38, temple_odin: 66, temple_thor: 66, temple_freyja: 66 }[
+      b.type
+    ] ?? 24
+  );
+}

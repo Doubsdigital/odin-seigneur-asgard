@@ -16,3 +16,7 @@ export * from "./simulation";
 export * from "./persistence";
 export { efficiencyPercent } from "./systems/labour";
 export { computeMoodTarget } from "./systems/mood";
+export { hasStorageFor } from "./systems/production";
+export { averageFavor } from "./systems/religion";
+export { objectiveProgress } from "./systems/objectives";
+export type { ObjectiveProgress } from "./systems/objectives";

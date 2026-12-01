@@ -4,6 +4,7 @@
  * - Trop peu d'ouvriers → les bâtiments tournent au ralenti (services coupés).
  * - Trop peu d'emplois → chômage → baisse du moral (voir mood.ts).
  * Les bâtiments en grève ne prennent pas d'ouvriers (et ne versent pas de salaires).
+ * Quand il en manque, la nourriture est servie en premier (voir `labourPriority`).
  */
 
 import { getBuildingRule } from "../rules";
@@ -33,11 +34,20 @@ export function allocateLabour(state: GameState, rules: Rules): void {
     if (workplaceIsActive(b, rules)) jobs += getBuildingRule(rules, b.type).employees;
   }
 
-  // Répartition par ordre de construction : déterministe et lisible pour le joueur.
+  // Répartition par priorité de catégorie (nourriture d'abord…), puis par ordre de
+  // construction : déterministe et lisible pour le joueur.
+  const priority = rules.economy.labourPriority;
+  const rank = (b: Building): number => {
+    const i = priority.indexOf(getBuildingRule(rules, b.type).category);
+    return i === -1 ? priority.length : i;
+  };
+  const workplaces = state.buildings
+    .filter((b) => workplaceIsActive(b, rules))
+    .sort((a, b) => rank(a) - rank(b) || a.id - b.id);
+
   let available = city.workforce;
-  for (const b of state.buildings) {
+  for (const b of workplaces) {
     if (available === 0) break;
-    if (!workplaceIsActive(b, rules)) continue;
     const take = Math.min(getBuildingRule(rules, b.type).employees, available);
     b.workers = take;
     available -= take;

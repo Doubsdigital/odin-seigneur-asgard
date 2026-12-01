@@ -1,7 +1,8 @@
 /** Création d'une nouvelle partie. */
 
 import { seedToRngState } from "./rng";
-import type { Rules } from "./rules";
+import { RESOURCES } from "./rules";
+import type { Resource, Rules } from "./rules";
 import { SCHEMA_VERSION } from "./state";
 import type { GameState } from "./state";
 import { generateTerrain } from "./world/mapgen";
@@ -14,6 +15,9 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
   const { width, height } = rules.map;
   const rng = { rngState: seedToRngState(options.seed) };
   const terrain = generateTerrain(width, height, rng);
+  const stock = Object.fromEntries(
+    RESOURCES.map((r) => [r, rules.startingStock[r] ?? 0]),
+  ) as Record<Resource, number>;
 
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -27,12 +31,19 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     buildings: [],
     nextBuildingId: 1,
     revision: 0,
+    gods: Object.fromEntries(rules.gods.map((g) => [g.id, rules.religion.startingFavor])),
+    monsters: [],
+    nextMonsterId: 1,
+    monstersSlain: 0,
+    peakPopulation: 0,
+    objectivesDone: [],
+    outcome: "playing",
     city: {
       treasury: rules.startingTreasury,
       taxSetting: rules.economy.defaultTaxSetting,
       mood: rules.startingMood,
       moodTarget: rules.startingMood,
-      foodStock: 0,
+      stock,
       population: 0,
       sick: 0,
       workforce: 0,
@@ -41,7 +52,8 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
       unemployed: 0,
       strikingBuildings: 0,
       famine: false,
-      lastMonth: { taxes: 0, wages: 0, balance: 0 },
+      cold: false,
+      lastMonth: { taxes: 0, wages: 0, trade: 0, balance: 0 },
     },
   };
 }
