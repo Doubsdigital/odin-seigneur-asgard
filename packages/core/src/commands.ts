@@ -154,6 +154,11 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     neglectDays: 0,
     needsMet: [],
     delivering: false,
+    stored: 0,
+    access: {},
+    laborUntil: 0,
+    incoming: 0,
+    nextWalkerTick: 0,
   };
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {

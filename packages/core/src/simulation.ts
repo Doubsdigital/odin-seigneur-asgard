@@ -5,7 +5,8 @@
  * - Déterministe : même état + mêmes commandes = même résultat, sur toute machine.
  * - Indépendante de l'affichage et de l'horloge réelle (le client décide du rythme).
  *
- * Chaque tick : les monstres se déplacent.
+ * Chaque tick : les personnages (porteurs, marcheurs, recruteurs, colons) et
+ * les monstres se déplacent.
  * Ordre d'une journée (chaque maillon nourrit le suivant) :
  *   accès routier → main-d'œuvre → production (porteurs) → services → nourriture
  *   → chauffage → santé → logements → migrations → faveur des dieux → moral
@@ -35,6 +36,7 @@ import { updatePopulation } from "./systems/population";
 import { produceResources } from "./systems/production";
 import { monthlyDivineEvents, updateFavor } from "./systems/religion";
 import { announceSeason, heatHouses } from "./systems/seasons";
+import { updateWalkers } from "./systems/walkers";
 import { refreshCityStats } from "./systems/stats";
 import { updateRiots, updateStrikes } from "./systems/unrest";
 
@@ -52,6 +54,7 @@ export function step(
   const events: GameEvent[] = [];
 
   state.tick++;
+  updateWalkers(state, rules);
   if (state.monsters.length > 0) moveMonsters(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {
     runDay(state, rules, events);

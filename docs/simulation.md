@@ -2,6 +2,25 @@
 
 Tous les chiffres sont dans `packages/data/rules/`. Ce document explique les liens.
 
+## Les personnages (le cœur du jeu)
+
+Comme dans les grands city-builders antiques, presque tout passe par des
+personnages qui marchent sur les chemins (`packages/core/src/systems/walkers.ts`) :
+
+| Personnage                      | Ce que son déplacement provoque                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Porteur**                     | emporte à pied la production d'un atelier jusqu'au grenier ou à l'entrepôt ; elle n'entre au stock qu'à l'arrivée |
+| **Marchande**                   | nourrit les maisons devant lesquelles elle passe                                                                  |
+| **Guérisseuse, skalde, prêtre** | apportent soins, loisirs et foi aux maisons sur leur passage                                                      |
+| **Recruteur**                   | un atelier n'embauche que si son recruteur a trouvé des maisons habitées sur son chemin                           |
+| **Colons**                      | arrivent à pied du bord de la carte et ne s'installent qu'en atteignant leur maison                               |
+| **Émigrants**                   | repartent à pied quand le moral s'effondre                                                                        |
+
+Un marcheur dessert les maisons à 2 cases de sa route ; l'effet dure 20 jours
+(40 pour la main-d'œuvre), d'où l'importance de bien tracer les rues. Aux
+carrefours, les marcheurs choisissent au hasard (RNG de la partie, donc
+identique pour tous les joueurs en multijoueur).
+
 ## Le déroulé d'une journée
 
 1. **Accès routier** — un bâtiment qui ne touche pas un chemin ne fonctionne pas

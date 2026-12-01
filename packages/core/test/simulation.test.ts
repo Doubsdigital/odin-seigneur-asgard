@@ -163,7 +163,7 @@ describe("chaîne de causes", () => {
     const state = flatGame(rules);
     village(state, rules, 2);
     applyCommand(state, rules, { type: "build", building: "guard", x: 4, y: 1 });
-    runDays(state, rules, 1); // la garde reçoit ses ouvriers
+    runDays(state, rules, 30); // colons installés, recruteur passé, la garde a ses ouvriers
     state.city.taxSetting = 2; // impôt écrasant → moral critique
     const events = step(state, rules).events.map((e) => e.type);
     expect(events).toContain("riotQuelled");
@@ -187,7 +187,7 @@ describe("chaîne de causes", () => {
     village(state, rules, 3);
     applyCommand(state, rules, { type: "build", building: "market", x: 6, y: 1 });
     const events: string[] = [];
-    for (let i = 0; i < 5; i++) events.push(...step(state, rules).events.map((e) => e.type));
+    for (let i = 0; i < 30; i++) events.push(...step(state, rules).events.map((e) => e.type));
     expect(events).toContain("famine");
   });
 

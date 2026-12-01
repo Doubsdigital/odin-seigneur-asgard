@@ -19,7 +19,7 @@ import { LocalCommandSource } from "./session/LocalCommandSource";
 import { SaveStore } from "./storage/SaveStore";
 import { describeEvent } from "./ui/describeEvent";
 import { byId } from "./ui/dom";
-import { Hud } from "./ui/Hud";
+import { Hud, stepSpeed } from "./ui/Hud";
 import { InfoPanel } from "./ui/InfoPanel";
 import { MessageLog } from "./ui/MessageLog";
 import { Modal } from "./ui/Modal";
@@ -58,11 +58,11 @@ export class App {
     this.session = this.createSession(SaveStore.latest() ?? this.newState());
     this.loop = new FixedLoop(
       () => this.session.advance(),
-      () => this.frame(),
+      (alpha) => this.frame(alpha),
     );
     this.hud = new Hud(byId("hud"), {
       onTax: (setting) => this.session.issue({ type: "setTax", setting }),
-      onSpeed: (speed) => this.setSpeed(speed),
+      onSpeed: (speed) => this.setSpeed(speed < 0 ? this.resumeSpeed : speed),
       onMenu: () => this.showGameMenu(),
       onGods: () => this.showPanel("gods"),
       onObjectives: () => this.showPanel("objectives"),
@@ -91,8 +91,10 @@ export class App {
       }
       if (e.key === " ") {
         e.preventDefault();
-        this.setSpeed(this.loop.speed === 0 ? 1 : 0);
+        this.setSpeed(this.loop.speed === 0 ? this.resumeSpeed : 0);
       }
+      if (e.key === "+" || e.key === "=") this.setSpeed(stepSpeed(this.loop.speed, 1));
+      if (e.key === "-") this.setSpeed(stepSpeed(this.loop.speed, -1));
     });
     window.addEventListener("beforeunload", () => this.autosave());
     document.addEventListener("visibilitychange", () => {
@@ -333,6 +335,7 @@ export class App {
   }
 
   private setSpeed(speed: number): void {
+    if (speed > 0 && !this.modal.isOpen) this.resumeSpeed = speed;
     this.loop.speed = speed;
     this.hud.setSpeed(speed);
   }
@@ -353,7 +356,7 @@ export class App {
 
   // --- Image ---------------------------------------------------------------
 
-  private frame(): void {
+  private frame(alpha: number): void {
     const state = this.session.state;
     const selected =
       this.selectedId === null
@@ -361,7 +364,7 @@ export class App {
         : (state.buildings.find((b) => b.id === this.selectedId) ?? null);
     if (this.selectedId !== null && !selected) this.select(null);
 
-    this.renderer.render(state, this.rules, this.preview(), selected);
+    this.renderer.render(state, this.rules, this.preview(), selected, alpha);
 
     const now = performance.now();
     if (now - this.lastHudRefresh > HUD_REFRESH_MS) {

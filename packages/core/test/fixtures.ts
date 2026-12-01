@@ -68,6 +68,19 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
       riotPerMille: 1000,
     },
     housing: { devolveAfterDays: 3 },
+    walkers: {
+      ticksPerTile: 1,
+      reach: 2,
+      serviceAccessTicks: 20,
+      laborAccessTicks: 20,
+      restTicks: 1,
+      recruiterRange: 12,
+      carrierLoad: 5,
+      maxCarriers: 1,
+      maxStored: 10,
+      maxCarrierPath: 60,
+      settlerGroup: 10,
+    },
     startingStock: { wood: 100, stone: 50 },
     seasons: {
       winterMonths: [],
@@ -119,7 +132,7 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
         employees: 0,
         needsRoad: false,
         placement: "land",
-        storage: { resources: ["food", "wood", "stone", "iron"], radius: 10 },
+        storage: { resources: ["food", "wood", "stone", "iron"] },
       },
       {
         id: "woodcutter",

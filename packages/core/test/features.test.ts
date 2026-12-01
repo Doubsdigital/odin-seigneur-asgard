@@ -46,18 +46,24 @@ describe("ressources et porteurs", () => {
     });
   });
 
-  it("la production n'arrive au stock que si un entrepôt est à portée", () => {
+  it("les porteurs livrent à pied à l'entrepôt ; sans entrepôt joignable, rien n'arrive", () => {
     const rules = testRules();
     const state = flatGame(rules);
     state.terrain[tileIndex(state, 0, 4)] = TERRAIN.Forest;
     village(state, rules, 2);
     build(state, rules, "woodcutter", 1, 3);
-    runDays(state, rules, 2);
+    runDays(state, rules, 15);
     expect(state.city.stock.wood).toBe(100);
     expect(buildingAt(state, 1, 3)?.delivering).toBe(false);
+    expect(buildingAt(state, 1, 3)?.stored).toBeGreaterThan(0);
 
-    build(state, rules, "granary", 5, 4);
-    runDays(state, rules, 2);
+    build(state, rules, "granary", 8, 3);
+    let sawCarrier = false;
+    for (let i = 0; i < 20; i++) {
+      step(state, rules);
+      sawCarrier ||= state.walkers.some((w) => w.kind === "carrier");
+    }
+    expect(sawCarrier).toBe(true);
     expect(buildingAt(state, 1, 3)?.delivering).toBe(true);
     expect(state.city.stock.wood).toBeGreaterThan(100);
   });
@@ -221,5 +227,61 @@ describe("objectifs", () => {
     const events = collect(state, rules, 1).map((e) => e.type);
     expect(events).toContain("defeat");
     expect(state.outcome).toBe("lost");
+  });
+});
+
+describe("personnages", () => {
+  /** Règles où le marché est porté par une marchande qui marche. */
+  const roamingRules = (): Rules => {
+    const base = testRules();
+    return testRules({
+      buildings: base.buildings.map((b) =>
+        b.id === "market"
+          ? {
+              ...b,
+              service: undefined,
+              employees: 0,
+              roamer: { service: "market" as const, range: 6 },
+            }
+          : b,
+      ) as Rules["buildings"],
+    });
+  };
+
+  it("les colons arrivent à pied avant de s'installer", () => {
+    const rules = testRules();
+    const state = flatGame(rules);
+    village(state, rules, 1);
+    step(state, rules);
+    expect(state.walkers.some((w) => w.kind === "settler")).toBe(true);
+    expect(state.city.population).toBe(0);
+    runDays(state, rules, 5);
+    expect(state.city.population).toBe(10);
+  });
+
+  it("seules les maisons devant lesquelles passe la marchande reçoivent le marché", () => {
+    const rules = roamingRules();
+    const state = flatGame(rules);
+    // Rue courte à gauche avec marché et maison ; maison isolée sur une autre rue, loin.
+    for (let x = 0; x < 6; x++) build(state, rules, "road", x, 2);
+    for (let x = 14; x < 20; x++) build(state, rules, "road", x, 2);
+    build(state, rules, "house", 0, 0);
+    build(state, rules, "house", 16, 0);
+    build(state, rules, "market", 4, 1);
+    runDays(state, rules, 10);
+    expect(buildingAt(state, 0, 0)?.access.market).toBeGreaterThan(state.tick);
+    expect(buildingAt(state, 16, 0)?.access.market).toBeUndefined();
+  });
+
+  it("un atelier sans maison sur le chemin de son recruteur n'a pas d'ouvriers", () => {
+    const rules = testRules();
+    const state = flatGame(rules);
+    village(state, rules, 2);
+    // Ferme sur une rue séparée, sans maison.
+    for (let x = 0; x < 6; x++) build(state, rules, "road", x, 20);
+    build(state, rules, "farm", 0, 21);
+    runDays(state, rules, 30);
+    expect(buildingAt(state, 0, 21)?.workers).toBe(0);
+    expect(state.city.jobs).toBe(0);
   });
 });

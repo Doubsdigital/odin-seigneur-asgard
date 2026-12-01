@@ -1,6 +1,6 @@
 /** Fiche du bâtiment sélectionné : explique au joueur POURQUOI ça va ou ça coince. */
 
-import { efficiencyPercent, getBuildingRule } from "@odin/core";
+import { efficiencyPercent, getBuildingRule, hasLabourAccess } from "@odin/core";
 import type { Building, GameState, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -45,8 +45,11 @@ export class InfoPanel {
         if (missing.length) line(i18n.t("inspect.needsMissing", { needs: needs(missing) }), "warn");
       }
       if (!building.needsMet.includes("heat")) line(i18n.t("event.cold"), "warn");
+      if (building.incoming > 0)
+        line(i18n.t("inspect.incoming", { count: building.incoming }), "good");
       if (building.sick > 0) line(i18n.t("inspect.sick", { sick: building.sick }), "warn");
     } else if (rule.employees > 0) {
+      if (!hasLabourAccess(building, state.tick)) line(i18n.t("inspect.noLabour"), "warn");
       line(
         `${i18n.t("inspect.workers", { workers: building.workers, employees: rule.employees })} (${efficiencyPercent(building, rules)} %)`,
         building.workers < rule.employees ? "warn" : undefined,
@@ -57,6 +60,7 @@ export class InfoPanel {
       const resource = i18n.t(`resource.${rule.production.resource}`);
       line(i18n.t("inspect.production", { amount: rule.production.perDay, resource }));
       if (rule.production.winterPercent === 0) line(i18n.t("inspect.winterStop"));
+      line(i18n.t("inspect.stored", { amount: building.stored, resource }));
       if (building.hasRoad) {
         line(
           building.delivering ? i18n.t("inspect.delivering") : i18n.t("inspect.noStorage"),
@@ -66,7 +70,15 @@ export class InfoPanel {
     }
     if (rule.storage) {
       const resources = rule.storage.resources.map((r) => i18n.t(`resource.${r}`)).join(", ");
-      line(i18n.t("inspect.storage", { resources, radius: rule.storage.radius }));
+      line(i18n.t("inspect.storage", { resources }));
+    }
+    if (rule.roamer) {
+      const walking = state.walkers.some((w) => w.home === building.id && w.kind === "service");
+      line(
+        i18n.t(walking ? "inspect.roamerOut" : "inspect.roamerHome", {
+          walker: i18n.t(`walker.${rule.roamer.service}`),
+        }),
+      );
     }
     if (rule.temple) {
       line(

@@ -48,7 +48,9 @@
     "details": "Détails",
     "gods": "Dieux",
     "objectives": "Objectifs",
-    "monsters": "{count} monstre(s) en approche !"
+    "monsters": "{count} monstre(s) en approche !",
+    "slower": "Plus lent",
+    "faster": "Plus vite"
   },
   "panel": {
     "godsTitle": "Les dieux d'Asgard",
@@ -80,11 +82,11 @@
     "road": "Tracez un chemin : choisissez « Chemin » en bas et glissez sur la carte. Tout bâtiment doit toucher un chemin.",
     "houses": "Placez 4 habitations le long du chemin. Les colons viendront s'y installer.",
     "well": "Construisez un puits près des maisons : avec l'eau, elles deviennent des chaumières.",
-    "woodcutter": "Le bois sert à bâtir et à se chauffer l'hiver. Construisez un bûcheron près d'une forêt.",
-    "storehouse": "Les porteurs doivent livrer le bois : construisez un entrepôt à portée du bûcheron.",
+    "woodcutter": "Le bois sert à bâtir et à se chauffer l'hiver. Construisez un bûcheron près d'une forêt, au bord d'un chemin qui passe près des maisons (son recruteur doit y trouver des ouvriers).",
+    "storehouse": "Le bois doit être porté à pied : construisez un entrepôt relié au bûcheron par un chemin.",
     "farm": "Construisez une ferme d'orge pour nourrir la cité.",
-    "granary": "La récolte doit être livrée : construisez un grenier à portée de la ferme.",
-    "market": "Un marché distribue la nourriture aux maisons voisines.",
+    "granary": "La récolte doit être portée à pied : construisez un grenier relié à la ferme par un chemin.",
+    "market": "Construisez un marché : la marchande nourrit les maisons devant lesquelles elle passe.",
     "temple": "Honorez les dieux : bâtissez un temple (pierre nécessaire : une carrière près des rochers).",
     "guard": "Les monstres viendront : un poste de garde protège des émeutes et blesse les monstres."
   },
@@ -143,11 +145,11 @@
     },
     "granary": {
       "name": "Grenier",
-      "desc": "Les porteurs y livrent la nourriture des fermes à portée."
+      "desc": "Les porteurs y apportent à pied la nourriture des fermes reliées par les chemins."
     },
     "storehouse": {
       "name": "Entrepôt",
-      "desc": "Les porteurs y livrent bois, pierre et fer des ateliers à portée."
+      "desc": "Les porteurs y apportent à pied le bois, la pierre et le fer des ateliers reliés par les chemins."
     },
     "trading_post": {
       "name": "Comptoir",
@@ -155,7 +157,7 @@
     },
     "market": {
       "name": "Marché",
-      "desc": "Distribue la nourriture aux maisons proches."
+      "desc": "La marchande parcourt les rues : seules les maisons devant lesquelles elle passe sont nourries."
     },
     "well": {
       "name": "Puits",
@@ -163,23 +165,23 @@
     },
     "healer_hut": {
       "name": "Hutte de guérisseuse",
-      "desc": "Soigne les malades et prévient les épidémies."
+      "desc": "La guérisseuse parcourt les rues et soigne les maisons devant lesquelles elle passe."
     },
     "mead_hall": {
       "name": "Salle d'hydromel",
-      "desc": "Divertit le peuple et améliore le moral."
+      "desc": "Un skalde parcourt les rues et divertit les maisons sur son passage."
     },
     "temple_odin": {
       "name": "Temple d'Odin",
-      "desc": "Nourrit la faveur d'Odin et apporte la foi aux maisons."
+      "desc": "Nourrit la faveur d'Odin ; son prêtre apporte la foi aux maisons sur son passage."
     },
     "temple_thor": {
       "name": "Temple de Thor",
-      "desc": "Nourrit la faveur de Thor, qui foudroie les monstres."
+      "desc": "Nourrit la faveur de Thor, qui foudroie les monstres ; son prêtre apporte la foi."
     },
     "temple_freyja": {
       "name": "Temple de Freyja",
-      "desc": "Nourrit la faveur de Freyja, déesse des moissons."
+      "desc": "Nourrit la faveur de Freyja, déesse des moissons ; son prêtre apporte la foi."
     },
     "guard_post": {
       "name": "Poste de garde",
@@ -264,13 +266,18 @@
     "sick": "Malades : {sick}",
     "none": "aucun",
     "production": "Production : {amount} {resource} par jour",
-    "noStorage": "Aucun entrepôt à portée : la production est perdue !",
-    "delivering": "Les porteurs livrent à l'entrepôt.",
-    "storage": "Reçoit : {resources} (rayon {radius})",
+    "noStorage": "Aucun entrepôt joignable par les chemins : la production s'entasse puis se perd !",
+    "delivering": "Les porteurs livrent à pied par les chemins.",
+    "storage": "Reçoit : {resources}",
     "temple": "Faveur de {god} : {favor}",
     "defense": "Défense : {power} (rayon {radius})",
     "winterStop": "À l'arrêt en hiver.",
-    "cost": "Coût : {cost}"
+    "cost": "Coût : {cost}",
+    "noLabour": "Le recruteur n'a pas encore trouvé de maisons habitées sur son chemin : pas d'ouvriers.",
+    "stored": "En attente d'un porteur : {amount} {resource}",
+    "roamerOut": "{walker} parcourt les rues.",
+    "roamerHome": "{walker} se repose avant sa prochaine tournée.",
+    "incoming": "{count} colons en route vers cette maison."
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -316,5 +323,11 @@
     "nothingToDemolish": "Rien à démolir ici.",
     "invalidTaxSetting": "Taux d'impôt invalide.",
     "unknownGod": "Dieu inconnu."
+  },
+  "walker": {
+    "market": "La marchande",
+    "health": "La guérisseuse",
+    "leisure": "Le skalde",
+    "faith": "Le prêtre"
   }
 }

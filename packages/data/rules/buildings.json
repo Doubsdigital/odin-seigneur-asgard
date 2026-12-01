@@ -121,8 +121,7 @@
       "wood": 20
     },
     "storage": {
-      "resources": ["food"],
-      "radius": 14
+      "resources": ["food"]
     }
   },
   {
@@ -137,8 +136,7 @@
       "wood": 10
     },
     "storage": {
-      "resources": ["wood", "stone", "iron"],
-      "radius": 14
+      "resources": ["wood", "stone", "iron"]
     }
   },
   {
@@ -167,9 +165,9 @@
     "materials": {
       "wood": 5
     },
-    "service": {
-      "kind": "market",
-      "radius": 8
+    "roamer": {
+      "service": "market",
+      "range": 24
     }
   },
   {
@@ -199,9 +197,9 @@
     "materials": {
       "wood": 10
     },
-    "service": {
-      "kind": "health",
-      "radius": 8
+    "roamer": {
+      "service": "health",
+      "range": 24
     }
   },
   {
@@ -215,9 +213,9 @@
     "materials": {
       "wood": 30
     },
-    "service": {
-      "kind": "leisure",
-      "radius": 10
+    "roamer": {
+      "service": "leisure",
+      "range": 30
     }
   },
   {
@@ -236,9 +234,9 @@
       "god": "odin",
       "favorPerDay": 3
     },
-    "service": {
-      "kind": "faith",
-      "radius": 10
+    "roamer": {
+      "service": "faith",
+      "range": 30
     }
   },
   {
@@ -257,9 +255,9 @@
       "god": "thor",
       "favorPerDay": 3
     },
-    "service": {
-      "kind": "faith",
-      "radius": 10
+    "roamer": {
+      "service": "faith",
+      "range": 30
     }
   },
   {
@@ -278,9 +276,9 @@
       "god": "freyja",
       "favorPerDay": 3
     },
-    "service": {
-      "kind": "faith",
-      "radius": 10
+    "roamer": {
+      "service": "faith",
+      "range": 30
     }
   },
   {

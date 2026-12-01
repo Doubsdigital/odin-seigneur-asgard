@@ -124,6 +124,17 @@ button.primary {
 #hud .details-toggle {
   display: none;
 }
+#hud .speed-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+#hud .speed-value {
+  min-width: 46px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
 @keyframes pulse {
   from {
     opacity: 0.7;

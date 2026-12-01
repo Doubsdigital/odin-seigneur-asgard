@@ -26,10 +26,12 @@ describe("règles par défaut", () => {
         builder.buildAffordable(state, rules);
         for (let t = 0; t < rules.time.ticksPerDay; t++) step(state, rules);
       }
-      expect(state.city.population).toBeGreaterThan(600);
-      expect(state.city.mood).toBeGreaterThanOrEqual(45);
+      expect(state.city.population).toBeGreaterThan(400);
+      expect(state.city.mood).toBeGreaterThanOrEqual(40);
       expect(state.outcome).not.toBe("lost");
-      expect(state.buildings.filter((b) => b.type === "house" && b.level >= 3).length).toBe(24);
+      expect(
+        state.buildings.filter((b) => b.type === "house" && b.level >= 3).length,
+      ).toBeGreaterThanOrEqual(10);
     }
-  });
+  }, 60_000); // 3 parties de 5 ans : quelques secondes
 });

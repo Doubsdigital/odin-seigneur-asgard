@@ -6,9 +6,9 @@
  * réseau ou haché pour détecter une désynchronisation.
  */
 
-import type { Need, Resource } from "./rules";
+import type { Need, Resource, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const TERRAIN = {
   Grass: 0,
@@ -37,8 +37,51 @@ export interface Building {
   neglectDays: number;
   /** Besoins couverts lors du dernier calcul quotidien. */
   needsMet: Need[];
-  /** Producteurs : un entrepôt est à portée, les porteurs livrent. */
+  /** Producteurs : un entrepôt est joignable par les chemins, les porteurs livrent. */
   delivering: boolean;
+  /** Production en attente d'un porteur. */
+  stored: number;
+  /** Maisons : tick jusqu'auquel chaque service apporté par un marcheur reste actif. */
+  access: Partial<Record<ServiceKind, number>>;
+  /** Ateliers : tick jusqu'auquel le recruteur a trouvé de la main-d'œuvre. */
+  laborUntil: number;
+  /** Maisons : colons en route vers cette maison. */
+  incoming: number;
+  /** Tick à partir duquel un nouveau marcheur peut sortir. */
+  nextWalkerTick: number;
+}
+
+/**
+ * Personnage qui marche sur la carte. Ses déplacements portent les effets du
+ * jeu : livraisons, services, recrutement, arrivée des colons.
+ */
+export type WalkerKind = "carrier" | "service" | "recruiter" | "settler" | "emigrant";
+
+export interface Walker {
+  id: number;
+  kind: WalkerKind;
+  /** Bâtiment d'origine (0 = aucun). */
+  home: number;
+  /** Case actuelle et case visée ; `progress` ticks déjà faits vers la case visée. */
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+  progress: number;
+  /** Trajet restant [x, y, …] (porteurs, retours, colons). */
+  path: number[];
+  /** Pas de flânerie restants (marcheurs de service et recruteurs). */
+  steps: number;
+  /** Case précédente, pour ne pas faire demi-tour dans une rue. */
+  px: number;
+  py: number;
+  returning: boolean;
+  service?: ServiceKind;
+  resource?: Resource;
+  /** Charge portée ou taille du groupe de colons. */
+  amount: number;
+  /** Colons : maison visée. */
+  target: number;
 }
 
 export interface Monster {
@@ -99,6 +142,8 @@ export interface GameState {
   city: CityState;
   /** Faveur de chaque dieu (0 à maxFavor). */
   gods: Record<string, number>;
+  walkers: Walker[];
+  nextWalkerId: number;
   monsters: Monster[];
   nextMonsterId: number;
   monstersSlain: number;

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "time": {
-    "ticksPerDay": 5,
+    "ticksPerDay": 20,
     "daysPerMonth": 20,
     "monthsPerYear": 12
   },
@@ -14,8 +14,8 @@
   "houseBuildingId": "house",
   "roadBuildingId": "road",
   "economy": {
-    "wagePerWorkerPerMonth": 8,
-    "workforcePercent": 40,
+    "wagePerWorkerPerMonth": 6,
+    "workforcePercent": 35,
     "defaultTaxSetting": 2,
     "bankruptcyThreshold": -500,
     "taxSettings": [
@@ -96,6 +96,19 @@
   },
   "housing": {
     "devolveAfterDays": 10
+  },
+  "walkers": {
+    "ticksPerTile": 4,
+    "reach": 2,
+    "serviceAccessTicks": 400,
+    "laborAccessTicks": 1600,
+    "restTicks": 40,
+    "recruiterRange": 30,
+    "carrierLoad": 25,
+    "maxStored": 4,
+    "maxCarrierPath": 60,
+    "settlerGroup": 6,
+    "maxCarriers": 2
   },
   "startingStock": {
     "food": 100,

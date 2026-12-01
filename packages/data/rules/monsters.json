@@ -2,24 +2,24 @@
   {
     "id": "frost_giant",
     "hp": 80,
-    "moveEveryTicks": 5,
-    "ticksToDestroy": 15,
+    "moveEveryTicks": 20,
+    "ticksToDestroy": 60,
     "maxDestroyed": 5,
     "winterOnly": true
   },
   {
     "id": "draugr",
     "hp": 30,
-    "moveEveryTicks": 4,
-    "ticksToDestroy": 10,
+    "moveEveryTicks": 16,
+    "ticksToDestroy": 40,
     "maxDestroyed": 3,
     "winterOnly": false
   },
   {
     "id": "fenrir_wolf",
     "hp": 40,
-    "moveEveryTicks": 2,
-    "ticksToDestroy": 10,
+    "moveEveryTicks": 8,
+    "ticksToDestroy": 40,
     "maxDestroyed": 4,
     "winterOnly": false
   }

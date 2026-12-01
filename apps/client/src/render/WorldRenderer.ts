@@ -22,8 +22,9 @@ import type { Building, GameState, Rules } from "@odin/core";
 import { drawBuilding, roofHeight } from "./buildings";
 import { footprint, tileToWorld, worldToTile } from "./iso";
 import type { Vec } from "./iso";
-import { PINE, RESOURCE_COLORS, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
+import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
 import { boulder, pine } from "./shapes";
+import { drawWalker } from "./walkers";
 
 export interface Preview {
   x: number;
@@ -32,13 +33,6 @@ export interface Preview {
   valid: boolean;
   /** Rayon d'action du bâtiment (service, entrepôt, défense), s'il en a un. */
   radius?: number;
-}
-
-interface Route {
-  from: Vec;
-  to: Vec;
-  color: number;
-  phase: number;
 }
 
 interface Flake {
@@ -58,7 +52,6 @@ export class WorldRenderer {
   private readonly snowLayer = new Graphics();
   private drawnTerrainKey = "";
   private drawnObjectsKey = "";
-  private routes: Route[] = [];
   private flakes: Flake[] = [];
 
   async init(host: HTMLElement): Promise<void> {
@@ -95,7 +88,14 @@ export class WorldRenderer {
     return worldToTile((sx - this.world.x) / s, (sy - this.world.y) / s);
   }
 
-  render(state: GameState, rules: Rules, preview: Preview | null, selected: Building | null): void {
+  /** `alpha` : fraction du tick en cours (0–1), pour des mouvements fluides. */
+  render(
+    state: GameState,
+    rules: Rules,
+    preview: Preview | null,
+    selected: Building | null,
+    alpha = 0,
+  ): void {
     const date = dateFromTick(state.tick, rules);
     const winter = isWinterMonth(rules, date.month);
 
@@ -111,7 +111,7 @@ export class WorldRenderer {
       this.drawnObjectsKey = objectsKey;
     }
     const now = performance.now();
-    this.drawFx(state, rules, now);
+    this.drawFx(state, rules, now, alpha);
     this.drawOverlay(rules, preview, selected);
     this.drawSnow(winter, now);
   }
@@ -193,56 +193,15 @@ export class WorldRenderer {
     }
     items.sort((a, b) => a.depth - b.depth);
     for (const item of items) item.draw();
-
-    this.routes = this.computeRoutes(state, rules, winter);
-  }
-
-  /** Trajets des porteurs : de chaque producteur actif vers l'entrepôt le plus proche. */
-  private computeRoutes(state: GameState, rules: Rules, winter: boolean): Route[] {
-    const routes: Route[] = [];
-    for (const b of state.buildings) {
-      const production = getBuildingRule(rules, b.type).production;
-      if (!production || !b.delivering || b.workers === 0 || b.onStrike) continue;
-      if (winter && production.winterPercent === 0) continue;
-      let best: Building | null = null;
-      let bestDistance = Infinity;
-      for (const s of state.buildings) {
-        const storage = getBuildingRule(rules, s.type).storage;
-        if (!storage?.resources.includes(production.resource)) continue;
-        const d = Math.abs(s.x - b.x) + Math.abs(s.y - b.y);
-        if (d < bestDistance) {
-          best = s;
-          bestDistance = d;
-        }
-      }
-      if (!best) continue;
-      routes.push({
-        from: { x: b.x + b.size / 2, y: b.y + b.size / 2 },
-        to: { x: best.x + best.size / 2, y: best.y + best.size / 2 },
-        color: RESOURCE_COLORS[production.resource] ?? 0xffffff,
-        phase: hash2(b.id, 7),
-      });
-    }
-    return routes;
   }
 
   // --- Animations -----------------------------------------------------------
 
-  private drawFx(state: GameState, rules: Rules, now: number): void {
+  private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();
 
-    // Porteurs : silhouettes qui font l'aller-retour avec leur charge.
-    for (const r of this.routes) {
-      const length = Math.max(1, Math.hypot(r.to.x - r.from.x, r.to.y - r.from.y));
-      const cycle = (now / (900 * length) + r.phase) % 1;
-      const t = cycle < 0.5 ? cycle * 2 : 2 - cycle * 2;
-      const p = tileToWorld(r.from.x + (r.to.x - r.from.x) * t, r.from.y + (r.to.y - r.from.y) * t);
-      const bob = Math.abs(Math.sin(now / 120 + r.phase * 10)) * 1.5;
-      g.ellipse(p.x, p.y, 4, 2).fill({ color: 0x000000, alpha: 0.2 });
-      g.rect(p.x - 1.5, p.y - 9 - bob, 3, 7).fill({ color: 0x5a4632 });
-      g.circle(p.x, p.y - 11 - bob, 2).fill({ color: 0xe0b890 });
-      if (cycle < 0.5) g.rect(p.x + 1, p.y - 12 - bob, 4, 4).fill({ color: r.color });
-    }
+    // Personnages : porteurs, marchandes, prêtres, recruteurs, colons…
+    for (const w of state.walkers) drawWalker(g, w, rules, alpha, now);
 
     // Fumées des maisons habitées.
     for (const b of state.buildings) {
@@ -264,7 +223,7 @@ export class WorldRenderer {
       if (b.type === rules.roadBuildingId) continue;
       const rule = getBuildingRule(rules, b.type);
       const noRoad = rule.needsRoad && !b.hasRoad;
-      const lost = rule.production !== undefined && !b.delivering && b.hasRoad;
+      const lost = rule.production !== undefined && !b.delivering && b.hasRoad && b.workers > 0;
       if (!noRoad && !b.onStrike && !lost) continue;
       const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
       const y = c.y - roofHeight(b, rules.houseBuildingId) - 10;
@@ -344,7 +303,7 @@ export class WorldRenderer {
 /** Rayon d'action d'un type de bâtiment (service, entrepôt ou défense). */
 export function actionRadius(rules: Rules, type: string): number | undefined {
   const rule = rules.buildings.find((b) => b.id === type);
-  return rule?.service?.radius ?? rule?.storage?.radius ?? rule?.defense?.radius;
+  return rule?.service?.radius ?? rule?.defense?.radius;
 }
 
 function drawMonster(g: Graphics, type: string, x: number, y: number): void {

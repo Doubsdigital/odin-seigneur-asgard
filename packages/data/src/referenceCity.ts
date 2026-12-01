@@ -39,12 +39,14 @@ export function referencePlan(): PlannedBuild[] {
     for (let x = x0; x <= x1; x++) add("road", x, y);
   };
 
-  // Ossature : quatre rues et une rue industrielle verticale.
+  // Ossature : quatre rues, une rue industrielle et une rue ouest.
   road(2, 36, 10);
   road(2, 36, 14);
   road(2, 36, 5);
   road(2, 36, 27);
   for (let y = 0; y <= 27; y++) add("road", 39, y);
+  // Rue ouest qui relie tous les quartiers : les recruteurs des fermes trouvent les maisons.
+  for (let y = 5; y <= 27; y++) add("road", 2, y);
   for (let x = 37; x <= 38; x++) add("road", x, 10);
 
   // Premier quartier : maisons, puits, bois, nourriture.

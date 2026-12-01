@@ -18,7 +18,6 @@ import { removeBuilding } from "../commands";
 import { refreshRoadAccess } from "./access";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
-import { isCoveredBy } from "./services";
 
 export function updateFavor(state: GameState, rules: Rules): void {
   const { maxFavor: max, residentsPerExtraDecay } = rules.religion;
@@ -104,12 +103,12 @@ function applyEffect(
       return lost;
     }
     case "lightning": {
-      // La foudre épargne les maisons, les chemins et ce qui est sous la protection d'un temple.
+      // La foudre épargne les maisons, les chemins et les temples.
       const targets = state.buildings.filter(
         (b) =>
           b.type !== rules.roadBuildingId &&
           !isHouse(b, rules.houseBuildingId) &&
-          !isCoveredBy(state, rules, b, "faith"),
+          !getBuildingRule(rules, b.type).temple,
       );
       const target = targets.length > 0 ? targets[nextInt(state, targets.length)] : undefined;
       if (!target) return 0;

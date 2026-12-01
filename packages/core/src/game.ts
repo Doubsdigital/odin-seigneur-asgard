@@ -32,6 +32,8 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     nextBuildingId: 1,
     revision: 0,
     gods: Object.fromEntries(rules.gods.map((g) => [g.id, rules.religion.startingFavor])),
+    walkers: [],
+    nextWalkerId: 1,
     monsters: [],
     nextMonsterId: 1,
     monstersSlain: 0,

@@ -46,14 +46,20 @@ export interface BuildingRule {
   /** Matériaux consommés à la construction, en plus de l'or. */
   materials?: ResourceAmounts;
   /**
-   * Production quotidienne. Elle n'est livrée que si un entrepôt acceptant
-   * cette ressource est à portée (les porteurs font le trajet).
+   * Production quotidienne, stockée dans l'atelier puis portée à pied jusqu'à un
+   * entrepôt acceptant cette ressource, par les chemins.
    * `winterPercent` : rendement en hiver (0 = à l'arrêt, défaut 100).
    */
   production?: { resource: Resource; perDay: number; winterPercent?: number };
+  /** Service diffusé sans marcheur, dans un rayon fixe (puits, sécurité de la garde). */
   service?: { kind: ServiceKind; radius: number };
-  /** Entrepôt : reçoit les ressources listées des producteurs situés dans le rayon. */
-  storage?: { resources: Resource[]; radius: number };
+  /**
+   * Service porté par un marcheur (marchande, guérisseuse, skalde, prêtre) :
+   * il parcourt `range` cases de chemin et dessert les maisons devant lesquelles il passe.
+   */
+  roamer?: { service: ServiceKind; range: number };
+  /** Entrepôt : reçoit les ressources listées, livrées à pied par les porteurs. */
+  storage?: { resources: Resource[] };
   /** Temple : faveur gagnée chaque jour par le dieu, à pleine efficacité. */
   temple?: { god: string; favorPerDay: number };
   /** Défense contre les monstres : dégâts infligés chaque jour dans le rayon. */
@@ -195,6 +201,29 @@ export interface Rules {
   housing: {
     /** Jours de manque avant qu'une maison ne régresse. */
     devolveAfterDays: number;
+  };
+  walkers: {
+    /** Ticks pour parcourir une case. */
+    ticksPerTile: number;
+    /** Distance (en cases) à laquelle un marcheur dessert ou recrute. */
+    reach: number;
+    /** Durée de l'effet du passage d'un marcheur de service sur une maison. */
+    serviceAccessTicks: number;
+    /** Durée pendant laquelle un atelier garde l'accès à la main-d'œuvre. */
+    laborAccessTicks: number;
+    /** Pause entre deux sorties d'un marcheur. */
+    restTicks: number;
+    recruiterRange: number;
+    /** Charge d'un porteur. */
+    carrierLoad: number;
+    /** Porteurs en route en même temps pour un même atelier. */
+    maxCarriers: number;
+    /** Un atelier garde au plus ce stock en attente ; au-delà, la production est perdue. */
+    maxStored: number;
+    /** Longueur maximale d'un trajet de porteur (en cases). */
+    maxCarrierPath: number;
+    /** Colons par groupe. */
+    settlerGroup: number;
   };
   seasons: {
     /** Mois d'hiver (0 = premier mois). */

@@ -3,11 +3,12 @@
  * indépendamment des images par seconde de l'écran.
  */
 
-export const BASE_TICKS_PER_SECOND = 10;
+/** Ticks par seconde à la vitesse 100 % (un jour de jeu ≈ 1,25 s, un personnage ≈ 4 cases/s). */
+export const BASE_TICKS_PER_SECOND = 16;
 const MAX_TICKS_PER_FRAME = 60;
 
 export class FixedLoop {
-  /** 0 = pause, 1 = normal, 2/4 = accéléré. */
+  /** 0 = pause, 0,1 à 1 = 10 % à 100 %, au-delà = accéléré. */
   speed = 1;
   private accumulator = 0;
   private last = 0;
@@ -15,7 +16,7 @@ export class FixedLoop {
 
   constructor(
     private readonly onTick: () => boolean,
-    private readonly onFrame: () => void,
+    private readonly onFrame: (alpha: number) => void,
   ) {}
 
   start(): void {
@@ -43,7 +44,8 @@ export class FixedLoop {
       }
       if (ticks === MAX_TICKS_PER_FRAME) this.accumulator = 0;
     }
-    this.onFrame();
+    // Fraction du prochain tick déjà écoulée : sert à lisser les déplacements.
+    this.onFrame(this.speed > 0 ? Math.min(1, this.accumulator) : 0);
     requestAnimationFrame(this.frame);
   };
 }

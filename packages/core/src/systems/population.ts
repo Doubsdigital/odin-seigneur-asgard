@@ -1,6 +1,9 @@
 /**
  * Migrations : les colons arrivent si la cité est attirante et repartent si le
  * moral s'effondre (ce qui vide les ateliers → pénurie d'ouvriers → spirale).
+ *
+ * Les colons marchent depuis le bord de la carte et ne s'installent qu'en
+ * arrivant ; les émigrants repartent à pied (voir walkers.ts).
  */
 
 import { getHousingLevel } from "../rules";
@@ -8,6 +11,7 @@ import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
+import { sendEmigrants, sendSettlers } from "./walkers";
 
 export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext): void {
   const p = rules.population;
@@ -18,11 +22,12 @@ export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext
     for (const house of houses) {
       if (arrivals === 0) break;
       if (!house.hasRoad) continue;
-      const room = getHousingLevel(rules, house.level).capacity - house.residents;
-      const settled = Math.min(room, arrivals);
-      if (settled > 0) {
-        house.residents += settled;
-        arrivals -= settled;
+      let room = getHousingLevel(rules, house.level).capacity - house.residents - house.incoming;
+      while (room > 0 && arrivals > 0) {
+        const group = Math.min(room, arrivals, rules.walkers.settlerGroup);
+        sendSettlers(state, rules, house, group);
+        room -= group;
+        arrivals -= group;
       }
     }
   }
@@ -38,6 +43,7 @@ export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext
       const gone = Math.min(healthy, leaving);
       house.residents -= gone;
       leaving -= gone;
+      if (gone > 0) sendEmigrants(state, rules, house, gone);
     }
     if (total - leaving > 0) ctx.events.push({ type: "emigration", count: total - leaving });
   }

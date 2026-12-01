@@ -17,7 +17,21 @@ export interface HudActions {
   onObjectives(): void;
 }
 
-const SPEEDS = [0, 1, 2, 4] as const;
+/** Vitesses proposées : 10 % à 100 % par pas de 10, puis accéléré. */
+export const SPEEDS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.5, 2, 3] as const;
+
+/** Vitesse suivante (+1) ou précédente (−1) ; depuis la pause, reprend à 10 %. */
+export function stepSpeed(current: number, direction: 1 | -1): number {
+  if (current === 0) return direction > 0 ? SPEEDS[0] : 0;
+  const index = SPEEDS.findIndex((s) => Math.abs(s - current) < 1e-6);
+  const next =
+    SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, (index === -1 ? 9 : index) + direction))];
+  return next ?? current;
+}
+
+export function speedLabel(speed: number): string {
+  return speed === 0 ? "⏸" : `${Math.round(speed * 100)} %`;
+}
 type Tone = "warn" | "good" | undefined;
 
 interface StatCell {
@@ -28,7 +42,9 @@ interface StatCell {
 export class Hud {
   private stats = new Map<string, StatCell>();
   private taxSelect: HTMLSelectElement | null = null;
-  private speedButtons: HTMLButtonElement[] = [];
+  private pauseButton: HTMLButtonElement | null = null;
+  private speedValue: HTMLElement | null = null;
+  private speed = 1;
   private details = false;
   private alert: HTMLElement | null = null;
 
@@ -89,8 +105,32 @@ export class Hud {
       this.actions.onTax(Number(this.taxSelect?.value)),
     );
 
-    this.speedButtons = SPEEDS.map((s) =>
-      button(s === 0 ? "⏸" : `×${s}`, i18n.t("hud.speed"), () => this.actions.onSpeed(s), "speed"),
+    this.pauseButton = button(
+      "⏸",
+      i18n.t("hud.pause"),
+      () => this.actions.onSpeed(this.speed === 0 ? -1 : 0),
+      "speed",
+    );
+    const slower = button(
+      "−",
+      i18n.t("hud.slower"),
+      () => this.actions.onSpeed(stepSpeed(this.speed, -1)),
+      "speed",
+    );
+    const faster = button(
+      "+",
+      i18n.t("hud.faster"),
+      () => this.actions.onSpeed(stepSpeed(this.speed, 1)),
+      "speed",
+    );
+    this.speedValue = el("span", { class: "speed-value", title: i18n.t("hud.speed") }, "");
+    const speedGroup = el(
+      "span",
+      { class: "speed-group" },
+      this.pauseButton,
+      slower,
+      this.speedValue,
+      faster,
     );
     this.setSpeed(speed);
 
@@ -126,13 +166,16 @@ export class Hud {
         labelled("ᛟ", i18n.t("hud.gods"), () => this.actions.onGods()),
         labelled("🎯", i18n.t("hud.objectives"), () => this.actions.onObjectives()),
         this.taxSelect,
-        ...this.speedButtons,
+        speedGroup,
       ),
     );
   }
 
   setSpeed(speed: number): void {
-    this.speedButtons.forEach((b, i) => b.classList.toggle("active", SPEEDS[i] === speed));
+    this.speed = speed;
+    this.pauseButton?.classList.toggle("active", speed === 0);
+    if (this.pauseButton) this.pauseButton.textContent = speed === 0 ? "▶" : "⏸";
+    if (this.speedValue) this.speedValue.textContent = speedLabel(speed);
   }
 
   update(state: GameState, rules: Rules, i18n: Translator): void {

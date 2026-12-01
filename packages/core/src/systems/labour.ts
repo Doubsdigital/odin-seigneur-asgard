@@ -1,6 +1,9 @@
 /**
  * Main-d'œuvre : population active, emplois, chômage, pénurie d'ouvriers.
  *
+ * Un atelier n'embauche que si son recruteur, en marchant dans les rues, a
+ * trouvé des maisons habitées (voir walkers.ts).
+ *
  * - Trop peu d'ouvriers → les bâtiments tournent au ralenti (services coupés).
  * - Trop peu d'emplois → chômage → baisse du moral (voir mood.ts).
  * Les bâtiments en grève ne prennent pas d'ouvriers (et ne versent pas de salaires).
@@ -16,6 +19,11 @@ export function workplaceIsActive(b: Building, rules: Rules): boolean {
   return rule.employees > 0 && (b.hasRoad || !rule.needsRoad) && !b.onStrike;
 }
 
+/** Le recruteur de l'atelier a-t-il trouvé des maisons habitées récemment ? */
+export function hasLabourAccess(b: Building, tick: number): boolean {
+  return b.laborUntil > tick;
+}
+
 /** Efficacité en % (0–100) d'un bâtiment selon ses ouvriers. */
 export function efficiencyPercent(b: Building, rules: Rules): number {
   const rule = getBuildingRule(rules, b.type);
@@ -28,10 +36,13 @@ export function allocateLabour(state: GameState, rules: Rules): void {
   const healthy = city.population - city.sick;
   city.workforce = Math.floor((healthy * rules.economy.workforcePercent) / 100);
 
+  // Un atelier dont le recruteur n'a encore trouvé personne ne compte pas ses postes.
+  const hiring = (b: Building): boolean =>
+    workplaceIsActive(b, rules) && hasLabourAccess(b, state.tick);
   let jobs = 0;
   for (const b of state.buildings) {
     b.workers = 0;
-    if (workplaceIsActive(b, rules)) jobs += getBuildingRule(rules, b.type).employees;
+    if (hiring(b)) jobs += getBuildingRule(rules, b.type).employees;
   }
 
   // Répartition par priorité de catégorie (nourriture d'abord…), puis par ordre de
@@ -42,7 +53,7 @@ export function allocateLabour(state: GameState, rules: Rules): void {
     return i === -1 ? priority.length : i;
   };
   const workplaces = state.buildings
-    .filter((b) => workplaceIsActive(b, rules))
+    .filter(hiring)
     .sort((a, b) => rank(a) - rank(b) || a.id - b.id);
 
   let available = city.workforce;
