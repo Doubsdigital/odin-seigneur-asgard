@@ -1,0 +1,126 @@
+{
+  "app": {
+    "title": "Odin: Lord of Asgard",
+    "subtitle": "Build the city of Odin's sons"
+  },
+  "hud": {
+    "treasury": "Treasury",
+    "population": "Population",
+    "mood": "Mood",
+    "moodTrend": "trending to {target}",
+    "food": "Granary",
+    "workers": "Workers",
+    "unemployed": "Unemployed",
+    "jobsVacant": "Vacant jobs",
+    "sick": "Sick",
+    "strikes": "On strike",
+    "date": "Day {day}, {month}, year {year}",
+    "tax": "Tax",
+    "lastMonth": "Last month: +{taxes} taxes, −{wages} wages",
+    "speed": "Speed",
+    "pause": "Pause",
+    "save": "Save",
+    "load": "Load",
+    "newGame": "New game",
+    "language": "Language",
+    "saved": "Game saved.",
+    "loaded": "Game loaded.",
+    "noSave": "No saved game found."
+  },
+  "tool": {
+    "inspect": "Inspect",
+    "demolish": "Demolish"
+  },
+  "category": {
+    "road": "Roads",
+    "housing": "Housing",
+    "food": "Food",
+    "service": "Services",
+    "civic": "Order"
+  },
+  "building": {
+    "road": { "name": "Path", "desc": "Connects buildings. Every building must touch a path." },
+    "house": { "name": "Dwelling", "desc": "Houses settlers. Evolves when its needs are met." },
+    "barley_farm": { "name": "Barley farm", "desc": "Produces food for the granary." },
+    "fishing_hut": { "name": "Fishing hut", "desc": "Must touch water. Produces fish." },
+    "market": { "name": "Market", "desc": "Distributes food to nearby houses." },
+    "well": { "name": "Well", "desc": "Supplies water to nearby houses. No workers needed." },
+    "healer_hut": { "name": "Healer's hut", "desc": "Treats the sick and prevents epidemics." },
+    "mead_hall": { "name": "Mead hall", "desc": "Entertains the people and lifts mood." },
+    "guard_post": { "name": "Guard post", "desc": "Protects nearby buildings from riots." }
+  },
+  "housing": {
+    "hut": "Hut",
+    "cottage": "Cottage",
+    "longhouse": "Longhouse",
+    "hall": "Hall",
+    "great_hall": "Great hall"
+  },
+  "need": {
+    "water": "water",
+    "food": "food",
+    "health": "healing",
+    "leisure": "leisure",
+    "security": "security"
+  },
+  "tax": {
+    "none": "None",
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "veryHigh": "Very high",
+    "outrageous": "Crushing"
+  },
+  "month": {
+    "0": "Mörsugur",
+    "1": "Þorri",
+    "2": "Góa",
+    "3": "Einmánuður",
+    "4": "Harpa",
+    "5": "Skerpla",
+    "6": "Sólmánuður",
+    "7": "Heyannir",
+    "8": "Tvímánuður",
+    "9": "Haustmánuður",
+    "10": "Gormánuður",
+    "11": "Ýlir"
+  },
+  "inspect": {
+    "residents": "Residents: {residents} / {capacity}",
+    "level": "Level: {level}",
+    "needsMet": "Needs met: {needs}",
+    "needsMissing": "To evolve: {needs}",
+    "workers": "Workers: {workers} / {employees}",
+    "noRoad": "No access to a path!",
+    "onStrike": "On strike!",
+    "sick": "Sick: {sick}",
+    "none": "none"
+  },
+  "event": {
+    "newMonth": "New month: +{taxes} taxes, −{wages} wages.",
+    "houseEvolved": "A dwelling becomes a {levelName}.",
+    "houseDevolved": "A dwelling declines into a {levelName}.",
+    "epidemic": "Epidemic! {sick} sick in a dwelling.",
+    "deaths": "{count} residents died of disease.",
+    "famine": "Famine! The granary is empty.",
+    "famineEnded": "The famine is over.",
+    "strikeStarted": "Strike! {buildings} buildings stop working.",
+    "strikeEnded": "The strikes are over.",
+    "riot": "Riot! A building ({buildingName}) was destroyed.",
+    "riotQuelled": "A riot was put down by the guard.",
+    "emigration": "{count} unhappy residents leave the city.",
+    "labourShortage": "Labour shortage: {missing} vacant jobs.",
+    "highUnemployment": "High unemployment: {percent}% of the workforce.",
+    "bankrupt": "The treasury is empty ({treasury})! Wages are no longer paid."
+  },
+  "error": {
+    "unknownBuilding": "Unknown building.",
+    "outOfBounds": "Off the map.",
+    "blockedTerrain": "Impassable terrain.",
+    "occupied": "Space already occupied.",
+    "notOnShore": "Must be built on the shore.",
+    "notEnoughMoney": "Not enough money.",
+    "nothingToDemolish": "Nothing to demolish here.",
+    "invalidTaxSetting": "Invalid tax rate."
+  }
+}

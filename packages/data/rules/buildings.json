@@ -1,0 +1,90 @@
+[
+  {
+    "id": "road",
+    "category": "road",
+    "size": 1,
+    "cost": 2,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land"
+  },
+  {
+    "id": "house",
+    "category": "housing",
+    "size": 2,
+    "cost": 10,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land"
+  },
+  {
+    "id": "barley_farm",
+    "category": "food",
+    "size": 3,
+    "cost": 40,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "production": { "resource": "food", "perDay": 12 }
+  },
+  {
+    "id": "fishing_hut",
+    "category": "food",
+    "size": 2,
+    "cost": 50,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "shore",
+    "production": { "resource": "food", "perDay": 10 }
+  },
+  {
+    "id": "market",
+    "category": "service",
+    "size": 2,
+    "cost": 30,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "service": { "kind": "market", "radius": 8 }
+  },
+  {
+    "id": "well",
+    "category": "service",
+    "size": 1,
+    "cost": 8,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "service": { "kind": "water", "radius": 4 }
+  },
+  {
+    "id": "healer_hut",
+    "category": "service",
+    "size": 2,
+    "cost": 40,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "service": { "kind": "health", "radius": 8 }
+  },
+  {
+    "id": "mead_hall",
+    "category": "service",
+    "size": 3,
+    "cost": 80,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "service": { "kind": "leisure", "radius": 10 }
+  },
+  {
+    "id": "guard_post",
+    "category": "civic",
+    "size": 1,
+    "cost": 25,
+    "employees": 2,
+    "needsRoad": true,
+    "placement": "land",
+    "service": { "kind": "security", "radius": 8 }
+  }
+]

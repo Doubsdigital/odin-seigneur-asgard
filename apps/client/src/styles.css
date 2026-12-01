@@ -1,0 +1,231 @@
+:root {
+  --bg: #14202b;
+  --panel: rgba(18, 28, 38, 0.92);
+  --panel-border: #3b5266;
+  --text: #e8e2d4;
+  --muted: #9fb0bf;
+  --accent: #d9a441;
+  --danger: #d9534f;
+  --ok: #6fbf73;
+  --radius: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+}
+
+/* min-height: 0 + canevas en absolu : la carte suit les redimensionnements
+   (rotation du téléphone) sans jamais pousser la barre d'outils hors de l'écran. */
+#viewport {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+#viewport canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* --- Barre du haut --- */
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 6px 10px calc(6px) 10px;
+  padding-top: max(6px, env(safe-area-inset-top));
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+  font-size: 13px;
+  z-index: 2;
+}
+#hud .title {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+#hud .stat {
+  white-space: nowrap;
+}
+#hud .stat b {
+  font-variant-numeric: tabular-nums;
+}
+#hud .stat.warn b {
+  color: var(--danger);
+}
+#hud .stat.good b {
+  color: var(--ok);
+}
+#hud .spacer {
+  flex: 1;
+}
+#hud .controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button,
+select {
+  font: inherit;
+  color: var(--text);
+  background: #22374a;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+button:hover {
+  background: #2c4860;
+}
+button.active {
+  background: var(--accent);
+  color: #1b1408;
+  border-color: var(--accent);
+}
+
+/* --- Barre d'outils --- */
+#toolbar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 8px;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--panel-border);
+  z-index: 2;
+}
+#toolbar .group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding-right: 8px;
+  border-right: 1px solid var(--panel-border);
+}
+#toolbar .group:last-child {
+  border-right: 0;
+}
+#toolbar .group-label {
+  font-size: 11px;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+#toolbar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+  font-size: 12px;
+}
+#toolbar button .cost {
+  font-size: 11px;
+  color: var(--muted);
+}
+#toolbar button.active .cost {
+  color: #3a2a0c;
+}
+#toolbar .swatch {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+
+/* --- Panneau d'information --- */
+#info {
+  position: absolute;
+  right: 10px;
+  top: 70px;
+  width: min(300px, 80vw);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  z-index: 3;
+}
+#info h3 {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 15px;
+}
+#info p {
+  margin: 3px 0;
+}
+#info .warn {
+  color: var(--danger);
+}
+#info .close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 0 6px;
+}
+
+/* --- Messages --- */
+#messages {
+  position: absolute;
+  left: 10px;
+  bottom: 90px;
+  width: min(420px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+#messages .msg {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 13px;
+  animation: fade 8s forwards;
+}
+#messages .msg.bad {
+  border-left-color: var(--danger);
+}
+#messages .msg.good {
+  border-left-color: var(--ok);
+}
+@keyframes fade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  #hud {
+    font-size: 12px;
+    gap: 2px 10px;
+  }
+  #hud .title {
+    display: none;
+  }
+  #messages {
+    bottom: 110px;
+  }
+}

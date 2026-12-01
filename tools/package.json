@@ -1,0 +1,14 @@
+{
+  "name": "@odin/tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "simulate": "tsx simulate.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@odin/core": "workspace:*",
+    "@odin/data": "workspace:*"
+  }
+}

@@ -1,0 +1,18 @@
+/**
+ * @odin/core — moteur de simulation pur et déterministe.
+ *
+ * Aucune dépendance au navigateur, au rendu, au réseau ni à l'horloge.
+ * Tourne à l'identique dans le client, sur un serveur ou dans les tests.
+ */
+
+export * from "./rng";
+export * from "./rules";
+export * from "./state";
+export * from "./events";
+export * from "./commands";
+export * from "./time";
+export * from "./game";
+export * from "./simulation";
+export * from "./persistence";
+export { efficiencyPercent } from "./systems/labour";
+export { computeMoodTarget } from "./systems/mood";

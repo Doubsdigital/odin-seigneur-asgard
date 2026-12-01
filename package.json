@@ -1,0 +1,32 @@
+{
+  "name": "odin-seigneur-d-asgard",
+  "private": true,
+  "description": "Odin : Seigneur d'Asgard — city-builder mythologique nordique (monorepo).",
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @odin/client dev",
+    "build": "pnpm --filter @odin/client build",
+    "typecheck": "pnpm -r --parallel typecheck && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "simulate": "pnpm --filter @odin/tools simulate",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

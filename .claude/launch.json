@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "odin-client",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "C:/Users/coren/Documents/Les apps de coco/Odin - Seigneur d'Asgard",
+        "dev"
+      ],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "time": { "ticksPerDay": 5, "daysPerMonth": 20, "monthsPerYear": 12 },
+  "map": { "width": 64, "height": 64 },
+  "startingTreasury": 3000,
+  "startingMood": 60,
+  "houseBuildingId": "house",
+  "roadBuildingId": "road",
+  "economy": {
+    "wagePerWorkerPerMonth": 2,
+    "workforcePercent": 40,
+    "defaultTaxSetting": 2,
+    "bankruptcyThreshold": -500,
+    "taxSettings": [
+      { "id": "none", "percent": 0, "mood": 6 },
+      { "id": "low", "percent": 50, "mood": 3 },
+      { "id": "normal", "percent": 100, "mood": 0 },
+      { "id": "high", "percent": 150, "mood": -4 },
+      { "id": "veryHigh", "percent": 200, "mood": -8 },
+      { "id": "outrageous", "percent": 300, "mood": -14 }
+    ]
+  },
+  "food": { "residentsPerFoodUnit": 8 },
+  "population": {
+    "immigrationPerDay": 8,
+    "immigrationMinMood": 40,
+    "emigrationBelowMood": 30,
+    "emigrationPercentPerDay": 3
+  },
+  "mood": {
+    "base": 50,
+    "maxChangePerDay": 2,
+    "unemploymentTolerancePercent": 10,
+    "unemploymentMinWorkforce": 20,
+    "unemploymentMaxPenalty": 25,
+    "fullEmploymentBonus": 5,
+    "faminePenalty": 20,
+    "wellFedBonus": 5,
+    "sicknessPenaltyPerPercent": 2,
+    "sicknessMaxPenalty": 20,
+    "leisureMaxBonus": 10,
+    "unpaidWagesPenalty": 15,
+    "housingLevelBonus": 3
+  },
+  "health": {
+    "noWaterRisk": 15,
+    "noHealerRisk": 10,
+    "famineRisk": 20,
+    "overcrowdedRisk": 5,
+    "outbreakPercent": 30,
+    "deathPercentUntreated": 15,
+    "recoveryPercentTreated": 40,
+    "recoveryPercentUntreated": 10
+  },
+  "unrest": {
+    "strikeBelowMood": 35,
+    "strikeEndAboveMood": 40,
+    "strikeStartPerMille": 150,
+    "strikeEndPerMille": 300,
+    "riotBelowMood": 20,
+    "riotPerMille": 150
+  },
+  "housing": { "devolveAfterDays": 10 }
+}

@@ -1,0 +1,138 @@
+{
+  "app": {
+    "title": "Odin : Seigneur d'Asgard",
+    "subtitle": "Bâtissez la cité des fils d'Odin"
+  },
+  "hud": {
+    "treasury": "Trésor",
+    "population": "Population",
+    "mood": "Moral",
+    "moodTrend": "tend vers {target}",
+    "food": "Grenier",
+    "workers": "Ouvriers",
+    "unemployed": "Chômeurs",
+    "jobsVacant": "Postes vacants",
+    "sick": "Malades",
+    "strikes": "En grève",
+    "date": "Jour {day}, {month}, an {year}",
+    "tax": "Impôt",
+    "lastMonth": "Mois dernier : +{taxes} impôts, −{wages} salaires",
+    "speed": "Vitesse",
+    "pause": "Pause",
+    "save": "Sauvegarder",
+    "load": "Charger",
+    "newGame": "Nouvelle partie",
+    "language": "Langue",
+    "saved": "Partie sauvegardée.",
+    "loaded": "Partie chargée.",
+    "noSave": "Aucune sauvegarde trouvée."
+  },
+  "tool": {
+    "inspect": "Observer",
+    "demolish": "Démolir"
+  },
+  "category": {
+    "road": "Routes",
+    "housing": "Habitat",
+    "food": "Nourriture",
+    "service": "Services",
+    "civic": "Ordre"
+  },
+  "building": {
+    "road": {
+      "name": "Chemin",
+      "desc": "Relie les bâtiments. Tout bâtiment doit toucher un chemin."
+    },
+    "house": {
+      "name": "Habitation",
+      "desc": "Accueille les colons. Évolue si ses besoins sont couverts."
+    },
+    "barley_farm": { "name": "Ferme d'orge", "desc": "Produit de la nourriture pour le grenier." },
+    "fishing_hut": {
+      "name": "Cabane de pêcheur",
+      "desc": "Doit toucher l'eau. Produit du poisson."
+    },
+    "market": { "name": "Marché", "desc": "Distribue la nourriture aux maisons proches." },
+    "well": { "name": "Puits", "desc": "Fournit l'eau aux maisons proches. Sans ouvriers." },
+    "healer_hut": {
+      "name": "Hutte de guérisseuse",
+      "desc": "Soigne les malades et prévient les épidémies."
+    },
+    "mead_hall": { "name": "Salle d'hydromel", "desc": "Divertit le peuple et améliore le moral." },
+    "guard_post": { "name": "Poste de garde", "desc": "Protège les bâtiments proches des émeutes." }
+  },
+  "housing": {
+    "hut": "Hutte",
+    "cottage": "Chaumière",
+    "longhouse": "Maison longue",
+    "hall": "Halle",
+    "great_hall": "Grande halle"
+  },
+  "need": {
+    "water": "eau",
+    "food": "nourriture",
+    "health": "soins",
+    "leisure": "loisirs",
+    "security": "sécurité"
+  },
+  "tax": {
+    "none": "Aucun",
+    "low": "Bas",
+    "normal": "Normal",
+    "high": "Élevé",
+    "veryHigh": "Très élevé",
+    "outrageous": "Écrasant"
+  },
+  "month": {
+    "0": "Mörsugur",
+    "1": "Þorri",
+    "2": "Góa",
+    "3": "Einmánuður",
+    "4": "Harpa",
+    "5": "Skerpla",
+    "6": "Sólmánuður",
+    "7": "Heyannir",
+    "8": "Tvímánuður",
+    "9": "Haustmánuður",
+    "10": "Gormánuður",
+    "11": "Ýlir"
+  },
+  "inspect": {
+    "residents": "Habitants : {residents} / {capacity}",
+    "level": "Niveau : {level}",
+    "needsMet": "Besoins couverts : {needs}",
+    "needsMissing": "Pour évoluer : {needs}",
+    "workers": "Ouvriers : {workers} / {employees}",
+    "noRoad": "Pas d'accès à un chemin !",
+    "onStrike": "En grève !",
+    "sick": "Malades : {sick}",
+    "none": "aucun"
+  },
+  "event": {
+    "newMonth": "Nouveau mois : +{taxes} d'impôts, −{wages} de salaires.",
+    "houseEvolved": "Une habitation devient {levelName}.",
+    "houseDevolved": "Une habitation se dégrade en {levelName}.",
+    "epidemic": "Épidémie ! {sick} malades dans une habitation.",
+    "deaths": "{count} habitants ont succombé à la maladie.",
+    "famine": "Famine ! Le grenier est vide.",
+    "famineEnded": "La famine est terminée.",
+    "strikeStarted": "Grève ! {buildings} bâtiments cessent le travail.",
+    "strikeEnded": "Les grèves sont terminées.",
+    "riot": "Émeute ! Un bâtiment ({buildingName}) a été détruit.",
+    "riotQuelled": "Une émeute a été matée par la garde.",
+    "emigration": "{count} habitants quittent la cité, mécontents.",
+    "labourShortage": "Pénurie d'ouvriers : {missing} postes vacants.",
+    "highUnemployment": "Chômage élevé : {percent} % de la population active.",
+    "bankrupt": "Le trésor est à sec ({treasury}) ! Les salaires ne sont plus payés."
+  },
+  "error": {
+    "unknownBuilding": "Bâtiment inconnu.",
+    "outOfBounds": "Hors de la carte.",
+    "blockedTerrain": "Terrain impraticable.",
+    "occupied": "Emplacement occupé.",
+    "notOnShore": "Doit être construit au bord de l'eau.",
+    "notEnoughMoney": "Trésor insuffisant.",
+    "nothingToDemolish": "Rien à démolir ici.",
+    "invalidTaxSetting": "Taux d'impôt invalide."
+  }
+}

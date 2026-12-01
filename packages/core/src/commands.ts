@@ -1,0 +1,146 @@
+/**
+ * Commandes : la SEULE façon de modifier une partie depuis l'extérieur.
+ *
+ * Interface, IA ou joueur distant envoient tous des commandes. En multijoueur,
+ * ce sont elles (et non l'état) qui transitent sur le réseau : chaque machine
+ * les applique au même tick et obtient le même résultat.
+ */
+
+import { getBuildingRule, findBuildingRule } from "./rules";
+import type { BuildingRule, Rules } from "./rules";
+import { TERRAIN, buildingAt, inBounds, terrainAt, tileIndex } from "./state";
+import type { Building, GameState } from "./state";
+import { refreshRoadAccess } from "./systems/access";
+
+export type Command =
+  | { type: "build"; building: string; x: number; y: number }
+  | { type: "demolish"; x: number; y: number }
+  | { type: "setTax"; setting: number };
+
+export type CommandError =
+  | "unknownBuilding"
+  | "outOfBounds"
+  | "blockedTerrain"
+  | "occupied"
+  | "notOnShore"
+  | "notEnoughMoney"
+  | "nothingToDemolish"
+  | "invalidTaxSetting";
+
+export type CommandResult = { ok: true } | { ok: false; error: CommandError };
+
+const OK: CommandResult = { ok: true };
+const fail = (error: CommandError): CommandResult => ({ ok: false, error });
+
+/** Vérifie si un bâtiment peut être posé (utilisé aussi pour l'aperçu dans l'interface). */
+export function canPlace(
+  state: GameState,
+  rules: Rules,
+  buildingId: string,
+  x: number,
+  y: number,
+): CommandResult {
+  const rule = findBuildingRule(rules, buildingId);
+  if (!rule) return fail("unknownBuilding");
+  for (let dy = 0; dy < rule.size; dy++) {
+    for (let dx = 0; dx < rule.size; dx++) {
+      const tx = x + dx;
+      const ty = y + dy;
+      if (!inBounds(state, tx, ty)) return fail("outOfBounds");
+      if (terrainAt(state, tx, ty) !== TERRAIN.Grass) return fail("blockedTerrain");
+      if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
+    }
+  }
+  if (rule.placement === "shore" && !touchesWater(state, rule, x, y)) return fail("notOnShore");
+  if (state.city.treasury < rule.cost) return fail("notEnoughMoney");
+  return OK;
+}
+
+function touchesWater(state: GameState, rule: BuildingRule, x: number, y: number): boolean {
+  for (let i = -1; i <= rule.size; i++) {
+    const border: Array<[number, number]> = [
+      [x + i, y - 1],
+      [x + i, y + rule.size],
+      [x - 1, y + i],
+      [x + rule.size, y + i],
+    ];
+    if (border.some(([bx, by]) => terrainAt(state, bx, by) === TERRAIN.Water)) return true;
+  }
+  return false;
+}
+
+export function validateCommand(state: GameState, rules: Rules, command: Command): CommandResult {
+  switch (command.type) {
+    case "build":
+      return canPlace(state, rules, command.building, command.x, command.y);
+    case "demolish":
+      return buildingAt(state, command.x, command.y) ? OK : fail("nothingToDemolish");
+    case "setTax":
+      return Number.isInteger(command.setting) &&
+        command.setting >= 0 &&
+        command.setting < rules.economy.taxSettings.length
+        ? OK
+        : fail("invalidTaxSetting");
+  }
+}
+
+/** Valide puis applique une commande. Une commande invalide ne modifie rien. */
+export function applyCommand(state: GameState, rules: Rules, command: Command): CommandResult {
+  const result = validateCommand(state, rules, command);
+  if (!result.ok) return result;
+
+  switch (command.type) {
+    case "build":
+      placeBuilding(state, rules, command.building, command.x, command.y);
+      break;
+    case "demolish": {
+      const target = buildingAt(state, command.x, command.y);
+      if (target) removeBuilding(state, target);
+      refreshRoadAccess(state, rules);
+      break;
+    }
+    case "setTax":
+      state.city.taxSetting = command.setting;
+      break;
+  }
+  return OK;
+}
+
+function placeBuilding(state: GameState, rules: Rules, type: string, x: number, y: number): void {
+  const rule = getBuildingRule(rules, type);
+  const building: Building = {
+    id: state.nextBuildingId++,
+    type,
+    x,
+    y,
+    size: rule.size,
+    hasRoad: false,
+    workers: 0,
+    onStrike: false,
+    level: 0,
+    residents: 0,
+    sick: 0,
+    neglectDays: 0,
+    needsMet: [],
+  };
+  state.buildings.push(building);
+  for (let dy = 0; dy < rule.size; dy++) {
+    for (let dx = 0; dx < rule.size; dx++) {
+      state.occupancy[tileIndex(state, x + dx, y + dy)] = building.id;
+    }
+  }
+  state.city.treasury -= rule.cost;
+  state.revision++;
+  refreshRoadAccess(state, rules);
+}
+
+/** Retire un bâtiment (démolition, émeute…). Ses habitants quittent la cité. */
+export function removeBuilding(state: GameState, building: Building): void {
+  for (let dy = 0; dy < building.size; dy++) {
+    for (let dx = 0; dx < building.size; dx++) {
+      state.occupancy[tileIndex(state, building.x + dx, building.y + dy)] = 0;
+    }
+  }
+  state.buildings = state.buildings.filter((b) => b.id !== building.id);
+  state.revision++;
+}

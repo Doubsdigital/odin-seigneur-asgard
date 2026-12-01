@@ -1,0 +1,35 @@
+[
+  { "id": "hut", "capacity": 6, "taxPerResident": 1, "needs": [], "minMood": 0, "diseaseBase": 5 },
+  {
+    "id": "cottage",
+    "capacity": 12,
+    "taxPerResident": 2,
+    "needs": ["water"],
+    "minMood": 30,
+    "diseaseBase": 5
+  },
+  {
+    "id": "longhouse",
+    "capacity": 20,
+    "taxPerResident": 3,
+    "needs": ["water", "food"],
+    "minMood": 40,
+    "diseaseBase": 6
+  },
+  {
+    "id": "hall",
+    "capacity": 30,
+    "taxPerResident": 4,
+    "needs": ["water", "food", "health"],
+    "minMood": 50,
+    "diseaseBase": 4
+  },
+  {
+    "id": "great_hall",
+    "capacity": 42,
+    "taxPerResident": 6,
+    "needs": ["water", "food", "health", "leisure"],
+    "minMood": 60,
+    "diseaseBase": 3
+  }
+]
