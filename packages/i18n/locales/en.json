@@ -121,35 +121,35 @@
     },
     "barley_farm": {
       "name": "Barley farm",
-      "desc": "Produces plenty of food, but nothing in winter. Delivers to the granary."
+      "desc": "Farmers work the furrows: the barley ripens as they work, then the harvest waits for carriers. Nothing grows in winter."
     },
     "fishing_hut": {
       "name": "Fishing hut",
-      "desc": "On the shore. Fishes all year round (less in winter)."
+      "desc": "Fishermen fish from the shore and bring back their catch (twice as slowly in winter)."
     },
     "hunting_lodge": {
       "name": "Hunting lodge",
-      "desc": "Near a forest. Some game, even in winter."
+      "desc": "Hunters track the deer grazing near forests and bring back the game."
     },
     "woodcutter": {
       "name": "Woodcutter",
-      "desc": "Near a forest. Produces wood for building and heating."
+      "desc": "Woodcutters fell trees in the forest and bring back logs. Stumps grow back over time."
     },
     "quarry": {
       "name": "Quarry",
-      "desc": "Near rocks. Cuts the stone for temples and wells."
+      "desc": "Quarrymen cut stone from the nearby rocks."
     },
     "iron_mine": {
       "name": "Iron mine",
-      "desc": "Near rocks. Iron arms the warriors."
+      "desc": "Miners dig iron out of the nearby rocks."
     },
     "granary": {
       "name": "Granary",
-      "desc": "Carriers bring food on foot from farms connected by road."
+      "desc": "Carriers bring food on foot from the farms. Sacks pile up as it fills."
     },
     "storehouse": {
       "name": "Storehouse",
-      "desc": "Carriers bring wood, stone and iron on foot from workshops connected by road."
+      "desc": "Carriers bring wood, stone and iron on foot. Each pile shows how full it is."
     },
     "trading_post": {
       "name": "Trading post",
@@ -157,7 +157,7 @@
     },
     "market": {
       "name": "Market",
-      "desc": "The market woman walks the streets: only the houses she passes are fed."
+      "desc": "The buyer fetches grain from the granary; the market woman drops it off at the houses she walks past."
     },
     "well": {
       "name": "Well",
@@ -277,7 +277,22 @@
     "stored": "Waiting for a carrier: {amount} {resource}",
     "roamerOut": "{walker} is walking the streets.",
     "roamerHome": "{walker} is resting before the next round.",
-    "incoming": "{count} settlers on their way to this house."
+    "incoming": "{count} settlers on their way to this house.",
+    "trip": "Each worker brings back {load} {resource} per trip.",
+    "gatherersOut": "Workers out working: {count} / {max}",
+    "noSource": {
+      "forest": "No trees within reach: the woodcutters wait for the forest to grow back.",
+      "game": "No game within reach: the hunters wait for the deer to return.",
+      "rock": "No rock within walking distance.",
+      "water": "No shore within walking distance.",
+      "field": "The field cannot be reached."
+    },
+    "growth": "The field is ripening: {percent}% (harvest of {load} {resource}).",
+    "goods": "{resource} in stock: {amount} / {capacity}",
+    "marketStock": "Market stock: {amount} / {capacity}",
+    "buyerOut": "The buyer has gone to fetch grain from the granary.",
+    "pantry": "Pantry: {days} days of food.",
+    "pantryEmpty": "Empty pantry: the market woman does not come by often enough."
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -328,6 +343,7 @@
     "market": "The market woman",
     "health": "The healer",
     "leisure": "The skald",
-    "faith": "The priest"
+    "faith": "The priest",
+    "buyer": "The buyer"
   }
 }

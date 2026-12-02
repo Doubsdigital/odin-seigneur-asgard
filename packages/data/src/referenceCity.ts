@@ -47,7 +47,10 @@ export function referencePlan(): PlannedBuild[] {
   for (let y = 0; y <= 27; y++) add("road", 39, y);
   // Rue ouest qui relie tous les quartiers : les recruteurs des fermes trouvent les maisons.
   for (let y = 5; y <= 27; y++) add("road", 2, y);
-  for (let x = 37; x <= 38; x++) add("road", x, 10);
+  for (let x = 37; x <= 38; x++) {
+    // Les rues rejoignent la rue industrielle (x = 39) : porteurs et acheteurs passent.
+    for (const y of [5, 10, 14, 27]) add("road", x, y);
+  }
 
   // Premier quartier : maisons, puits, bois, nourriture.
   for (let x = 4; x <= 14; x += 2) add("house", x, 8);
@@ -71,6 +74,7 @@ export function referencePlan(): PlannedBuild[] {
   add("temple_odin", 4, 2);
   add("woodcutter", 37, 0);
   add("trading_post", 2, 15);
+  add("storehouse", 33, 6);
 
   // Troisième vague : la ville s'étend vers l'est.
   for (let x = 16; x <= 26; x += 2) add("house", x, 8);

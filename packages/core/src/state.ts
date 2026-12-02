@@ -8,13 +8,15 @@
 
 import type { Need, Resource, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const TERRAIN = {
   Grass: 0,
   Water: 1,
   Forest: 2,
   Rock: 3,
+  /** Souche : arbre abattu par un bûcheron, repousse avec le temps. */
+  Stump: 4,
 } as const;
 export type Terrain = (typeof TERRAIN)[keyof typeof TERRAIN];
 
@@ -49,13 +51,30 @@ export interface Building {
   incoming: number;
   /** Tick à partir duquel un nouveau marcheur peut sortir. */
   nextWalkerTick: number;
+  /** Entrepôts et marchés : marchandises réellement présentes dans le bâtiment. */
+  goods: Partial<Record<Resource, number>>;
+  /** Maisons : nourriture déposée par la marchande. */
+  pantry: number;
+  /** Fermes : sessions de travail faites depuis la dernière récolte. */
+  growth: number;
+  /** Ateliers : plus rien à exploiter à portée (arbres, gibier, roche, eau). */
+  noSource: boolean;
 }
 
 /**
  * Personnage qui marche sur la carte. Ses déplacements portent les effets du
  * jeu : livraisons, services, recrutement, arrivée des colons.
  */
-export type WalkerKind = "carrier" | "service" | "recruiter" | "settler" | "emigrant";
+export type WalkerKind =
+  | "carrier"
+  | "service"
+  | "recruiter"
+  | "settler"
+  | "emigrant"
+  /** Bûcheron, chasseur, pêcheur, carrier, mineur, fermier : sort travailler. */
+  | "gatherer"
+  /** Acheteur du marché : va chercher la nourriture au grenier. */
+  | "buyer";
 
 export interface Walker {
   id: number;
@@ -80,8 +99,22 @@ export interface Walker {
   resource?: Resource;
   /** Charge portée ou taille du groupe de colons. */
   amount: number;
-  /** Colons : maison visée. */
+  /** Colons : maison visée ; ouvriers : case (index) de l'arbre, du rocher, du gibier… */
   target: number;
+  /** Ouvriers : ticks de travail restants sur place (> 0 = au travail). */
+  work: number;
+}
+
+/** Gibier (cerfs) qui erre près des forêts ; les chasseurs le traquent. */
+export interface Animal {
+  id: number;
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+  progress: number;
+  /** Id du chasseur qui le traque (0 = libre) : il s'immobilise. */
+  hunted: number;
 }
 
 export interface Monster {
@@ -111,8 +144,13 @@ export interface CityState {
   mood: number;
   /** Moral vers lequel la cité tend (affiché comme tendance). */
   moodTarget: number;
-  /** Stock de chaque ressource. */
+  /**
+   * Stock total de chaque ressource (calculé) = réserve de départ + contenu
+   * réel des entrepôts. Ne pas modifier directement : voir systems/stock.ts.
+   */
   stock: Record<Resource, number>;
+  /** Réserve de départ (les chariots du fondateur), hors entrepôts. */
+  reserve: Record<Resource, number>;
   population: number;
   sick: number;
   workforce: number;
@@ -146,6 +184,10 @@ export interface GameState {
   nextWalkerId: number;
   monsters: Monster[];
   nextMonsterId: number;
+  animals: Animal[];
+  nextAnimalId: number;
+  /** Souches qui repoussent : [index de case, tick de repousse, …]. */
+  regrowth: number[];
   monstersSlain: number;
   peakPopulation: number;
   /** Ids des objectifs du scénario déjà atteints. */

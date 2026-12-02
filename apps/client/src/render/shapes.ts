@@ -225,3 +225,10 @@ export function boulder(g: Graphics, tx: number, ty: number, scale: number, snow
       top + 5 * s,
     ]).fill({ color: 0xf2f6f8 });
 }
+
+/** Souche laissée par un bûcheron (l'arbre repoussera). */
+export function stump(g: Graphics, tx: number, ty: number, snowy: boolean): void {
+  cylinder(g, tx, ty, 0.09, 4, 0x7a5233);
+  const top = tileToWorld(tx, ty);
+  g.ellipse(top.x, top.y - 4, 3.6, 1.8).fill({ color: snowy ? 0xeef3f6 : 0xc49a62 });
+}

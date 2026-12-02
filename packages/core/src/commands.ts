@@ -11,6 +11,7 @@ import type { BuildingRule, Rules } from "./rules";
 import { TERRAIN, buildingAt, inBounds, terrainAt, tileIndex } from "./state";
 import type { Building, GameState, Terrain } from "./state";
 import { refreshRoadAccess } from "./systems/access";
+import { takeStock } from "./systems/stock";
 
 export type Command =
   | { type: "build"; building: string; x: number; y: number }
@@ -52,7 +53,8 @@ export function canPlace(
       const tx = x + dx;
       const ty = y + dy;
       if (!inBounds(state, tx, ty)) return fail("outOfBounds");
-      if (terrainAt(state, tx, ty) !== TERRAIN.Grass) return fail("blockedTerrain");
+      const t = terrainAt(state, tx, ty);
+      if (t !== TERRAIN.Grass && t !== TERRAIN.Stump) return fail("blockedTerrain");
       if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
     }
   }
@@ -159,6 +161,10 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     laborUntil: 0,
     incoming: 0,
     nextWalkerTick: 0,
+    goods: {},
+    pantry: 0,
+    growth: 0,
+    noSource: false,
   };
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {
@@ -167,7 +173,17 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     }
   }
   state.city.treasury -= rule.cost;
-  for (const r of RESOURCES) state.city.stock[r] -= rule.materials?.[r] ?? 0;
+  for (const r of RESOURCES) {
+    const amount = rule.materials?.[r] ?? 0;
+    if (amount > 0) takeStock(state, rules, r, amount);
+  }
+  // Une souche sous le bâtiment ne repoussera pas.
+  for (let dy = 0; dy < rule.size; dy++) {
+    for (let dx = 0; dx < rule.size; dx++) {
+      const index = tileIndex(state, x + dx, y + dy);
+      if (state.terrain[index] === TERRAIN.Stump) state.terrain[index] = TERRAIN.Grass;
+    }
+  }
   state.revision++;
   refreshRoadAccess(state, rules);
 }

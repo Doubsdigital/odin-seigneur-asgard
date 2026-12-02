@@ -12,6 +12,7 @@ import type { GameState } from "../state";
 import type { GameDate } from "../time";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
+import { takeStock } from "./stock";
 
 export function runMonthlyEconomy(
   state: GameState,
@@ -62,7 +63,7 @@ function sellSurplus(state: GameState, rules: Rules): number {
     const price = rules.trade.prices[resource] ?? 0;
     if (price <= 0 || capacity <= 0) continue;
     const sold = Math.min(capacity, Math.max(0, state.city.stock[resource] - rules.trade.reserve));
-    state.city.stock[resource] -= sold;
+    takeStock(state, rules, resource, sold);
     capacity -= sold;
     income += sold * price;
   }

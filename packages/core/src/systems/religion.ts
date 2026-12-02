@@ -18,6 +18,7 @@ import { removeBuilding } from "../commands";
 import { refreshRoadAccess } from "./access";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
+import { addStock, takeStock } from "./stock";
 
 export function updateFavor(state: GameState, rules: Rules): void {
   const { maxFavor: max, residentsPerExtraDecay } = rules.religion;
@@ -73,7 +74,7 @@ function applyEffect(
       city.treasury += effect.amount;
       return effect.amount;
     case "food":
-      city.stock.food += effect.amount;
+      addStock(state, rules, "food", effect.amount);
       return effect.amount;
     case "heal": {
       let healed = 0;
@@ -99,8 +100,7 @@ function applyEffect(
     }
     case "blight": {
       const lost = Math.floor((city.stock.food * effect.percent) / 100);
-      city.stock.food -= lost;
-      return lost;
+      return takeStock(state, rules, "food", lost);
     }
     case "lightning": {
       // La foudre épargne les maisons, les chemins et les temples.

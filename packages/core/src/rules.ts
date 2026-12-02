@@ -31,6 +31,26 @@ export type BuildingCategory =
  */
 export type Placement = "land" | "shore" | "nearForest" | "nearRock";
 
+/** Ce que les ouvriers d'un atelier vont exploiter. */
+export type GatherSource = "forest" | "rock" | "water" | "game" | "field";
+
+/**
+ * Travail réel d'un atelier : `gatherers` ouvriers sortent (selon l'efficacité),
+ * marchent jusqu'à la source (arbre, rocher, rive, gibier), travaillent
+ * `workTicks`, puis rapportent `load` unités à l'atelier.
+ * Ferme (`field`) : les fermiers travaillent les sillons ; après `sessions`
+ * sessions de travail, la récolte (`load`) est prête.
+ */
+export interface GatherRule {
+  source: GatherSource;
+  gatherers: number;
+  workTicks: number;
+  load: number;
+  /** Distance de marche maximale (cases). */
+  range: number;
+  sessions?: number;
+}
+
 export interface BuildingRule {
   /** Identifiant stable, utilisé dans les sauvegardes et les clés de traduction. */
   id: string;
@@ -50,7 +70,13 @@ export interface BuildingRule {
    * entrepôt acceptant cette ressource, par les chemins.
    * `winterPercent` : rendement en hiver (0 = à l'arrêt, défaut 100).
    */
-  production?: { resource: Resource; perDay: number; winterPercent?: number };
+  production?: {
+    resource: Resource;
+    perDay: number;
+    winterPercent?: number;
+    /** Production par de vrais allers-retours d'ouvriers (sinon : production quotidienne). */
+    gather?: GatherRule;
+  };
   /** Service diffusé sans marcheur, dans un rayon fixe (puits, sécurité de la garde). */
   service?: { kind: ServiceKind; radius: number };
   /**
@@ -58,8 +84,13 @@ export interface BuildingRule {
    * il parcourt `range` cases de chemin et dessert les maisons devant lesquelles il passe.
    */
   roamer?: { service: ServiceKind; range: number };
-  /** Entrepôt : reçoit les ressources listées, livrées à pied par les porteurs. */
-  storage?: { resources: Resource[] };
+  /** Entrepôt : reçoit les ressources listées, livrées à pied ; `capacity` par ressource. */
+  storage?: { resources: Resource[]; capacity?: number };
+  /**
+   * Marché approvisionné : un acheteur va chercher `buyLoad` de nourriture au
+   * grenier ; la marchande en emporte `carry` dans sa tournée.
+   */
+  supply?: { capacity: number; buyLoad: number; carry: number };
   /** Temple : faveur gagnée chaque jour par le dieu, à pleine efficacité. */
   temple?: { god: string; favorPerDay: number };
   /** Défense contre les monstres : dégâts infligés chaque jour dans le rayon. */
@@ -153,7 +184,18 @@ export interface Rules {
     taxSettings: TaxSettingRule[];
     bankruptcyThreshold: number;
   };
-  food: { residentsPerFoodUnit: number };
+  food: {
+    residentsPerFoodUnit: number;
+    /** Jours de réserve qu'une maison accepte de la marchande (défaut 20). */
+    pantryDays?: number;
+  };
+  /** Nature : repousse des arbres et gibier (optionnel). */
+  nature?: {
+    regrowDays: number;
+    maxAnimals: number;
+    /** Ticks pour qu'un cerf parcoure une case. */
+    animalTicksPerTile: number;
+  };
   population: {
     immigrationPerDay: number;
     immigrationMinMood: number;

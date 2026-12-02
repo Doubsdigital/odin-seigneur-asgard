@@ -53,7 +53,8 @@
     "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"]
   },
   "food": {
-    "residentsPerFoodUnit": 10
+    "residentsPerFoodUnit": 10,
+    "pantryDays": 20
   },
   "population": {
     "immigrationPerDay": 8,
@@ -144,5 +145,10 @@
     "firstYear": 2,
     "minPopulation": 150,
     "attackPerMille": 150
+  },
+  "nature": {
+    "regrowDays": 25,
+    "maxAnimals": 14,
+    "animalTicksPerTile": 10
   }
 }

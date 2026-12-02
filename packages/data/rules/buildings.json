@@ -28,7 +28,15 @@
     "production": {
       "resource": "food",
       "perDay": 24,
-      "winterPercent": 0
+      "winterPercent": 0,
+      "gather": {
+        "source": "field",
+        "gatherers": 3,
+        "workTicks": 40,
+        "load": 200,
+        "range": 0,
+        "sessions": 10
+      }
     }
   },
   {
@@ -45,7 +53,14 @@
     "production": {
       "resource": "food",
       "perDay": 14,
-      "winterPercent": 50
+      "winterPercent": 50,
+      "gather": {
+        "source": "water",
+        "gatherers": 2,
+        "workTicks": 60,
+        "load": 30,
+        "range": 12
+      }
     }
   },
   {
@@ -61,7 +76,14 @@
     },
     "production": {
       "resource": "food",
-      "perDay": 8
+      "perDay": 8,
+      "gather": {
+        "source": "game",
+        "gatherers": 2,
+        "workTicks": 30,
+        "load": 30,
+        "range": 18
+      }
     }
   },
   {
@@ -74,7 +96,14 @@
     "placement": "nearForest",
     "production": {
       "resource": "wood",
-      "perDay": 10
+      "perDay": 10,
+      "gather": {
+        "source": "forest",
+        "gatherers": 2,
+        "workTicks": 40,
+        "load": 25,
+        "range": 16
+      }
     }
   },
   {
@@ -90,7 +119,14 @@
     },
     "production": {
       "resource": "stone",
-      "perDay": 4
+      "perDay": 4,
+      "gather": {
+        "source": "rock",
+        "gatherers": 3,
+        "workTicks": 80,
+        "load": 8,
+        "range": 10
+      }
     }
   },
   {
@@ -106,7 +142,14 @@
     },
     "production": {
       "resource": "iron",
-      "perDay": 2
+      "perDay": 2,
+      "gather": {
+        "source": "rock",
+        "gatherers": 2,
+        "workTicks": 100,
+        "load": 6,
+        "range": 10
+      }
     }
   },
   {
@@ -121,7 +164,8 @@
       "wood": 20
     },
     "storage": {
-      "resources": ["food"]
+      "resources": ["food"],
+      "capacity": 2400
     }
   },
   {
@@ -136,7 +180,8 @@
       "wood": 10
     },
     "storage": {
-      "resources": ["wood", "stone", "iron"]
+      "resources": ["wood", "stone", "iron"],
+      "capacity": 800
     }
   },
   {
@@ -151,7 +196,7 @@
       "wood": 20
     },
     "trade": {
-      "unitsPerMonth": 60
+      "unitsPerMonth": 120
     }
   },
   {
@@ -168,6 +213,11 @@
     "roamer": {
       "service": "market",
       "range": 24
+    },
+    "supply": {
+      "capacity": 800,
+      "buyLoad": 400,
+      "carry": 300
     }
   },
   {

@@ -12,6 +12,7 @@ import { isHouse } from "../state";
 import type { GameState } from "../state";
 import type { GameDate } from "../time";
 import type { DayContext } from "./context";
+import { takeStock } from "./stock";
 
 export function announceSeason(rules: Rules, date: GameDate, ctx: DayContext): void {
   if (date.day !== 0 || date.totalDays === 0) return;
@@ -33,7 +34,7 @@ export function heatHouses(state: GameState, rules: Rules, winter: boolean, ctx:
     }
     const need = Math.ceil(house.residents / rules.seasons.firewoodResidentsPerUnit);
     if (state.city.stock.wood >= need) {
-      state.city.stock.wood -= need;
+      takeStock(state, rules, "wood", need);
       house.needsMet.push("heat");
     } else {
       cold = true;

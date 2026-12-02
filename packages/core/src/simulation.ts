@@ -37,6 +37,8 @@ import { produceResources } from "./systems/production";
 import { monthlyDivineEvents, updateFavor } from "./systems/religion";
 import { announceSeason, heatHouses } from "./systems/seasons";
 import { updateWalkers } from "./systems/walkers";
+import { moveAnimals, updateNature } from "./systems/nature";
+import { syncStock } from "./systems/stock";
 import { refreshCityStats } from "./systems/stats";
 import { updateRiots, updateStrikes } from "./systems/unrest";
 
@@ -55,10 +57,12 @@ export function step(
 
   state.tick++;
   updateWalkers(state, rules);
+  moveAnimals(state, rules);
   if (state.monsters.length > 0) moveMonsters(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {
     runDay(state, rules, events);
   }
+  syncStock(state, rules);
   return { commandResults, events };
 }
 
@@ -68,6 +72,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   const winter = isWinterMonth(rules, date.month);
 
   announceSeason(rules, date, ctx);
+  updateNature(state, rules);
   refreshCityStats(state, rules);
   refreshRoadAccess(state, rules);
   allocateLabour(state, rules);

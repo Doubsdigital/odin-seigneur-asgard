@@ -23,8 +23,8 @@ import { drawBuilding, roofHeight } from "./buildings";
 import { footprint, tileToWorld, worldToTile } from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
-import { boulder, pine } from "./shapes";
-import { drawWalker } from "./walkers";
+import { boulder, pine, stump } from "./shapes";
+import { drawDeer, drawWalker, jobOf } from "./walkers";
 
 export interface Preview {
   x: number;
@@ -175,6 +175,8 @@ export class WorldRenderer {
               if (b > 0.4) pine(g, x + 0.7, y + 0.65 + a * 0.15, 0.7 + a * 0.3, PINE, winter);
             },
           });
+        } else if (t === TERRAIN.Stump) {
+          items.push({ depth: x + y + 1, draw: () => stump(g, x + 0.5, y + 0.55, winter) });
         } else if (t === TERRAIN.Rock) {
           const a = hash2(x, y);
           items.push({
@@ -184,7 +186,7 @@ export class WorldRenderer {
         }
       }
     }
-    const env = { winter, houseId: rules.houseBuildingId };
+    const env = { winter, houseId: rules.houseBuildingId, rules };
     for (const b of state.buildings) {
       items.push({
         depth: b.x + b.y + b.size * 2 - (b.type === rules.roadBuildingId ? 100 : 0),
@@ -200,8 +202,12 @@ export class WorldRenderer {
   private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();
 
-    // Personnages : porteurs, marchandes, prêtres, recruteurs, colons…
-    for (const w of state.walkers) drawWalker(g, w, rules, alpha, now);
+    // Gibier, puis personnages (ouvriers, porteurs, marchandes, prêtres, colons…),
+    // du fond vers l'avant.
+    for (const a of state.animals) drawDeer(g, a, rules, alpha, now);
+    const byId = new Map(state.buildings.map((b) => [b.id, b]));
+    const walkers = [...state.walkers].sort((a, b) => a.x + a.y - (b.x + b.y));
+    for (const w of walkers) drawWalker(g, w, rules, alpha, now, jobOf(w, byId, rules), state);
 
     // Fumées des maisons habitées.
     for (const b of state.buildings) {

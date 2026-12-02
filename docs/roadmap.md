@@ -15,7 +15,22 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Comptoir : vente du surplus aux marchands.
 - Priorité d'embauche (la nourriture d'abord).
 - Tutoriel guidé (la völva), menu principal, sauvegarde automatique.
-- Reste à faire : superpositions (eau, santé…) et porteurs qui suivent les chemins.
+- Reste à faire : superpositions (eau, santé…).
+
+## Jalon 1 bis — Les métiers ✅ (comme dans les grands city-builders)
+
+- Personnages : porteurs, marchande, guérisseuse, skalde, prêtre, recruteurs,
+  colons, émigrants ; vitesse de 10 % à 100 % (puis accéléré).
+- **Les métiers sont de vrais déplacements** : le bûcheron abat un arbre (souche
+  qui repousse), le chasseur traque un cerf, le pêcheur pêche sur la rive, le
+  carrier taille le rocher, les fermiers font mûrir le champ.
+- **Stock réel** : chaque entrepôt et grenier a son contenu et sa capacité (par
+  ressource), visible à l'écran (rondins, pierres, sacs de grain). Entrepôt plein
+  = les porteurs vont ailleurs ou rapportent leur charge.
+- **Chaîne de la nourriture** : ferme → porteur → grenier → acheteur du marché →
+  marchande → garde-manger de chaque maison.
+- Reste à faire : porteurs à charrette, routes/ponts plus fins, filtres d'entrepôt
+  (choisir ce qu'il accepte), le bois de chauffage livré par la marchande.
 
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 

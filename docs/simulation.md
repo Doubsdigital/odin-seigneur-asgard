@@ -12,9 +12,31 @@ personnages qui marchent sur les chemins (`packages/core/src/systems/walkers.ts`
 | **Porteur**                     | emporte à pied la production d'un atelier jusqu'au grenier ou à l'entrepôt ; elle n'entre au stock qu'à l'arrivée |
 | **Marchande**                   | nourrit les maisons devant lesquelles elle passe                                                                  |
 | **Guérisseuse, skalde, prêtre** | apportent soins, loisirs et foi aux maisons sur leur passage                                                      |
-| **Recruteur**                   | un atelier n'embauche que si son recruteur a trouvé des maisons habitées sur son chemin                           |
+| **Recruteur**                   | se rend au quartier habité le plus proche ; un atelier n'embauche que s'il y a trouvé des maisons habitées        |
 | **Colons**                      | arrivent à pied du bord de la carte et ne s'installent qu'en atteignant leur maison                               |
 | **Émigrants**                   | repartent à pied quand le moral s'effondre                                                                        |
+
+### Les métiers : la production vient des allers-retours
+
+| Atelier          | Ce que font ses ouvriers                                                          |
+| ---------------- | --------------------------------------------------------------------------------- |
+| **Bûcheron**     | marche jusqu'à un arbre, l'abat (il reste une souche qui repousse en 25 jours)    |
+| **Chasseur**     | traque un cerf qui broute près des forêts ; le cerf s'immobilise, puis est abattu |
+| **Pêcheur**      | pêche sur la rive (deux fois plus lentement l'hiver)                              |
+| **Carrier/mine** | taille la pierre ou le fer dans un rocher voisin                                  |
+| **Fermier**      | travaille les sillons ; après 10 sessions, la récolte (200) est prête             |
+
+L'ouvrier rapporte sa charge à l'atelier ; un **porteur** l'emmène ensuite à pied
+jusqu'à un entrepôt **qui a de la place** (capacité par ressource). Entrepôt plein :
+le porteur cherche un autre entrepôt ou rapporte sa charge ; l'atelier plein
+s'arrête. Plus d'arbres ou de gibier à portée : l'atelier l'indique.
+
+### La chaîne de la nourriture
+
+ferme → porteur → **grenier** → **acheteur** du marché (chariot de 400) → réserve
+du marché → **marchande** (panier de 300) → **garde-manger** de chaque maison (20
+jours). Une maison mal desservie n'a pas le besoin « nourriture » ; il n'y a
+**famine** que si les greniers sont vides.
 
 Un marcheur dessert les maisons à 2 cases de sa route ; l'effet dure 20 jours
 (40 pour la main-d'œuvre), d'où l'importance de bien tracer les rues. Aux
@@ -30,14 +52,14 @@ identique pour tous les joueurs en multijoueur).
    temples, industrie), puis par ordre de construction.
    - Trop peu d'ouvriers → bâtiments au ralenti ; un service sous 50 % s'arrête.
    - Trop peu d'emplois → **chômage**.
-3. **Production et porteurs** — fermes, pêcheries, chasseurs, bûcherons,
-   carrières et mines produisent selon leurs ouvriers. La production n'arrive au
-   stock que si un **grenier** (nourriture) ou un **entrepôt** (bois, pierre,
-   fer) est à portée ; sinon elle est perdue (alerte orange sur la carte).
+3. **Production et porteurs** — voir « Les métiers » : la production vient des
+   allers-retours des ouvriers ; elle n'arrive au stock que portée à pied dans un
+   **grenier** (nourriture) ou un **entrepôt** (bois, pierre, fer) qui a de la
+   place ; sinon l'atelier se remplit puis s'arrête (alerte orange sur la carte).
 4. **Services** — puits (eau), marché (distribution), guérisseuse (soins), salle
    d'hydromel (loisirs), poste de garde (sécurité), temples (foi), dans un rayon.
-5. **Nourriture** — les maisons desservies par un marché mangent dans le stock.
-   Stock vide → **famine**.
+5. **Nourriture** — chaque maison mange dans son garde-manger, rempli par la
+   marchande. Greniers vides et maisons affamées → **famine**.
 6. **Chauffage** — en hiver, chaque maison brûle du bois (1 par 20 habitants et
    par jour). Sans bois → **froid** : maladies et moral en baisse.
 7. **Santé** — risque d'épidémie par maison : plus élevé sans eau, sans

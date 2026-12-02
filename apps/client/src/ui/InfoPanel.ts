@@ -45,6 +45,14 @@ export class InfoPanel {
         if (missing.length) line(i18n.t("inspect.needsMissing", { needs: needs(missing) }), "warn");
       }
       if (!building.needsMet.includes("heat")) line(i18n.t("event.cold"), "warn");
+      if (building.residents > 0) {
+        const daily = Math.ceil(building.residents / rules.food.residentsPerFoodUnit);
+        const days = Math.floor(building.pantry / daily);
+        line(
+          days > 0 ? i18n.t("inspect.pantry", { days }) : i18n.t("inspect.pantryEmpty"),
+          days > 0 ? undefined : "warn",
+        );
+      }
       if (building.incoming > 0)
         line(i18n.t("inspect.incoming", { count: building.incoming }), "good");
       if (building.sick > 0) line(i18n.t("inspect.sick", { sick: building.sick }), "warn");
@@ -58,7 +66,23 @@ export class InfoPanel {
 
     if (rule.production) {
       const resource = i18n.t(`resource.${rule.production.resource}`);
-      line(i18n.t("inspect.production", { amount: rule.production.perDay, resource }));
+      const gather = rule.production.gather;
+      if (gather) {
+        const out = state.walkers.filter(
+          (w) => w.home === building.id && w.kind === "gatherer",
+        ).length;
+        const max = Math.ceil((gather.gatherers * efficiencyPercent(building, rules)) / 100);
+        line(i18n.t("inspect.gatherersOut", { count: out, max }));
+        if (gather.source === "field") {
+          const percent = Math.floor((building.growth * 100) / (gather.sessions ?? 1));
+          line(i18n.t("inspect.growth", { percent, load: gather.load, resource }));
+        } else {
+          line(i18n.t("inspect.trip", { load: gather.load, resource }));
+        }
+        if (building.noSource) line(i18n.t(`inspect.noSource.${gather.source}`), "warn");
+      } else {
+        line(i18n.t("inspect.production", { amount: rule.production.perDay, resource }));
+      }
       if (rule.production.winterPercent === 0) line(i18n.t("inspect.winterStop"));
       line(i18n.t("inspect.stored", { amount: building.stored, resource }));
       if (building.hasRoad) {
@@ -71,6 +95,25 @@ export class InfoPanel {
     if (rule.storage) {
       const resources = rule.storage.resources.map((r) => i18n.t(`resource.${r}`)).join(", ");
       line(i18n.t("inspect.storage", { resources }));
+      for (const r of rule.storage.resources) {
+        line(
+          i18n.t("inspect.goods", {
+            resource: i18n.t(`resource.${r}`),
+            amount: building.goods[r] ?? 0,
+            capacity: rule.storage.capacity ?? "∞",
+          }),
+        );
+      }
+    }
+    if (rule.supply) {
+      line(
+        i18n.t("inspect.marketStock", {
+          amount: building.goods.food ?? 0,
+          capacity: rule.supply.capacity,
+        }),
+      );
+      if (state.walkers.some((w) => w.home === building.id && w.kind === "buyer"))
+        line(i18n.t("inspect.buyerOut"));
     }
     if (rule.roamer) {
       const walking = state.walkers.some((w) => w.home === building.id && w.kind === "service");

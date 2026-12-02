@@ -5,14 +5,38 @@
  */
 
 import type { Graphics } from "pixi.js";
-import type { Building } from "@odin/core";
+import { getBuildingRule } from "@odin/core";
+import type { Building, Resource, Rules } from "@odin/core";
 import { tileToWorld } from "./iso";
-import { shade } from "./palette";
+import { RESOURCE_COLORS, mix, shade } from "./palette";
 import { cylinder, flat, gableRoof, prism, pt, pyramidRoof } from "./shapes";
 
 export interface DrawEnv {
   winter: boolean;
   houseId: string;
+  rules: Rules;
+}
+
+/** Remplissage (0–1) d'un entrepôt pour une ressource. */
+function fill(b: Building, env: DrawEnv, r: Resource): number {
+  const capacity = getBuildingRule(env.rules, b.type).storage?.capacity ?? 800;
+  return Math.min(1, (b.goods[r] ?? 0) / capacity);
+}
+
+/** Tas de marchandises dont la hauteur montre le remplissage. */
+function pile(g: Graphics, x: number, y: number, r: Resource, f: number): void {
+  if (f <= 0) return;
+  const color = RESOURCE_COLORS[r] ?? 0xaaaaaa;
+  const layers = Math.max(1, Math.round(f * 6));
+  for (let i = 0; i < layers; i++) {
+    if (r === "wood") {
+      // Rondins empilés.
+      cylinder(g, x + 0.12, y + 0.2, 0.07, 2.5, shade(color, 0.95 + (i % 2) * 0.1), i * 2.4);
+      cylinder(g, x + 0.3, y + 0.2, 0.07, 2.5, shade(color, 1.05 - (i % 2) * 0.1), i * 2.4);
+    } else {
+      prism(g, x, y, 0.42, 0.38, 2.2, shade(color, 0.9 + (i % 2) * 0.15), i * 2.3);
+    }
+  }
 }
 
 const WOOD = 0x7a5233;
@@ -93,8 +117,13 @@ const PAINTERS: Record<string, Painter> = {
     const ground = env.winter ? 0xdfe5e8 : 0x8a6a3e;
     flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, ground);
     if (!env.winter) {
+      // L'orge pousse au fil du travail des fermiers : vert, puis doré à la récolte.
+      const sessions = getBuildingRule(env.rules, b.type).production?.gather?.sessions ?? 1;
+      const f = Math.min(1, b.growth / sessions);
+      const crop = mix(0x6f9a3e, 0xe0c45a, f);
       for (let i = 0; i < 5; i++) {
-        flat(g, b.x + 0.2 + i * 0.55, b.y + 0.15, 0.3, 1.9, b.workers > 0 ? 0xd9c25c : 0xa89a55, 2);
+        flat(g, b.x + 0.2 + i * 0.55, b.y + 0.15, 0.3, 1.9, shade(0x6a4e2c, 1.1), 1);
+        if (f > 0) flat(g, b.x + 0.22 + i * 0.55, b.y + 0.17, 0.26, 1.86, crop, 1 + f * 5);
       }
     }
     longhouse(g, b.x + 1.9, b.y + 2.0, 1.0, 0.9, 7, 10, WOOD, THATCH, env);
@@ -145,6 +174,12 @@ const PAINTERS: Record<string, Painter> = {
   },
 
   granary: (g, b, env) => {
+    // Sacs de grain au pied du grenier : leur nombre montre le remplissage.
+    const sacks = Math.round(fill(b, env, "food") * 10);
+    for (let i = 0; i < sacks; i++) {
+      const row = Math.floor(i / 5);
+      cylinder(g, b.x + 0.35 + (i % 5) * 0.5, b.y + 2.8 - row * 0.05, 0.13, 5, 0xd9c08a, row * 4);
+    }
     // Grenier sur pilotis.
     for (const [dx, dy] of [
       [0.4, 0.4],
@@ -159,8 +194,12 @@ const PAINTERS: Record<string, Painter> = {
   },
 
   storehouse: (g, b, env) => {
-    longhouse(g, b.x + 0.1, b.y + 0.15, 1.8, 1.3, 11, 14, 0x6e4a2c, 0x7a5a3a, env);
-    cylinder(g, b.x + 1.6, b.y + 1.7, 0.12, 5, 0x8a5a30);
+    longhouse(g, b.x + 0.1, b.y + 0.15, 1.8, 1.0, 11, 14, 0x6e4a2c, 0x7a5a3a, env);
+    // Cour de l'entrepôt : un tas par ressource, qui monte avec le stock.
+    flat(g, b.x + 0.05, b.y + 1.2, 1.9, 0.75, env.winter ? 0xd5d8d6 : 0x9c8462);
+    pile(g, b.x + 0.1, b.y + 1.45, "wood", fill(b, env, "wood"));
+    pile(g, b.x + 0.75, b.y + 1.45, "stone", fill(b, env, "stone"));
+    pile(g, b.x + 1.4, b.y + 1.45, "iron", fill(b, env, "iron"));
   },
 
   trading_post: (g, b, env) => {
@@ -302,8 +341,12 @@ export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
     return;
   }
   const painter = PAINTERS[b.type];
-  if (painter) painter(g, b, env);
-  else prism(g, b.x + 0.1, b.y + 0.1, b.size - 0.2, b.size - 0.2, 14, 0xb0b0b0);
+  if (!painter) {
+    prism(g, b.x + 0.1, b.y + 0.1, b.size - 0.2, b.size - 0.2, 14, 0xb0b0b0);
+    return;
+  }
+  painter(g, b, env);
+  if (b.type === "market") marketBaskets(g, b, env);
 }
 
 /** Hauteur approximative du toit (pour placer fumées et marqueurs). */
@@ -314,4 +357,22 @@ export function roofHeight(b: Building, houseId: string): number {
       b.type
     ] ?? 24
   );
+}
+
+/** Paniers garnis sur les étals du marché (selon sa réserve de nourriture). */
+export function marketBaskets(g: Graphics, b: Building, env: DrawEnv): void {
+  const supply = getBuildingRule(env.rules, b.type).supply;
+  if (!supply) return;
+  const n = Math.round(((b.goods.food ?? 0) / supply.capacity) * 8);
+  for (let i = 0; i < n; i++) {
+    cylinder(
+      g,
+      b.x + 0.3 + (i % 4) * 0.45,
+      b.y + 0.95 + Math.floor(i / 4) * 0.12,
+      0.1,
+      3,
+      0xc9a45c,
+      5,
+    );
+  }
 }

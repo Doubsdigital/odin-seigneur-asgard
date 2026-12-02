@@ -18,6 +18,8 @@ export { efficiencyPercent } from "./systems/labour";
 export { computeMoodTarget } from "./systems/mood";
 export { hasLabourAccess } from "./systems/labour";
 export { accessTiles, findRoadPath } from "./world/roads";
+export { goodsTotal, storageSpace, syncStock } from "./systems/stock";
+export { storedCap } from "./systems/walkers";
 export { averageFavor } from "./systems/religion";
 export { objectiveProgress } from "./systems/objectives";
 export type { ObjectiveProgress } from "./systems/objectives";
