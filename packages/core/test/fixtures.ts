@@ -4,7 +4,7 @@
  */
 
 import { TERRAIN, createGame, step } from "../src";
-import type { GameState, Rules } from "../src";
+import type { GameEvent, GameState, Rules } from "../src";
 
 export function testRules(overrides: Partial<Rules> = {}): Rules {
   return {
@@ -278,6 +278,14 @@ export function flatGame(rules: Rules, seed = 42): GameState {
 }
 
 /** Fait avancer la partie de `days` jours. */
-export function runDays(state: GameState, rules: Rules, days: number): void {
-  for (let i = 0; i < days * rules.time.ticksPerDay; i++) step(state, rules);
+export function runDays(
+  state: GameState,
+  rules: Rules,
+  days: number,
+  onEvent?: (e: GameEvent) => void,
+): void {
+  for (let i = 0; i < days * rules.time.ticksPerDay; i++) {
+    const { events } = step(state, rules);
+    if (onEvent) for (const e of events) onEvent(e);
+  }
 }

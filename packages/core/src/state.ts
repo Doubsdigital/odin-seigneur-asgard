@@ -61,6 +61,10 @@ export interface Building {
   noSource: boolean;
   /** Maisons : attrait du quartier (jardins, eau, bruit des ateliers…). */
   appeal: number;
+  /** Entrepôts : ressources refusées par le joueur (les porteurs vont ailleurs). */
+  refused: Resource[];
+  /** Risque d'incendie (0–100), remis à zéro par le veilleur du guet. */
+  risk: number;
 }
 
 /**

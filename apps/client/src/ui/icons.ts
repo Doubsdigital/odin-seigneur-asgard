@@ -42,6 +42,9 @@ export const BUILDING_ICONS: Record<string, string> = {
   temple_freyja: "🌸",
   garden: "🌳",
   runestone: "🗿",
+  royal_hall: "👑",
+  tax_office: "💰",
+  watch_house: "🔥",
   guard_post: "🗼",
   warrior_hall: "⚔️",
 };

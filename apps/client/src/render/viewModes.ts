@@ -20,6 +20,8 @@ export const VIEW_MODES = [
   "leisure",
   "security",
   "workers",
+  "tax",
+  "fire",
 ] as const;
 export type ViewMode = (typeof VIEW_MODES)[number];
 
@@ -30,6 +32,7 @@ const SERVICE_VIEWS: Partial<Record<ViewMode, ServiceKind>> = {
   faith: "faith",
   leisure: "leisure",
   security: "security",
+  tax: "tax",
 };
 
 /** Valeur 0–1 d'un bâtiment pour la vue, ou null s'il n'est pas concerné. */
@@ -43,7 +46,9 @@ export function viewValue(
   const service = SERVICE_VIEWS[mode];
   if (service) {
     if (!house || b.residents === 0) return null;
-    return (b.access[service] ?? 0) > state.tick ? 1 : 0;
+    // Impôt : la maison paie si le percepteur est passé dans le mois.
+    const window = service === "tax" ? rules.time.ticksPerDay * rules.time.daysPerMonth : 0;
+    return (b.access[service] ?? -1) > state.tick - window ? 1 : 0;
   }
   switch (mode) {
     case "appeal":
@@ -58,6 +63,11 @@ export function viewValue(
       const daily = Math.ceil(b.residents / rules.food.residentsPerFoodUnit);
       const target = rules.food.pantryDays ?? 20;
       return Math.min(1, b.pantry / daily / target);
+    }
+    case "fire": {
+      // Risque d'incendie : vert = sans risque, rouge = va brûler.
+      if (b.type === rules.roadBuildingId || !getBuildingRule(rules, b.type).fireRisk) return null;
+      return 1 - b.risk / 100;
     }
     case "workers": {
       if (house || b.type === rules.roadBuildingId) return null;

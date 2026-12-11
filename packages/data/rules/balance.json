@@ -50,7 +50,8 @@
         "mood": -14
       }
     ],
-    "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"]
+    "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"],
+    "taxNeedsCollector": true
   },
   "food": {
     "residentsPerFoodUnit": 10,

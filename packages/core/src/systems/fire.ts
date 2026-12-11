@@ -1,0 +1,35 @@
+/**
+ * Incendies (comme dans Zeus) : chaque bâtiment à risque gagne chaque jour un
+ * peu de risque d'incendie. Le veilleur de la maison du guet, en passant, le
+ * remet à zéro. Sans veilleur, le bâtiment finit par brûler.
+ */
+
+import { getBuildingRule, isWinterMonth } from "../rules";
+import type { Rules } from "../rules";
+import type { GameState } from "../state";
+import { removeBuilding } from "../commands";
+import { dateFromTick } from "../time";
+import type { DayContext } from "./context";
+
+/** Seuil d'alerte (flammes visibles, message) et seuil de l'incendie. */
+export const FIRE_WARNING = 75;
+export const FIRE_LIMIT = 100;
+
+export function updateFire(state: GameState, rules: Rules, ctx: DayContext): void {
+  // L'hiver, on chauffe davantage : le risque monte plus vite.
+  const winter = isWinterMonth(rules, dateFromTick(state.tick, rules).month);
+  for (const b of [...state.buildings]) {
+    const rate = getBuildingRule(rules, b.type).fireRisk;
+    if (!rate) continue;
+    // Une parcelle vide ne brûle pas.
+    if (b.type === rules.houseBuildingId && b.residents === 0) continue;
+    const before = b.risk;
+    b.risk = Math.min(FIRE_LIMIT, b.risk + (winter ? Math.ceil(rate * 1.5) : rate));
+    if (before < FIRE_WARNING && b.risk >= FIRE_WARNING)
+      ctx.events.push({ type: "fireRisk", buildingId: b.id });
+    if (b.risk >= FIRE_LIMIT) {
+      removeBuilding(state, b);
+      ctx.events.push({ type: "fire", buildingType: b.type, x: b.x, y: b.y });
+    }
+  }
+}

@@ -38,6 +38,8 @@ const TONES: Record<GameEvent["type"], Tone> = {
   monsterDestroyed: "bad",
   monsterLeft: "info",
   objectiveCompleted: "good",
+  fire: "bad",
+  fireRisk: "bad",
   victory: "good",
   defeat: "bad",
 };
@@ -79,6 +81,9 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
         key = "event.monsterSlainByGod";
         params.godName = i18n.t(`god.${event.god}.name`);
       }
+      break;
+    case "fire":
+      params.buildingName = i18n.t(`building.${event.buildingType}.name`);
       break;
     case "monsterDestroyed":
       params.monsterName = i18n.t(`monster.${event.monster}`);

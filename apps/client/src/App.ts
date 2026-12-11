@@ -90,7 +90,13 @@ export class App {
       },
       onAdvisor: (id) => this.showPanel(id),
     });
-    this.info = new InfoPanel(byId("info"), () => this.select(null));
+    this.info = new InfoPanel(
+      byId("info"),
+      () => this.select(null),
+      (building, resource, accept) => {
+        this.session.issue({ type: "setStorage", building, resource, accept });
+      },
+    );
     this.tutorial = new Tutorial(byId("tutorial"), () => SaveStore.setTutorial(false));
   }
 

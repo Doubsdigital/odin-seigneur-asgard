@@ -82,7 +82,7 @@
     "title": "The völva's advice",
     "skip": "Hide advice",
     "done": "The advice is over. May the gods keep you!",
-    "road": "Lay a road: pick “Road” below and drag on the map. Every building must touch a road.",
+    "road": "Draw a road: open “Roads” in the right panel and drag across the map. Every building must touch a road.",
     "houses": "Place 4 houses along the road. Settlers will move in.",
     "well": "Build a well near the houses: with water they become cottages.",
     "woodcutter": "Wood is used to build and to keep warm in winter. Build a woodcutter near a forest, on a road that passes near houses (its recruiter must find workers there).",
@@ -91,7 +91,9 @@
     "granary": "The harvest must be carried on foot: build a granary connected to the farm by road.",
     "market": "Build a market: the market woman feeds the houses she walks past.",
     "temple": "Honour the gods: build a temple (stone needed: a quarry near the rocks).",
-    "guard": "Monsters will come: a guard post stops riots and wounds monsters."
+    "guard": "Monsters will come: a guard post stops riots and wounds monsters.",
+    "royalHall": "Build the king's hall (Defence category) next to a road: its tax collector collects taxes from the houses he passes.",
+    "watch": "Neglected hearths eventually catch fire: build a watch house (Services); its watchman patrols the streets."
   },
   "tool": {
     "inspect": "Inspect",
@@ -202,6 +204,18 @@
     "runestone": {
       "name": "Runestone",
       "desc": "A stone carved to honour the ancestors: greatly beautifies the neighbourhood."
+    },
+    "royal_hall": {
+      "name": "King's hall",
+      "desc": "Heart of the city. Its tax collector walks the streets: only houses he visits pay taxes. One per city."
+    },
+    "tax_office": {
+      "name": "Collector's house",
+      "desc": "Sends one more tax collector to distant quarters. Only works if the king's hall exists."
+    },
+    "watch_house": {
+      "name": "Watch house",
+      "desc": "Its watchman inspects the buildings he passes and puts out neglected hearths: without him, buildings eventually burn."
     }
   },
   "housing": {
@@ -309,7 +323,12 @@
     "pantryEmpty": "Empty pantry: the market woman does not come by often enough.",
     "appeal": "Neighbourhood appeal: {appeal} (next level: {needed})",
     "appealLow": "Neighbourhood not appealing enough to evolve: add gardens or runestones, move workshops away",
-    "appealEffect": "Appeal: {value} over {range} tiles"
+    "appealEffect": "Appeal: {value} over {range} tiles",
+    "accept": "Accept this resource",
+    "refuse": "Refuse this resource: carriers will go elsewhere",
+    "accepted": "accepted",
+    "refused": "refused",
+    "fireRisk": "Fire risk: {risk}%"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -340,7 +359,9 @@
     "monsterLeft": "{monsterName} leaves, sated.",
     "objectiveCompleted": "Objective completed: {objectiveName}",
     "victory": "Victory! All objectives are completed.",
-    "defeat": "The city has fallen…"
+    "defeat": "The city has fallen…",
+    "fire": "Fire! A building ({buildingName}) burned down. Build watch houses.",
+    "fireRisk": "A building is about to catch fire: no watchman has passed by."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -354,14 +375,18 @@
     "notEnoughMaterials": "Not enough materials.",
     "nothingToDemolish": "Nothing to demolish here.",
     "invalidTaxSetting": "Invalid tax rate.",
-    "unknownGod": "Unknown god."
+    "unknownGod": "Unknown god.",
+    "notAStorage": "This building does not store that resource.",
+    "alreadyBuilt": "This building is unique and already exists."
   },
   "walker": {
     "market": "The market woman",
     "health": "The healer",
     "leisure": "The skald",
     "faith": "The priest",
-    "buyer": "The buyer"
+    "buyer": "The buyer",
+    "tax": "The tax collector",
+    "fire": "The watchman"
   },
   "side": {
     "views": "Views",
@@ -379,7 +404,9 @@
     "leisure": "Leisure",
     "security": "Security",
     "workers": "Labour",
-    "appeal": "Neighbourhood appeal"
+    "appeal": "Neighbourhood appeal",
+    "tax": "Tax collector's rounds",
+    "fire": "Fire risk"
   },
   "advisor": {
     "overview": {
@@ -431,6 +458,9 @@
     "trade": "Trade",
     "wages": "Wages",
     "balance": "Balance",
-    "appealBlocked": "{count} house(s) cannot evolve: neighbourhood not appealing enough"
+    "appealBlocked": "{count} house(s) cannot evolve: neighbourhood not appealing enough",
+    "untaxed": "{count} house(s) pay no taxes: the tax collector does not pass by",
+    "fireDanger": "{count} building(s) in danger of fire: build watch houses",
+    "noHall": "Build the king's hall: without a tax collector, nobody pays taxes"
   }
 }

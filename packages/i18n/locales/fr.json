@@ -82,7 +82,7 @@
     "title": "Conseil de la völva",
     "skip": "Masquer les conseils",
     "done": "Les conseils sont terminés. Que les dieux vous gardent !",
-    "road": "Tracez un chemin : choisissez « Chemin » en bas et glissez sur la carte. Tout bâtiment doit toucher un chemin.",
+    "road": "Tracez un chemin : ouvrez « Routes » dans le panneau de droite et glissez sur la carte. Tout bâtiment doit toucher un chemin.",
     "houses": "Placez 4 habitations le long du chemin. Les colons viendront s'y installer.",
     "well": "Construisez un puits près des maisons : avec l'eau, elles deviennent des chaumières.",
     "woodcutter": "Le bois sert à bâtir et à se chauffer l'hiver. Construisez un bûcheron près d'une forêt, au bord d'un chemin qui passe près des maisons (son recruteur doit y trouver des ouvriers).",
@@ -91,7 +91,9 @@
     "granary": "La récolte doit être portée à pied : construisez un grenier relié à la ferme par un chemin.",
     "market": "Construisez un marché : la marchande nourrit les maisons devant lesquelles elle passe.",
     "temple": "Honorez les dieux : bâtissez un temple (pierre nécessaire : une carrière près des rochers).",
-    "guard": "Les monstres viendront : un poste de garde protège des émeutes et blesse les monstres."
+    "guard": "Les monstres viendront : un poste de garde protège des émeutes et blesse les monstres.",
+    "royalHall": "Bâtissez la halle du roi (catégorie Défense) au bord d'un chemin : son percepteur collecte l'impôt dans les maisons devant lesquelles il passe.",
+    "watch": "Les foyers mal surveillés finissent par brûler : construisez une maison du guet (Services), son veilleur fait sa ronde dans les rues."
   },
   "tool": {
     "inspect": "Observer",
@@ -202,6 +204,18 @@
     "runestone": {
       "name": "Pierre runique",
       "desc": "Pierre gravée à la gloire des ancêtres : embellit fortement le quartier."
+    },
+    "royal_hall": {
+      "name": "Halle du roi",
+      "desc": "Cœur de la cité. Son percepteur parcourt les rues : seules les maisons qu'il visite paient l'impôt. Une seule par cité."
+    },
+    "tax_office": {
+      "name": "Maison du collecteur",
+      "desc": "Envoie un percepteur de plus dans les quartiers éloignés. Ne fonctionne que si la halle du roi existe."
+    },
+    "watch_house": {
+      "name": "Maison du guet",
+      "desc": "Son veilleur inspecte les bâtiments sur son passage et éteint les foyers mal surveillés : sans lui, les bâtiments finissent par brûler."
     }
   },
   "housing": {
@@ -309,7 +323,12 @@
     "pantryEmpty": "Garde-manger vide : la marchande ne passe pas assez souvent.",
     "appeal": "Attrait du quartier : {appeal} (niveau suivant : {needed})",
     "appealLow": "Quartier pas assez attrayant pour évoluer : ajoutez jardins ou pierres runiques, éloignez les ateliers",
-    "appealEffect": "Attrait : {value} sur {range} cases"
+    "appealEffect": "Attrait : {value} sur {range} cases",
+    "accept": "Accepter cette ressource",
+    "refuse": "Refuser cette ressource : les porteurs iront ailleurs",
+    "accepted": "accepté",
+    "refused": "refusé",
+    "fireRisk": "Risque d'incendie : {risk} %"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -340,7 +359,9 @@
     "monsterLeft": "{monsterName} repart, repu.",
     "objectiveCompleted": "Objectif accompli : {objectiveName}",
     "victory": "Victoire ! Tous les objectifs sont accomplis.",
-    "defeat": "La cité est tombée…"
+    "defeat": "La cité est tombée…",
+    "fire": "Incendie ! Un bâtiment ({buildingName}) a brûlé. Construisez des maisons du guet.",
+    "fireRisk": "Un bâtiment risque de prendre feu : aucun veilleur du guet n'est passé."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -354,14 +375,18 @@
     "notEnoughMaterials": "Matériaux insuffisants.",
     "nothingToDemolish": "Rien à démolir ici.",
     "invalidTaxSetting": "Taux d'impôt invalide.",
-    "unknownGod": "Dieu inconnu."
+    "unknownGod": "Dieu inconnu.",
+    "notAStorage": "Ce bâtiment ne stocke pas cette ressource.",
+    "alreadyBuilt": "Ce bâtiment est unique et existe déjà."
   },
   "walker": {
     "market": "La marchande",
     "health": "La guérisseuse",
     "leisure": "Le skalde",
     "faith": "Le prêtre",
-    "buyer": "L'acheteur"
+    "buyer": "L'acheteur",
+    "tax": "Le percepteur",
+    "fire": "Le veilleur du guet"
   },
   "side": {
     "views": "Vues",
@@ -379,7 +404,9 @@
     "leisure": "Loisirs",
     "security": "Sécurité",
     "workers": "Main-d'œuvre",
-    "appeal": "Attrait du quartier"
+    "appeal": "Attrait du quartier",
+    "tax": "Passage du percepteur",
+    "fire": "Risque d'incendie"
   },
   "advisor": {
     "overview": {
@@ -431,6 +458,9 @@
     "trade": "Commerce",
     "wages": "Salaires",
     "balance": "Solde",
-    "appealBlocked": "{count} maison(s) ne peuvent pas évoluer : quartier pas assez attrayant"
+    "appealBlocked": "{count} maison(s) ne peuvent pas évoluer : quartier pas assez attrayant",
+    "untaxed": "{count} maison(s) ne paient pas l'impôt : le percepteur n'y passe pas",
+    "fireDanger": "{count} bâtiment(s) en danger d'incendie : construisez des maisons du guet",
+    "noHall": "Construisez la halle du roi : sans percepteur, personne ne paie l'impôt"
   }
 }

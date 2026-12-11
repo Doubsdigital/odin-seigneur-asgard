@@ -326,6 +326,39 @@ const PAINTERS: Record<string, Painter> = {
       .stroke({ width: 1.2, color: 0x2a2a2a });
   },
 
+  royal_hall: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x9a8a6a);
+    longhouse(g, b.x + 0.2, b.y + 0.35, 2.6, 2.1, 18, 30, 0x5a3a22, 0x3a2a1e, env);
+    // Têtes de dragon dorées aux pignons, bannière royale.
+    for (const p of [pt(b.x + 0.2, b.y + 1.4, 48), pt(b.x + 2.8, b.y + 1.4, 48)]) {
+      g.circle(p[0]!, p[1]!, 4).fill({ color: GOLD });
+    }
+    const top = pt(b.x + 2.7, b.y + 2.7, 0);
+    g.rect(top[0]! - 0.8, top[1]! - 40, 2, 40).fill({ color: DARK_WOOD });
+    g.poly([top[0]! + 1, top[1]! - 40, top[0]! + 14, top[1]! - 36, top[0]! + 1, top[1]! - 31]).fill(
+      { color: 0x2f5a8a },
+    );
+    cylinder(g, b.x + 1.5, b.y + 2.75, 0.1, 5, GOLD);
+  },
+
+  tax_office: (g, b, env) => {
+    longhouse(g, b.x + 0.2, b.y + 0.25, 1.6, 1.4, 11, 16, WOOD, 0x3a4a6a, env);
+    // Coffre et pièces devant la porte.
+    prism(g, b.x + 0.8, b.y + 1.7, 0.35, 0.22, 4, DARK_WOOD);
+    const c = pt(b.x + 0.98, b.y + 1.8, 5);
+    g.circle(c[0]!, c[1]!, 2.5).fill({ color: GOLD });
+  },
+
+  watch_house: (g, b, env) => {
+    prism(g, b.x + 0.2, b.y + 0.2, 0.6, 0.6, 20, WOOD);
+    pyramidRoof(g, b.x + 0.12, b.y + 0.12, 0.76, 0.76, 20, 10, roofColor(0x8a3a2a, env));
+    // Brasero et seaux d'eau.
+    const p = pt(b.x + 0.9, b.y + 0.9, 0);
+    g.rect(p[0]! - 1, p[1]! - 8, 2, 8).fill({ color: 0x3a3a3a });
+    g.circle(p[0]!, p[1]! - 10, 3).fill({ color: 0xe8702a });
+    cylinder(g, b.x + 0.15, b.y + 0.9, 0.08, 4, 0x6a8aa8);
+  },
+
   temple_odin: (g, b, env) => staveChurch(g, b, 0x5a3a22, 0x3a2a1e, 0x8fb6d9, env),
   temple_thor: (g, b, env) => staveChurch(g, b, 0x6b3a22, 0x2e2a2a, 0xe0c040, env),
   temple_freyja: (g, b, env) => staveChurch(g, b, 0x7a5233, 0x3d5a2e, 0xd98aa8, env),
@@ -410,9 +443,15 @@ export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
 export function roofHeight(b: Building, houseId: string): number {
   if (b.type === houseId) return [19, 24, 28, 30, 33, 39, 43][b.level] ?? 20;
   return (
-    { guard_post: 46, mead_hall: 38, temple_odin: 66, temple_thor: 66, temple_freyja: 66 }[
-      b.type
-    ] ?? 24
+    {
+      guard_post: 46,
+      mead_hall: 38,
+      temple_odin: 66,
+      temple_thor: 66,
+      temple_freyja: 66,
+      royal_hall: 48,
+      watch_house: 30,
+    }[b.type] ?? 24
   );
 }
 

@@ -24,8 +24,12 @@ export function runMonthlyEconomy(
   const percent = getTaxSetting(rules, city.taxSetting).percent;
 
   let taxes = 0;
+  const monthTicks = rules.time.ticksPerDay * rules.time.daysPerMonth;
   for (const house of state.buildings) {
     if (!isHouse(house, rules.houseBuildingId)) continue;
+    // Pas de percepteur passé ce mois-ci : la maison ne paie rien.
+    if (rules.economy.taxNeedsCollector && (house.access.tax ?? -1) <= state.tick - monthTicks)
+      continue;
     const perResident = getHousingLevel(rules, house.level).taxPerResident;
     taxes += Math.floor((house.residents * perResident * percent) / 100);
   }

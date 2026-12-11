@@ -41,6 +41,8 @@ export type GameEvent =
   | { type: "monsterDestroyed"; monster: string; buildingType: string }
   | { type: "monsterLeft"; monster: string }
   | { type: "objectiveCompleted"; objective: string }
+  | { type: "fire"; buildingType: string; x: number; y: number }
+  | { type: "fireRisk"; buildingId: number }
   | { type: "victory" }
   | { type: "defeat" };
 

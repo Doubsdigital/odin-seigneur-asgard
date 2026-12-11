@@ -15,7 +15,8 @@
     "cost": 10,
     "employees": 0,
     "needsRoad": true,
-    "placement": "land"
+    "placement": "land",
+    "fireRisk": 1
   },
   {
     "id": "barley_farm",
@@ -69,7 +70,8 @@
     "appeal": {
       "value": -4,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "hunting_lodge",
@@ -96,7 +98,8 @@
     "appeal": {
       "value": -4,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "woodcutter",
@@ -120,7 +123,8 @@
     "appeal": {
       "value": -4,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "quarry",
@@ -147,7 +151,8 @@
     "appeal": {
       "value": -10,
       "range": 4
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "iron_mine",
@@ -174,7 +179,8 @@
     "appeal": {
       "value": -12,
       "range": 5
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "granary",
@@ -194,7 +200,8 @@
     "appeal": {
       "value": -4,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "storehouse",
@@ -214,7 +221,8 @@
     "appeal": {
       "value": -6,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "trading_post",
@@ -233,7 +241,8 @@
     "appeal": {
       "value": -4,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "market",
@@ -258,7 +267,8 @@
     "appeal": {
       "value": 2,
       "range": 2
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "well",
@@ -298,6 +308,23 @@
     "appeal": {
       "value": 3,
       "range": 2
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "watch_house",
+    "category": "service",
+    "size": 1,
+    "cost": 30,
+    "employees": 2,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 5
+    },
+    "roamer": {
+      "service": "fire",
+      "range": 30
     }
   },
   {
@@ -318,7 +345,8 @@
     "appeal": {
       "value": 6,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "temple_odin",
@@ -343,7 +371,8 @@
     "appeal": {
       "value": 10,
       "range": 5
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "temple_thor",
@@ -368,7 +397,8 @@
     "appeal": {
       "value": 10,
       "range": 5
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "temple_freyja",
@@ -393,7 +423,8 @@
     "appeal": {
       "value": 10,
       "range": 5
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "garden",
@@ -425,6 +456,47 @@
     }
   },
   {
+    "id": "royal_hall",
+    "category": "civic",
+    "size": 3,
+    "cost": 150,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 30,
+      "stone": 20
+    },
+    "unique": true,
+    "roamer": {
+      "service": "tax",
+      "range": 40
+    },
+    "appeal": {
+      "value": 8,
+      "range": 4
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "tax_office",
+    "category": "civic",
+    "size": 2,
+    "cost": 50,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10
+    },
+    "roamer": {
+      "service": "tax",
+      "range": 30,
+      "requires": "royal_hall"
+    },
+    "fireRisk": 1
+  },
+  {
     "id": "guard_post",
     "category": "civic",
     "size": 1,
@@ -442,7 +514,8 @@
     "defense": {
       "power": 4,
       "radius": 7
-    }
+    },
+    "fireRisk": 1
   },
   {
     "id": "warrior_hall",
@@ -467,6 +540,7 @@
     "appeal": {
       "value": -6,
       "range": 3
-    }
+    },
+    "fireRisk": 1
   }
 ]

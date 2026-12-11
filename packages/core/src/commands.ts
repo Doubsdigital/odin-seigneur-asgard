@@ -7,7 +7,7 @@
  */
 
 import { RESOURCES, findBuildingRule, findGodRule, getBuildingRule } from "./rules";
-import type { BuildingRule, Rules } from "./rules";
+import type { BuildingRule, Resource, Rules } from "./rules";
 import { TERRAIN, buildingAt, inBounds, terrainAt, tileIndex } from "./state";
 import type { Building, GameState, Terrain } from "./state";
 import { refreshRoadAccess } from "./systems/access";
@@ -17,7 +17,9 @@ export type Command =
   | { type: "build"; building: string; x: number; y: number }
   | { type: "demolish"; x: number; y: number }
   | { type: "setTax"; setting: number }
-  | { type: "festival"; god: string };
+  | { type: "festival"; god: string }
+  /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
+  | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
 
 export type CommandError =
   | "unknownBuilding"
@@ -31,7 +33,9 @@ export type CommandError =
   | "notEnoughMaterials"
   | "unknownGod"
   | "nothingToDemolish"
-  | "invalidTaxSetting";
+  | "invalidTaxSetting"
+  | "notAStorage"
+  | "alreadyBuilt";
 
 export type CommandResult = { ok: true } | { ok: false; error: CommandError };
 
@@ -64,6 +68,7 @@ export function canPlace(
     return fail("notNearForest");
   if (rule.placement === "nearRock" && !terrainNear(state, rule, x, y, TERRAIN.Rock, 2))
     return fail("notNearRock");
+  if (rule.unique && state.buildings.some((b) => b.type === rule.id)) return fail("alreadyBuilt");
   if (state.city.treasury < rule.cost) return fail("notEnoughMoney");
   if (!hasMaterials(state, rule)) return fail("notEnoughMaterials");
   return OK;
@@ -102,6 +107,11 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
         command.setting < rules.economy.taxSettings.length
         ? OK
         : fail("invalidTaxSetting");
+    case "setStorage": {
+      const b = state.buildings.find((x) => x.id === command.building);
+      const storage = b ? getBuildingRule(rules, b.type).storage : undefined;
+      return storage?.resources.includes(command.resource) ? OK : fail("notAStorage");
+    }
     case "festival":
       if (!findGodRule(rules, command.god)) return fail("unknownGod");
       return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
@@ -126,6 +136,13 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
     case "setTax":
       state.city.taxSetting = command.setting;
       break;
+    case "setStorage": {
+      const b = state.buildings.find((x) => x.id === command.building);
+      if (!b) break;
+      b.refused = b.refused.filter((r) => r !== command.resource);
+      if (!command.accept) b.refused.push(command.resource);
+      break;
+    }
     case "festival": {
       const r = rules.religion;
       state.city.treasury -= r.festivalCost;
@@ -156,6 +173,8 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     neglectDays: 0,
     needsMet: [],
     appeal: 0,
+    refused: [],
+    risk: 0,
     delivering: false,
     stored: 0,
     access: {},

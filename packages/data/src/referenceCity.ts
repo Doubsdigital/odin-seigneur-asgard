@@ -64,6 +64,12 @@ export function referencePlan(): PlannedBuild[] {
   add("market", 6, 15);
   add("quarry", 37, 18);
   add("woodcutter", 37, 3);
+  // La halle du roi : sans percepteur, pas d'impôt ; le guet évite les incendies.
+  add("royal_hall", 16, 15);
+  add("watch_house", 3, 9);
+  add("watch_house", 34, 15);
+  add("watch_house", 19, 26);
+  add("watch_house", 38, 2);
 
   // Deuxième vague.
   for (let x = 4; x <= 14; x += 2) add("house", x, 11);
@@ -75,6 +81,7 @@ export function referencePlan(): PlannedBuild[] {
   add("woodcutter", 37, 0);
   add("trading_post", 2, 15);
   add("storehouse", 33, 6);
+  add("watch_house", 9, 13);
 
   // Troisième vague : la ville s'étend vers l'est.
   for (let x = 16; x <= 26; x += 2) add("house", x, 8);
@@ -83,6 +90,10 @@ export function referencePlan(): PlannedBuild[] {
   add("well", 23, 7);
   add("well", 17, 13);
   add("well", 23, 13);
+  add("watch_house", 28, 9);
+  add("watch_house", 21, 13);
+  add("watch_house", 27, 6);
+  add("watch_house", 38, 26);
   add("barley_farm", 4, 24);
   add("barley_farm", 8, 24);
   add("market", 20, 15);

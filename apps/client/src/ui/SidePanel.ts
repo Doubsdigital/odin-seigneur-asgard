@@ -42,6 +42,8 @@ export const VIEW_ICONS: Record<ViewMode, string> = {
   leisure: "🍺",
   security: "🛡️",
   workers: "🛠️",
+  tax: "💰",
+  fire: "🔥",
 };
 
 export const ADVISORS = [

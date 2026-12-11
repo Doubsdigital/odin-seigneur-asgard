@@ -19,7 +19,7 @@
   {
     "id": "longhouse",
     "capacity": 16,
-    "taxPerResident": 1,
+    "taxPerResident": 2,
     "needs": ["water", "food"],
     "minMood": 35,
     "minAppeal": -8,
@@ -37,7 +37,7 @@
   {
     "id": "hall",
     "capacity": 28,
-    "taxPerResident": 2,
+    "taxPerResident": 3,
     "needs": ["water", "food", "health", "faith"],
     "minMood": 50,
     "minAppeal": 0,
@@ -55,7 +55,7 @@
   {
     "id": "jarl_house",
     "capacity": 44,
-    "taxPerResident": 3,
+    "taxPerResident": 4,
     "needs": ["water", "food", "health", "faith", "leisure", "security"],
     "minMood": 60,
     "minAppeal": 12,

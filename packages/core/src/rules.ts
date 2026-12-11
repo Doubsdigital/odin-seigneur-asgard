@@ -19,7 +19,17 @@ export type ResourceAmounts = Partial<Record<Resource, number>>;
 export type Need = "water" | "food" | "health" | "leisure" | "security" | "faith" | "heat";
 
 /** Services diffusés par un bâtiment dans un rayon. */
-export type ServiceKind = "water" | "market" | "health" | "leisure" | "security" | "faith";
+export type ServiceKind =
+  | "water"
+  | "market"
+  | "health"
+  | "leisure"
+  | "security"
+  | "faith"
+  /** Percepteur : les maisons visitées paient l'impôt. */
+  | "tax"
+  /** Veilleur du guet : remet à zéro le risque d'incendie des bâtiments visités. */
+  | "fire";
 
 export type BuildingCategory =
   "road" | "housing" | "food" | "industry" | "storage" | "service" | "religion" | "decor" | "civic";
@@ -83,13 +93,20 @@ export interface BuildingRule {
    * ateliers bruyants ou sales.
    */
   appeal?: { value: number; range: number };
+  /** Un seul exemplaire par cité (halle du roi). */
+  unique?: boolean;
+  /**
+   * Risque d'incendie gagné chaque jour (sur 100). À 100, le bâtiment brûle,
+   * sauf si un veilleur du guet est passé devant entre-temps.
+   */
+  fireRisk?: number;
   /** Service diffusé sans marcheur, dans un rayon fixe (puits, sécurité de la garde). */
   service?: { kind: ServiceKind; radius: number };
   /**
    * Service porté par un marcheur (marchande, guérisseuse, skalde, prêtre) :
    * il parcourt `range` cases de chemin et dessert les maisons devant lesquelles il passe.
    */
-  roamer?: { service: ServiceKind; range: number };
+  roamer?: { service: ServiceKind; range: number; requires?: string };
   /** Entrepôt : reçoit les ressources listées, livrées à pied ; `capacity` par ressource. */
   storage?: { resources: Resource[]; capacity?: number };
   /**
@@ -191,6 +208,8 @@ export interface Rules {
     defaultTaxSetting: number;
     taxSettings: TaxSettingRule[];
     bankruptcyThreshold: number;
+    /** Si vrai, seules les maisons visitées par un percepteur ce mois-ci paient. */
+    taxNeedsCollector?: boolean;
   };
   food: {
     residentsPerFoodUnit: number;

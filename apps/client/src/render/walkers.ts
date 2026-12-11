@@ -29,6 +29,10 @@ const SERVICE_LOOKS: Record<string, Look> = {
   health: { body: 0x4f8a4a, item: 0xc96fb0 },
   leisure: { body: 0x2f5a8a, item: 0xd9a441 },
   faith: { body: 0xe8e2d4, hat: 0x6a4a8a },
+  // Percepteur : manteau bleu nuit, bourse dorée.
+  tax: { body: 0x2a3a6a, hat: 0x1a2440, item: 0xd9a441 },
+  // Veilleur du guet : tunique rouge, seau d'eau.
+  fire: { body: 0xa83a2a, hat: 0x5a2a1a, item: 0x6a8aa8 },
 };
 
 const JOB_LOOKS: Record<GatherSource, Look> = {

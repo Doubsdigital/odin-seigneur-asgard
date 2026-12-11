@@ -19,6 +19,7 @@ const STEPS: Step[] = [
   { id: "road", done: (s, r) => count(s, r.roadBuildingId) >= 5 },
   { id: "houses", done: (s, r) => count(s, r.houseBuildingId) >= 4 },
   { id: "well", done: (s) => count(s, "well") >= 1 },
+  { id: "royalHall", done: (s) => count(s, "royal_hall") >= 1 },
   { id: "woodcutter", done: (s) => count(s, "woodcutter") >= 1 },
   { id: "storehouse", done: (s) => count(s, "storehouse") >= 1 },
   {
@@ -26,6 +27,7 @@ const STEPS: Step[] = [
     done: (s) => count(s, "barley_farm") + count(s, "fishing_hut") + count(s, "hunting_lodge") >= 1,
   },
   { id: "granary", done: (s) => count(s, "granary") >= 1 },
+  { id: "watch", done: (s) => count(s, "watch_house") >= 1 },
   { id: "market", done: (s) => count(s, "market") >= 1 },
   { id: "temple", done: (s) => s.buildings.some((b) => b.type.startsWith("temple_")) },
   { id: "guard", done: (s) => count(s, "guard_post") >= 1 },

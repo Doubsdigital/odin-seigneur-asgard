@@ -160,6 +160,9 @@ function launchRecruiter(state: GameState, rules: Rules, b: Building): void {
 function launchService(state: GameState, rules: Rules, b: Building): void {
   const rule = getBuildingRule(rules, b.type);
   if (!rule.roamer) return;
+  // Les percepteurs d'une maison du collecteur ne sortent que si la halle du roi existe.
+  const requires = rule.roamer.requires;
+  if (requires && !state.buildings.some((x) => x.type === requires)) return;
   // La marchande d'un marché approvisionné ne sort qu'avec un panier garni.
   if (rule.supply && (b.goods.food ?? 0) <= 0) return;
   const w = launchRoamer(state, rules, b, "service", rule.roamer.range);
@@ -591,7 +594,13 @@ function serve(state: GameState, rules: Rules, w: Walker, home: Building, byId: 
       if (!id || seen.has(id)) continue;
       seen.add(id);
       const b = byId.get(id);
-      if (!b || !isHouse(b, rules.houseBuildingId)) continue;
+      if (!b) continue;
+      // Le veilleur du guet inspecte tous les bâtiments, pas seulement les maisons.
+      if (w.kind === "service" && w.service === "fire") {
+        b.risk = 0;
+        continue;
+      }
+      if (!isHouse(b, rules.houseBuildingId)) continue;
       if (w.kind === "service" && w.service) {
         b.access[w.service] = state.tick + rules.walkers.serviceAccessTicks;
         if (w.service === "market") feedHouse(state, rules, w, home, b);

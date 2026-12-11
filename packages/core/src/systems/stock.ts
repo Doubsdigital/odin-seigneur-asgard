@@ -19,12 +19,13 @@ export function goodsTotal(b: Building): number {
 }
 
 /**
- * Place libre pour une ressource dans un entrepôt (0 s'il ne l'accepte pas).
+ * Place libre pour une ressource dans un entrepôt (0 s'il ne l'accepte pas ou
+ * si le joueur l'a refusée).
  * La capacité vaut pour CHAQUE ressource : la pierre ne prend pas la place du bois.
  */
 export function storageSpace(rules: Rules, b: Building, resource: Resource): number {
   const storage = getBuildingRule(rules, b.type).storage;
-  if (!storage?.resources.includes(resource)) return 0;
+  if (!storage?.resources.includes(resource) || b.refused.includes(resource)) return 0;
   if (storage.capacity === undefined) return Number.MAX_SAFE_INTEGER;
   return Math.max(0, storage.capacity - (b.goods[resource] ?? 0));
 }

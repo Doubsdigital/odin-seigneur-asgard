@@ -560,3 +560,18 @@ button.primary {
     font-size: 12px;
   }
 }
+
+#info .storage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#info .toggle {
+  padding: 1px 7px;
+  font-size: 12px;
+  background: #5a2a2a;
+}
+#info .toggle.on {
+  background: #2f5a35;
+}

@@ -81,6 +81,19 @@ function overview(state: GameState, rules: Rules, i18n: Translator): Node[] {
     return next?.minAppeal !== undefined && h.appeal < next.minAppeal;
   }).length;
   if (ugly > 0) advice.push(i18n.t("advisor.appealBlocked", { count: ugly }));
+  if (rules.economy.taxNeedsCollector) {
+    if (!state.buildings.some((b) => b.type === "royal_hall")) {
+      advice.push(i18n.t("advisor.noHall"));
+    } else {
+      const month = rules.time.ticksPerDay * rules.time.daysPerMonth;
+      const untaxed = houses(state, rules).filter(
+        (h) => (h.access.tax ?? -1) <= state.tick - month,
+      ).length;
+      if (untaxed > 0) advice.push(i18n.t("advisor.untaxed", { count: untaxed }));
+    }
+  }
+  const burning = state.buildings.filter((b) => b.risk >= 75).length;
+  if (burning > 0) advice.push(i18n.t("advisor.fireDanger", { count: burning }));
   const vacant = Math.max(0, c.jobs - c.employed);
   if (vacant > 0) advice.push(i18n.t("advisor.vacant", { count: vacant }));
   if (c.unemployed * 5 > c.workforce && c.workforce > 20)

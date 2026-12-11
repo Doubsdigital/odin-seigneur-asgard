@@ -1,15 +1,16 @@
 /** Fiche du bâtiment sélectionné : explique au joueur POURQUOI ça va ou ça coince. */
 
 import { efficiencyPercent, getBuildingRule, hasLabourAccess } from "@odin/core";
-import type { Building, GameState, Rules } from "@odin/core";
+import type { Building, GameState, Resource, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
-import { BUILDING_ICONS } from "./icons";
+import { BUILDING_ICONS, RESOURCE_ICONS } from "./icons";
 
 export class InfoPanel {
   constructor(
     private readonly host: HTMLElement,
     private readonly onClose: () => void,
+    private readonly onStorage: (building: number, resource: Resource, accept: boolean) => void,
   ) {}
 
   hide(): void {
@@ -104,12 +105,27 @@ export class InfoPanel {
       const resources = rule.storage.resources.map((r) => i18n.t(`resource.${r}`)).join(", ");
       line(i18n.t("inspect.storage", { resources }));
       for (const r of rule.storage.resources) {
-        line(
-          i18n.t("inspect.goods", {
-            resource: i18n.t(`resource.${r}`),
-            amount: building.goods[r] ?? 0,
-            capacity: rule.storage.capacity ?? "∞",
-          }),
+        const accepted = !building.refused.includes(r);
+        const toggle = el(
+          "button",
+          {
+            class: accepted ? "toggle on" : "toggle",
+            title: i18n.t(accepted ? "inspect.refuse" : "inspect.accept"),
+          },
+          accepted ? `✓ ${i18n.t("inspect.accepted")}` : `✗ ${i18n.t("inspect.refused")}`,
+        );
+        toggle.addEventListener("click", () => this.onStorage(building.id, r, !accepted));
+        lines.push(
+          el(
+            "p",
+            { class: "storage-row" },
+            `${RESOURCE_ICONS[r]} ${i18n.t("inspect.goods", {
+              resource: i18n.t(`resource.${r}`),
+              amount: building.goods[r] ?? 0,
+              capacity: rule.storage.capacity ?? "∞",
+            })} `,
+            toggle,
+          ),
         );
       }
     }
@@ -141,6 +157,12 @@ export class InfoPanel {
     }
     if (rule.defense)
       line(i18n.t("inspect.defense", { power: rule.defense.power, radius: rule.defense.radius }));
+    if (rule.fireRisk && !(building.type === rules.houseBuildingId && building.residents === 0)) {
+      line(
+        i18n.t("inspect.fireRisk", { risk: building.risk }),
+        building.risk >= 75 ? "warn" : undefined,
+      );
+    }
     if (rule.appeal) {
       const v = rule.appeal.value;
       line(

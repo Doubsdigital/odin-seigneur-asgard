@@ -14,6 +14,7 @@
 
 import { Application, Container, Graphics } from "pixi.js";
 import {
+  FIRE_WARNING,
   TERRAIN,
   dateFromTick,
   getBuildingRule,
@@ -385,6 +386,21 @@ export class WorldRenderer {
         g.circle(base.x + phase * 8, base.y - h - phase * 26, 2 + phase * 4).fill({
           color: 0xd8d8d8,
           alpha: 0.5 * (1 - phase),
+        });
+      }
+    }
+
+    // Flammes : bâtiment proche de l'incendie (aucun veilleur n'est passé).
+    for (const b of state.buildings) {
+      if (b.risk < FIRE_WARNING) continue;
+      const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
+      const h = roofHeight(b, rules.houseBuildingId);
+      for (let k = 0; k < 4; k++) {
+        const phase = (now / 500 + k / 4 + hash2(b.id, k)) % 1;
+        const dx = (k - 1.5) * 5;
+        g.circle(c.x + dx, c.y - h * 0.6 - phase * 18, 5 * (1 - phase) + 1).fill({
+          color: phase < 0.4 ? 0xffd040 : 0xe0502a,
+          alpha: 0.85 * (1 - phase),
         });
       }
     }
