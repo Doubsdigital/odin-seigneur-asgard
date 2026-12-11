@@ -26,7 +26,7 @@ export function runMonthlyEconomy(
   let taxes = 0;
   const monthTicks = rules.time.ticksPerDay * rules.time.daysPerMonth;
   for (const house of state.buildings) {
-    if (!isHouse(house, rules.houseBuildingId)) continue;
+    if (!isHouse(house, rules)) continue;
     // Pas de percepteur passé ce mois-ci : la maison ne paie rien.
     if (rules.economy.taxNeedsCollector && (house.access.tax ?? -1) <= state.tick - monthTicks)
       continue;

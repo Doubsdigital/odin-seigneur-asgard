@@ -19,7 +19,7 @@ import type { DayContext } from "./context";
 import { providesService, withinRadius } from "./services";
 
 export function computeCoverage(state: GameState, rules: Rules, ctx: DayContext): void {
-  const houses = state.buildings.filter((b) => isHouse(b, rules.houseBuildingId));
+  const houses = state.buildings.filter((b) => isHouse(b, rules));
   ctx.coverage = new Map(houses.map((h) => [h.id, new Set<ServiceKind>()]));
   for (const house of houses) {
     for (const [kind, until] of Object.entries(house.access) as Array<[ServiceKind, number]>) {

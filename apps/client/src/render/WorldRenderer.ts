@@ -18,6 +18,8 @@ import {
   TERRAIN,
   dateFromTick,
   getBuildingRule,
+  isEliteHouse,
+  isHouse,
   isWinterMonth,
   terrainAt,
   tileIndex,
@@ -42,10 +44,14 @@ const TERRAIN_KEYS: Record<number, string> = {
   [TERRAIN.Stump]: "terrain/grass",
 };
 
-/** Clé d'image d'un bâtiment (les maisons changent d'image à chaque niveau). */
-export function buildingKey(b: Building, houseId: string): string {
-  if (b.type !== houseId) return `building/${b.type}`;
-  return b.residents === 0 ? "house/empty" : `house/level-${b.level}`;
+/**
+ * Clé d'image d'un bâtiment (les maisons changent d'image à chaque niveau ;
+ * les domaines de notables continuent la numérotation : level-7, 8, 9).
+ */
+export function buildingKey(b: Building, rules: Rules): string {
+  if (!isHouse(b, rules)) return `building/${b.type}`;
+  if (b.residents === 0) return isEliteHouse(b, rules) ? "building/manor" : "house/empty";
+  return `house/level-${b.level}`;
 }
 
 export interface Preview {
@@ -297,7 +303,7 @@ export class WorldRenderer {
       items.push({
         depth: b.x + b.y + b.size,
         sprite: {
-          key: buildingKey(b, rules.houseBuildingId),
+          key: buildingKey(b, rules),
           size: b.size,
           south: tileToWorld(b.x + b.size, b.y + b.size),
           pick: hash2(b.id, 7),
@@ -378,9 +384,9 @@ export class WorldRenderer {
 
     // Fumées des maisons habitées.
     for (const b of state.buildings) {
-      if (b.type !== rules.houseBuildingId || b.residents === 0) continue;
+      if (!isHouse(b, rules) || b.residents === 0) continue;
       const base = tileToWorld(b.x + b.size * 0.75, b.y + b.size * 0.45);
-      const h = roofHeight(b, rules.houseBuildingId);
+      const h = roofHeight(b, rules);
       for (let k = 0; k < 3; k++) {
         const phase = (now / 2600 + k / 3 + hash2(b.id, 3)) % 1;
         g.circle(base.x + phase * 8, base.y - h - phase * 26, 2 + phase * 4).fill({
@@ -394,7 +400,7 @@ export class WorldRenderer {
     for (const b of state.buildings) {
       if (b.risk < FIRE_WARNING) continue;
       const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
-      const h = roofHeight(b, rules.houseBuildingId);
+      const h = roofHeight(b, rules);
       for (let k = 0; k < 4; k++) {
         const phase = (now / 500 + k / 4 + hash2(b.id, k)) % 1;
         const dx = (k - 1.5) * 5;
@@ -414,7 +420,7 @@ export class WorldRenderer {
       const lost = rule.production !== undefined && !b.delivering && b.hasRoad && b.workers > 0;
       if (!noRoad && !b.onStrike && !lost) continue;
       const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
-      const y = c.y - roofHeight(b, rules.houseBuildingId) - 10;
+      const y = c.y - roofHeight(b, rules) - 10;
       const color = b.onStrike ? 0x777777 : noRoad ? 0xd9534f : 0xe09a30;
       g.circle(c.x, y, 7)
         .fill({ color, alpha: pulse })

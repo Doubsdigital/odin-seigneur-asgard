@@ -33,6 +33,10 @@ const SERVICE_LOOKS: Record<string, Look> = {
   tax: { body: 0x2a3a6a, hat: 0x1a2440, item: 0xd9a441 },
   // Veilleur du guet : tunique rouge, seau d'eau.
   fire: { body: 0xa83a2a, hat: 0x5a2a1a, item: 0x6a8aa8 },
+  // Gardienne du sauna : linge blanc, branches de bouleau.
+  bath: { body: 0xeeeae0, hat: 0xc04a3a, item: 0x6f9a44 },
+  // Conteur de sagas : manteau vert, harpe dorée.
+  culture: { body: 0x3d5a2e, hat: 0x2a1a10, item: 0xd9a441 },
 };
 
 const JOB_LOOKS: Record<GatherSource, Look> = {
@@ -140,7 +144,7 @@ export function drawWalker(
     g.circle(X(3.5), Y(-12), size * S).fill({ color: look.item ?? 0xa88b62 });
   } else if (w.kind === "service" && w.service === "market") {
     // Panier de la marchande : plein, à moitié, vide.
-    const full = w.amount > 0;
+    const full = Object.values(w.cargo ?? {}).some((n) => n > 0);
     g.roundRect(X(2), Y(-9), 4.5 * S, 3 * S, S).fill({ color: 0x8a6a3a });
     if (full) g.ellipse(X(4.2), Y(-9), 2.2 * S, 1.2 * S).fill({ color: 0xe0c45a });
   } else if (look.item) {

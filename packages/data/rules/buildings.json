@@ -19,6 +19,20 @@
     "fireRisk": 1
   },
   {
+    "id": "manor",
+    "category": "housing",
+    "size": 3,
+    "cost": 60,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 10
+    },
+    "fireRisk": 1
+  },
+  {
     "id": "barley_farm",
     "category": "food",
     "size": 3,
@@ -183,6 +197,120 @@
     "fireRisk": 1
   },
   {
+    "id": "sheepfold",
+    "category": "food",
+    "size": 3,
+    "cost": 40,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10
+    },
+    "production": {
+      "resource": "wool",
+      "perDay": 5,
+      "winterPercent": 50
+    },
+    "appeal": {
+      "value": -2,
+      "range": 2
+    }
+  },
+  {
+    "id": "apiary",
+    "category": "industry",
+    "size": 2,
+    "cost": 30,
+    "employees": 2,
+    "needsRoad": true,
+    "placement": "land",
+    "production": {
+      "resource": "honey",
+      "perDay": 5,
+      "winterPercent": 0
+    },
+    "appeal": {
+      "value": 2,
+      "range": 2
+    }
+  },
+  {
+    "id": "sealer",
+    "category": "industry",
+    "size": 2,
+    "cost": 50,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "shore",
+    "materials": {
+      "wood": 10
+    },
+    "production": {
+      "resource": "oil",
+      "perDay": 5
+    },
+    "appeal": {
+      "value": -6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "mead_brewery",
+    "category": "industry",
+    "size": 2,
+    "cost": 60,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15
+    },
+    "production": {
+      "resource": "mead",
+      "perDay": 4,
+      "input": {
+        "resource": "honey",
+        "perUnit": 1,
+        "capacity": 100,
+        "buyLoad": 25
+      }
+    },
+    "appeal": {
+      "value": -3,
+      "range": 2
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "smithy",
+    "category": "industry",
+    "size": 2,
+    "cost": 70,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "stone": 10
+    },
+    "production": {
+      "resource": "weapons",
+      "perDay": 2,
+      "input": {
+        "resource": "iron",
+        "perUnit": 1,
+        "capacity": 40,
+        "buyLoad": 10
+      }
+    },
+    "appeal": {
+      "value": -8,
+      "range": 3
+    },
+    "fireRisk": 2
+  },
+  {
     "id": "granary",
     "category": "storage",
     "size": 3,
@@ -215,7 +343,7 @@
       "wood": 10
     },
     "storage": {
-      "resources": ["wood", "stone", "iron"],
+      "resources": ["wood", "stone", "iron", "wool", "honey", "mead", "oil", "weapons"],
       "capacity": 800
     },
     "appeal": {
@@ -257,12 +385,14 @@
     },
     "roamer": {
       "service": "market",
-      "range": 24
+      "range": 36
     },
     "supply": {
       "capacity": 800,
       "buyLoad": 400,
-      "carry": 300
+      "carry": 300,
+      "goods": ["food", "wool", "oil", "mead"],
+      "goodsLoad": 100
     },
     "appeal": {
       "value": 2,
@@ -344,6 +474,50 @@
     },
     "appeal": {
       "value": 6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "sauna",
+    "category": "service",
+    "size": 2,
+    "cost": 50,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15,
+      "stone": 5
+    },
+    "roamer": {
+      "service": "bath",
+      "range": 24
+    },
+    "appeal": {
+      "value": 4,
+      "range": 2
+    },
+    "fireRisk": 2
+  },
+  {
+    "id": "skald_hall",
+    "category": "service",
+    "size": 3,
+    "cost": 90,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 25,
+      "stone": 10
+    },
+    "roamer": {
+      "service": "culture",
+      "range": 30
+    },
+    "appeal": {
+      "value": 8,
       "range": 3
     },
     "fireRisk": 1
@@ -527,7 +701,7 @@
     "placement": "land",
     "materials": {
       "wood": 40,
-      "iron": 20
+      "weapons": 10
     },
     "service": {
       "kind": "security",

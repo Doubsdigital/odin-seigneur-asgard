@@ -9,14 +9,58 @@
  */
 
 /** Ressources stockées par la cité. */
-export type Resource = "food" | "wood" | "stone" | "iron";
-export const RESOURCES: readonly Resource[] = ["food", "wood", "stone", "iron"];
+export type Resource =
+  | "food"
+  | "wood"
+  | "stone"
+  | "iron"
+  /** Laine de la bergerie : vêtements chauds des maisons. */
+  | "wool"
+  /** Miel du rucher : brassé en hydromel. */
+  | "honey"
+  /** Hydromel de la brasserie : boisson des notables. */
+  | "mead"
+  /** Huile de phoque : lampes des maisons. */
+  | "oil"
+  /** Armes de la forge : armement des guerriers, commerce. */
+  | "weapons";
+export const RESOURCES: readonly Resource[] = [
+  "food",
+  "wood",
+  "stone",
+  "iron",
+  "wool",
+  "honey",
+  "mead",
+  "oil",
+  "weapons",
+];
+
+/** Biens que la marchande dépose dans les maisons, en plus de la nourriture. */
+export type HouseGood = "wool" | "oil" | "mead";
+export const HOUSE_GOODS: readonly HouseGood[] = ["wool", "oil", "mead"];
 
 /** Quantités de ressources (coût en matériaux, stock de départ…). */
 export type ResourceAmounts = Partial<Record<Resource, number>>;
 
-/** Besoins qu'une maison peut exiger pour évoluer. `heat` : bois de chauffage en hiver. */
-export type Need = "water" | "food" | "health" | "leisure" | "security" | "faith" | "heat";
+/**
+ * Besoins qu'une maison peut exiger pour évoluer. `heat` : bois de chauffage en
+ * hiver ; `wool`, `oil`, `mead` : biens livrés par la marchande ; `bath` : sauna ;
+ * `culture` : skaldes.
+ */
+export type Need =
+  | "water"
+  | "food"
+  | "health"
+  | "leisure"
+  | "security"
+  | "faith"
+  | "heat"
+  | "wool"
+  | "oil"
+  | "mead"
+  | "bath"
+  | "culture";
 
 /** Services diffusés par un bâtiment dans un rayon. */
 export type ServiceKind =
@@ -26,6 +70,10 @@ export type ServiceKind =
   | "leisure"
   | "security"
   | "faith"
+  /** Sauna : hygiène (moins d'épidémies), exigé par les notables. */
+  | "bath"
+  /** Skaldes : poésie et sagas, exigées par les notables. */
+  | "culture"
   /** Percepteur : les maisons visitées paient l'impôt. */
   | "tax"
   /** Veilleur du guet : remet à zéro le risque d'incendie des bâtiments visités. */
@@ -86,6 +134,11 @@ export interface BuildingRule {
     winterPercent?: number;
     /** Production par de vrais allers-retours d'ouvriers (sinon : production quotidienne). */
     gather?: GatherRule;
+    /**
+     * Atelier de transformation : chaque unité produite consomme `perUnit` de
+     * `resource`, que l'acheteur de l'atelier va chercher à l'entrepôt.
+     */
+    input?: { resource: Resource; perUnit: number; capacity: number; buyLoad: number };
   };
   /**
    * Attrait (« desirability » de Zeus) : ajoute `value` aux maisons proches,
@@ -110,10 +163,18 @@ export interface BuildingRule {
   /** Entrepôt : reçoit les ressources listées, livrées à pied ; `capacity` par ressource. */
   storage?: { resources: Resource[]; capacity?: number };
   /**
-   * Marché approvisionné : un acheteur va chercher `buyLoad` de nourriture au
-   * grenier ; la marchande en emporte `carry` dans sa tournée.
+   * Marché approvisionné : l'acheteur va chercher `buyLoad` d'un bien au grenier
+   * ou à l'entrepôt ; la marchande emporte jusqu'à `carry` de chaque bien dans sa
+   * tournée. `goods` : les étals du marché (défaut : nourriture seule).
    */
-  supply?: { capacity: number; buyLoad: number; carry: number };
+  supply?: {
+    capacity: number;
+    buyLoad: number;
+    carry: number;
+    goods?: Resource[];
+    /** Charge de l'acheteur pour les biens autres que la nourriture (défaut : `buyLoad`). */
+    goodsLoad?: number;
+  };
   /** Temple : faveur gagnée chaque jour par le dieu, à pleine efficacité. */
   temple?: { god: string; favorPerDay: number };
   /** Défense contre les monstres : dégâts infligés chaque jour dans le rayon. */
@@ -180,6 +241,11 @@ export interface HousingLevelRule {
   minAppeal?: number;
   /** Risque d'épidémie de base, en pour-dix-mille par jour. */
   diseaseBase: number;
+  /**
+   * Niveau de notables (domaines) : seuls les domaines y vivent. Leurs
+   * habitants ne travaillent pas mais paient un gros impôt.
+   */
+  elite?: boolean;
 }
 
 export interface TaxSettingRule {
@@ -198,6 +264,8 @@ export interface Rules {
   startingStock: ResourceAmounts;
   startingMood: number;
   houseBuildingId: string;
+  /** Domaine de notable (optionnel) : maisons des niveaux `elite`. */
+  eliteHouseBuildingId?: string;
   roadBuildingId: string;
   economy: {
     wagePerWorkerPerMonth: number;
@@ -215,6 +283,16 @@ export interface Rules {
     residentsPerFoodUnit: number;
     /** Jours de réserve qu'une maison accepte de la marchande (défaut 20). */
     pantryDays?: number;
+  };
+  /**
+   * Biens des maisons (laine, huile, hydromel) : tous les `everyDays` jours, une
+   * maison consomme 1 unité par tranche de `residentsPerUnit` habitants.
+   * Elle en garde au plus `stockRounds` consommations d'avance.
+   */
+  goods?: {
+    everyDays: number;
+    stockRounds: number;
+    residentsPerUnit: Partial<Record<HouseGood, number>>;
   };
   /** Attrait apporté par le paysage : eau et forêt proches (optionnel). */
   appeal?: { waterBonus: number; forestBonus: number; range: number };
@@ -359,6 +437,11 @@ export function findGodRule(rules: Rules, id: string): GodRule | undefined {
 
 export function isWinterMonth(rules: Rules, month: number): boolean {
   return rules.seasons.winterMonths.includes(month);
+}
+
+/** Premier niveau des domaines de notables (-1 s'il n'y en a pas). */
+export function firstEliteLevel(rules: Rules): number {
+  return rules.housingLevels.findIndex((l) => l.elite);
 }
 
 export function getHousingLevel(rules: Rules, level: number): HousingLevelRule {

@@ -47,7 +47,7 @@ function landscape(state: GameState, rules: Rules, house: Building): number {
 export function computeAppeal(state: GameState, rules: Rules): void {
   const sources = state.buildings.filter((b) => getBuildingRule(rules, b.type).appeal);
   for (const house of state.buildings) {
-    if (!isHouse(house, rules.houseBuildingId)) continue;
+    if (!isHouse(house, rules)) continue;
     let total = landscape(state, rules, house);
     for (const s of sources) {
       const appeal = getBuildingRule(rules, s.type).appeal;

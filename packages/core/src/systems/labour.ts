@@ -33,7 +33,8 @@ export function efficiencyPercent(b: Building, rules: Rules): number {
 
 export function allocateLabour(state: GameState, rules: Rules): void {
   const city = state.city;
-  const healthy = city.population - city.sick;
+  // Les notables ne travaillent pas.
+  const healthy = Math.max(0, city.population - city.elite - city.sick);
   city.workforce = Math.floor((healthy * rules.economy.workforcePercent) / 100);
 
   // Un atelier dont le recruteur n'a encore trouvé personne ne compte pas ses postes.

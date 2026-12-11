@@ -52,4 +52,9 @@ export const RESOURCE_COLORS: Record<string, number> = {
   wood: 0x9b6a3c,
   stone: 0xb8b5ac,
   iron: 0x6a7a8a,
+  wool: 0xf2efe6,
+  honey: 0xe0a030,
+  mead: 0xc98a2a,
+  oil: 0x5a4a2a,
+  weapons: 0x8a9aa8,
 };

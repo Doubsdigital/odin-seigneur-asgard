@@ -1,6 +1,13 @@
 /** Fiche du bâtiment sélectionné : explique au joueur POURQUOI ça va ou ça coince. */
 
-import { efficiencyPercent, getBuildingRule, hasLabourAccess } from "@odin/core";
+import {
+  HOUSE_GOODS,
+  efficiencyPercent,
+  getBuildingRule,
+  hasLabourAccess,
+  isEliteHouse,
+  isHouse,
+} from "@odin/core";
 import type { Building, GameState, Resource, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -29,7 +36,7 @@ export class InfoPanel {
     if (!building.hasRoad && rule.needsRoad) line(i18n.t("inspect.noRoad"), "warn");
     if (building.onStrike) line(i18n.t("inspect.onStrike"), "warn");
 
-    if (building.type === rules.houseBuildingId) {
+    if (isHouse(building, rules)) {
       const level = rules.housingLevels[building.level];
       const next = rules.housingLevels[building.level + 1];
       if (level) {
@@ -62,6 +69,11 @@ export class InfoPanel {
           days > 0 ? undefined : "warn",
         );
       }
+      const goods = HOUSE_GOODS.filter((g) => (building.goods[g] ?? 0) > 0).map(
+        (g) => `${RESOURCE_ICONS[g]} ${building.goods[g] ?? 0}`,
+      );
+      if (goods.length) line(i18n.t("inspect.houseGoods", { goods: goods.join("  ") }));
+      if (isEliteHouse(building, rules)) line(i18n.t("inspect.elite"));
       if (building.incoming > 0)
         line(i18n.t("inspect.incoming", { count: building.incoming }), "good");
       if (building.sick > 0) line(i18n.t("inspect.sick", { sick: building.sick }), "warn");
@@ -93,6 +105,17 @@ export class InfoPanel {
         line(i18n.t("inspect.production", { amount: rule.production.perDay, resource }));
       }
       if (rule.production.winterPercent === 0) line(i18n.t("inspect.winterStop"));
+      const input = rule.production.input;
+      if (input) {
+        const amount = building.goods[input.resource] ?? 0;
+        const material = i18n.t(`resource.${input.resource}`);
+        line(
+          amount > 0
+            ? i18n.t("inspect.input", { amount, resource: material })
+            : i18n.t("inspect.noInput", { resource: material }),
+          amount > 0 ? undefined : "warn",
+        );
+      }
       line(i18n.t("inspect.stored", { amount: building.stored, resource }));
       if (building.hasRoad) {
         line(
@@ -130,12 +153,16 @@ export class InfoPanel {
       }
     }
     if (rule.supply) {
-      line(
-        i18n.t("inspect.marketStock", {
-          amount: building.goods.food ?? 0,
-          capacity: rule.supply.capacity,
-        }),
-      );
+      // Un étal par bien vendu (nourriture, laine, huile, hydromel).
+      for (const r of rule.supply.goods ?? (["food"] as Resource[])) {
+        line(
+          `${RESOURCE_ICONS[r]} ${i18n.t("inspect.goods", {
+            resource: i18n.t(`resource.${r}`),
+            amount: building.goods[r] ?? 0,
+            capacity: rule.supply.capacity,
+          })}`,
+        );
+      }
       if (state.walkers.some((w) => w.home === building.id && w.kind === "buyer"))
         line(i18n.t("inspect.buyerOut"));
     }
@@ -157,7 +184,7 @@ export class InfoPanel {
     }
     if (rule.defense)
       line(i18n.t("inspect.defense", { power: rule.defense.power, radius: rule.defense.radius }));
-    if (rule.fireRisk && !(building.type === rules.houseBuildingId && building.residents === 0)) {
+    if (rule.fireRisk && !(isHouse(building, rules) && building.residents === 0)) {
       line(
         i18n.t("inspect.fireRisk", { risk: building.risk }),
         building.risk >= 75 ? "warn" : undefined,

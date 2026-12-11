@@ -70,6 +70,8 @@ export function referencePlan(): PlannedBuild[] {
   add("watch_house", 34, 15);
   add("watch_house", 19, 26);
   add("watch_house", 38, 2);
+  // Laine : les maisons de rondins en ont besoin.
+  add("sheepfold", 20, 28);
 
   // Deuxième vague.
   for (let x = 4; x <= 14; x += 2) add("house", x, 11);
@@ -79,7 +81,7 @@ export function referencePlan(): PlannedBuild[] {
   add("healer_hut", 10, 15);
   add("temple_odin", 4, 2);
   add("woodcutter", 37, 0);
-  add("trading_post", 2, 15);
+  add("trading_post", 2, 3);
   add("storehouse", 33, 6);
   add("watch_house", 9, 13);
 
@@ -96,7 +98,9 @@ export function referencePlan(): PlannedBuild[] {
   add("watch_house", 38, 26);
   add("barley_farm", 4, 24);
   add("barley_farm", 8, 24);
+  add("sealer", 2, 28);
   add("market", 20, 15);
+  add("market", 30, 11);
   add("healer_hut", 24, 15);
   add("mead_hall", 13, 15);
   add("guard_post", 28, 15);
@@ -106,7 +110,31 @@ export function referencePlan(): PlannedBuild[] {
   add("iron_mine", 37, 24);
   add("barley_farm", 16, 28);
   add("guard_post", 28, 4);
+  // Industrie : miel → hydromel, fer → armes (les armes équipent la halle des guerriers).
+  add("apiary", 28, 28);
+  add("mead_brewery", 31, 28);
+  add("smithy", 34, 28);
   add("warrior_hall", 30, 15);
+
+  // Quartier des notables : une rue, des jardins, un sauna et les skaldes.
+  road(2, 36, 21);
+  add("well", 4, 22);
+  add("well", 10, 22);
+  for (const x of [5, 7, 9, 11, 13, 14]) add("garden", x, 22);
+  add("manor", 4, 18);
+  add("manor", 7, 18);
+  add("manor", 10, 18);
+  add("market", 19, 22);
+  add("healer_hut", 21, 22);
+  add("watch_house", 15, 22);
+  add("watch_house", 26, 26);
+  add("watch_house", 33, 26);
+  add("sauna", 13, 19);
+  add("skald_hall", 16, 18);
+  add("runestone", 6, 23);
+  add("runestone", 12, 23);
+  add("garden", 8, 23);
+  add("garden", 14, 23);
   return plan;
 }
 

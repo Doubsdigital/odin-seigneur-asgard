@@ -3,7 +3,7 @@
  * colonne au-dessus de chaque bâtiment concerné montre l'état du thème choisi.
  */
 
-import { getBuildingRule } from "@odin/core";
+import { HOUSE_GOODS, getBuildingRule, isHouse } from "@odin/core";
 import type { Building, GameState, Rules, ServiceKind } from "@odin/core";
 import type { Graphics } from "pixi.js";
 import { TILE_H, TILE_W, tileToWorld } from "./iso";
@@ -19,6 +19,9 @@ export const VIEW_MODES = [
   "faith",
   "leisure",
   "security",
+  "goods",
+  "bath",
+  "culture",
   "workers",
   "tax",
   "fire",
@@ -32,6 +35,8 @@ const SERVICE_VIEWS: Partial<Record<ViewMode, ServiceKind>> = {
   faith: "faith",
   leisure: "leisure",
   security: "security",
+  bath: "bath",
+  culture: "culture",
   tax: "tax",
 };
 
@@ -42,7 +47,7 @@ export function viewValue(
   state: GameState,
   rules: Rules,
 ): number | null {
-  const house = b.type === rules.houseBuildingId;
+  const house = isHouse(b, rules);
   const service = SERVICE_VIEWS[mode];
   if (service) {
     if (!house || b.residents === 0) return null;
@@ -63,6 +68,16 @@ export function viewValue(
       const daily = Math.ceil(b.residents / rules.food.residentsPerFoodUnit);
       const target = rules.food.pantryDays ?? 20;
       return Math.min(1, b.pantry / daily / target);
+    }
+    case "goods": {
+      // Biens (laine, huile, hydromel) exigés par le niveau suivant : part reçue.
+      if (!house || b.residents === 0) return null;
+      const next = rules.housingLevels[b.level + 1] ?? rules.housingLevels[b.level];
+      const wanted = HOUSE_GOODS.filter(
+        (g) => next?.needs.includes(g) || rules.housingLevels[b.level]?.needs.includes(g),
+      );
+      if (wanted.length === 0) return null;
+      return wanted.filter((g) => (b.goods[g] ?? 0) > 0).length / wanted.length;
     }
     case "fire": {
       // Risque d'incendie : vert = sans risque, rouge = va brûler.

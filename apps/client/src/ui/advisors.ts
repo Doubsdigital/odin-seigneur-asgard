@@ -4,7 +4,7 @@
  * de l'emploi et des finances.
  */
 
-import { RESOURCES, getBuildingRule } from "@odin/core";
+import { RESOURCES, getBuildingRule, isHouse } from "@odin/core";
 import type { Building, GameState, Need, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -51,7 +51,9 @@ function closeButton(i18n: Translator, a: AdvisorActions): HTMLElement {
 }
 
 const houses = (state: GameState, rules: Rules): Building[] =>
-  state.buildings.filter((b) => b.type === rules.houseBuildingId && b.residents > 0);
+  state.buildings.filter((b) => isHouse(b, rules) && b.residents > 0);
+
+const SOURCED_NEEDS: readonly Need[] = ["wool", "oil", "mead", "bath", "culture"];
 
 /** Besoins qui bloquent l'évolution des maisons : besoin → nombre de maisons. */
 function blockingNeeds(state: GameState, rules: Rules): Map<Need, number> {
@@ -74,7 +76,13 @@ function overview(state: GameState, rules: Rules, i18n: Translator): Node[] {
   if (c.famine) advice.push(i18n.t("hud.famineAlert"));
   if (c.cold) advice.push(i18n.t("hud.coldAlert"));
   for (const [need, count] of [...blockingNeeds(state, rules)].sort((a, b) => b[1] - a[1])) {
-    advice.push(i18n.t("advisor.blocked", { count, need: i18n.t(`need.${need}`) }));
+    // Biens et services de la phase B : rappeler la chaîne à construire.
+    const source = SOURCED_NEEDS.includes(need) ? i18n.t(`advisor.source.${need}`) : null;
+    advice.push(
+      source
+        ? i18n.t("advisor.blockedSource", { count, need: i18n.t(`need.${need}`), source })
+        : i18n.t("advisor.blocked", { count, need: i18n.t(`need.${need}`) }),
+    );
   }
   const ugly = houses(state, rules).filter((h) => {
     const next = rules.housingLevels[h.level + 1];
@@ -131,9 +139,7 @@ function population(state: GameState, rules: Rules, i18n: Translator): Node[] {
     ];
   });
   const incoming = state.buildings.reduce((s, b) => s + b.incoming, 0);
-  const empty = state.buildings.filter(
-    (b) => b.type === rules.houseBuildingId && b.residents === 0,
-  ).length;
+  const empty = state.buildings.filter((b) => isHouse(b, rules) && b.residents === 0).length;
   return [
     el(
       "p",

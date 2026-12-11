@@ -53,7 +53,13 @@
     "faster": "Faster",
     "famineAlert": "Famine: the granaries are empty",
     "coldAlert": "Cold: firewood is missing",
-    "debtAlert": "The treasury is in the red"
+    "debtAlert": "The treasury is in the red",
+    "wool": "Wool",
+    "honey": "Honey",
+    "mead": "Mead",
+    "oil": "Oil",
+    "weapons": "Weapons",
+    "elite": "Nobles"
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
@@ -114,7 +120,12 @@
     "food": "food",
     "wood": "wood",
     "stone": "stone",
-    "iron": "iron"
+    "iron": "iron",
+    "wool": "wool",
+    "honey": "honey",
+    "mead": "mead",
+    "oil": "seal oil",
+    "weapons": "weapons"
   },
   "building": {
     "road": {
@@ -216,6 +227,38 @@
     "watch_house": {
       "name": "Watch house",
       "desc": "Its watchman inspects the buildings he passes and puts out neglected hearths: without him, buildings eventually burn."
+    },
+    "manor": {
+      "name": "Noble manor",
+      "desc": "Houses nobles: they do not work but pay heavy taxes. Needs a very attractive district, wool, faith and healing; then oil, mead, leisure and the sauna; finally sagas and security."
+    },
+    "sheepfold": {
+      "name": "Sheepfold",
+      "desc": "Raises sheep and shears their wool. Log houses and better need it. Half as much wool in winter."
+    },
+    "apiary": {
+      "name": "Apiary",
+      "desc": "Bees give honey, brewed into mead by the brewery. Nothing in winter. Slightly improves the district."
+    },
+    "sealer": {
+      "name": "Seal hunter",
+      "desc": "On the shore: hunts seals and renders their blubber into oil for the lamps of great halls and manors."
+    },
+    "mead_brewery": {
+      "name": "Mead brewery",
+      "desc": "Its buyer fetches honey from the storehouse; it brews mead, the drink of the nobles."
+    },
+    "smithy": {
+      "name": "Smithy",
+      "desc": "Its buyer fetches iron from the storehouse; it forges weapons for the warrior hall and for trade. Noisy."
+    },
+    "sauna": {
+      "name": "Sauna",
+      "desc": "The sauna keeper invites the houses she walks past: hygiene (half as many epidemics), required by estates."
+    },
+    "skald_hall": {
+      "name": "Saga house",
+      "desc": "The saga teller recites the deeds of the ancestors in the streets: culture, required by jarl estates."
     }
   },
   "housing": {
@@ -225,7 +268,10 @@
     "log_house": "Log house",
     "hall": "Hall",
     "great_hall": "Great hall",
-    "jarl_house": "Jarl's manor"
+    "jarl_house": "Jarl's manor",
+    "manor": "Manor",
+    "estate": "Estate",
+    "jarl_estate": "Jarl's hof"
   },
   "need": {
     "water": "water",
@@ -234,7 +280,12 @@
     "leisure": "leisure",
     "security": "security",
     "faith": "faith",
-    "heat": "heating"
+    "heat": "heating",
+    "wool": "wool",
+    "oil": "oil",
+    "mead": "mead",
+    "bath": "sauna",
+    "culture": "sagas"
   },
   "tax": {
     "none": "None",
@@ -328,7 +379,11 @@
     "refuse": "Refuse this resource: carriers will go elsewhere",
     "accepted": "accepted",
     "refused": "refused",
-    "fireRisk": "Fire risk: {risk}%"
+    "fireRisk": "Fire risk: {risk}%",
+    "input": "Material: {amount} {resource} in stock",
+    "noInput": "Out of {resource}: the workshop waits for its buyer.",
+    "elite": "Nobles: they do not work.",
+    "houseGoods": "Goods: {goods}"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -386,7 +441,9 @@
     "faith": "The priest",
     "buyer": "The buyer",
     "tax": "The tax collector",
-    "fire": "The watchman"
+    "fire": "The watchman",
+    "bath": "The sauna keeper",
+    "culture": "The saga teller"
   },
   "side": {
     "views": "Views",
@@ -406,7 +463,10 @@
     "workers": "Labour",
     "appeal": "Neighbourhood appeal",
     "tax": "Tax collector's rounds",
-    "fire": "Fire risk"
+    "fire": "Fire risk",
+    "goods": "House goods",
+    "bath": "Sauna",
+    "culture": "Sagas"
   },
   "advisor": {
     "overview": {
@@ -461,6 +521,14 @@
     "appealBlocked": "{count} house(s) cannot evolve: neighbourhood not appealing enough",
     "untaxed": "{count} house(s) pay no taxes: the tax collector does not pass by",
     "fireDanger": "{count} building(s) in danger of fire: build watch houses",
-    "noHall": "Build the king's hall: without a tax collector, nobody pays taxes"
+    "noHall": "Build the king's hall: without a tax collector, nobody pays taxes",
+    "source": {
+      "wool": "sheepfold → storehouse → market",
+      "oil": "seal hunter → storehouse → market",
+      "mead": "apiary → mead brewery → storehouse → market",
+      "bath": "sauna",
+      "culture": "saga house"
+    },
+    "blockedSource": "{count} house(s) cannot evolve without: {need} ({source})"
   }
 }

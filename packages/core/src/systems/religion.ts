@@ -107,7 +107,7 @@ function applyEffect(
       const targets = state.buildings.filter(
         (b) =>
           b.type !== rules.roadBuildingId &&
-          !isHouse(b, rules.houseBuildingId) &&
+          !isHouse(b, rules) &&
           !getBuildingRule(rules, b.type).temple,
       );
       const target = targets.length > 0 ? targets[nextInt(state, targets.length)] : undefined;

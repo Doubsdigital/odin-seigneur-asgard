@@ -6,9 +6,15 @@
  * les applique au même tick et obtient le même résultat.
  */
 
-import { RESOURCES, findBuildingRule, findGodRule, getBuildingRule } from "./rules";
+import {
+  RESOURCES,
+  findBuildingRule,
+  findGodRule,
+  firstEliteLevel,
+  getBuildingRule,
+} from "./rules";
 import type { BuildingRule, Resource, Rules } from "./rules";
-import { TERRAIN, buildingAt, inBounds, terrainAt, tileIndex } from "./state";
+import { TERRAIN, buildingAt, inBounds, isEliteHouse, terrainAt, tileIndex } from "./state";
 import type { Building, GameState, Terrain } from "./state";
 import { refreshRoadAccess } from "./systems/access";
 import { takeStock } from "./systems/stock";
@@ -186,6 +192,7 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     growth: 0,
     noSource: false,
   };
+  if (isEliteHouse(building, rules)) building.level = Math.max(0, firstEliteLevel(rules));
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {
     for (let dx = 0; dx < rule.size; dx++) {

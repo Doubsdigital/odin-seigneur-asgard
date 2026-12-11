@@ -9,7 +9,7 @@
  * moteur que le jeu (et qu'un futur serveur).
  */
 
-import { createGame, dateFromTick, step } from "@odin/core";
+import { createGame, dateFromTick, isHouse, step } from "@odin/core";
 import type { GameEventType } from "@odin/core";
 import { ReferenceBuilder, defaultRules as rules, prepareReferenceMap } from "@odin/data";
 
@@ -61,8 +61,25 @@ for (let t = 0; t < totalTicks; t++) {
   }
 }
 
-const levels = state.buildings.filter((b) => b.type === rules.houseBuildingId).map((b) => b.level);
+const levels = state.buildings.filter((b) => isHouse(b, rules)).map((b) => b.level);
 console.log(`\nNiveaux des maisons : ${levels.join(" ")}`);
+const stock = state.city.stock;
+console.log(
+  `Laine ${stock.wool}, miel ${stock.honey}, hydromel ${stock.mead}, huile ${stock.oil}, armes ${stock.weapons} — notables : ${state.city.elite}`,
+);
+const missing = (b: (typeof state.buildings)[number]): string => {
+  const next = rules.housingLevels[b.level + 1];
+  return next
+    ? next.needs.filter((n) => !b.needsMet.includes(n)).join("+") || `attrait ${b.appeal}`
+    : "max";
+};
+console.log(
+  "Manque pour monter :",
+  state.buildings
+    .filter((b) => isHouse(b, rules))
+    .map((b) => `${b.level}:${missing(b)}`)
+    .join(" "),
+);
 console.log(`Bâtiments restant à construire : ${builder.remaining(state)}`);
 console.log(
   `Objectifs atteints : ${state.objectivesDone.join(", ") || "aucun"} → ${state.outcome}`,

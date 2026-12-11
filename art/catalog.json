@@ -132,6 +132,38 @@
       "variants": 1
     },
     {
+      "key": "house/level-7",
+      "size": 3,
+      "fr": "Domaine de notable (niveau 1)",
+      "subject": "a prosperous Norse noble farmstead on a 3x3 plot: a long turf-roofed hall, a small thatched barn and a low wooden fence around a green yard",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-8",
+      "size": 3,
+      "fr": "Grand domaine (niveau 2)",
+      "subject": "a rich Norse estate on a 3x3 plot: tall carved hall with red shingle roof and golden dragon finials, a side house, fenced green yard",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-9",
+      "size": 3,
+      "fr": "Hof de jarl (niveau 3)",
+      "subject": "a magnificent Norse jarl's hof on a 3x3 plot: grand carved hall with red shingle roof, golden dragon heads on both gables, a side hall, palisade and a tall golden banner",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/manor",
+      "size": 3,
+      "fr": "Domaine de notable vide (parcelle)",
+      "subject": "an empty fenced 3x3 noble plot with a cleared green yard, a few stacked timbers and a wooden gate, ready for building",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/road",
       "size": 1,
       "fr": "Chemin de terre (tuile)",
@@ -320,6 +352,62 @@
       "size": 3,
       "fr": "Halle des guerriers (3×3)",
       "subject": "a Viking warriors' hall with painted round shields along the walls and weapon racks",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sheepfold",
+      "size": 3,
+      "fr": "Bergerie",
+      "subject": "a Norse sheepfold: wooden fenced paddock with fluffy white sheep and a small thatched shelter",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/apiary",
+      "size": 2,
+      "fr": "Rucher",
+      "subject": "a small Norse apiary: four woven straw beehives (skeps) on a flowery meadow patch",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sealer",
+      "size": 2,
+      "fr": "Chasseur de phoques",
+      "subject": "a seal hunter's shore hut: small turf-roofed hut, an iron cauldron rendering blubber with steam, oil barrels",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/mead_brewery",
+      "size": 2,
+      "fr": "Brasserie d'hydromel",
+      "subject": "a Norse mead brewery: timber longhouse with thatched roof and a row of oak barrels with golden tops in front",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/smithy",
+      "size": 2,
+      "fr": "Forge",
+      "subject": "a Norse smithy: low stone workshop with dark slate roof, a chimney, a glowing forge and an anvil in front",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sauna",
+      "size": 2,
+      "fr": "Sauna",
+      "subject": "a small Nordic log sauna with turf roof, a stone chimney releasing steam and a wooden tub of cold water",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/skald_hall",
+      "size": 3,
+      "fr": "Maison des sagas",
+      "subject": "a Norse saga house: carved timber hall with green turf roof, a campfire and wooden benches in front where tales are told",
       "winterVariant": true,
       "variants": 1
     }

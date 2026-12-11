@@ -18,7 +18,7 @@ export function updateHealth(state: GameState, rules: Rules, ctx: DayContext): v
   let deaths = 0;
 
   for (const house of state.buildings) {
-    if (!isHouse(house, rules.houseBuildingId) || house.residents === 0) continue;
+    if (!isHouse(house, rules) || house.residents === 0) continue;
     const level = getHousingLevel(rules, house.level);
     const met = house.needsMet;
 
@@ -29,6 +29,8 @@ export function updateHealth(state: GameState, rules: Rules, ctx: DayContext): v
       if (state.city.famine && !met.includes("food")) risk += h.famineRisk;
       if (house.residents >= level.capacity) risk += h.overcrowdedRisk;
       if (!met.includes("heat")) risk += rules.seasons.coldDiseaseRisk;
+      // Le sauna divise le risque par deux.
+      if (met.includes("bath")) risk = Math.floor(risk / 2);
       if (chancePerTenThousand(state, risk)) {
         house.sick = Math.max(1, Math.floor((house.residents * h.outbreakPercent) / 100));
         ctx.events.push({ type: "epidemic", buildingId: house.id, sick: house.sick });

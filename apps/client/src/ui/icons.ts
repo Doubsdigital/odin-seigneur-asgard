@@ -7,6 +7,11 @@ export const RESOURCE_ICONS: Record<Resource, string> = {
   wood: "🪵",
   stone: "🪨",
   iron: "⛓️",
+  wool: "🧶",
+  honey: "🍯",
+  mead: "🍶",
+  oil: "🪔",
+  weapons: "⚔️",
 };
 
 export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
@@ -24,6 +29,14 @@ export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
 export const BUILDING_ICONS: Record<string, string> = {
   road: "🛤️",
   house: "🏠",
+  manor: "🏡",
+  sheepfold: "🐑",
+  apiary: "🐝",
+  sealer: "🦭",
+  mead_brewery: "🍯",
+  smithy: "⚒️",
+  sauna: "♨️",
+  skald_hall: "📜",
   barley_farm: "🌾",
   fishing_hut: "🐟",
   hunting_lodge: "🦌",

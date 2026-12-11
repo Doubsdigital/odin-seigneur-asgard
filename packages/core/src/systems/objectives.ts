@@ -23,9 +23,7 @@ export function objectiveProgress(state: GameState, rules: Rules, o: Objective):
       return { value: state.city.treasury, target: o.target };
     case "housingLevel":
       return {
-        value: state.buildings.filter(
-          (b) => isHouse(b, rules.houseBuildingId) && b.level >= o.level,
-        ).length,
+        value: state.buildings.filter((b) => isHouse(b, rules) && b.level >= o.level).length,
         target: o.count,
       };
     case "favor":

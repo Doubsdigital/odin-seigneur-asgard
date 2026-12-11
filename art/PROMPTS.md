@@ -167,7 +167,39 @@ Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a
 
 Hiver (facultatif) → `house__level-6@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
+**Domaine de notable (niveau 1)** → `house__level-7.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a prosperous Norse noble farmstead on a 3x3 plot: a long turf-roofed hall, a small thatched barn and a low wooden fence around a green yard. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-7@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Grand domaine (niveau 2)** → `house__level-8.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a rich Norse estate on a 3x3 plot: tall carved hall with red shingle roof and golden dragon finials, a side house, fenced green yard. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-8@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Hof de jarl (niveau 3)** → `house__level-9.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a magnificent Norse jarl's hof on a 3x3 plot: grand carved hall with red shingle roof, golden dragon heads on both gables, a side hall, palisade and a tall golden banner. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-9@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
 ### Bâtiments
+
+**Domaine de notable vide (parcelle)** → `building__manor.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: an empty fenced 3x3 noble plot with a cleared green yard, a few stacked timbers and a wooden gate, ready for building. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__manor@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
 **Chemin de terre (tuile)** → `building__road.png`
 
@@ -360,3 +392,60 @@ Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a
 ```
 
 Hiver (facultatif) → `building__warrior_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Bergerie** → `building__sheepfold.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse sheepfold: wooden fenced paddock with fluffy white sheep and a small thatched shelter. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sheepfold@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Rucher** → `building__apiary.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a small Norse apiary: four woven straw beehives (skeps) on a flowery meadow patch. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__apiary@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Chasseur de phoques** → `building__sealer.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a seal hunter's shore hut: small turf-roofed hut, an iron cauldron rendering blubber with steam, oil barrels. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sealer@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Brasserie d'hydromel** → `building__mead_brewery.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Norse mead brewery: timber longhouse with thatched roof and a row of oak barrels with golden tops in front. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__mead_brewery@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Forge** → `building__smithy.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Norse smithy: low stone workshop with dark slate roof, a chimney, a glowing forge and an anvil in front. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__smithy@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sauna** → `building__sauna.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a small Nordic log sauna with turf roof, a stone chimney releasing steam and a wooden tub of cold water. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sauna@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Maison des sagas** → `building__skald_hall.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse saga house: carved timber hall with green turf roof, a campfire and wooden benches in front where tales are told. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__skald_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+

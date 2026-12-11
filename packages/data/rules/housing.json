@@ -29,7 +29,7 @@
     "id": "log_house",
     "capacity": 22,
     "taxPerResident": 2,
-    "needs": ["water", "food", "health"],
+    "needs": ["water", "food", "health", "wool"],
     "minMood": 40,
     "minAppeal": -4,
     "diseaseBase": 5
@@ -38,7 +38,7 @@
     "id": "hall",
     "capacity": 28,
     "taxPerResident": 3,
-    "needs": ["water", "food", "health", "faith"],
+    "needs": ["water", "food", "health", "wool", "faith"],
     "minMood": 50,
     "minAppeal": 0,
     "diseaseBase": 4
@@ -47,7 +47,7 @@
     "id": "great_hall",
     "capacity": 36,
     "taxPerResident": 3,
-    "needs": ["water", "food", "health", "faith", "leisure"],
+    "needs": ["water", "food", "health", "wool", "faith", "leisure", "oil"],
     "minMood": 55,
     "minAppeal": 6,
     "diseaseBase": 3
@@ -56,9 +56,51 @@
     "id": "jarl_house",
     "capacity": 44,
     "taxPerResident": 4,
-    "needs": ["water", "food", "health", "faith", "leisure", "security"],
+    "needs": ["water", "food", "health", "wool", "faith", "leisure", "oil", "security"],
     "minMood": 60,
     "minAppeal": 12,
     "diseaseBase": 3
+  },
+  {
+    "id": "manor",
+    "capacity": 8,
+    "taxPerResident": 10,
+    "needs": ["water", "food", "wool", "health", "faith"],
+    "minMood": 40,
+    "minAppeal": 8,
+    "diseaseBase": 3,
+    "elite": true
+  },
+  {
+    "id": "estate",
+    "capacity": 14,
+    "taxPerResident": 12,
+    "needs": ["water", "food", "wool", "health", "faith", "leisure", "oil", "mead", "bath"],
+    "minMood": 50,
+    "minAppeal": 14,
+    "diseaseBase": 2,
+    "elite": true
+  },
+  {
+    "id": "jarl_estate",
+    "capacity": 20,
+    "taxPerResident": 14,
+    "needs": [
+      "water",
+      "food",
+      "wool",
+      "health",
+      "faith",
+      "leisure",
+      "oil",
+      "mead",
+      "bath",
+      "culture",
+      "security"
+    ],
+    "minMood": 55,
+    "minAppeal": 20,
+    "diseaseBase": 2,
+    "elite": true
   }
 ]

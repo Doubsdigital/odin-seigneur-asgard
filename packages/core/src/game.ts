@@ -51,6 +51,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
       stock,
       reserve: { ...stock },
       population: 0,
+      elite: 0,
       sick: 0,
       workforce: 0,
       jobs: 0,

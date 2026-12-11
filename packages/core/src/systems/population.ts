@@ -8,20 +8,23 @@
 
 import { getHousingLevel } from "../rules";
 import type { Rules } from "../rules";
-import { isHouse } from "../state";
+import { isEliteHouse, isHouse } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
 import { sendEmigrants, sendSettlers } from "./walkers";
 
 export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext): void {
   const p = rules.population;
-  const houses = state.buildings.filter((b) => isHouse(b, rules.houseBuildingId));
+  const houses = state.buildings.filter((b) => isHouse(b, rules));
 
   if (state.city.mood >= p.immigrationMinMood) {
     let arrivals = p.immigrationPerDay;
     for (const house of houses) {
       if (arrivals === 0) break;
       if (!house.hasRoad) continue;
+      // Les notables ne s'installent que dans un quartier assez beau.
+      const level = getHousingLevel(rules, house.level);
+      if (isEliteHouse(house, rules) && house.appeal < (level.minAppeal ?? 0)) continue;
       let room = getHousingLevel(rules, house.level).capacity - house.residents - house.incoming;
       while (room > 0 && arrivals > 0) {
         const group = Math.min(room, arrivals, rules.walkers.settlerGroup);

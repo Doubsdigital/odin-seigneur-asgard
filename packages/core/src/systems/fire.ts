@@ -6,6 +6,7 @@
 
 import { getBuildingRule, isWinterMonth } from "../rules";
 import type { Rules } from "../rules";
+import { isHouse } from "../state";
 import type { GameState } from "../state";
 import { removeBuilding } from "../commands";
 import { dateFromTick } from "../time";
@@ -22,7 +23,7 @@ export function updateFire(state: GameState, rules: Rules, ctx: DayContext): voi
     const rate = getBuildingRule(rules, b.type).fireRisk;
     if (!rate) continue;
     // Une parcelle vide ne brûle pas.
-    if (b.type === rules.houseBuildingId && b.residents === 0) continue;
+    if (isHouse(b, rules) && b.residents === 0) continue;
     const before = b.risk;
     b.risk = Math.min(FIRE_LIMIT, b.risk + (winter ? Math.ceil(rate * 1.5) : rate));
     if (before < FIRE_WARNING && b.risk >= FIRE_WARNING)

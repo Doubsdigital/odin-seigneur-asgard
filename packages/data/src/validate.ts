@@ -20,13 +20,21 @@ export function validateRules(rules: Rules): string[] {
 
   if (!ids.has(rules.houseBuildingId))
     errors.push(`houseBuildingId inconnu : ${rules.houseBuildingId}`);
+  if (rules.eliteHouseBuildingId && !ids.has(rules.eliteHouseBuildingId))
+    errors.push(`eliteHouseBuildingId inconnu : ${rules.eliteHouseBuildingId}`);
+  if (rules.eliteHouseBuildingId && !rules.housingLevels.some((l) => l.elite))
+    errors.push("Domaine de notable sans niveau elite");
   if (!ids.has(rules.roadBuildingId))
     errors.push(`roadBuildingId inconnu : ${rules.roadBuildingId}`);
 
   if (rules.housingLevels.length === 0) errors.push("Aucun niveau de maison");
   rules.housingLevels.forEach((level, i) => {
     const previous = rules.housingLevels[i - 1];
-    if (previous && level.capacity <= previous.capacity) {
+    if (
+      previous &&
+      Boolean(previous.elite) === Boolean(level.elite) &&
+      level.capacity <= previous.capacity
+    ) {
       errors.push(`Niveau ${level.id} : la capacité doit augmenter`);
     }
   });
@@ -50,6 +58,11 @@ export function validateRules(rules: Rules): string[] {
     if (b.temple && !gods.has(b.temple.god)) errors.push(`${b.id} : dieu inconnu ${b.temple.god}`);
     if (b.production && !stored.has(b.production.resource)) {
       errors.push(`${b.id} : aucun entrepôt n'accepte ${b.production.resource}`);
+    }
+    const input = b.production?.input?.resource;
+    if (input && !stored.has(input)) errors.push(`${b.id} : aucun entrepôt n'accepte ${input}`);
+    for (const g of b.supply?.goods ?? []) {
+      if (!stored.has(g)) errors.push(`${b.id} : aucun entrepôt n'accepte ${g}`);
     }
   }
   const monsterIds = new Set(rules.monsters.map((m) => m.id));

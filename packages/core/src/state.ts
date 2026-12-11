@@ -6,9 +6,9 @@
  * réseau ou haché pour détecter une désynchronisation.
  */
 
-import type { Need, Resource, ServiceKind } from "./rules";
+import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const TERRAIN = {
   Grass: 0,
@@ -53,7 +53,7 @@ export interface Building {
   nextWalkerTick: number;
   /** Entrepôts et marchés : marchandises réellement présentes dans le bâtiment. */
   goods: Partial<Record<Resource, number>>;
-  /** Maisons : nourriture déposée par la marchande. */
+  /** Maisons : nourriture déposée par la marchande (laine, huile, hydromel : dans `goods`). */
   pantry: number;
   /** Fermes : sessions de travail faites depuis la dernière récolte. */
   growth: number;
@@ -105,6 +105,8 @@ export interface Walker {
   resource?: Resource;
   /** Charge portée ou taille du groupe de colons. */
   amount: number;
+  /** Marchande : panier de plusieurs biens (nourriture, laine, huile, hydromel). */
+  cargo?: Partial<Record<Resource, number>>;
   /** Colons : maison visée ; ouvriers : case (index) de l'arbre, du rocher, du gibier… */
   target: number;
   /** Ouvriers : ticks de travail restants sur place (> 0 = au travail). */
@@ -158,6 +160,8 @@ export interface CityState {
   /** Réserve de départ (les chariots du fondateur), hors entrepôts. */
   reserve: Record<Resource, number>;
   population: number;
+  /** Habitants des domaines de notables (ils ne travaillent pas). */
+  elite: number;
   sick: number;
   workforce: number;
   jobs: number;
@@ -227,8 +231,20 @@ export function buildingAt(state: GameState, x: number, y: number): Building | u
   return state.buildings.find((b) => b.id === id);
 }
 
-export function isHouse(building: Building, houseBuildingId: string): boolean {
-  return building.type === houseBuildingId;
+/** Maison du peuple ou domaine de notable. */
+export function isHouse(
+  building: Pick<Building, "type">,
+  rules: Pick<Rules, "houseBuildingId" | "eliteHouseBuildingId">,
+): boolean {
+  return building.type === rules.houseBuildingId || building.type === rules.eliteHouseBuildingId;
+}
+
+/** Domaine de notable. */
+export function isEliteHouse(
+  building: Pick<Building, "type">,
+  rules: Pick<Rules, "eliteHouseBuildingId">,
+): boolean {
+  return rules.eliteHouseBuildingId !== undefined && building.type === rules.eliteHouseBuildingId;
 }
 
 /** Centre de l'emprise ×2 (reste entier pour les emprises paires). */

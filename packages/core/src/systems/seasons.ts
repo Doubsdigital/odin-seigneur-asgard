@@ -27,7 +27,7 @@ export function heatHouses(state: GameState, rules: Rules, winter: boolean, ctx:
   const wasCold = state.city.cold;
   let cold = false;
   for (const house of state.buildings) {
-    if (!isHouse(house, rules.houseBuildingId)) continue;
+    if (!isHouse(house, rules)) continue;
     if (!winter || house.residents === 0) {
       house.needsMet.push("heat");
       continue;

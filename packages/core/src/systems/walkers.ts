@@ -7,7 +7,8 @@
  *   au fil de son travail ;
  * - **porteur** : emporte la production d'un atelier jusqu'à un entrepôt précis
  *   par les chemins ; la ressource n'entre dans cet entrepôt qu'à son arrivée ;
- * - **acheteur** du marché : va chercher la nourriture au grenier ;
+ * - **acheteur** du marché ou d'un atelier : va chercher un bien au grenier ou à
+ *   l'entrepôt (nourriture, laine, huile, hydromel ; miel pour la brasserie…) ;
  * - **marcheur de service** (marchande, guérisseuse, skalde, prêtre) : flâne dans
  *   les rues ; seules les maisons devant lesquelles il passe sont servies. La
  *   marchande dépose la nourriture de son panier dans les maisons ;
@@ -20,14 +21,15 @@
  */
 
 import { nextInt } from "../rng";
-import { getBuildingRule, getHousingLevel, isWinterMonth } from "../rules";
-import type { GatherRule, Resource, Rules } from "../rules";
+import { HOUSE_GOODS, getBuildingRule, getHousingLevel, isWinterMonth } from "../rules";
+import type { BuildingRule, GatherRule, Resource, Rules } from "../rules";
 import { TERRAIN, buildingAt, isHouse, terrainAt, tileIndex } from "../state";
 import type { Animal, Building, GameState, Walker, WalkerKind } from "../state";
 import { dateFromTick } from "../time";
 import { DIRECTIONS, accessTiles, findRoadPath, isRoad, roadNeighbours } from "../world/roads";
 import { findWalkPath, footprintTiles } from "../world/walk";
 import { efficiencyPercent } from "./labour";
+import { goodsPerRound } from "./food";
 import { fellTree } from "./nature";
 import { depositInto, storageSpace, syncStock, takeStock } from "./stock";
 
@@ -82,8 +84,7 @@ function spawnWalkers(state: GameState, rules: Rules, ctx: Tick): void {
   const W = rules.walkers;
 
   for (const b of state.buildings) {
-    if (b.type === rules.roadBuildingId || isHouse(b, rules.houseBuildingId) || b.onStrike)
-      continue;
+    if (b.type === rules.roadBuildingId || isHouse(b, rules) || b.onStrike) continue;
     if (!b.hasRoad) continue;
     const rule = getBuildingRule(rules, b.type);
     const busy = out.get(b.id);
@@ -99,9 +100,8 @@ function spawnWalkers(state: GameState, rules: Rules, ctx: Tick): void {
     if (rule.roamer && count("service") === 0 && state.tick >= b.nextWalkerTick) {
       if (efficiencyPercent(b, rules) >= 50) launchService(state, rules, b);
     }
-    if (rule.supply && count("buyer") === 0 && efficiencyPercent(b, rules) >= 50) {
-      const food = b.goods.food ?? 0;
-      if (food + rule.supply.buyLoad <= rule.supply.capacity) launchBuyer(state, rules, b);
+    if (count("buyer") === 0 && efficiencyPercent(b, rules) >= 50) {
+      launchBuyerIfNeeded(state, rules, b, rule);
     }
     const gather = rule.production?.gather;
     if (gather) spawnGatherer(state, rules, b, gather, count("gatherer"), ctx);
@@ -143,8 +143,7 @@ function launchRoamer(
 function launchRecruiter(state: GameState, rules: Rules, b: Building): void {
   const targets: number[] = [];
   for (const h of state.buildings) {
-    if (h.residents > 0 && isHouse(h, rules.houseBuildingId))
-      targets.push(...accessTiles(state, rules, h));
+    if (h.residents > 0 && isHouse(h, rules)) targets.push(...accessTiles(state, rules, h));
   }
   const doors = accessTiles(state, rules, b);
   const path = findRoadPath(state, rules, doors, targets, rules.walkers.maxCarrierPath);
@@ -164,36 +163,89 @@ function launchService(state: GameState, rules: Rules, b: Building): void {
   const requires = rule.roamer.requires;
   if (requires && !state.buildings.some((x) => x.type === requires)) return;
   // La marchande d'un marché approvisionné ne sort qu'avec un panier garni.
-  if (rule.supply && (b.goods.food ?? 0) <= 0) return;
+  const stalls = rule.supply ? marketGoods(rule) : [];
+  if (rule.supply && stalls.every((g) => (b.goods[g] ?? 0) <= 0)) return;
   const w = launchRoamer(state, rules, b, "service", rule.roamer.range);
   if (!w) return;
   w.service = rule.roamer.service;
   if (rule.supply) {
-    const amount = Math.min(b.goods.food ?? 0, rule.supply.carry);
-    b.goods.food = (b.goods.food ?? 0) - amount;
-    w.resource = "food";
-    w.amount = amount;
+    const cargo: Partial<Record<Resource, number>> = {};
+    for (const g of stalls) {
+      const amount = Math.min(b.goods[g] ?? 0, rule.supply.carry);
+      if (amount <= 0) continue;
+      b.goods[g] = (b.goods[g] ?? 0) - amount;
+      cargo[g] = amount;
+    }
+    w.cargo = cargo;
   }
 }
 
-function launchBuyer(state: GameState, rules: Rules, market: Building): void {
+/** Étals d'un marché : les biens qu'il vend (nourriture par défaut). */
+export function marketGoods(rule: BuildingRule): Resource[] {
+  return rule.supply?.goods ?? ["food"];
+}
+
+/** Place prévue pour un bien dans un marché ou un atelier de transformation. */
+function buyerCapacity(rule: BuildingRule, resource: Resource): number {
+  if (rule.supply && marketGoods(rule).includes(resource)) return rule.supply.capacity;
+  if (rule.production?.input?.resource === resource) return rule.production.input.capacity;
+  return 0;
+}
+
+/**
+ * Marché : l'acheteur va chercher le bien le moins fourni de ses étals.
+ * Atelier de transformation : il va chercher sa matière première.
+ */
+function launchBuyerIfNeeded(
+  state: GameState,
+  rules: Rules,
+  b: Building,
+  rule: BuildingRule,
+): void {
+  const wanted: Array<[Resource, number]> = [];
+  if (rule.supply) {
+    const supply = rule.supply;
+    for (const g of marketGoods(rule)) {
+      wanted.push([g, g === "food" ? supply.buyLoad : (supply.goodsLoad ?? supply.buyLoad)]);
+    }
+  }
+  const input = rule.production?.input;
+  if (input) wanted.push([input.resource, input.buyLoad]);
+  wanted.sort((x, y) => (b.goods[x[0]] ?? 0) - (b.goods[y[0]] ?? 0));
+  for (const [resource, load] of wanted) {
+    if ((b.goods[resource] ?? 0) + load > buyerCapacity(rule, resource)) continue;
+    if (state.city.stock[resource] - state.city.reserve[resource] <= 0) continue;
+    if (launchBuyer(state, rules, b, resource, load)) return;
+  }
+}
+
+function launchBuyer(
+  state: GameState,
+  rules: Rules,
+  home: Building,
+  resource: Resource,
+  load: number,
+): boolean {
   const targets: number[] = [];
   for (const s of state.buildings) {
-    if ((s.goods.food ?? 0) <= 0 || !getBuildingRule(rules, s.type).storage) continue;
+    if ((s.goods[resource] ?? 0) <= 0 || !getBuildingRule(rules, s.type).storage) continue;
     targets.push(...accessTiles(state, rules, s));
   }
+  if (targets.length === 0) return false;
   const path = findRoadPath(
     state,
     rules,
-    accessTiles(state, rules, market),
+    accessTiles(state, rules, home),
     targets,
     rules.walkers.maxCarrierPath,
   );
-  if (!path) return;
-  const w = newWalker(state, rules, "buyer", market.id, path[0]!, path[1]!);
+  if (!path) return false;
+  const w = newWalker(state, rules, "buyer", home.id, path[0]!, path[1]!);
   w.path = path.slice(2);
-  w.resource = "food";
+  w.resource = resource;
+  w.target = load;
   state.walkers.push(w);
+  return true;
 }
 
 /** Un ouvrier sort travailler s'il en manque dehors et que la réserve n'est pas pleine. */
@@ -502,26 +554,27 @@ function stepCarrier(state: GameState, rules: Rules, w: Walker, byId: ById): boo
 
 function stepBuyer(state: GameState, rules: Rules, w: Walker, byId: ById): boolean {
   if (followPath(w)) return true;
-  const market = byId.get(w.home);
-  if (!market) return false;
+  const home = byId.get(w.home);
+  const resource = w.resource;
+  if (!home || !resource) return false;
   if (!w.returning) {
-    // Au grenier : remplit son chariot.
-    const supply = getBuildingRule(rules, market.type).supply;
-    const granary = adjacentBuilding(
+    // Au grenier ou à l'entrepôt : remplit son chariot.
+    const store = adjacentBuilding(
       state,
       w,
-      (b) => (b.goods.food ?? 0) > 0 && getBuildingRule(rules, b.type).storage !== undefined,
+      (b) => (b.goods[resource] ?? 0) > 0 && getBuildingRule(rules, b.type).storage !== undefined,
     );
-    if (granary && supply) {
-      const room = supply.capacity - (market.goods.food ?? 0);
-      const taken = Math.max(0, Math.min(supply.buyLoad, granary.goods.food ?? 0, room));
-      granary.goods.food = (granary.goods.food ?? 0) - taken;
+    if (store) {
+      const room =
+        buyerCapacity(getBuildingRule(rules, home.type), resource) - (home.goods[resource] ?? 0);
+      const taken = Math.max(0, Math.min(w.target, store.goods[resource] ?? 0, room));
+      store.goods[resource] = (store.goods[resource] ?? 0) - taken;
       w.amount = taken;
       syncStock(state, rules);
     }
     return startReturn(state, rules, w, byId);
   }
-  arriveHome(state, rules, w, market);
+  arriveHome(state, rules, w, home);
   return false;
 }
 
@@ -572,9 +625,15 @@ function startReturn(state: GameState, rules: Rules, w: Walker, byId: ById): boo
 
 /** Retour au bâtiment : l'acheteur décharge, la marchande rapporte le reste de son panier. */
 function arriveHome(state: GameState, rules: Rules, w: Walker, home: Building): void {
-  if (w.kind === "buyer" || (w.kind === "service" && w.resource)) {
-    home.goods.food = (home.goods.food ?? 0) + w.amount;
+  if (w.kind === "buyer" && w.resource) {
+    home.goods[w.resource] = (home.goods[w.resource] ?? 0) + w.amount;
     w.amount = 0;
+  }
+  if (w.cargo) {
+    for (const [r, n] of Object.entries(w.cargo) as Array<[Resource, number]>) {
+      home.goods[r] = (home.goods[r] ?? 0) + n;
+    }
+    w.cargo = {};
   }
   if (w.kind === "service" || w.kind === "recruiter") {
     home.nextWalkerTick = state.tick + rules.walkers.restTicks;
@@ -600,7 +659,7 @@ function serve(state: GameState, rules: Rules, w: Walker, home: Building, byId: 
         b.risk = 0;
         continue;
       }
-      if (!isHouse(b, rules.houseBuildingId)) continue;
+      if (!isHouse(b, rules)) continue;
       if (w.kind === "service" && w.service) {
         b.access[w.service] = state.tick + rules.walkers.serviceAccessTicks;
         if (w.service === "market") feedHouse(state, rules, w, home, b);
@@ -611,7 +670,10 @@ function serve(state: GameState, rules: Rules, w: Walker, home: Building, byId: 
   }
 }
 
-/** La marchande remplit le garde-manger de la maison (jusqu'à `pantryDays` jours). */
+/**
+ * La marchande remplit le garde-manger de la maison (jusqu'à `pantryDays` jours)
+ * et y dépose laine, huile et hydromel (quelques tournées de consommation d'avance).
+ */
 function feedHouse(
   state: GameState,
   rules: Rules,
@@ -622,12 +684,22 @@ function feedHouse(
   if (house.residents <= 0) return;
   const daily = Math.ceil(house.residents / rules.food.residentsPerFoodUnit);
   const wanted = daily * (rules.food.pantryDays ?? 20) - house.pantry;
-  if (wanted <= 0) return;
   if (getBuildingRule(rules, market.type).supply) {
-    const given = Math.min(wanted, w.amount);
-    w.amount -= given;
-    house.pantry += given;
-  } else {
+    const cargo = w.cargo ?? {};
+    const food = Math.max(0, Math.min(wanted, cargo.food ?? 0));
+    if (food > 0) {
+      cargo.food = (cargo.food ?? 0) - food;
+      house.pantry += food;
+    }
+    for (const good of HOUSE_GOODS) {
+      const round = goodsPerRound(rules, house.residents, good);
+      const want = round * (rules.goods?.stockRounds ?? 2) - (house.goods[good] ?? 0);
+      const given = Math.max(0, Math.min(want, cargo[good] ?? 0));
+      if (given <= 0) continue;
+      cargo[good] = (cargo[good] ?? 0) - given;
+      house.goods[good] = (house.goods[good] ?? 0) + given;
+    }
+  } else if (wanted > 0) {
     // Marché sans acheteur (règles simplifiées) : puise directement dans le stock.
     house.pantry += takeStock(state, rules, "food", wanted);
   }

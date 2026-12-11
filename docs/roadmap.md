@@ -45,8 +45,27 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Incendies et maison du guet ; entrepôts réglables (accepter / refuser).
 - Images : catalogue unique (`art/catalog.json`), prompts GPT/Gemini
   (`art/PROMPTS.md`), import automatique (`pnpm sprites`).
-- Reste pour la phase B : étals spécialisés de la place du thing (laine,
-  huile, hydromel) avec les chaînes d'industrie.
+
+## Phase B — Économie complète ✅ (première version)
+
+- Nouvelles ressources : laine, miel, hydromel, huile de phoque, armes.
+- Chaînes : bergerie → laine ; rucher → miel → brasserie d'hydromel ;
+  chasseur de phoques → huile ; mine de fer → forge → armes (la halle des
+  guerriers coûte désormais des armes). Les ateliers de transformation ont un
+  acheteur qui va chercher leur matière à l'entrepôt.
+- Le marché a des étals (nourriture, laine, huile, hydromel) : l'acheteur
+  remplit l'étal le moins fourni, la marchande dépose chaque bien dans les
+  maisons, qui le consomment.
+- Maisons : laine dès la maison de rondins, huile dès la grande halle.
+- Domaines de notables (3 niveaux : domaine, grand domaine, hof de jarl) : gros
+  impôt, ne travaillent pas, exigent un très beau quartier, l'hydromel, le
+  sauna et les sagas.
+- Services : sauna (hygiène, moitié moins d'épidémies) et maison des sagas
+  (culture).
+- Vues « biens des maisons », « sauna », « sagas » ; les conseils rappellent
+  la chaîne à construire pour chaque bien manquant.
+- Reste à faire : places du thing / étals construits séparément, mode
+  « vider » des entrepôts, sculpteurs et monuments, équilibrage en vraie partie.
 
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 

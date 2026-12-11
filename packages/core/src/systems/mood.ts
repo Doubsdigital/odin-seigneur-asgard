@@ -17,7 +17,7 @@ import { averageFavor } from "./religion";
 export function computeMoodTarget(state: GameState, rules: Rules): number {
   const m = rules.mood;
   const city = state.city;
-  const houses = state.buildings.filter((b) => isHouse(b, rules.houseBuildingId));
+  const houses = state.buildings.filter((b) => isHouse(b, rules));
   const population = houses.reduce((s, h) => s + h.residents, 0);
   if (population === 0) return m.base;
 
