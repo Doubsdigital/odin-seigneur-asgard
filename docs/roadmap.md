@@ -94,7 +94,7 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   Thor chasse monstres et Loki, Freyja 500 de nourriture.
 - Loki, dieu hostile : surgit au bord de la carte (dès l'an 3), marche sur la
   cité et détruit des bâtiments jusqu'à être repu ou chassé.
-- Suite : C3 (armée, drakkars, invasions).
+- Suite : C3 ✅ (ci-dessous).
 
 ## Phase C2 — Héros et quêtes ✅ (d'après Zeus)
 
@@ -135,3 +135,20 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 
 - `apps/server` (relais WebSocket lockstep), `NetworkCommandSource`.
 - Modes : cités voisines qui commercent, coopération, compétition.
+
+## Phase C3 — Armée, drakkars, invasions ✅ (d'après Zeus)
+
+- La halle des guerriers forme des huscarls (4 armes chacun, 2 ⛁ de solde par
+  mois, 20 par halle). Le chantier naval (au bord de l'eau) bâtit des drakkars
+  (80 de bois, 3 par chantier).
+- Dès l'an 3, des pillards s'annoncent par la mer avec 60 jours de préavis.
+  Leur force = 100 × √(années + 1) × difficulté (Zeus : 75 / 100 / 113 / 125 / 150 %).
+  Tribut possible pour les renvoyer (2 ⛁ par point de force × 33 / 100 / 133 /
+  167 / 233 %).
+- Au débarquement : huscarls + drakkars + postes de garde et halles contre
+  les pillards. Victoire : quelques huscarls tombent. Défaite : 40 % du trésor
+  pillé, 4 bâtiments incendiés.
+- Nouveau conseiller « Armée ».
+- Équilibrage (cité de référence, 5 ans, graines 1, 7 et 42) : Novice, Mortel,
+  Héros et Géant gagnent (le Géant doit payer des tributs) ; Ase perd, ce qui
+  est voulu (un test le vérifie).

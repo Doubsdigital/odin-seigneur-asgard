@@ -250,6 +250,10 @@
       "name": "Warriors' hall",
       "desc": "The jarl's hird: strong defence against monsters."
     },
+    "shipyard": {
+      "name": "Shipyard",
+      "desc": "Builds longships with wood from the store (3 per yard): they intercept raiders at sea. Must touch water."
+    },
     "garden": {
       "name": "Garden",
       "desc": "Flowers and birches: makes the neighbourhood more appealing, so houses can evolve."
@@ -489,7 +493,13 @@
     "questOffered": "{godName} asks for a quest: send {heroName} within {days} days (gods panel).",
     "questStarted": "{heroName} sets out on a quest for {godName}.",
     "questCompleted": "{heroName} returns victorious: {godName} rewards you ({gold} ⛁, favor +{favor})!",
-    "questFailed": "You did not send {heroName}: {godName} is offended."
+    "questFailed": "You did not send {heroName}: {godName} is offended.",
+    "huscarlTrained": "One more huscarl ({total}).",
+    "drakkarBuilt": "A longship is launched ({total} in the fleet).",
+    "invasionWarning": "Sails on the horizon! Raiders (strength {strength}) land in {days} days. Tribute possible: {tribute} ⛁ (Army advisor).",
+    "tributePaid": "Tribute paid ({gold} ⛁): the raiders turn back.",
+    "invasionRepelled": "The raiders are driven back (strength {strength} vs {defense})! {lost} huscarls fell.",
+    "invasionLost": "The raiders won (strength {strength} vs {defense}): {gold} ⛁ looted, {burned} buildings burned."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -510,7 +520,8 @@
     "noSanctuary": "Complete the god's sanctuary first.",
     "helpNotReady": "This god already helped: you must wait.",
     "noQuest": "No quest waiting.",
-    "heroNotHere": "This hero is not in the city."
+    "heroNotHere": "This hero is not in the city.",
+    "noInvasion": "No raiders announced."
   },
   "walker": {
     "market": "The market woman",
@@ -561,6 +572,9 @@
     },
     "finance": {
       "title": "Finances"
+    },
+    "army": {
+      "title": "Army"
     },
     "gods": {
       "title": "Gods"
@@ -659,5 +673,23 @@
       "name": "Ragnar",
       "title": "the sea king"
     }
+  },
+  "army": {
+    "hint": "Warrior halls train huscarls with weapons from the store; the shipyard builds longships. Raiders come by sea from year 3: the older the city, the stronger they are.",
+    "unit": "Troops",
+    "count": "Count",
+    "power": "Strength",
+    "huscarls": "Huscarls",
+    "drakkars": "Longships",
+    "garrison": "Guard posts and halls",
+    "total": "Total strength",
+    "costs": "A huscarl costs {weapons} weapons and {upkeep} ⛁ pay per month; a longship costs {wood} wood.",
+    "noHall": "Build a warrior hall to train huscarls.",
+    "noWeapons": "No weapons in store: huscarl training has stopped (smithy + iron mine).",
+    "calm": "The sea is calm. Invasions repelled: {repelled}.",
+    "raiders": "A raider fleet (strength {strength}) lands in {days} days.",
+    "weWin": "Our strength is enough to drive them back.",
+    "weLose": "We are too weak: they will loot the treasury and burn buildings.",
+    "payTribute": "Pay tribute ({gold}) to send them away"
   }
 }

@@ -246,6 +246,46 @@ const PAINTERS: Record<string, Painter> = {
     });
   },
 
+  shipyard: (g, b, env) => {
+    flat(g, b.x, b.y, 3, 3, env.winter ? 0xd8dde0 : 0x9a7a50);
+    // Cale de lancement en planches.
+    flat(g, b.x + 0.2, b.y + 1.0, 2.6, 1.0, 0x7a5a36);
+    longhouse(g, b.x + 0.2, b.y + 0.1, 1.2, 0.8, 9, 12, WOOD, TURF, env);
+    // Drakkar sur la cale : coque, proue en tête de dragon, voile rayée.
+    g.poly([
+      ...pt(b.x + 0.4, b.y + 1.5, 10),
+      ...pt(b.x + 2.6, b.y + 1.5, 10),
+      ...pt(b.x + 2.3, b.y + 1.5, 3),
+      ...pt(b.x + 0.7, b.y + 1.5, 3),
+    ])
+      .fill({ color: 0x5a3a1e })
+      .stroke({ width: 1, color: 0x2a1a10 });
+    const prow = pt(b.x + 2.6, b.y + 1.5, 10);
+    g.poly([prow[0]!, prow[1]!, prow[0]! + 5, prow[1]! - 9, prow[0]! + 2, prow[1]! - 1]).fill({
+      color: 0x5a3a1e,
+    });
+    for (let i = 0; i < 5; i++) {
+      const s = pt(b.x + 0.8 + i * 0.35, b.y + 1.5, 9);
+      g.circle(s[0]!, s[1]!, 2.5).fill({ color: i % 2 ? 0xd9a441 : 0xb5402e });
+    }
+    prism(g, b.x + 1.45, b.y + 1.45, 0.06, 0.06, 34, DARK_WOOD);
+    g.poly([
+      ...pt(b.x + 1.1, b.y + 1.5, 32),
+      ...pt(b.x + 1.9, b.y + 1.5, 32),
+      ...pt(b.x + 1.9, b.y + 1.5, 16),
+      ...pt(b.x + 1.1, b.y + 1.5, 16),
+    ]).fill({ color: 0xe8dcc0 });
+    g.poly([
+      ...pt(b.x + 1.1, b.y + 1.5, 27),
+      ...pt(b.x + 1.9, b.y + 1.5, 27),
+      ...pt(b.x + 1.9, b.y + 1.5, 21),
+      ...pt(b.x + 1.1, b.y + 1.5, 21),
+    ]).fill({ color: 0xb5402e });
+    // Rondins en attente.
+    prism(g, b.x + 0.3, b.y + 2.3, 0.9, 0.2, 3, WOOD);
+    prism(g, b.x + 0.3, b.y + 2.55, 0.9, 0.2, 3, WOOD);
+  },
+
   market: (g, b, env) => {
     flat(g, b.x, b.y, 2, 2, env.winter ? 0xd5d8d6 : 0xb09670);
     const stripes = [0xb5402e, 0xe8d8b0, 0x2f6a9a];
@@ -716,6 +756,7 @@ export function roofHeight(b: Building, rules: Rules): number {
       hall_brynhild: 40,
       hall_beowulf: 40,
       hall_ragnar: 40,
+      shipyard: 40,
       royal_hall: 48,
       watch_house: 30,
       skald_hall: 40,

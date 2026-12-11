@@ -62,6 +62,12 @@ export type GameEvent =
   | { type: "questStarted"; god: string; hero: string }
   | { type: "questCompleted"; god: string; hero: string; gold: number; favor: number }
   | { type: "questFailed"; god: string; hero: string }
+  | { type: "huscarlTrained"; total: number }
+  | { type: "drakkarBuilt"; total: number }
+  | { type: "invasionWarning"; strength: number; days: number; tribute: number }
+  | { type: "tributePaid"; gold: number }
+  | { type: "invasionRepelled"; strength: number; defense: number; lost: number }
+  | { type: "invasionLost"; strength: number; defense: number; gold: number; burned: number }
   | { type: "victory" }
   | { type: "defeat" };
 

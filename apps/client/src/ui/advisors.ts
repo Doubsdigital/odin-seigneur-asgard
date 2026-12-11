@@ -4,7 +4,14 @@
  * de l'emploi et des finances.
  */
 
-import { RESOURCES, getBuildingRule, getDifficulty, getWageSetting, isHouse } from "@odin/core";
+import {
+  RESOURCES,
+  cityDefense,
+  getBuildingRule,
+  getDifficulty,
+  getWageSetting,
+  isHouse,
+} from "@odin/core";
 import type { Building, GameState, Need, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -16,6 +23,7 @@ export interface AdvisorActions {
   onTab(id: AdvisorId): void;
   onTax(setting: number): void;
   onWage(setting: number): void;
+  onTribute(): void;
   onClose(): void;
 }
 
@@ -295,6 +303,84 @@ function finance(state: GameState, rules: Rules, i18n: Translator, a: AdvisorAct
   ];
 }
 
+/** Armée : garnison, flotte, pillards annoncés et tribut. */
+function army(state: GameState, rules: Rules, i18n: Translator, a: AdvisorActions): Node[] {
+  const r = rules.army;
+  const defense = cityDefense(state, rules);
+  const halls = r ? state.buildings.filter((b) => b.type === r.hall).length : 0;
+  const yards = r ? state.buildings.filter((b) => b.type === r.shipyard).length : 0;
+  const nodes: Node[] = [
+    el("p", { class: "muted" }, i18n.t("army.hint")),
+    table(
+      [i18n.t("army.unit"), i18n.t("army.count"), i18n.t("army.power")],
+      [
+        [
+          `🪓 ${i18n.t("army.huscarls")}`,
+          r ? `${state.huscarls} / ${halls * r.huscarlsPerHall}` : 0,
+          r ? state.huscarls * r.huscarlPower : 0,
+        ],
+        [
+          `⛵ ${i18n.t("army.drakkars")}`,
+          r ? `${state.drakkars} / ${yards * r.drakkarsPerYard}` : 0,
+          r ? state.drakkars * r.drakkarPower : 0,
+        ],
+        [
+          `🛡️ ${i18n.t("army.garrison")}`,
+          "",
+          defense - (r ? state.huscarls * r.huscarlPower + state.drakkars * r.drakkarPower : 0),
+        ],
+        [i18n.t("army.total"), "", defense],
+      ],
+    ),
+  ];
+  if (r) {
+    nodes.push(
+      el(
+        "p",
+        { class: "muted" },
+        i18n.t("army.costs", {
+          weapons: r.weaponsPerHuscarl,
+          upkeep: r.upkeepPerMonth,
+          wood: r.drakkarWood,
+        }),
+      ),
+    );
+    if (halls === 0) nodes.push(el("p", { class: "warn" }, i18n.t("army.noHall")));
+    else if (
+      state.huscarls < halls * r.huscarlsPerHall &&
+      state.city.stock.weapons < r.weaponsPerHuscarl
+    )
+      nodes.push(el("p", { class: "warn" }, i18n.t("army.noWeapons")));
+  }
+  const inv = state.invasion;
+  if (!inv) {
+    nodes.push(el("p", {}, `🌊 ${i18n.t("army.calm", { repelled: state.invasionsRepelled })}`));
+    return nodes;
+  }
+  const days = Math.max(0, Math.ceil((inv.arrives - state.tick) / rules.time.ticksPerDay));
+  const strong = defense >= inv.strength;
+  nodes.push(
+    el(
+      "p",
+      { class: strong ? "" : "warn" },
+      `🏴 ${i18n.t("army.raiders", { strength: inv.strength, days })} ${
+        strong ? i18n.t("army.weWin") : i18n.t("army.weLose")
+      }`,
+    ),
+  );
+  if (!state.pendingTribute) {
+    const pay = el(
+      "button",
+      { class: "primary" },
+      `${GOLD} ${i18n.t("army.payTribute", { gold: inv.tribute })}`,
+    ) as HTMLButtonElement;
+    pay.disabled = state.city.treasury < inv.tribute;
+    pay.addEventListener("click", () => a.onTribute());
+    nodes.push(pay);
+  }
+  return nodes;
+}
+
 export function advisorPanel(
   id: Exclude<AdvisorId, "gods" | "objectives">,
   state: GameState,
@@ -311,7 +397,9 @@ export function advisorPanel(
           ? labour(state, rules, i18n)
           : id === "storage"
             ? storage(state, rules, i18n)
-            : finance(state, rules, i18n, a);
+            : id === "army"
+              ? army(state, rules, i18n, a)
+              : finance(state, rules, i18n, a);
   return [tabs(id, i18n, a), el("h2", {}, i18n.t(`advisor.${id}.title`)), ...body];
 }
 

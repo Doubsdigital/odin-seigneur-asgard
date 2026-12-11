@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 export const TERRAIN = {
   Grass: 0,
@@ -250,6 +250,16 @@ export interface GameState {
   questsDone: number;
   /** Départ en quête demandé (événement émis au tick suivant). */
   pendingQuestStart: boolean;
+  huscarls: number;
+  /** Jours de formation accumulés vers le prochain huscarl. */
+  trainingProgress: number;
+  drakkars: number;
+  drakkarProgress: number;
+  /** Flotte de pillards annoncée : force et tick du débarquement. */
+  invasion: { strength: number; arrives: number; tribute: number } | null;
+  invasionsRepelled: number;
+  /** Tribut payé (événement émis au tick suivant). */
+  pendingTribute: boolean;
   nextMonsterId: number;
   animals: Animal[];
   nextAnimalId: number;

@@ -248,6 +248,42 @@ export interface HeroRule {
 }
 
 /** Quêtes des dieux : envoyer tel héros accomplir un exploit. */
+/** Armée : huscarls formés à la halle des guerriers, drakkars bâtis au chantier naval. */
+export interface ArmyRule {
+  /** Armes consommées pour former un huscarl. */
+  weaponsPerHuscarl: number;
+  /** Jours pour former un huscarl dans une halle des guerriers. */
+  trainDays: number;
+  /** Bâtiment qui forme les huscarls. */
+  hall: string;
+  huscarlsPerHall: number;
+  huscarlPower: number;
+  /** Solde mensuelle d'un huscarl. */
+  upkeepPerMonth: number;
+  shipyard: string;
+  drakkarDays: number;
+  drakkarWood: number;
+  drakkarPower: number;
+  drakkarsPerYard: number;
+}
+
+/** Invasions de pillards venus par la mer (d'après les armées rivales de Zeus). */
+export interface InvasionRule {
+  firstYear: number;
+  minPopulation: number;
+  /** Chance mensuelle (pour mille) qu'une flotte soit annoncée. */
+  perMille: number;
+  /** Préavis entre l'annonce et le débarquement. */
+  warningDays: number;
+  /** Force de base, multipliée par √(années + 1) puis par la difficulté. */
+  baseStrength: number;
+  /** Or du tribut par point de force (avant la difficulté). */
+  tributePerStrength: number;
+  /** Défaite : part du trésor pillée et bâtiments rasés. */
+  plunderPercent: number;
+  buildingsBurned: number;
+}
+
 export interface QuestRule {
   firstYear: number;
   /** Chance mensuelle (pour mille) qu'un dieu demande une quête. */
@@ -352,6 +388,10 @@ export interface DifficultyRule {
   taxMoodDelta: number[];
   /** Part des habitants qui travaillent, par niveau de salaire (ordre de wageSettings). */
   workforcePercent: number[];
+  /** Force des pillards (Zeus : troupes rivales 3 / 4 / 4,5 / 5 / 6). Défaut 100. */
+  invasionPercent?: number;
+  /** Prix du tribut pour acheter leur départ (Zeus : 1 / 3 / 4 / 5 / 7). Défaut 100. */
+  tributePercent?: number;
 }
 
 export interface Rules {
@@ -526,6 +566,8 @@ export interface Rules {
   loki?: LokiRule;
   heroes?: HeroRule[];
   quests?: QuestRule;
+  army?: ArmyRule;
+  invasions?: InvasionRule;
 }
 
 export function getBuildingRule(rules: Rules, id: string): BuildingRule {

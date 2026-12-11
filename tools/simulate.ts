@@ -10,6 +10,7 @@
  */
 
 import {
+  cityDefense,
   createGame,
   dateFromTick,
   getBuildingRule,
@@ -91,6 +92,9 @@ console.log(
 console.log(`Bâtiments restant à construire : ${builder.remaining(state)}`);
 console.log(
   `Héros : ${state.heroes.map((h) => `${h.id} (${h.slain} abattus)`).join(", ") || "aucun"} — quêtes réussies : ${state.questsDone}`,
+);
+console.log(
+  `Armée : ${state.huscarls} huscarls, ${state.drakkars} drakkars, défense ${cityDefense(state, rules)} — invasions repoussées : ${state.invasionsRepelled}`,
 );
 for (const b of state.buildings) {
   if (getBuildingRule(rules, b.type).sanctuary)

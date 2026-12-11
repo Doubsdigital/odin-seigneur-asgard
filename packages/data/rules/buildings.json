@@ -867,5 +867,22 @@
       "range": 3
     },
     "fireRisk": 1
+  },
+  {
+    "id": "shipyard",
+    "category": "civic",
+    "size": 3,
+    "cost": 220,
+    "employees": 8,
+    "needsRoad": true,
+    "placement": "shore",
+    "materials": {
+      "wood": 60
+    },
+    "appeal": {
+      "value": -6,
+      "range": 3
+    },
+    "fireRisk": 2
   }
 ]

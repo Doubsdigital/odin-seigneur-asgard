@@ -67,6 +67,7 @@ export const BUILDING_ICONS: Record<string, string> = {
   watch_house: "🔥",
   guard_post: "🗼",
   warrior_hall: "⚔️",
+  shipyard: "⛵",
 };
 
 export const GOD_ICONS: Record<string, string> = {

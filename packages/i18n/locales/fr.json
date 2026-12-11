@@ -250,6 +250,10 @@
       "name": "Salle des guerriers",
       "desc": "Le hird du jarl : défense puissante contre les monstres."
     },
+    "shipyard": {
+      "name": "Chantier naval",
+      "desc": "Construit des drakkars avec le bois du stock (3 par chantier) : ils interceptent les pillards en mer. Doit toucher l'eau."
+    },
     "garden": {
       "name": "Jardin",
       "desc": "Fleurs et bouleaux : rend le quartier plus attrayant, ce qui permet aux maisons d'évoluer."
@@ -489,7 +493,13 @@
     "questOffered": "{godName} demande une quête : envoyez {heroName} avant {days} jours (panneau des dieux).",
     "questStarted": "{heroName} part en quête pour {godName}.",
     "questCompleted": "{heroName} revient victorieux : {godName} vous récompense ({gold} ⛁, faveur +{favor}) !",
-    "questFailed": "Vous n'avez pas envoyé {heroName} : {godName} est offensé."
+    "questFailed": "Vous n'avez pas envoyé {heroName} : {godName} est offensé.",
+    "huscarlTrained": "Un huscarl de plus ({total}).",
+    "drakkarBuilt": "Un drakkar est mis à l'eau ({total} dans la flotte).",
+    "invasionWarning": "Des voiles à l'horizon ! Des pillards (force {strength}) débarquent dans {days} jours. Tribut possible : {tribute} ⛁ (conseiller Armée).",
+    "tributePaid": "Tribut payé ({gold} ⛁) : les pillards font demi-tour.",
+    "invasionRepelled": "Les pillards sont repoussés (force {strength} contre {defense}) ! {lost} huscarls sont tombés.",
+    "invasionLost": "Les pillards ont gagné (force {strength} contre {defense}) : {gold} ⛁ pillés, {burned} bâtiments incendiés."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -510,7 +520,8 @@
     "noSanctuary": "Il faut d'abord achever son sanctuaire.",
     "helpNotReady": "Ce dieu a déjà aidé la cité : il faut attendre.",
     "noQuest": "Aucune quête en attente.",
-    "heroNotHere": "Ce héros n'est pas dans la cité."
+    "heroNotHere": "Ce héros n'est pas dans la cité.",
+    "noInvasion": "Aucun pillard annoncé."
   },
   "walker": {
     "market": "La marchande",
@@ -561,6 +572,9 @@
     },
     "finance": {
       "title": "Finances"
+    },
+    "army": {
+      "title": "Armée"
     },
     "gods": {
       "title": "Dieux"
@@ -659,5 +673,23 @@
       "name": "Ragnar",
       "title": "le roi des mers"
     }
+  },
+  "army": {
+    "hint": "Les halles des guerriers forment des huscarls avec les armes du stock ; le chantier naval bâtit des drakkars. Des pillards viennent par la mer à partir de l'an 3 : plus la cité vieillit, plus ils sont forts.",
+    "unit": "Troupes",
+    "count": "Nombre",
+    "power": "Force",
+    "huscarls": "Huscarls",
+    "drakkars": "Drakkars",
+    "garrison": "Postes de garde et halles",
+    "total": "Force totale",
+    "costs": "Un huscarl coûte {weapons} armes et {upkeep} ⛁ de solde par mois ; un drakkar coûte {wood} de bois.",
+    "noHall": "Bâtissez une halle des guerriers pour former des huscarls.",
+    "noWeapons": "Plus d'armes en stock : la formation des huscarls est à l'arrêt (forge + mine de fer).",
+    "calm": "La mer est calme. Invasions repoussées : {repelled}.",
+    "raiders": "Une flotte de pillards (force {strength}) débarque dans {days} jours.",
+    "weWin": "Notre force suffit pour les repousser.",
+    "weLose": "Nous sommes trop faibles : ils pilleront le trésor et brûleront des bâtiments.",
+    "payTribute": "Payer le tribut ({gold}) pour qu'ils repartent"
   }
 }

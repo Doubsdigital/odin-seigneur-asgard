@@ -214,7 +214,9 @@
         "eliteTaxPercent": 122,
         "halfTaxLevels": [],
         "taxMoodDelta": [6, 4, 4, 0, 2, 4],
-        "workforcePercent": [42, 46, 49, 52, 55, 57]
+        "workforcePercent": [42, 46, 49, 52, 55, 57],
+        "invasionPercent": 75,
+        "tributePercent": 33
       },
       {
         "id": "mortal",
@@ -225,7 +227,9 @@
         "eliteTaxPercent": 100,
         "halfTaxLevels": [],
         "taxMoodDelta": [0, 0, 0, 0, 0, 0],
-        "workforcePercent": [37, 41, 44, 47, 50, 52]
+        "workforcePercent": [37, 41, 44, 47, 50, 52],
+        "invasionPercent": 100,
+        "tributePercent": 100
       },
       {
         "id": "hero",
@@ -236,7 +240,9 @@
         "eliteTaxPercent": 89,
         "halfTaxLevels": [],
         "taxMoodDelta": [-2, 0, 0, -2, -2, -2],
-        "workforcePercent": [32, 36, 39, 42, 45, 47]
+        "workforcePercent": [32, 36, 39, 42, 45, 47],
+        "invasionPercent": 113,
+        "tributePercent": 133
       },
       {
         "id": "titan",
@@ -247,7 +253,9 @@
         "eliteTaxPercent": 78,
         "halfTaxLevels": [3],
         "taxMoodDelta": [-4, -2, 0, -4, -4, -4],
-        "workforcePercent": [29, 33, 36, 39, 42, 44]
+        "workforcePercent": [29, 33, 36, 39, 42, 44],
+        "invasionPercent": 125,
+        "tributePercent": 167
       },
       {
         "id": "olympian",
@@ -258,7 +266,9 @@
         "eliteTaxPercent": 67,
         "halfTaxLevels": [3],
         "taxMoodDelta": [-6, -2, 0, -6, -6, -6],
-        "workforcePercent": [27, 31, 34, 37, 40, 42]
+        "workforcePercent": [27, 31, 34, 37, 40, 42],
+        "invasionPercent": 150,
+        "tributePercent": 233
       }
     ]
   },
@@ -360,5 +370,28 @@
     "rewardGold": 800,
     "rewardFavor": 40,
     "failFavor": 30
+  },
+  "army": {
+    "weaponsPerHuscarl": 4,
+    "trainDays": 6,
+    "hall": "warrior_hall",
+    "huscarlsPerHall": 20,
+    "huscarlPower": 10,
+    "upkeepPerMonth": 2,
+    "shipyard": "shipyard",
+    "drakkarDays": 40,
+    "drakkarWood": 80,
+    "drakkarPower": 40,
+    "drakkarsPerYard": 3
+  },
+  "invasions": {
+    "firstYear": 3,
+    "minPopulation": 300,
+    "perMille": 150,
+    "warningDays": 60,
+    "baseStrength": 100,
+    "tributePerStrength": 2,
+    "plunderPercent": 40,
+    "buildingsBurned": 4
   }
 }

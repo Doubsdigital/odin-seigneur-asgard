@@ -38,6 +38,7 @@ import {
   maybeSpawnLoki,
   moveAvatars,
 } from "./systems/divine";
+import { armyDay, armyMonth } from "./systems/army";
 import { heroesDay, maybeOfferQuest, moveHeroes } from "./systems/heroes";
 import { defendCity, maybeSpawnMonster, moveMonsters } from "./systems/monsters";
 import { updateMood } from "./systems/mood";
@@ -108,6 +109,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   defendCity(state, rules, ctx);
   divineDay(state, rules, ctx);
   heroesDay(state, rules, ctx);
+  armyDay(state, rules, ctx);
   refreshCityStats(state, rules);
 
   if (date.day === 0) {
@@ -116,6 +118,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
     maybeSpawnMonster(state, rules, date, ctx);
     maybeSpawnLoki(state, rules, date, ctx);
     maybeOfferQuest(state, rules, date, ctx);
+    armyMonth(state, rules, date, ctx);
   }
   updateObjectives(state, rules, ctx);
 }

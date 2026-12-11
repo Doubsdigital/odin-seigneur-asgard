@@ -466,6 +466,14 @@
       "subject": "a Norse hero's hall for Ragnar the sea king: a timber longhouse with a dragon-prow ornament, a blue banner with a raven, oars and round shields along the wall",
       "winterVariant": true,
       "variants": 1
+    },
+    {
+      "key": "building/shipyard",
+      "size": 3,
+      "fr": "Chantier naval",
+      "subject": "a Viking shipyard on the shore: a wooden slipway with a longship under construction (dragon prow, striped red sail), a small turf-roofed shed, stacked logs",
+      "winterVariant": true,
+      "variants": 1
     }
   ]
 }

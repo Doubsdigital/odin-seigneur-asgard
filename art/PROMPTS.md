@@ -505,3 +505,11 @@ Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a
 
 Hiver (facultatif) → `building__hall_ragnar@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
+**Chantier naval** → `building__shipyard.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Viking shipyard on the shore: a wooden slipway with a longship under construction (dragon prow, striped red sail), a small turf-roofed shed, stacked logs. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__shipyard@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+

@@ -6,7 +6,7 @@
  * qu'un joueur normal n'y arriverait pas non plus.
  */
 
-import { TERRAIN, applyCommand, buildingAt, tileIndex } from "@odin/core";
+import { TERRAIN, applyCommand, buildingAt, cityDefense, tileIndex } from "@odin/core";
 import type { GameState, Rules } from "@odin/core";
 
 export interface PlannedBuild {
@@ -144,6 +144,10 @@ export function referencePlan(): PlannedBuild[] {
   // Halles de héros entre les temples.
   add("hall_sigurd", 8, 2);
   add("hall_brynhild", 16, 2);
+  // Phase C3 : chantier naval au sud-ouest, relié par une ruelle entre les champs.
+  for (let y = 28; y <= 31; y++) add("road", 7, y);
+  road(2, 6, 31);
+  add("shipyard", 2, 32);
   return plan;
 }
 
@@ -164,6 +168,9 @@ export class ReferenceBuilder {
     // Comme un joueur : envoie le héros dès qu'un dieu demande une quête.
     if (state.quest && state.quest.returns === 0)
       applyCommand(state, rules, { type: "sendOnQuest" });
+    // Pillards trop forts pour la garnison : on paie le tribut si le trésor le permet.
+    if (state.invasion && cityDefense(state, rules) < state.invasion.strength)
+      applyCommand(state, rules, { type: "payTribute" });
     for (const next of this.plan) {
       if (isBuilt(state, next)) continue;
       const result = applyCommand(state, rules, { type: "build", ...next });

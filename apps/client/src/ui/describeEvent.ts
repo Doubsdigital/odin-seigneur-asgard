@@ -53,12 +53,23 @@ const TONES: Record<GameEvent["type"], Tone> = {
   questStarted: "info",
   questCompleted: "good",
   questFailed: "bad",
+  huscarlTrained: "info",
+  drakkarBuilt: "good",
+  invasionWarning: "bad",
+  tributePaid: "info",
+  invasionRepelled: "good",
+  invasionLost: "bad",
   victory: "good",
   defeat: "bad",
 };
 
 /** Événements trop fréquents pour être affichés un par un. */
-const QUIET: ReadonlySet<GameEvent["type"]> = new Set(["houseEvolved", "emigration", "godVisit"]);
+const QUIET: ReadonlySet<GameEvent["type"]> = new Set([
+  "houseEvolved",
+  "emigration",
+  "godVisit",
+  "huscarlTrained",
+]);
 
 export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator): Message | null {
   if (QUIET.has(event.type)) return null;

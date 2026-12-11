@@ -1,0 +1,145 @@
+/** Phase C3 : huscarls, drakkars, invasions de pillards et tribut. */
+
+import { describe, expect, it } from "vitest";
+import { applyCommand, cityDefense } from "../src";
+import type { BuildingRule, GameEvent, GameState, Rules } from "../src";
+import { syncStock } from "../src/systems/stock";
+import { flatGame, runDays, testRules } from "./fixtures";
+
+const HALL: BuildingRule = {
+  id: "warrior_hall",
+  category: "civic",
+  size: 2,
+  cost: 10,
+  employees: 0,
+  needsRoad: true,
+  placement: "land",
+  defense: { power: 5, radius: 5 },
+};
+
+function armyRules(invasionPercent = 100): Rules {
+  const base = testRules();
+  return {
+    ...base,
+    buildings: [...base.buildings, HALL],
+    difficulty: {
+      default: "test",
+      levels: base.difficulty.levels.map((l) => ({ ...l, invasionPercent, tributePercent: 100 })),
+    },
+    army: {
+      weaponsPerHuscarl: 2,
+      trainDays: 1,
+      hall: "warrior_hall",
+      huscarlsPerHall: 3,
+      huscarlPower: 10,
+      upkeepPerMonth: 1,
+      shipyard: "shipyard",
+      drakkarDays: 5,
+      drakkarWood: 10,
+      drakkarPower: 30,
+      drakkarsPerYard: 2,
+    },
+    invasions: {
+      firstYear: 0,
+      minPopulation: 0,
+      perMille: 1000,
+      warningDays: 5,
+      baseStrength: 40,
+      tributePerStrength: 2,
+      plunderPercent: 50,
+      buildingsBurned: 2,
+    },
+  };
+}
+
+function withHall(rules: Rules): GameState {
+  const state = flatGame(rules);
+  for (let x = 0; x < 12; x++) {
+    const r = applyCommand(state, rules, { type: "build", building: "road", x, y: 4 });
+    if (!r.ok) throw new Error(r.error);
+  }
+  const r = applyCommand(state, rules, { type: "build", building: "warrior_hall", x: 2, y: 2 });
+  if (!r.ok) throw new Error(r.error);
+  state.city.reserve.weapons = 100;
+  syncStock(state, rules);
+  return state;
+}
+
+describe("armée", () => {
+  it("la halle forme des huscarls avec des armes, jusqu'à sa capacité", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.invasion = null;
+    runDays(state, rules, 10);
+    expect(state.huscarls).toBe(3);
+    expect(state.city.stock.weapons).toBe(94);
+    expect(cityDefense(state, rules)).toBe(3 * 10 + 5);
+  });
+
+  it("pas d'armes, pas de huscarls", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.city.reserve.weapons = 0;
+    syncStock(state, rules);
+    runDays(state, rules, 5);
+    expect(state.huscarls).toBe(0);
+  });
+});
+
+describe("invasions", () => {
+  it("une garnison assez forte repousse les pillards", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.huscarls = 10;
+    state.invasion = { strength: 50, arrives: state.tick + 1, tribute: 100 };
+    const events: GameEvent[] = [];
+    runDays(state, rules, 2, (e) => events.push(e));
+    expect(events.some((e) => e.type === "invasionRepelled")).toBe(true);
+    expect(state.invasionsRepelled).toBe(1);
+    expect(state.huscarls).toBeLessThan(10);
+  });
+
+  it("une cité trop faible est pillée et incendiée", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.city.reserve.weapons = 0;
+    syncStock(state, rules);
+    state.city.treasury = 1000;
+    const before = state.buildings.length;
+    state.invasion = { strength: 999, arrives: state.tick + 1, tribute: 100 };
+    const events: GameEvent[] = [];
+    runDays(state, rules, 2, (e) => events.push(e));
+    const lost = events.find((e) => e.type === "invasionLost");
+    expect(lost).toBeDefined();
+    expect(state.city.treasury).toBeLessThanOrEqual(500);
+    // Seule la halle n'est pas une route : les routes ne brûlent pas.
+    expect(lost && lost.type === "invasionLost" && lost.burned).toBe(1);
+    expect(state.buildings.length).toBe(before - 1);
+  });
+
+  it("le tribut renvoie les pillards", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.city.treasury = 1000;
+    state.invasion = { strength: 999, arrives: state.tick + 3, tribute: 300 };
+    expect(applyCommand(state, rules, { type: "payTribute" }).ok).toBe(true);
+    expect(state.city.treasury).toBe(700);
+    const events: GameEvent[] = [];
+    runDays(state, rules, 4, (e) => events.push(e));
+    expect(events.some((e) => e.type === "tributePaid")).toBe(true);
+    expect(events.some((e) => e.type === "invasionLost")).toBe(false);
+    expect(state.invasion).toBeNull();
+  });
+
+  it("la difficulté renforce les pillards", () => {
+    const strength = (percent: number): number => {
+      const rules = armyRules(percent);
+      const state = withHall(rules);
+      runDays(state, rules, rules.time.daysPerMonth + 1);
+      return state.invasion?.strength ?? 0;
+    };
+    const normal = strength(100);
+    expect(normal).toBeGreaterThan(0);
+    expect(strength(150)).toBe(Math.round(normal * 1.5));
+  });
+});

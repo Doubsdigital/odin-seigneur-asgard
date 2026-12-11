@@ -55,6 +55,7 @@ export const ADVISORS = [
   ["labour", "🛠️"],
   ["storage", "📦"],
   ["finance", "⛁"],
+  ["army", "⚔️"],
   ["gods", "ᛟ"],
   ["objectives", "🎯"],
 ] as const;

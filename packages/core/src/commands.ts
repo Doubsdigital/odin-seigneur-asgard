@@ -36,6 +36,7 @@ export type Command =
   | { type: "festival"; god: string }
   | { type: "requestHelp"; god: string }
   | { type: "sendOnQuest" }
+  | { type: "payTribute" }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
 
@@ -57,6 +58,7 @@ export type CommandError =
   | "helpNotReady"
   | "noQuest"
   | "heroNotHere"
+  | "noInvasion"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -154,6 +156,11 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       const hero = state.heroes.find((h) => h.id === quest.hero);
       return hero && hero.awayUntil === 0 ? OK : fail("heroNotHere");
     }
+    case "payTribute": {
+      const inv = state.invasion;
+      if (!inv || state.pendingTribute) return fail("noInvasion");
+      return state.city.treasury >= inv.tribute ? OK : fail("notEnoughMoney");
+    }
     case "festival":
       if (!findGodRule(rules, command.god)) return fail("unknownGod");
       return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
@@ -204,6 +211,12 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       state.pendingQuestStart = true;
       break;
     }
+    case "payTribute":
+      if (state.invasion) {
+        state.city.treasury -= state.invasion.tribute;
+        state.pendingTribute = true;
+      }
+      break;
     case "festival": {
       const r = rules.religion;
       state.city.treasury -= r.festivalCost;

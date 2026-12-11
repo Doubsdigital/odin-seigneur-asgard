@@ -324,6 +324,11 @@ export class App {
       this.session.advance();
       this.refreshPanel();
     },
+    onTribute: () => {
+      this.session.issue({ type: "payTribute" });
+      this.session.advance();
+      this.refreshPanel();
+    },
   };
 
   private refreshPanel(): void {
