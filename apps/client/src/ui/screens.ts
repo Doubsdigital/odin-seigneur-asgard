@@ -8,7 +8,7 @@ import type { GameState, Objective, Rules } from "@odin/core";
 import { AVAILABLE_LOCALES, LOCALES } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
 import { el } from "./dom";
-import { GOD_ICONS, GOLD } from "./icons";
+import { GOD_ICONS, GOLD, HERO_ICONS } from "./icons";
 
 function button(label: string, action: () => void, cls = ""): HTMLButtonElement {
   const b = el("button", { class: cls }, label);
@@ -101,6 +101,7 @@ export function godsPanel(
   i18n: Translator,
   onFestival: (god: string) => void,
   onHelp: (god: string) => void,
+  onQuest: () => void,
 ): Node[] {
   const max = rules.religion.maxFavor;
   const cards = rules.gods.map((god) => {
@@ -172,7 +173,64 @@ export function godsPanel(
         ]
       : []),
     ...cards,
+    ...heroesSection(state, rules, i18n, onQuest),
   ];
+}
+
+/** Héros (présents, en quête, attendus) et quête demandée par un dieu. */
+function heroesSection(
+  state: GameState,
+  rules: Rules,
+  i18n: Translator,
+  onQuest: () => void,
+): Node[] {
+  const heroes = rules.heroes ?? [];
+  if (heroes.length === 0) return [];
+  const days = (tick: number): number =>
+    Math.max(0, Math.ceil((tick - state.tick) / rules.time.ticksPerDay));
+  const rows = heroes.map((hero) => {
+    const here = state.heroes.find((h) => h.id === hero.id);
+    const status = !here
+      ? i18n.t("panel.heroMissing")
+      : here.awayUntil > 0
+        ? i18n.t("panel.heroAway", { days: days(here.awayUntil) })
+        : i18n.t("panel.heroHere", { slain: here.slain });
+    return el(
+      "p",
+      { class: here ? "" : "muted" },
+      `${HERO_ICONS[hero.id] ?? "🛡️"} `,
+      el("b", {}, i18n.t(`hero.${hero.id}.name`)),
+      ` (${i18n.t(`hero.${hero.id}.title`)}) — ${status}`,
+    );
+  });
+  const quest = state.quest;
+  let questNodes: Node[];
+  if (!quest) {
+    questNodes = [el("p", { class: "muted" }, i18n.t("panel.questNone"))];
+  } else {
+    const names = {
+      godName: i18n.t(`god.${quest.god}.name`),
+      heroName: i18n.t(`hero.${quest.hero}.name`),
+    };
+    if (quest.returns > 0) {
+      questNodes = [
+        el("p", {}, `🧭 ${i18n.t("panel.questAway", { ...names, days: days(quest.returns) })}`),
+      ];
+    } else {
+      const go = button(`🧭 ${i18n.t("panel.questGo", names)}`, onQuest, "primary");
+      const hero = state.heroes.find((h) => h.id === quest.hero);
+      go.disabled = !hero || hero.awayUntil > 0;
+      questNodes = [
+        el(
+          "p",
+          { class: "warn" },
+          `📜 ${i18n.t("panel.questLine", { ...names, days: days(quest.deadline) })}`,
+        ),
+        go,
+      ];
+    }
+  }
+  return [el("h2", {}, `🛡️ ${i18n.t("panel.heroesTitle")}`), ...questNodes, ...rows];
 }
 
 export function objectiveLabel(o: Objective, rules: Rules, i18n: Translator): string {

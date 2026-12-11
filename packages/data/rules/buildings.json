@@ -676,6 +676,82 @@
     "fireRisk": 1
   },
   {
+    "id": "hall_sigurd",
+    "category": "religion",
+    "size": 3,
+    "cost": 200,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "materials": {
+      "wood": 30,
+      "stone": 30
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "hall_brynhild",
+    "category": "religion",
+    "size": 3,
+    "cost": 200,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "materials": {
+      "wood": 30,
+      "stone": 30
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "hall_beowulf",
+    "category": "religion",
+    "size": 3,
+    "cost": 200,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "materials": {
+      "wood": 30,
+      "stone": 30
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "hall_ragnar",
+    "category": "religion",
+    "size": 3,
+    "cost": 200,
+    "employees": 0,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "materials": {
+      "wood": 30,
+      "stone": 30
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
+    },
+    "fireRisk": 1
+  },
+  {
     "id": "garden",
     "category": "decor",
     "size": 1,

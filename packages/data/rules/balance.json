@@ -269,5 +269,96 @@
     "moveEveryTicks": 14,
     "ticksToDestroy": 60,
     "maxDestroyed": 3
+  },
+  "heroes": [
+    {
+      "id": "sigurd",
+      "hallId": "hall_sigurd",
+      "moveEveryTicks": 4,
+      "requirements": [
+        {
+          "kind": "population",
+          "min": 300
+        },
+        {
+          "kind": "building",
+          "building": "smithy"
+        },
+        {
+          "kind": "stock",
+          "resource": "weapons",
+          "min": 30
+        }
+      ]
+    },
+    {
+      "id": "brynhild",
+      "hallId": "hall_brynhild",
+      "moveEveryTicks": 3,
+      "requirements": [
+        {
+          "kind": "population",
+          "min": 250
+        },
+        {
+          "kind": "building",
+          "building": "sanctuary_odin"
+        },
+        {
+          "kind": "favor",
+          "god": "odin",
+          "min": 60
+        }
+      ]
+    },
+    {
+      "id": "beowulf",
+      "hallId": "hall_beowulf",
+      "moveEveryTicks": 5,
+      "requirements": [
+        {
+          "kind": "building",
+          "building": "mead_hall"
+        },
+        {
+          "kind": "stock",
+          "resource": "mead",
+          "min": 60
+        },
+        {
+          "kind": "elite",
+          "min": 8
+        }
+      ]
+    },
+    {
+      "id": "ragnar",
+      "hallId": "hall_ragnar",
+      "moveEveryTicks": 4,
+      "requirements": [
+        {
+          "kind": "population",
+          "min": 450
+        },
+        {
+          "kind": "building",
+          "building": "warrior_hall"
+        },
+        {
+          "kind": "stock",
+          "resource": "weapons",
+          "min": 60
+        }
+      ]
+    }
+  ],
+  "quests": {
+    "firstYear": 2,
+    "perMille": 200,
+    "deadlineDays": 240,
+    "travelDays": 60,
+    "rewardGold": 800,
+    "rewardFavor": 40,
+    "failFavor": 30
   }
 }

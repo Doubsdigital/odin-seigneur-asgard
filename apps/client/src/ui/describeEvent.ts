@@ -47,6 +47,12 @@ const TONES: Record<GameEvent["type"], Tone> = {
   lokiDestroyed: "bad",
   lokiLeft: "info",
   lokiBanished: "good",
+  heroArrived: "good",
+  heroLeft: "bad",
+  questOffered: "info",
+  questStarted: "info",
+  questCompleted: "good",
+  questFailed: "bad",
   victory: "good",
   defeat: "bad",
 };
@@ -88,6 +94,10 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
         key = "event.monsterSlainByGod";
         params.godName = i18n.t(`god.${event.god}.name`);
       }
+      if (event.hero) {
+        key = "event.monsterSlainByHero";
+        params.heroName = i18n.t(`hero.${event.hero}.name`);
+      }
       break;
     case "sanctuaryCompleted":
     case "godVisit":
@@ -96,6 +106,23 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
     case "godHelp":
       params.godName = i18n.t(`god.${event.god}.name`);
       params.effectName = i18n.t(`god.${event.god}.help`);
+      break;
+    case "lokiBanished":
+      if (event.hero) {
+        key = "event.lokiBanishedByHero";
+        params.heroName = i18n.t(`hero.${event.hero}.name`);
+      }
+      break;
+    case "heroArrived":
+    case "heroLeft":
+      params.heroName = i18n.t(`hero.${event.hero}.name`);
+      break;
+    case "questOffered":
+    case "questStarted":
+    case "questCompleted":
+    case "questFailed":
+      params.heroName = i18n.t(`hero.${event.hero}.name`);
+      params.godName = i18n.t(`god.${event.god}.name`);
       break;
     case "lokiDestroyed":
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);

@@ -138,6 +138,12 @@ export function referencePlan(): PlannedBuild[] {
   // Phase C : sanctuaires bâtis par étapes, au nord, près des temples.
   add("sanctuary_thor", 23, 1);
   add("sanctuary_odin", 30, 1);
+  // Un marché sur la rue nord : la marchande du sud passait rarement devant
+  // la première rangée de maisons.
+  add("market", 7, 6);
+  // Halles de héros entre les temples.
+  add("hall_sigurd", 8, 2);
+  add("hall_brynhild", 16, 2);
   return plan;
 }
 
@@ -155,6 +161,9 @@ export class ReferenceBuilder {
 
   /** Construit dans l'ordre et s'arrête au premier bâtiment trop cher (pour respecter les priorités). */
   buildAffordable(state: GameState, rules: Rules): void {
+    // Comme un joueur : envoie le héros dès qu'un dieu demande une quête.
+    if (state.quest && state.quest.returns === 0)
+      applyCommand(state, rules, { type: "sendOnQuest" });
     for (const next of this.plan) {
       if (isBuilt(state, next)) continue;
       const result = applyCommand(state, rules, { type: "build", ...next });

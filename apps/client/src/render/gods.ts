@@ -79,3 +79,33 @@ export function drawGod(g: Graphics, god: string, x: number, y: number, now: num
     }
   }
 }
+
+const HERO_COLORS: Record<string, { tunic: number; hair: number; shield: number }> = {
+  sigurd: { tunic: 0x7a2a1a, hair: 0xd9a441, shield: 0xd9a441 },
+  brynhild: { tunic: 0xe8e0d0, hair: 0xf0d060, shield: 0x8fb6d9 },
+  beowulf: { tunic: 0x3a5a2a, hair: 0x8a5a2a, shield: 0xc0c8d0 },
+  ragnar: { tunic: 0x2f5a8a, hair: 0xb0b0a0, shield: 0xe8d8b0 },
+};
+
+/** Héros : guerrier en armes, auréole dorée discrète. */
+export function drawHero(g: Graphics, hero: string, x: number, y: number, now: number): void {
+  const c = HERO_COLORS[hero] ?? HERO_COLORS.sigurd!;
+  g.ellipse(x, y - 18, 13, 22).fill({ color: 0xffe080, alpha: 0.12 + Math.sin(now / 350) * 0.04 });
+  g.ellipse(x, y, 9, 4).fill({ color: 0x000000, alpha: 0.3 });
+  g.rect(x - 4, y - 8, 3, 8).fill({ color: 0x3a2a1a });
+  g.rect(x + 1, y - 8, 3, 8).fill({ color: 0x3a2a1a });
+  g.poly([x - 7, y - 8, x + 7, y - 8, x + 5, y - 24, x - 5, y - 24]).fill({ color: c.tunic });
+  g.circle(x, y - 29, 5).fill({ color: 0xf0c8a0 });
+  g.ellipse(x, y - 33, 5, 3).fill({ color: 0x9aa0a8 }); // casque
+  g.ellipse(x, y - 26, 4, 3).fill({ color: c.hair });
+  if (hero === "brynhild") {
+    // Ailes de valkyrie.
+    g.poly([x - 5, y - 24, x - 16, y - 34, x - 6, y - 18]).fill({ color: 0xffffff, alpha: 0.85 });
+    g.poly([x + 5, y - 24, x + 16, y - 34, x + 6, y - 18]).fill({ color: 0xffffff, alpha: 0.85 });
+  }
+  g.circle(x - 8, y - 16, 5)
+    .fill({ color: c.shield })
+    .stroke({ width: 1, color: 0x2a1a10 });
+  g.rect(x + 7, y - 34, 2, 18).fill({ color: 0xd8dce0 }); // épée
+  g.rect(x + 5, y - 18, 6, 2).fill({ color: 0x6a4a2a });
+}

@@ -22,20 +22,23 @@ describe("règles par défaut", () => {
       prepareReferenceMap(state);
       const builder = new ReferenceBuilder();
       const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
+      // Meilleur nombre de maisons de niveau 3+ sur les deux derniers mois : une
+      // mesure ponctuelle varie trop quand Loki ou un monstre vient de raser un puits.
+      let developed = 0;
       for (let d = 0; d < days; d++) {
         builder.buildAffordable(state, rules);
         for (let t = 0; t < rules.time.ticksPerDay; t++) step(state, rules);
+        if (d >= days - rules.time.daysPerMonth * 2) {
+          const count = state.buildings.filter((b) => b.type === "house" && b.level >= 3).length;
+          developed = Math.max(developed, count);
+        }
       }
       expect(state.city.population).toBeGreaterThan(350);
       expect(state.city.mood).toBeGreaterThanOrEqual(40);
       expect(state.outcome).not.toBe("lost");
       // Phase B : des notables vivent dans les domaines.
       expect(state.city.elite).toBeGreaterThan(0);
-      expect(
-        state.buildings.filter((b) => b.type === "house" && b.level >= 3).length,
-        // Seuil 8 : Loki (phase C) ravage parfois un puits ou un marché juste avant
-        // la mesure, et quelques maisons perdent un niveau le temps de le rebâtir.
-      ).toBeGreaterThanOrEqual(8);
+      expect(developed).toBeGreaterThanOrEqual(10);
     }
-  }, 60_000); // 3 parties de 5 ans : quelques secondes
+  }, 180_000); // 3 parties de 5 ans : 20 à 60 secondes selon la machine
 });

@@ -89,6 +89,9 @@ console.log(
     .join(" "),
 );
 console.log(`Bâtiments restant à construire : ${builder.remaining(state)}`);
+console.log(
+  `Héros : ${state.heroes.map((h) => `${h.id} (${h.slain} abattus)`).join(", ") || "aucun"} — quêtes réussies : ${state.questsDone}`,
+);
 for (const b of state.buildings) {
   if (getBuildingRule(rules, b.type).sanctuary)
     console.log(`Sanctuaire ${b.type} : ${sanctuaryPercent(b, rules)} %`);

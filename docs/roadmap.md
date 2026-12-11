@@ -94,7 +94,17 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   Thor chasse monstres et Loki, Freyja 500 de nourriture.
 - Loki, dieu hostile : surgit au bord de la carte (dès l'an 3), marche sur la
   cité et détruit des bâtiments jusqu'à être repu ou chassé.
-- Suite : C2 (héros, quêtes) puis C3 (armée, drakkars, invasions).
+- Suite : C3 (armée, drakkars, invasions).
+
+## Phase C2 — Héros et quêtes ✅ (d'après Zeus)
+
+- Quatre héros, chacun avec sa halle et ses exigences : Sigurd (300 habitants,
+  forge, 30 armes), Brynhild (sanctuaire d'Odin, faveur d'Odin 60), Beowulf
+  (halle à hydromel, 60 d'hydromel, 8 notables), Ragnar (450 habitants, halle
+  des guerriers, 60 armes). La fiche de la halle coche chaque condition.
+- Arrivé, le héros reste et court abattre les monstres et chasser Loki.
+- Quêtes : un dieu demande d'envoyer tel héros avant une date limite ; il part
+  60 jours et revient avec 800 d'or et +40 de faveur. Délai dépassé : −30.
 
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 

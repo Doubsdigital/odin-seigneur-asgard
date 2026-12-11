@@ -364,6 +364,12 @@ export class App {
               this.openPanel = keep;
               this.refreshPanel();
             },
+            () => {
+              this.session.issue({ type: "sendOnQuest" });
+              this.session.advance();
+              this.openPanel = keep;
+              this.refreshPanel();
+            },
           ),
         ],
         { wide: true },

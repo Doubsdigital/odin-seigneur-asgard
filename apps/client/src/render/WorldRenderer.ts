@@ -35,7 +35,7 @@ import { SpriteBank } from "./sprites";
 import { drawViewMode } from "./viewModes";
 import type { ViewMode } from "./viewModes";
 import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
-import { drawGod } from "./gods";
+import { drawGod, drawHero } from "./gods";
 
 /** Clé d'image du sol pour chaque terrain. */
 const TERRAIN_KEYS: Record<number, string> = {
@@ -455,6 +455,13 @@ export class WorldRenderer {
       const t = a.hostile ? 1 : Math.min(1, ((state.tick % T) + alpha) / T);
       const c = tileToWorld(a.px + (a.x - a.px) * t + 0.5, a.py + (a.y - a.py) * t + 0.5);
       drawGod(g, a.god, c.x, c.y + Math.sin(now / 250 + a.id) * 1.5, now);
+    }
+
+    // Héros présents (ceux en quête ne sont pas sur la carte).
+    for (const h of state.heroes) {
+      if (h.awayUntil > 0) continue;
+      const c = tileToWorld(h.x + 0.5, h.y + 0.5);
+      drawHero(g, h.id, c.x, c.y, now);
     }
   }
 

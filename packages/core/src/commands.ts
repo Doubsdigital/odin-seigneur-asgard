@@ -35,6 +35,7 @@ export type Command =
   | { type: "setWage"; setting: number }
   | { type: "festival"; god: string }
   | { type: "requestHelp"; god: string }
+  | { type: "sendOnQuest" }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
 
@@ -54,6 +55,8 @@ export type CommandError =
   | "invalidWageSetting"
   | "noSanctuary"
   | "helpNotReady"
+  | "noQuest"
+  | "heroNotHere"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -145,6 +148,12 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       if (!hasSanctuary(state, rules, god.id)) return fail("noSanctuary");
       return state.tick >= (state.helpReady[god.id] ?? 0) ? OK : fail("helpNotReady");
     }
+    case "sendOnQuest": {
+      const quest = state.quest;
+      if (!quest || quest.returns > 0) return fail("noQuest");
+      const hero = state.heroes.find((h) => h.id === quest.hero);
+      return hero && hero.awayUntil === 0 ? OK : fail("heroNotHere");
+    }
     case "festival":
       if (!findGodRule(rules, command.god)) return fail("unknownGod");
       return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
@@ -184,6 +193,15 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       if (!god?.help) break;
       state.helpReady[god.id] = state.tick + god.help.cooldownDays * rules.time.ticksPerDay;
       state.pendingHelp.push(god.id);
+      break;
+    }
+    case "sendOnQuest": {
+      const quest = state.quest;
+      const hero = quest ? state.heroes.find((h) => h.id === quest.hero) : undefined;
+      if (!quest || !hero || !rules.quests) break;
+      quest.returns = state.tick + rules.quests.travelDays * rules.time.ticksPerDay;
+      hero.awayUntil = quest.returns;
+      state.pendingQuestStart = true;
       break;
     }
     case "festival": {

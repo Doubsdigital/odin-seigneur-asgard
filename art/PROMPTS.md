@@ -473,3 +473,35 @@ Isometric game asset (follow the series rules). Footprint: 4x4 tiles. Subject: a
 
 Hiver (facultatif) → `building__sanctuary_freyja@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
+**Halle de Sigurd** → `building__hall_sigurd.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse hero's hall for Sigurd the dragon slayer: a large carved timber longhouse, a red banner with a golden dragon on a tall pole, a dragon skull trophy by the door. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__hall_sigurd@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle de Brynhild** → `building__hall_brynhild.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse hero's hall for Brynhild the valkyrie: a pale timber longhouse with white wing carvings on the gables, a light blue banner, shields and spears by the door. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__hall_brynhild@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle de Beowulf** → `building__hall_beowulf.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse hero's hall for Beowulf the monster slayer: a sturdy timber mead-hall with green turf roof, a huge monster claw hung above the door, silver banner. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__hall_beowulf@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle de Ragnar** → `building__hall_ragnar.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse hero's hall for Ragnar the sea king: a timber longhouse with a dragon-prow ornament, a blue banner with a raven, oars and round shields along the wall. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__hall_ragnar@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+

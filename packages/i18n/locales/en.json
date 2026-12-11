@@ -81,7 +81,15 @@
     "help": "Ask for help: {effect}",
     "helpWait": "Help available again in {days} days",
     "helpNeedsSanctuary": "Help: build and complete the sanctuary",
-    "walks": "In the city: {effect}"
+    "walks": "In the city: {effect}",
+    "heroesTitle": "Heroes and quests",
+    "heroHere": "in the city ({slain} monsters slain)",
+    "heroAway": "on a quest, back in {days} days",
+    "heroMissing": "not here yet — build the hall and meet the conditions",
+    "questLine": "{godName} asks you to send {heroName} — {days} days left",
+    "questGo": "Send {heroName}",
+    "questAway": "{heroName} is away on {godName}'s quest (back in {days} days)",
+    "questNone": "No quest yet: the gods ask once a hero is here."
   },
   "objective": {
     "population": "Reach {target} inhabitants",
@@ -217,6 +225,22 @@
     "sanctuary_freyja": {
       "name": "Sanctuary of Freyja",
       "desc": "Great temple built in stages. Once complete, Freyja heals the sick and feeds the city."
+    },
+    "hall_sigurd": {
+      "name": "Hall of Sigurd",
+      "desc": "Sigurd comes when the city has 300 residents, a smithy and 30 weapons in store."
+    },
+    "hall_brynhild": {
+      "name": "Hall of Brynhild",
+      "desc": "The valkyrie comes once Odin's sanctuary stands and his favor reaches 60, with 250 residents."
+    },
+    "hall_beowulf": {
+      "name": "Hall of Beowulf",
+      "desc": "Beowulf comes when there is a mead hall, 60 mead in store and 8 nobles."
+    },
+    "hall_ragnar": {
+      "name": "Hall of Ragnar",
+      "desc": "Ragnar comes when the city has 450 residents, a warrior hall and 60 weapons."
     },
     "guard_post": {
       "name": "Guard post",
@@ -410,7 +434,14 @@
     "houseGoods": "Goods: {goods}",
     "sanctuary": "Construction: {percent} %",
     "sanctuaryDone": "Sanctuary complete — the god lives in the city",
-    "sanctuaryMaterial": "{name}: {built}/{total} (on site: {here})"
+    "sanctuaryMaterial": "{name}: {built}/{total} (on site: {here})",
+    "heroReqs": "For {heroName} to come:",
+    "heroIsHere": "{heroName} lives here.",
+    "reqPopulation": "{min} residents",
+    "reqStock": "{min} {resource} in store",
+    "reqBuilding": "a building: {building}",
+    "reqElite": "{min} nobles",
+    "reqFavor": "{god}'s favor at {min}"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -450,7 +481,15 @@
     "lokiAppeared": "Loki the trickster appears at the city gates!",
     "lokiDestroyed": "Loki destroyed a building ({buildingName})!",
     "lokiLeft": "Loki walks away, sneering.",
-    "lokiBanished": "Loki is driven out of the city!"
+    "lokiBanished": "Loki is driven out of the city!",
+    "heroArrived": "{heroName} arrives in the city: he will hunt monsters and Loki!",
+    "heroLeft": "{heroName} leaves the city: his hall is gone.",
+    "monsterSlainByHero": "{heroName} slew {monsterName}!",
+    "lokiBanishedByHero": "{heroName} drove Loki out of the city!",
+    "questOffered": "{godName} asks for a quest: send {heroName} within {days} days (gods panel).",
+    "questStarted": "{heroName} sets out on a quest for {godName}.",
+    "questCompleted": "{heroName} returns victorious: {godName} rewards you ({gold} ⛁, favor +{favor})!",
+    "questFailed": "You did not send {heroName}: {godName} is offended."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -469,7 +508,9 @@
     "alreadyBuilt": "This building is unique and already exists.",
     "invalidWageSetting": "Invalid wage level.",
     "noSanctuary": "Complete the god's sanctuary first.",
-    "helpNotReady": "This god already helped: you must wait."
+    "helpNotReady": "This god already helped: you must wait.",
+    "noQuest": "No quest waiting.",
+    "heroNotHere": "This hero is not in the city."
   },
   "walker": {
     "market": "The market woman",
@@ -599,6 +640,24 @@
     "olympian": {
       "name": "Aesir",
       "desc": "The ultimate challenge: almost twice the cost, taxes resented, few workers."
+    }
+  },
+  "hero": {
+    "sigurd": {
+      "name": "Sigurd",
+      "title": "the dragon slayer"
+    },
+    "brynhild": {
+      "name": "Brynhild",
+      "title": "the valkyrie"
+    },
+    "beowulf": {
+      "name": "Beowulf",
+      "title": "the monster slayer"
+    },
+    "ragnar": {
+      "name": "Ragnar",
+      "title": "the sea king"
     }
   }
 }

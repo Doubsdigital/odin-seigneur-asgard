@@ -230,6 +230,38 @@ export interface GodRule {
   help?: { effect: DivineEffect; cooldownDays: number };
 }
 
+/** Condition d'arrivée d'un héros (Zeus : chaque héros a ses exigences). */
+export type HeroRequirement =
+  | { kind: "population"; min: number }
+  | { kind: "stock"; resource: Resource; min: number }
+  | { kind: "building"; building: string }
+  | { kind: "elite"; min: number }
+  | { kind: "favor"; god: string; min: number };
+
+/** Héros : arrive dans sa halle quand toutes ses conditions sont remplies. */
+export interface HeroRule {
+  id: string;
+  hallId: string;
+  requirements: HeroRequirement[];
+  /** Ticks entre deux pas quand il court vers un monstre. */
+  moveEveryTicks: number;
+}
+
+/** Quêtes des dieux : envoyer tel héros accomplir un exploit. */
+export interface QuestRule {
+  firstYear: number;
+  /** Chance mensuelle (pour mille) qu'un dieu demande une quête. */
+  perMille: number;
+  /** Délai pour envoyer le héros. */
+  deadlineDays: number;
+  /** Durée de l'expédition. */
+  travelDays: number;
+  rewardGold: number;
+  rewardFavor: number;
+  /** Faveur perdue si le délai passe. */
+  failFavor: number;
+}
+
 /** Loki, dieu hostile : il surgit, marche sur la cité et la ravage. */
 export interface LokiRule {
   firstYear: number;
@@ -492,6 +524,8 @@ export interface Rules {
   gods: GodRule[];
   monsters: MonsterRule[];
   loki?: LokiRule;
+  heroes?: HeroRule[];
+  quests?: QuestRule;
 }
 
 export function getBuildingRule(rules: Rules, id: string): BuildingRule {

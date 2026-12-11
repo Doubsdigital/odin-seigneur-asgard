@@ -7,6 +7,7 @@ import {
   hasLabourAccess,
   isEliteHouse,
   isHouse,
+  requirementMet,
   sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, GameState, Resource, Rules } from "@odin/core";
@@ -36,6 +37,36 @@ export class InfoPanel {
 
     if (!building.hasRoad && rule.needsRoad) line(i18n.t("inspect.noRoad"), "warn");
     if (building.onStrike) line(i18n.t("inspect.onStrike"), "warn");
+
+    // Halle de héros : conditions d'arrivée, cochées une à une.
+    const hero = rules.heroes?.find((h) => h.hallId === building.type);
+    if (hero) {
+      const heroName = i18n.t(`hero.${hero.id}.name`);
+      if (state.heroes.some((h) => h.id === hero.id)) {
+        line(i18n.t("inspect.heroIsHere", { heroName }), "good");
+      } else {
+        line(i18n.t("inspect.heroReqs", { heroName }));
+        for (const r of hero.requirements) {
+          const ok = requirementMet(state, r);
+          const text =
+            r.kind === "population"
+              ? i18n.t("inspect.reqPopulation", { min: r.min })
+              : r.kind === "stock"
+                ? i18n.t("inspect.reqStock", {
+                    min: r.min,
+                    resource: i18n.t(`resource.${r.resource}`),
+                  })
+                : r.kind === "building"
+                  ? i18n.t("inspect.reqBuilding", {
+                      building: i18n.t(`building.${r.building}.name`),
+                    })
+                  : r.kind === "elite"
+                    ? i18n.t("inspect.reqElite", { min: r.min })
+                    : i18n.t("inspect.reqFavor", { min: r.min, god: i18n.t(`god.${r.god}.name`) });
+          line(`${ok ? "✅" : "❌"} ${text}`, ok ? "good" : "warn");
+        }
+      }
+    }
 
     const sanctuary = rule.sanctuary;
     if (sanctuary) {

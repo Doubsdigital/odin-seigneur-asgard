@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export const TERRAIN = {
   Grass: 0,
@@ -67,6 +67,27 @@ export interface Building {
   risk: number;
   /** Sanctuaires : matériaux déjà incorporés à l'édifice. */
   built: Partial<Record<Resource, number>>;
+}
+
+/** Héros arrivé dans la cité. */
+export interface HeroState {
+  id: string;
+  x: number;
+  y: number;
+  /** Tick de retour d'expédition (0 : dans la cité). */
+  awayUntil: number;
+  /** Monstres abattus. */
+  slain: number;
+}
+
+/** Quête demandée par un dieu. */
+export interface Quest {
+  god: string;
+  hero: string;
+  /** Tick limite pour envoyer le héros. */
+  deadline: number;
+  /** Héros parti : tick de son retour (0 : pas encore parti). */
+  returns: number;
 }
 
 /** Dieu présent sur la carte : en promenade (ami) ou à l'assaut (Loki). */
@@ -224,6 +245,11 @@ export interface GameState {
   nextVisit: Record<string, number>;
   /** Aides divines demandées, appliquées au tick suivant. */
   pendingHelp: string[];
+  heroes: HeroState[];
+  quest: Quest | null;
+  questsDone: number;
+  /** Départ en quête demandé (événement émis au tick suivant). */
+  pendingQuestStart: boolean;
   nextMonsterId: number;
   animals: Animal[];
   nextAnimalId: number;

@@ -434,6 +434,38 @@
       "subject": "a grand Norse sanctuary of Freyja: a huge three-tiered stave church with green-tinted shingle roofs, flower garden and golden falcon emblem, a stone forecourt with a statue of the goddess with two cats and fire braziers",
       "winterVariant": true,
       "variants": 1
+    },
+    {
+      "key": "building/hall_sigurd",
+      "size": 3,
+      "fr": "Halle de Sigurd",
+      "subject": "a Norse hero's hall for Sigurd the dragon slayer: a large carved timber longhouse, a red banner with a golden dragon on a tall pole, a dragon skull trophy by the door",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/hall_brynhild",
+      "size": 3,
+      "fr": "Halle de Brynhild",
+      "subject": "a Norse hero's hall for Brynhild the valkyrie: a pale timber longhouse with white wing carvings on the gables, a light blue banner, shields and spears by the door",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/hall_beowulf",
+      "size": 3,
+      "fr": "Halle de Beowulf",
+      "subject": "a Norse hero's hall for Beowulf the monster slayer: a sturdy timber mead-hall with green turf roof, a huge monster claw hung above the door, silver banner",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/hall_ragnar",
+      "size": 3,
+      "fr": "Halle de Ragnar",
+      "subject": "a Norse hero's hall for Ragnar the sea king: a timber longhouse with a dragon-prow ornament, a blue banner with a raven, oars and round shields along the wall",
+      "winterVariant": true,
+      "variants": 1
     }
   ]
 }

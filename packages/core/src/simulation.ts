@@ -38,6 +38,7 @@ import {
   maybeSpawnLoki,
   moveAvatars,
 } from "./systems/divine";
+import { heroesDay, maybeOfferQuest, moveHeroes } from "./systems/heroes";
 import { defendCity, maybeSpawnMonster, moveMonsters } from "./systems/monsters";
 import { updateMood } from "./systems/mood";
 import { updateObjectives } from "./systems/objectives";
@@ -69,6 +70,8 @@ export function step(
   moveAnimals(state, rules);
   if (state.monsters.length > 0) moveMonsters(state, rules, createDayContext(events));
   if (state.avatars.length > 0) moveAvatars(state, rules, createDayContext(events));
+  if (state.heroes.length > 0 || state.pendingQuestStart)
+    moveHeroes(state, rules, createDayContext(events));
   if (state.pendingHelp.length > 0) applyPendingHelp(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {
     runDay(state, rules, events);
@@ -104,6 +107,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   updateRiots(state, rules, ctx);
   defendCity(state, rules, ctx);
   divineDay(state, rules, ctx);
+  heroesDay(state, rules, ctx);
   refreshCityStats(state, rules);
 
   if (date.day === 0) {
@@ -111,6 +115,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
     monthlyDivineEvents(state, rules, ctx);
     maybeSpawnMonster(state, rules, date, ctx);
     maybeSpawnLoki(state, rules, date, ctx);
+    maybeOfferQuest(state, rules, date, ctx);
   }
   updateObjectives(state, rules, ctx);
 }

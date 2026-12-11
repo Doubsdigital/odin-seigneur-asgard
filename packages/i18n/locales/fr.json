@@ -81,7 +81,15 @@
     "help": "Demander l'aide : {effect}",
     "helpWait": "Aide à nouveau possible dans {days} jours",
     "helpNeedsSanctuary": "Aide : bâtir et achever son sanctuaire",
-    "walks": "Dans la cité : {effect}"
+    "walks": "Dans la cité : {effect}",
+    "heroesTitle": "Héros et quêtes",
+    "heroHere": "dans la cité ({slain} monstres abattus)",
+    "heroAway": "en quête, retour dans {days} jours",
+    "heroMissing": "pas encore venu — bâtir sa halle et remplir ses conditions",
+    "questLine": "{godName} demande d'envoyer {heroName} — {days} jours restants",
+    "questGo": "Envoyer {heroName}",
+    "questAway": "{heroName} est en route pour la quête de {godName} (retour dans {days} jours)",
+    "questNone": "Aucune quête pour l'instant : les dieux en demandent quand un héros est là."
   },
   "objective": {
     "population": "Atteindre {target} habitants",
@@ -217,6 +225,22 @@
     "sanctuary_freyja": {
       "name": "Sanctuaire de Freyja",
       "desc": "Grand temple bâti par étapes. Achevé, Freyja guérit les malades et nourrit la cité."
+    },
+    "hall_sigurd": {
+      "name": "Halle de Sigurd",
+      "desc": "Sigurd y viendra quand la cité aura 300 habitants, une forge et 30 armes en réserve."
+    },
+    "hall_brynhild": {
+      "name": "Halle de Brynhild",
+      "desc": "La valkyrie viendra quand le sanctuaire d'Odin sera bâti et sa faveur à 60, avec 250 habitants."
+    },
+    "hall_beowulf": {
+      "name": "Halle de Beowulf",
+      "desc": "Beowulf viendra quand il y aura une halle à hydromel, 60 d'hydromel en réserve et 8 notables."
+    },
+    "hall_ragnar": {
+      "name": "Halle de Ragnar",
+      "desc": "Ragnar viendra quand la cité aura 450 habitants, une halle des guerriers et 60 armes."
     },
     "guard_post": {
       "name": "Poste de garde",
@@ -410,7 +434,14 @@
     "houseGoods": "Biens : {goods}",
     "sanctuary": "Chantier : {percent} %",
     "sanctuaryDone": "Sanctuaire achevé — le dieu vit dans la cité",
-    "sanctuaryMaterial": "{name} : {built}/{total} (sur place : {here})"
+    "sanctuaryMaterial": "{name} : {built}/{total} (sur place : {here})",
+    "heroReqs": "Conditions pour que {heroName} vienne :",
+    "heroIsHere": "{heroName} vit ici.",
+    "reqPopulation": "{min} habitants",
+    "reqStock": "{min} {resource} en réserve",
+    "reqBuilding": "un bâtiment : {building}",
+    "reqElite": "{min} notables",
+    "reqFavor": "faveur de {god} à {min}"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -450,7 +481,15 @@
     "lokiAppeared": "Loki le fourbe surgit aux portes de la cité !",
     "lokiDestroyed": "Loki a détruit un bâtiment ({buildingName}) !",
     "lokiLeft": "Loki s'éloigne en ricanant.",
-    "lokiBanished": "Loki est chassé de la cité !"
+    "lokiBanished": "Loki est chassé de la cité !",
+    "heroArrived": "{heroName} arrive dans la cité : il chassera les monstres et Loki !",
+    "heroLeft": "{heroName} quitte la cité : sa halle a disparu.",
+    "monsterSlainByHero": "{heroName} a abattu {monsterName} !",
+    "lokiBanishedByHero": "{heroName} a chassé Loki de la cité !",
+    "questOffered": "{godName} demande une quête : envoyez {heroName} avant {days} jours (panneau des dieux).",
+    "questStarted": "{heroName} part en quête pour {godName}.",
+    "questCompleted": "{heroName} revient victorieux : {godName} vous récompense ({gold} ⛁, faveur +{favor}) !",
+    "questFailed": "Vous n'avez pas envoyé {heroName} : {godName} est offensé."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -469,7 +508,9 @@
     "alreadyBuilt": "Ce bâtiment est unique et existe déjà.",
     "invalidWageSetting": "Niveau de salaire invalide.",
     "noSanctuary": "Il faut d'abord achever son sanctuaire.",
-    "helpNotReady": "Ce dieu a déjà aidé la cité : il faut attendre."
+    "helpNotReady": "Ce dieu a déjà aidé la cité : il faut attendre.",
+    "noQuest": "Aucune quête en attente.",
+    "heroNotHere": "Ce héros n'est pas dans la cité."
   },
   "walker": {
     "market": "La marchande",
@@ -599,6 +640,24 @@
     "olympian": {
       "name": "Ase",
       "desc": "Le défi ultime : presque deux fois plus cher, impôts mal acceptés, peu d'ouvriers."
+    }
+  },
+  "hero": {
+    "sigurd": {
+      "name": "Sigurd",
+      "title": "le tueur de dragon"
+    },
+    "brynhild": {
+      "name": "Brynhild",
+      "title": "la valkyrie"
+    },
+    "beowulf": {
+      "name": "Beowulf",
+      "title": "le pourfendeur de monstres"
+    },
+    "ragnar": {
+      "name": "Ragnar",
+      "title": "le roi des mers"
     }
   }
 }

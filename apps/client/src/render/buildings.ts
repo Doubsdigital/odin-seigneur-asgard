@@ -484,7 +484,34 @@ const PAINTERS: Record<string, Painter> = {
     }
     prism(g, b.x + 0.15, b.y + 0.05, 0.5, 0.35, 6, STONE);
   },
+  hall_sigurd: (g, b, env) => heroHall(g, b, 0x7a2a1a, 0xd9a441, env),
+  hall_brynhild: (g, b, env) => heroHall(g, b, 0xe8e0d0, 0x8fb6d9, env),
+  hall_beowulf: (g, b, env) => heroHall(g, b, 0x3a5a2a, 0xc0c8d0, env),
+  hall_ragnar: (g, b, env) => heroHall(g, b, 0x2f5a8a, 0xe8d8b0, env),
 };
+
+/** Halle de héros : grande maison longue, bannière à ses couleurs et trophées. */
+function heroHall(g: Graphics, b: Building, banner: number, accent: number, env: DrawEnv): void {
+  flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x8a7a5a);
+  longhouse(g, b.x + 0.2, b.y + 0.35, 2.6, 1.9, 15, 24, 0x4a2e1a, 0x5a4a3a, env);
+  for (let i = 0; i < 4; i++) {
+    const p = pt(b.x + 0.5 + i * 0.6, b.y + 2.3, 8);
+    g.circle(p[0]!, p[1]!, 3.5).fill({ color: accent }).stroke({ width: 1, color: 0x2a1a10 });
+  }
+  // Mât et bannière.
+  const base = pt(b.x + 2.7, b.y + 2.7, 0);
+  g.rect(base[0]! - 1, base[1]! - 52, 2, 52).fill({ color: DARK_WOOD });
+  g.poly([
+    base[0]! + 1,
+    base[1]! - 52,
+    base[0]! + 16,
+    base[1]! - 47,
+    base[0]! + 1,
+    base[1]! - 40,
+  ]).fill({
+    color: banner,
+  });
+}
 
 /** Église en bois debout (stavkirke) : trois étages de toits pointus. */
 function staveChurch(
@@ -685,6 +712,10 @@ export function roofHeight(b: Building, rules: Rules): number {
       sanctuary_odin: 96,
       sanctuary_thor: 96,
       sanctuary_freyja: 96,
+      hall_sigurd: 40,
+      hall_brynhild: 40,
+      hall_beowulf: 40,
+      hall_ragnar: 40,
       royal_hall: 48,
       watch_house: 30,
       skald_hall: 40,

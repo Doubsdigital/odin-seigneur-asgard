@@ -43,6 +43,16 @@ export function validateRules(rules: Rules): string[] {
   if (rules.economy.defaultTaxSetting < 0 || rules.economy.defaultTaxSetting >= taxCount) {
     errors.push("defaultTaxSetting hors limites");
   }
+  const known = new Set(rules.buildings.map((b) => b.id));
+  for (const hero of rules.heroes ?? []) {
+    if (!known.has(hero.hallId)) errors.push(`Héros ${hero.id} : halle inconnue ${hero.hallId}`);
+    for (const r of hero.requirements) {
+      if (r.kind === "building" && !known.has(r.building))
+        errors.push(`Héros ${hero.id} : bâtiment exigé inconnu ${r.building}`);
+      if (r.kind === "favor" && !rules.gods.some((g) => g.id === r.god))
+        errors.push(`Héros ${hero.id} : dieu inconnu ${r.god}`);
+    }
+  }
   const wageCount = rules.economy.wageSettings.length;
   if (rules.economy.defaultWageSetting < 0 || rules.economy.defaultWageSetting >= wageCount) {
     errors.push("defaultWageSetting hors limites");

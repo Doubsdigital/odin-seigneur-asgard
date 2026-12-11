@@ -37,7 +37,13 @@ export type GameEvent =
   | { type: "blessing"; god: string; effect: DivineEffect["kind"]; amount: number }
   | { type: "wrath"; god: string; effect: DivineEffect["kind"]; amount: number }
   | { type: "monsterAppeared"; monster: string }
-  | { type: "monsterSlain"; monster: string; by: "warriors" | "god"; god?: string }
+  | {
+      type: "monsterSlain";
+      monster: string;
+      by: "warriors" | "god" | "hero";
+      god?: string;
+      hero?: string;
+    }
   | { type: "monsterDestroyed"; monster: string; buildingType: string }
   | { type: "monsterLeft"; monster: string }
   | { type: "objectiveCompleted"; objective: string }
@@ -49,7 +55,13 @@ export type GameEvent =
   | { type: "lokiAppeared" }
   | { type: "lokiDestroyed"; buildingType: string }
   | { type: "lokiLeft" }
-  | { type: "lokiBanished"; by: "god" | "hero" }
+  | { type: "lokiBanished"; by: "god" | "hero"; hero?: string }
+  | { type: "heroArrived"; hero: string }
+  | { type: "heroLeft"; hero: string }
+  | { type: "questOffered"; god: string; hero: string; days: number }
+  | { type: "questStarted"; god: string; hero: string }
+  | { type: "questCompleted"; god: string; hero: string; gold: number; favor: number }
+  | { type: "questFailed"; god: string; hero: string }
   | { type: "victory" }
   | { type: "defeat" };
 

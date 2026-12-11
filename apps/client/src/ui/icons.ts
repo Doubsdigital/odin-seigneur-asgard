@@ -56,6 +56,10 @@ export const BUILDING_ICONS: Record<string, string> = {
   sanctuary_odin: "🏛️",
   sanctuary_thor: "🏛️",
   sanctuary_freyja: "🏛️",
+  hall_sigurd: "🐉",
+  hall_brynhild: "🪽",
+  hall_beowulf: "🗡️",
+  hall_ragnar: "⛵",
   garden: "🌳",
   runestone: "🗿",
   royal_hall: "👑",
@@ -70,6 +74,13 @@ export const GOD_ICONS: Record<string, string> = {
   thor: "⚡",
   freyja: "🌸",
   loki: "🐍",
+};
+
+export const HERO_ICONS: Record<string, string> = {
+  sigurd: "🐉",
+  brynhild: "🪽",
+  beowulf: "🗡️",
+  ragnar: "⛵",
 };
 
 export const GOLD = "⛁";
