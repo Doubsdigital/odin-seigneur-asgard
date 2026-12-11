@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "notes": "Liste de toutes les images du jeu. Une image absente garde le dessin actuel. Voir art/README.md.",
+  "pixelsPerTile": 256,
+  "items": [
+    {
+      "key": "terrain/grass",
+      "size": 1,
+      "fr": "Sol d'herbe (tuile)",
+      "subject": "a single flat isometric ground tile of short northern meadow grass with a few tiny wildflowers, seamless edges",
+      "winterVariant": true,
+      "variants": 3
+    },
+    {
+      "key": "terrain/sand",
+      "size": 1,
+      "fr": "Sable du rivage (tuile)",
+      "subject": "a single flat isometric ground tile of pale shore sand and pebbles, seamless edges",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "terrain/water",
+      "size": 1,
+      "fr": "Eau du fjord (tuile)",
+      "subject": "a single flat isometric tile of deep blue-green fjord water with subtle ripples, seamless edges",
+      "winterVariant": true,
+      "variants": 2
+    },
+    {
+      "key": "terrain/forest",
+      "size": 1,
+      "fr": "Sol de forêt sous les arbres (tuile)",
+      "subject": "a single flat isometric ground tile of dark forest floor with moss and pine needles, seamless edges",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "terrain/rock",
+      "size": 1,
+      "fr": "Sol rocheux (tuile)",
+      "subject": "a single flat isometric ground tile of grey rocky ground with lichen, seamless edges",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "decor/tree",
+      "size": 1,
+      "fr": "Sapin (une ou deux par tuile)",
+      "subject": "one or two tall Nordic spruce trees standing on a small patch of forest floor",
+      "winterVariant": true,
+      "variants": 3
+    },
+    {
+      "key": "decor/stump",
+      "size": 1,
+      "fr": "Souche d'arbre abattu",
+      "subject": "a freshly cut tree stump with wood chips and a small sapling regrowing",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "decor/rock",
+      "size": 1,
+      "fr": "Gros rocher",
+      "subject": "a large grey granite boulder with moss and lichen, minable",
+      "winterVariant": true,
+      "variants": 2
+    },
+    {
+      "key": "house/empty",
+      "size": 2,
+      "fr": "Parcelle vide en attente de colons",
+      "subject": "an empty 2x2 building plot marked with wooden stakes and a rope, a small pile of logs",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-0",
+      "size": 2,
+      "fr": "Hutte (niveau 1)",
+      "subject": "a tiny poor Viking peasant hut with a sagging thatched roof and wattle walls",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-1",
+      "size": 2,
+      "fr": "Chaumière (niveau 2)",
+      "subject": "a small Viking cottage with timber walls and a neat thatched roof, a water bucket by the door",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-2",
+      "size": 2,
+      "fr": "Maison longue (niveau 3)",
+      "subject": "a Viking longhouse with dark timber walls and a green turf roof",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-3",
+      "size": 2,
+      "fr": "Maison de rondins (niveau 4)",
+      "subject": "a sturdy Viking log house with a turf roof and a stone chimney, firewood stacked outside",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-4",
+      "size": 2,
+      "fr": "Halle (niveau 5)",
+      "subject": "a large Viking family hall with carved door posts, turf roof and a small side shed",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-5",
+      "size": 2,
+      "fr": "Grande halle (niveau 6)",
+      "subject": "a rich Viking great hall with carved dragon gables, gilded ornaments and a shingle roof",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-6",
+      "size": 2,
+      "fr": "Demeure de jarl (niveau 7)",
+      "subject": "a lavish jarl's manor: big carved hall with red-painted shingle roof, small palisade and a golden banner",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/road",
+      "size": 1,
+      "fr": "Chemin de terre (tuile)",
+      "subject": "a single flat isometric tile of packed dirt road with cart ruts, seamless edges on all four sides",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/barley_farm",
+      "size": 3,
+      "fr": "Ferme d'orge (3×3)",
+      "subject": "a Viking barley farm: small farmhouse in one corner and furrowed barley fields covering the rest of the plot",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/fishing_hut",
+      "size": 2,
+      "fr": "Cabane de pêcheur (2×2, au bord de l'eau)",
+      "subject": "a Viking fishing hut on the shore with drying racks of cod, nets and a small rowing boat",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/hunting_lodge",
+      "size": 2,
+      "fr": "Pavillon de chasse (2×2)",
+      "subject": "a Viking hunting lodge with antlers over the door and furs drying on a frame",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/woodcutter",
+      "size": 2,
+      "fr": "Bûcheron (2×2)",
+      "subject": "a Viking woodcutter's camp: small hut, chopping block with an axe, stacked logs",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/quarry",
+      "size": 2,
+      "fr": "Carrière (2×2)",
+      "subject": "a small stone quarry: cut grey stone blocks, wooden crane and tools",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/iron_mine",
+      "size": 2,
+      "fr": "Mine de fer (2×2)",
+      "subject": "a Viking iron mine entrance in a rocky mound with timber supports, a cart of reddish ore and a small smelting furnace",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/granary",
+      "size": 3,
+      "fr": "Grenier (3×3)",
+      "subject": "a large raised Viking granary on wooden stilts with sacks and barrels of grain in the yard",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/storehouse",
+      "size": 2,
+      "fr": "Entrepôt (2×2)",
+      "subject": "a Viking storehouse with an open yard holding piles of logs, stone blocks and iron bars",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/trading_post",
+      "size": 2,
+      "fr": "Comptoir (2×2, au bord de l'eau)",
+      "subject": "a Viking trading post on the shore with a wooden pier, crates and a moored knarr merchant ship",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/market",
+      "size": 2,
+      "fr": "Marché (2×2)",
+      "subject": "a Viking market place with colourful cloth-covered stalls and baskets of food",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/well",
+      "size": 1,
+      "fr": "Puits (1×1)",
+      "subject": "a small round stone well with a wooden frame and a bucket",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/healer_hut",
+      "size": 2,
+      "fr": "Hutte de la guérisseuse (2×2)",
+      "subject": "a Viking healer's hut with a herb garden and hanging dried herbs",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/watch_house",
+      "size": 1,
+      "fr": "Maison du guet (1×1)",
+      "subject": "a small Viking watchtower with a bell and a fire brazier, water buckets beside it",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/mead_hall",
+      "size": 3,
+      "fr": "Hydromellerie / salle des fêtes (3×3)",
+      "subject": "a festive Viking mead hall with carved gables, barrels of mead and banners",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_odin",
+      "size": 3,
+      "fr": "Temple d'Odin (3×3)",
+      "subject": "a dark wooden stave church temple to Odin with three tiers of steep roofs, dragon heads and raven symbols",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_thor",
+      "size": 3,
+      "fr": "Temple de Thor (3×3)",
+      "subject": "a stave church temple to Thor with steep roofs, dragon heads and a golden hammer symbol",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_freyja",
+      "size": 3,
+      "fr": "Temple de Freyja (3×3)",
+      "subject": "a stave church temple to Freyja with steep roofs, flower garlands and a golden falcon symbol",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/garden",
+      "size": 1,
+      "fr": "Jardin (1×1)",
+      "subject": "a small Nordic garden with wildflowers and a white birch tree",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/runestone",
+      "size": 1,
+      "fr": "Pierre runique (1×1)",
+      "subject": "a tall carved Viking runestone with a red-painted serpent ribbon of runes, on a grassy base",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/royal_hall",
+      "size": 3,
+      "fr": "Halle du roi (3×3, unique)",
+      "subject": "the king's great hall: the grandest Viking longhouse, gilded dragon-head gables, royal blue banner, carved pillars",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/tax_office",
+      "size": 2,
+      "fr": "Maison du collecteur (2×2)",
+      "subject": "a Viking tax collector's house with an iron-bound chest of silver coins by the door",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/guard_post",
+      "size": 1,
+      "fr": "Poste de garde (1×1)",
+      "subject": "a tall wooden Viking watchtower with a red pennant",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/warrior_hall",
+      "size": 3,
+      "fr": "Halle des guerriers (3×3)",
+      "subject": "a Viking warriors' hall with painted round shields along the walls and weapon racks",
+      "winterVariant": true,
+      "variants": 1
+    }
+  ]
+}

@@ -7,3 +7,5 @@ Thumbs.db
 .env
 .env.*
 .vite/
+art/inbox/*
+!art/inbox/.gitkeep

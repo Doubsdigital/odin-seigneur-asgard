@@ -1,0 +1,362 @@
+# Prompts pour les images d'Odin
+
+Fichier généré par `pnpm sprites --prompts` à partir de `art/catalog.json`.
+
+## 1. Prompt maître
+
+Collez-le **une fois au début de la conversation** avec GPT ou Gemini, puis demandez les images une par une avec les prompts de la section 2.
+
+```text
+You are creating game art for "Odin: Lord of Asgard", an isometric Viking city-building strategy game in the spirit of the classic 2000s isometric city builders.
+
+STRICT RULES FOR EVERY IMAGE:
+- Projection: true 2:1 isometric (dimetric) view, camera from the south. The ground footprint of the object is a diamond exactly twice as wide as it is tall.
+- The footprint diamond spans the FULL WIDTH of the image: its left and right corners touch the left and right edges. The object rises above it; leave empty space only at the top.
+- Fully transparent background (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+- One single object, centred, entirely visible, nothing cropped.
+- Style: detailed hand-painted digital painting, rich but natural Nordic colours (weathered wood, turf, grey stone, red and ochre accents), slightly stylised, readable at small size.
+- Lighting: warm sun from the upper-left; soft shadow falling to the lower-right, only on the footprint.
+- Scale: a person would be about one third of a tile wide.
+- No text, no letters, no logos, no frame, no UI, no watermark.
+- Same style, angle and lighting for every image of the series.
+```
+
+## 2. Une image par prompt
+
+Enregistrez chaque image sous le **nom indiqué** dans `art/inbox/`, puis lancez `pnpm sprites`.
+
+### Sols
+
+**Sol d'herbe (tuile)** → `terrain__grass.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric ground tile of short northern meadow grass with a few tiny wildflowers, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `terrain__grass.2.png`, `terrain__grass.3.png`…
+
+Hiver (facultatif) → `terrain__grass@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sable du rivage (tuile)** → `terrain__sand.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric ground tile of pale shore sand and pebbles, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Hiver (facultatif) → `terrain__sand@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Eau du fjord (tuile)** → `terrain__water.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric tile of deep blue-green fjord water with subtle ripples, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `terrain__water.2.png`, `terrain__water.3.png`…
+
+Hiver (facultatif) → `terrain__water@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sol de forêt sous les arbres (tuile)** → `terrain__forest.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric ground tile of dark forest floor with moss and pine needles, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Hiver (facultatif) → `terrain__forest@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sol rocheux (tuile)** → `terrain__rock.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric ground tile of grey rocky ground with lichen, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Hiver (facultatif) → `terrain__rock@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+### Décor
+
+**Sapin (une ou deux par tuile)** → `decor__tree.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: one or two tall Nordic spruce trees standing on a small patch of forest floor. Square image, 1024x1024, transparent background.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `decor__tree.2.png`, `decor__tree.3.png`…
+
+Hiver (facultatif) → `decor__tree@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Souche d'arbre abattu** → `decor__stump.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a freshly cut tree stump with wood chips and a small sapling regrowing. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `decor__stump@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Gros rocher** → `decor__rock.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a large grey granite boulder with moss and lichen, minable. Square image, 1024x1024, transparent background.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `decor__rock.2.png`, `decor__rock.3.png`…
+
+Hiver (facultatif) → `decor__rock@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+### Maisons
+
+**Parcelle vide en attente de colons** → `house__empty.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: an empty 2x2 building plot marked with wooden stakes and a rope, a small pile of logs. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__empty@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Hutte (niveau 1)** → `house__level-0.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a tiny poor Viking peasant hut with a sagging thatched roof and wattle walls. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-0@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Chaumière (niveau 2)** → `house__level-1.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a small Viking cottage with timber walls and a neat thatched roof, a water bucket by the door. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-1@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Maison longue (niveau 3)** → `house__level-2.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking longhouse with dark timber walls and a green turf roof. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-2@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Maison de rondins (niveau 4)** → `house__level-3.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a sturdy Viking log house with a turf roof and a stone chimney, firewood stacked outside. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-3@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle (niveau 5)** → `house__level-4.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a large Viking family hall with carved door posts, turf roof and a small side shed. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-4@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Grande halle (niveau 6)** → `house__level-5.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a rich Viking great hall with carved dragon gables, gilded ornaments and a shingle roof. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-5@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Demeure de jarl (niveau 7)** → `house__level-6.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a lavish jarl's manor: big carved hall with red-painted shingle roof, small palisade and a golden banner. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `house__level-6@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+### Bâtiments
+
+**Chemin de terre (tuile)** → `building__road.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric tile of packed dirt road with cart ruts, seamless edges on all four sides. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Hiver (facultatif) → `building__road@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Ferme d'orge (3×3)** → `building__barley_farm.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Viking barley farm: small farmhouse in one corner and furrowed barley fields covering the rest of the plot. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__barley_farm@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Cabane de pêcheur (2×2, au bord de l'eau)** → `building__fishing_hut.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking fishing hut on the shore with drying racks of cod, nets and a small rowing boat. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__fishing_hut@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Pavillon de chasse (2×2)** → `building__hunting_lodge.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking hunting lodge with antlers over the door and furs drying on a frame. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__hunting_lodge@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Bûcheron (2×2)** → `building__woodcutter.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking woodcutter's camp: small hut, chopping block with an axe, stacked logs. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__woodcutter@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Carrière (2×2)** → `building__quarry.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a small stone quarry: cut grey stone blocks, wooden crane and tools. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__quarry@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Mine de fer (2×2)** → `building__iron_mine.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking iron mine entrance in a rocky mound with timber supports, a cart of reddish ore and a small smelting furnace. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__iron_mine@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Grenier (3×3)** → `building__granary.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a large raised Viking granary on wooden stilts with sacks and barrels of grain in the yard. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__granary@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Entrepôt (2×2)** → `building__storehouse.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking storehouse with an open yard holding piles of logs, stone blocks and iron bars. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__storehouse@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Comptoir (2×2, au bord de l'eau)** → `building__trading_post.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking trading post on the shore with a wooden pier, crates and a moored knarr merchant ship. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__trading_post@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Marché (2×2)** → `building__market.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking market place with colourful cloth-covered stalls and baskets of food. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__market@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Puits (1×1)** → `building__well.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a small round stone well with a wooden frame and a bucket. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__well@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Hutte de la guérisseuse (2×2)** → `building__healer_hut.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking healer's hut with a herb garden and hanging dried herbs. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__healer_hut@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Maison du guet (1×1)** → `building__watch_house.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a small Viking watchtower with a bell and a fire brazier, water buckets beside it. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__watch_house@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Hydromellerie / salle des fêtes (3×3)** → `building__mead_hall.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a festive Viking mead hall with carved gables, barrels of mead and banners. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__mead_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Temple d'Odin (3×3)** → `building__temple_odin.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a dark wooden stave church temple to Odin with three tiers of steep roofs, dragon heads and raven symbols. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__temple_odin@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Temple de Thor (3×3)** → `building__temple_thor.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a stave church temple to Thor with steep roofs, dragon heads and a golden hammer symbol. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__temple_thor@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Temple de Freyja (3×3)** → `building__temple_freyja.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a stave church temple to Freyja with steep roofs, flower garlands and a golden falcon symbol. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__temple_freyja@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Jardin (1×1)** → `building__garden.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a small Nordic garden with wildflowers and a white birch tree. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__garden@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Pierre runique (1×1)** → `building__runestone.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a tall carved Viking runestone with a red-painted serpent ribbon of runes, on a grassy base. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__runestone@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle du roi (3×3, unique)** → `building__royal_hall.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: the king's great hall: the grandest Viking longhouse, gilded dragon-head gables, royal blue banner, carved pillars. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__royal_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Maison du collecteur (2×2)** → `building__tax_office.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Viking tax collector's house with an iron-bound chest of silver coins by the door. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__tax_office@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Poste de garde (1×1)** → `building__guard_post.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a tall wooden Viking watchtower with a red pennant. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__guard_post@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Halle des guerriers (3×3)** → `building__warrior_hall.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Viking warriors' hall with painted round shields along the walls and weapon racks. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__warrior_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »

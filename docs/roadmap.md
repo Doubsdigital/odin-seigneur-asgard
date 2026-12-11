@@ -32,6 +32,22 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Reste à faire : porteurs à charrette, routes/ponts plus fins, filtres d'entrepôt
   (choisir ce qu'il accepte), le bois de chauffage livré par la marchande.
 
+## Phase A — Un vrai « Zeus nordique » jouable ✅ (inspiré des mécaniques de Zeus)
+
+- Interface façon Zeus : barre du haut sobre (trésor, population, moral,
+  alertes, date, vitesse) ; panneau de droite avec mini-carte, constructions en
+  icônes, vues thématiques et conseillers (aperçu, population, emploi,
+  entrepôts, finances, dieux, objectifs) ; colonne d'icônes sur téléphone.
+- Rendu trié en profondeur : les personnages passent derrière les bâtiments.
+- Maisons à 7 niveaux (jusqu'à la demeure de jarl) et **attrait du quartier** :
+  jardins, pierres runiques, temples, eau embellissent ; ateliers enlaidissent.
+- Halle du roi (unique) et maison du collecteur : l'impôt est collecté à pied.
+- Incendies et maison du guet ; entrepôts réglables (accepter / refuser).
+- Images : catalogue unique (`art/catalog.json`), prompts GPT/Gemini
+  (`art/PROMPTS.md`), import automatique (`pnpm sprites`).
+- Reste pour la phase B : étals spécialisés de la place du thing (laine,
+  huile, hydromel) avec les chaînes d'industrie.
+
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 
 - Temples d'Odin, Thor et Freyja ; faveur qui s'érode, fêtes, bénédictions et colères.

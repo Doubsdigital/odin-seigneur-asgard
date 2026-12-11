@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "simulate": "tsx simulate.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "sprites": "tsx sprites.ts"
   },
   "dependencies": {
     "@odin/core": "workspace:*",
     "@odin/data": "workspace:*"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
