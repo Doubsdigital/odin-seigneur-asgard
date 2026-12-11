@@ -50,7 +50,10 @@
     "objectives": "Objectives",
     "monsters": "{count} monster(s) approaching!",
     "slower": "Slower",
-    "faster": "Faster"
+    "faster": "Faster",
+    "famineAlert": "Famine: the granaries are empty",
+    "coldAlert": "Cold: firewood is missing",
+    "debtAlert": "The treasury is in the red"
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
@@ -345,5 +348,73 @@
     "leisure": "The skald",
     "faith": "The priest",
     "buyer": "The buyer"
+  },
+  "side": {
+    "views": "Views",
+    "advisors": "Advisors",
+    "map": "Map"
+  },
+  "view": {
+    "normal": "Normal view",
+    "housing": "House levels",
+    "food": "Pantries",
+    "water": "Water access",
+    "market": "Market woman's rounds",
+    "health": "Healing",
+    "faith": "Faith",
+    "leisure": "Leisure",
+    "security": "Security",
+    "workers": "Labour"
+  },
+  "advisor": {
+    "overview": {
+      "title": "City overview"
+    },
+    "population": {
+      "title": "Population"
+    },
+    "labour": {
+      "title": "Employment"
+    },
+    "storage": {
+      "title": "Storage and stocks"
+    },
+    "finance": {
+      "title": "Finances"
+    },
+    "gods": {
+      "title": "Gods"
+    },
+    "objectives": {
+      "title": "Objectives"
+    },
+    "indicator": "Indicator",
+    "value": "Value",
+    "advice": "Advice",
+    "blocked": "{count} house(s) cannot evolve without: {need}",
+    "vacant": "{count} vacant job(s): build houses near the workshops",
+    "unemployed": "{count} unemployed: build workshops",
+    "notDelivering": "{count} workshop(s) cannot deliver (storage full or unreachable)",
+    "allGood": "All is well, my lord.",
+    "popSummary": "{population} inhabitants · {incoming} settlers on the way · {empty} empty plots · {sick} sick",
+    "level": "Level",
+    "houses": "Houses",
+    "residents": "Residents",
+    "capacity": "Capacity",
+    "labourSummary": "{workforce} workers · {employed} employed for {jobs} jobs · {unemployed} unemployed",
+    "building": "Building",
+    "count": "Count",
+    "resource": "Resource",
+    "stock": "Stock",
+    "reserve": "Reserve",
+    "reserveHint": "The reserve is the starting and trade stock kept at the hall; the rest is really stored in the storehouses.",
+    "stores": "Storehouses",
+    "content": "Content",
+    "lastMonth": "Last month",
+    "item": "Item",
+    "taxes": "Taxes",
+    "trade": "Trade",
+    "wages": "Wages",
+    "balance": "Balance"
   }
 }

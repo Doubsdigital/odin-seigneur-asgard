@@ -34,15 +34,17 @@ body {
 
 #app {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr);
   /* Sans cela, une barre trop large élargit toute la page sur téléphone. */
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   height: 100dvh;
 }
 
 /* min-height: 0 + canevas en absolu : la carte suit les redimensionnements
    (rotation du téléphone) sans jamais pousser la barre d'outils hors de l'écran. */
 #viewport {
+  grid-row: 2;
+  grid-column: 1;
   position: relative;
   overflow: hidden;
   min-height: 0;
@@ -77,23 +79,29 @@ button.primary {
   border-color: var(--accent);
 }
 
-/* --- Barre du haut --- */
+/* --- Barre du haut (sobre, comme Zeus) --- */
 #hud {
+  grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
-  padding: 5px 8px;
-  padding-top: max(5px, env(safe-area-inset-top));
+  gap: 4px 14px;
+  padding: 4px 8px;
+  padding-top: max(4px, env(safe-area-inset-top));
   padding-left: max(8px, env(safe-area-inset-left));
   padding-right: max(8px, env(safe-area-inset-right));
-  background: var(--panel);
-  border-bottom: 1px solid var(--panel-border);
-  font-size: 13px;
+  background: linear-gradient(#2a3a48, #1a2733);
+  border-bottom: 2px solid #8a6a32;
+  font-size: 14px;
   z-index: 2;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 #hud .stat {
   white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 2px 4px;
 }
 #hud .stat b {
   font-variant-numeric: tabular-nums;
@@ -104,30 +112,26 @@ button.primary {
 #hud .stat.good b {
   color: var(--ok);
 }
+#hud .alerts {
+  display: inline-flex;
+  gap: 4px;
+}
 #hud .alert {
-  color: #1b1408;
   background: var(--danger);
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-weight: 600;
+  border-color: var(--danger);
+  padding: 1px 7px;
   animation: pulse 1s infinite alternate;
 }
 #hud .spacer {
   flex: 1;
 }
-#hud .controls {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-#hud .details-toggle {
-  display: none;
-}
 #hud .speed-group {
   display: inline-flex;
   align-items: center;
   gap: 3px;
+}
+#hud .speed-group button {
+  padding: 2px 8px;
 }
 #hud .speed-value {
   min-width: 46px;
@@ -144,55 +148,120 @@ button.primary {
   }
 }
 
-/* --- Barre d'outils --- */
-#toolbar {
-  background: var(--panel);
-  border-top: 1px solid var(--panel-border);
-  padding-bottom: env(safe-area-inset-bottom);
-  z-index: 2;
-}
-#toolbar .tabs,
-#toolbar .items {
-  display: flex;
-  gap: 5px;
-  overflow-x: auto;
-  padding: 5px 8px;
-  scrollbar-width: thin;
-}
-#toolbar .tabs {
-  border-bottom: 1px solid rgba(59, 82, 102, 0.5);
-}
-#toolbar button {
+/* --- Panneau de droite --- */
+#side {
+  grid-row: 2;
+  grid-column: 2;
+  width: 232px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 1px;
-  font-size: 12px;
-  line-height: 1.15;
+  gap: 6px;
+  padding: 6px;
+  padding-right: max(6px, env(safe-area-inset-right));
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  background: linear-gradient(90deg, #1d2a36, #16222c);
+  border-left: 2px solid #8a6a32;
+  overflow-y: auto;
+  z-index: 2;
+  min-height: 0;
 }
-#toolbar .tab {
-  flex-direction: row;
-  gap: 5px;
-  padding: 4px 10px;
+#side .minimap {
+  width: 100%;
+  display: block;
+  background: #0d161e;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  touch-action: none;
+  cursor: crosshair;
 }
-#toolbar .tab.current {
+#side .rail {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+#side .icon-btn {
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: 19px;
+  line-height: 1;
+}
+#side .icon-btn.current {
   border-color: var(--accent);
-  box-shadow: inset 0 -3px 0 var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
-#toolbar .item {
-  min-width: 86px;
-  padding: 5px 8px;
+/* La carte est déjà en tête du panneau sur grand écran. */
+#side .rail .icon-btn:last-child {
+  display: none;
 }
-#toolbar .icon {
+#side .drawer h4 {
+  margin: 4px 2px;
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#side .list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#side .row-btn {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  text-align: left;
+  gap: 0 6px;
+  padding: 5px 7px;
+  font-size: 13px;
+}
+#side .row-btn .icon {
+  grid-row: span 2;
   font-size: 18px;
+  text-align: center;
 }
-#toolbar .cost {
+#side .row-btn .cost {
   font-size: 11px;
   color: var(--muted);
 }
-#toolbar button.active .cost {
-  color: #3a2a0c;
+#side .row-btn.active .cost {
+  color: #3a2a10;
+}
+#side .row-btn.unaffordable {
+  opacity: 0.5;
+}
+
+/* --- Conseillers --- */
+.advisor-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.advisor-tabs button {
+  font-size: 18px;
+  padding: 3px 9px;
+}
+.advisor-tabs .close {
+  margin-left: auto;
+}
+.advisor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.advisor-table th,
+.advisor-table td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid #2c3e4e;
+}
+.advisor-table th {
+  color: var(--accent);
+  font-weight: 600;
+}
+.advice li {
+  margin: 4px 0;
 }
 
 /* --- Panneaux flottants --- */
@@ -208,8 +277,8 @@ button.primary {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 #info {
-  right: 10px;
-  top: 64px;
+  right: 250px;
+  top: 48px;
   width: min(310px, 86vw);
 }
 #info h3 {
@@ -258,8 +327,8 @@ button.primary {
 #messages {
   position: absolute;
   left: 10px;
-  bottom: 120px;
-  width: min(440px, 92vw);
+  bottom: 16px;
+  width: min(440px, 70vw);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -425,51 +494,68 @@ button.primary {
   color: var(--ok);
 }
 
-/* --- Téléphone --- */
-@media (max-width: 760px) {
+/* --- Téléphone : colonne d'icônes, volet à côté --- */
+@media (max-width: 760px), (max-height: 500px) {
   #hud {
     font-size: 12px;
-    gap: 3px 9px;
+    gap: 2px 8px;
+    flex-wrap: wrap;
+    white-space: normal;
   }
-  #hud .secondary {
+  #side {
+    width: 52px;
+    padding: 4px;
+    overflow: visible;
+    position: relative;
+  }
+  #side .map-slot {
     display: none;
   }
-  #hud.show-details .secondary {
-    display: inline;
+  #side .rail {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: none;
   }
-  #hud .details-toggle {
-    display: inline-block;
+  #side .icon-btn {
+    font-size: 18px;
   }
-  #hud .controls .label {
+  #side .rail .icon-btn:last-child {
+    display: block;
+  }
+  #side .drawer {
     display: none;
+    position: absolute;
+    right: 56px;
+    top: 4px;
+    width: min(250px, 70vw);
+    max-height: calc(100% - 8px);
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
-  #hud .controls select {
-    max-width: 118px;
+  #side.drawer-open .drawer {
+    display: block;
   }
-  #hud .controls button,
-  #hud .controls select {
-    padding: 3px 7px;
-  }
-  #toolbar .tab .label {
-    display: none;
-  }
-  #toolbar .tab.current .label {
-    display: inline;
-  }
-  #toolbar .item {
-    min-width: 74px;
-    font-size: 11px;
+  #side .drawer .minimap {
+    width: 230px;
+    max-width: 66vw;
   }
   #messages {
-    bottom: 130px;
+    bottom: 16px;
+    right: 60px;
   }
   #info {
     top: auto;
-    bottom: 130px;
-    right: 8px;
+    bottom: 10px;
+    right: 60px;
   }
   #tutorial {
-    top: 92px;
+    top: 44px;
     left: 8px;
     font-size: 12px;
   }

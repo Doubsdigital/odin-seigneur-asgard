@@ -20,15 +20,19 @@ import { SaveStore } from "./storage/SaveStore";
 import { describeEvent } from "./ui/describeEvent";
 import { byId } from "./ui/dom";
 import { Hud, stepSpeed } from "./ui/Hud";
+import { advisorPanel, advisorTabs } from "./ui/advisors";
+import type { AdvisorActions } from "./ui/advisors";
+import { Minimap } from "./ui/Minimap";
+import { SidePanel } from "./ui/SidePanel";
+import type { AdvisorId } from "./ui/SidePanel";
 import { InfoPanel } from "./ui/InfoPanel";
 import { MessageLog } from "./ui/MessageLog";
 import { Modal } from "./ui/Modal";
 import { endScreen, gameMenu, godsPanel, mainMenu, objectivesPanel } from "./ui/screens";
-import { Toolbar } from "./ui/Toolbar";
 import { Tutorial } from "./ui/Tutorial";
 
 const HUD_REFRESH_MS = 250;
-type OpenPanel = "gods" | "objectives" | null;
+type OpenPanel = AdvisorId | null;
 
 export class App {
   private i18n: Translator;
@@ -36,7 +40,8 @@ export class App {
   private readonly renderer = new WorldRenderer();
   private readonly loop: FixedLoop;
   private readonly hud: Hud;
-  private readonly toolbar: Toolbar;
+  private readonly side: SidePanel;
+  private readonly minimap: Minimap;
   private readonly info: InfoPanel;
   private readonly modal = new Modal(byId("modal"));
   private readonly tutorial: Tutorial;
@@ -61,13 +66,30 @@ export class App {
       (alpha) => this.frame(alpha),
     );
     this.hud = new Hud(byId("hud"), {
-      onTax: (setting) => this.session.issue({ type: "setTax", setting }),
       onSpeed: (speed) => this.setSpeed(speed < 0 ? this.resumeSpeed : speed),
       onMenu: () => this.showGameMenu(),
-      onGods: () => this.showPanel("gods"),
-      onObjectives: () => this.showPanel("objectives"),
+      onAdvisor: (tab) => this.showPanel(tab as AdvisorId),
     });
-    this.toolbar = new Toolbar(byId("toolbar"), (tool) => this.selectTool(tool));
+    this.minimap = new Minimap({
+      corners: () => {
+        const { width, height } = this.renderer.app.screen;
+        return [
+          this.renderer.screenToTile(0, 0),
+          this.renderer.screenToTile(width, 0),
+          this.renderer.screenToTile(width, height),
+          this.renderer.screenToTile(0, height),
+        ];
+      },
+      centerOn: (x, y) => this.renderer.centerOn(x, y),
+    });
+    this.side = new SidePanel(byId("side"), this.minimap, {
+      onTool: (tool) => this.selectTool(tool),
+      onView: (mode) => {
+        this.renderer.viewMode = mode;
+        this.side.setView(mode);
+      },
+      onAdvisor: (id) => this.showPanel(id),
+    });
     this.info = new InfoPanel(byId("info"), () => this.select(null));
     this.tutorial = new Tutorial(byId("tutorial"), () => SaveStore.setTutorial(false));
   }
@@ -102,6 +124,28 @@ export class App {
     });
     this.loop.start();
     this.showMainMenu();
+    if (import.meta.env.DEV) await this.devDemo();
+  }
+
+  /** Développement : `?demo=120` lance la cité de référence après 120 jours. */
+  private async devDemo(): Promise<void> {
+    const days = Number(new URLSearchParams(location.search).get("demo"));
+    if (!days) return;
+    const { ReferenceBuilder, prepareReferenceMap } = await import("@odin/data");
+    const { step } = await import("@odin/core");
+    const state = createGame(this.rules, { seed: 1 });
+    prepareReferenceMap(state);
+    const builder = new ReferenceBuilder();
+    const perDay = this.rules.time.ticksPerDay;
+    for (let t = 0; t < days * perDay; t++) {
+      if (t % perDay === 0) builder.buildAffordable(state, this.rules);
+      step(state, this.rules);
+    }
+    this.session.replaceState(state);
+    this.playing = true;
+    this.centerOnCity();
+    this.modal.close();
+    this.setSpeed(1);
   }
 
   // --- Session -------------------------------------------------------------
@@ -246,28 +290,52 @@ export class App {
     this.refreshPanel();
   }
 
+  private readonly advisorActions: AdvisorActions = {
+    onTab: (id) => this.showPanel(id),
+    onClose: () => this.modal.close(),
+    onTax: (setting) => {
+      this.session.issue({ type: "setTax", setting });
+      // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
+      this.session.advance();
+      this.refreshPanel();
+    },
+  };
+
   private refreshPanel(): void {
     const state = this.session.state;
+    const panel = this.openPanel;
+    if (panel === null) return;
+    if (panel !== "gods" && panel !== "objectives") {
+      this.openModal(advisorPanel(panel, state, this.rules, this.i18n, this.advisorActions), {
+        wide: true,
+      });
+      this.openPanel = panel;
+      return;
+    }
+    const tabs = advisorTabs(panel, this.i18n, this.advisorActions);
     if (this.openPanel === "gods") {
       const keep = this.openPanel;
       this.openModal(
-        godsPanel(state, this.rules, this.i18n, (god) => {
-          this.session.issue({ type: "festival", god });
-          // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
-          this.session.advance();
-          this.messages.push(
-            this.i18n.t("panel.festivalHeld", { god: this.i18n.t(`god.${god}.name`) }),
-            "good",
-          );
-          this.openPanel = keep;
-          this.refreshPanel();
-        }),
+        [
+          tabs,
+          ...godsPanel(state, this.rules, this.i18n, (god) => {
+            this.session.issue({ type: "festival", god });
+            // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
+            this.session.advance();
+            this.messages.push(
+              this.i18n.t("panel.festivalHeld", { god: this.i18n.t(`god.${god}.name`) }),
+              "good",
+            );
+            this.openPanel = keep;
+            this.refreshPanel();
+          }),
+        ],
         { wide: true },
       );
       this.openPanel = keep;
     } else if (this.openPanel === "objectives") {
       const keep = this.openPanel;
-      this.openModal(objectivesPanel(state, this.rules, this.i18n), { wide: true });
+      this.openModal([tabs, ...objectivesPanel(state, this.rules, this.i18n)], { wide: true });
       this.openPanel = keep;
     }
   }
@@ -288,7 +356,7 @@ export class App {
 
   private selectTool(tool: Tool): void {
     this.tool = tool;
-    this.toolbar.setActive(tool);
+    this.side.setTool(tool);
   }
 
   /** `painting` : tracé continu, on ignore en silence les cases impossibles (sauf manque d'argent). */
@@ -350,7 +418,7 @@ export class App {
   private buildUi(): void {
     document.title = this.i18n.t("app.title");
     this.hud.build(this.i18n, this.rules, this.loop.speed);
-    this.toolbar.build(this.i18n, this.rules, this.tool);
+    this.side.build(this.i18n, this.rules, this.tool, this.renderer.viewMode);
     this.lastHudRefresh = 0;
   }
 
@@ -365,11 +433,13 @@ export class App {
     if (this.selectedId !== null && !selected) this.select(null);
 
     this.renderer.render(state, this.rules, this.preview(), selected, alpha);
+    this.minimap.update(state, this.rules);
 
     const now = performance.now();
     if (now - this.lastHudRefresh > HUD_REFRESH_MS) {
       this.lastHudRefresh = now;
       this.hud.update(state, this.rules, this.i18n);
+      this.side.update(state);
       this.tutorial.update(state, this.rules, this.i18n);
       if (selected) this.info.show(selected, state, this.rules, this.i18n);
     }

@@ -1,0 +1,102 @@
+/**
+ * Banque d'images : charge les images déposées dans `public/sprites/` (listées
+ * par `public/sprites/index.json`, que tient à jour `pnpm sprites:import`).
+ * Une image absente laisse la place au dessin vectoriel d'origine.
+ *
+ * Clés : voir `spriteCatalog.ts`. Variantes : `decor/tree.2`, `decor/tree.3`…
+ * (choisies selon la position) ; version hivernale : suffixe `@winter`.
+ */
+
+import type { Texture } from "pixi.js";
+import { Assets, Sprite } from "pixi.js";
+import { TILE_W } from "./iso";
+
+export interface SpriteEntry {
+  /** Fichier dans `public/sprites/`. */
+  file: string;
+  /** Largeur affichée = taille de l'emprise × 64 × scale (1 par défaut). */
+  scale?: number;
+  /** Décalage en pixels du monde (le bas de l'image est posé sur le coin sud). */
+  dx?: number;
+  dy?: number;
+}
+
+interface Loaded {
+  texture: Texture;
+  entry: SpriteEntry;
+}
+
+export class SpriteBank {
+  private readonly loaded = new Map<string, Loaded>();
+  /** Clé de base → variantes chargées (`tree`, `tree.2`…). */
+  private readonly groups = new Map<string, string[]>();
+
+  get size(): number {
+    return this.loaded.size;
+  }
+
+  async load(base = import.meta.env.BASE_URL): Promise<void> {
+    let index: Record<string, SpriteEntry>;
+    try {
+      const res = await fetch(`${base}sprites/index.json`, { cache: "no-cache" });
+      if (!res.ok) return;
+      index = (await res.json()) as Record<string, SpriteEntry>;
+    } catch {
+      return;
+    }
+    await Promise.all(
+      Object.entries(index).map(async ([key, entry]) => {
+        try {
+          const texture = await Assets.load<Texture>(`${base}sprites/${entry.file}`);
+          this.loaded.set(key, { texture, entry });
+        } catch {
+          // Image illisible : on garde le dessin d'origine.
+        }
+      }),
+    );
+    for (const key of [...this.loaded.keys()].sort()) {
+      const group = key.replace(/\.\d+(?=@|$)/, "");
+      const list = this.groups.get(group) ?? [];
+      list.push(key);
+      this.groups.set(group, list);
+    }
+  }
+
+  has(key: string): boolean {
+    return this.groups.has(key);
+  }
+
+  /** Variante choisie par `pick` (0–1), version d'hiver si elle existe. */
+  private find(key: string, pick: number, winter: boolean): Loaded | undefined {
+    if (winter) {
+      const w = this.find(`${key}@winter`, pick, false);
+      if (w) return w;
+    }
+    const variants = this.groups.get(key)?.filter((k) => !k.endsWith("@winter"));
+    if (!variants || variants.length === 0) return undefined;
+    const chosen = variants[Math.floor(pick * variants.length) % variants.length]!;
+    return this.loaded.get(chosen);
+  }
+
+  /**
+   * Image posée sur une emprise : le bas de l'image sur le coin sud, centrée,
+   * aussi large que l'emprise. `south` = coin sud dans le repère du monde.
+   */
+  make(
+    key: string,
+    size: number,
+    south: { x: number; y: number },
+    pick = 0,
+    winter = false,
+  ): Sprite | null {
+    const found = this.find(key, pick, winter);
+    if (!found) return null;
+    const { texture, entry } = found;
+    const sprite = new Sprite(texture);
+    sprite.anchor.set(0.5, 1);
+    const width = size * TILE_W * (entry.scale ?? 1);
+    sprite.scale.set(width / texture.width);
+    sprite.position.set(south.x + (entry.dx ?? 0), south.y + (entry.dy ?? 0));
+    return sprite;
+  }
+}

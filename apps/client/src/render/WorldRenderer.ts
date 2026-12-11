@@ -3,10 +3,13 @@
  * Ne modifie jamais l'état : il ne fait que le dessiner.
  *
  * Couches (du fond vers l'avant) :
- *   terrain (redessiné au changement de saison) → objets triés en profondeur
- *   (arbres, rochers, bâtiments ; redessinés quand la cité change) → effets
- *   animés à chaque image (porteurs, fumées, monstres, alertes) → aperçu et
- *   sélection → neige (en coordonnées écran).
+ *   terrain (redessiné au changement de saison) → scène triée en profondeur
+ *   (arbres, rochers, bâtiments redessinés quand la cité change, personnages
+ *   et gibier à chaque image, rangés entre eux) → effets (fumées, monstres,
+ *   alertes) → vue thématique, aperçu et sélection → neige (écran).
+ *
+ * Chaque élément utilise l'image de `public/sprites/` si elle existe, sinon
+ * son dessin vectoriel.
  */
 
 import { Application, Container, Graphics } from "pixi.js";
@@ -19,12 +22,30 @@ import {
   tileIndex,
 } from "@odin/core";
 import type { Building, GameState, Rules } from "@odin/core";
-import { drawBuilding, roofHeight } from "./buildings";
-import { footprint, tileToWorld, worldToTile } from "./iso";
+import { drawBuilding, marketBaskets, roofHeight } from "./buildings";
+import { TILE_H, footprint, tileToWorld, worldToTile } from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
 import { boulder, pine, stump } from "./shapes";
-import { drawDeer, drawWalker, jobOf } from "./walkers";
+import { SpriteBank } from "./sprites";
+import { drawViewMode } from "./viewModes";
+import type { ViewMode } from "./viewModes";
+import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
+
+/** Clé d'image du sol pour chaque terrain. */
+const TERRAIN_KEYS: Record<number, string> = {
+  [TERRAIN.Grass]: "terrain/grass",
+  [TERRAIN.Water]: "terrain/water",
+  [TERRAIN.Forest]: "terrain/forest",
+  [TERRAIN.Rock]: "terrain/rock",
+  [TERRAIN.Stump]: "terrain/grass",
+};
+
+/** Clé d'image d'un bâtiment (les maisons changent d'image à chaque niveau). */
+export function buildingKey(b: Building, houseId: string): string {
+  if (b.type !== houseId) return `building/${b.type}`;
+  return b.residents === 0 ? "house/empty" : `house/level-${b.level}`;
+}
 
 export interface Preview {
   x: number;
@@ -45,8 +66,20 @@ interface Flake {
 export class WorldRenderer {
   readonly app = new Application();
   readonly world = new Container();
+  readonly sprites = new SpriteBank();
+  /** Vue thématique affichée (eau, nourriture, emploi…). */
+  viewMode: ViewMode = "normal";
   private readonly terrainLayer = new Graphics();
-  private readonly objectLayer = new Graphics();
+  private readonly terrainSprites = new Container();
+  /**
+   * Scène triée en profondeur : une bande par diagonale (x + y). Bande k :
+   * décor et bâtiments (zIndex k), puis les personnages (zIndex k + 0,5), qui
+   * passent ainsi derrière ce qui est devant eux.
+   */
+  private readonly scene = new Container({ sortableChildren: true });
+  private readonly ground = new Container();
+  private staticBands = new Map<number, Container>();
+  private walkerBands = new Map<number, Graphics>();
   private readonly fxLayer = new Graphics();
   private readonly overlayLayer = new Graphics();
   private readonly snowLayer = new Graphics();
@@ -63,7 +96,16 @@ export class WorldRenderer {
       resolution: Math.min(window.devicePixelRatio, 2),
     });
     host.appendChild(this.app.canvas);
-    this.world.addChild(this.terrainLayer, this.objectLayer, this.fxLayer, this.overlayLayer);
+    await this.sprites.load();
+    this.ground.zIndex = -1e6;
+    this.scene.addChild(this.ground);
+    this.world.addChild(
+      this.terrainLayer,
+      this.terrainSprites,
+      this.scene,
+      this.fxLayer,
+      this.overlayLayer,
+    );
     this.app.stage.addChild(this.world, this.snowLayer);
     this.flakes = Array.from({ length: 140 }, (_, i) => ({
       x: hash2(i, 1) * 2000,
@@ -112,7 +154,9 @@ export class WorldRenderer {
     }
     const now = performance.now();
     this.drawFx(state, rules, now, alpha);
-    this.drawOverlay(rules, preview, selected);
+    this.scene.alpha = this.viewMode === "normal" ? 1 : 0.45;
+    this.fxLayer.alpha = this.scene.alpha;
+    this.drawOverlay(state, rules, preview, selected);
     this.drawSnow(winter, now);
   }
 
@@ -120,13 +164,26 @@ export class WorldRenderer {
 
   private drawTerrain(state: GameState, winter: boolean): void {
     const g = this.terrainLayer.clear();
+    for (const child of this.terrainSprites.removeChildren()) child.destroy();
     const palette = winter ? WINTER : SUMMER;
     for (let y = 0; y < state.height; y++) {
       for (let x = 0; x < state.width; x++) {
         const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
-        let color = palette[t];
-        if (t === TERRAIN.Grass && !winter && this.nearWater(state, x, y)) color = SAND;
+        const sand = t === TERRAIN.Grass && this.nearWater(state, x, y);
         const n = hash2(x, y);
+        const key = sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
+        if (key && this.sprites.has(key)) {
+          // Image du sol : posée par son coin nord, aussi large qu'une tuile.
+          const north = tileToWorld(x, y);
+          const tile = this.sprites.make(key, 1, { x: north.x, y: north.y }, n, winter);
+          if (tile) {
+            tile.anchor.set(0.5, 0);
+            this.terrainSprites.addChild(tile);
+            continue;
+          }
+        }
+        let color = palette[t];
+        if (sand && !winter) color = SAND;
         color = shade(color, 0.92 + n * 0.1);
         g.poly(footprint(x, y, 1)).fill({ color });
         if (t === TERRAIN.Water && n > 0.75) {
@@ -150,10 +207,47 @@ export class WorldRenderer {
 
   // --- Décor et bâtiments -------------------------------------------------
 
+  /** Bande statique de profondeur `k` (créée au besoin). */
+  private staticBand(k: number): Container {
+    let band = this.staticBands.get(k);
+    if (!band) {
+      band = new Container();
+      band.zIndex = k;
+      this.staticBands.set(k, band);
+      this.scene.addChild(band);
+    }
+    return band;
+  }
+
+  /** Dernier dessin vectoriel de la bande (en crée un après une image). */
+  private static tailGraphics(band: Container): Graphics {
+    const last = band.children[band.children.length - 1];
+    if (last instanceof Graphics) return last;
+    const g = new Graphics();
+    band.addChild(g);
+    return g;
+  }
+
   private drawObjects(state: GameState, rules: Rules, winter: boolean): void {
-    const g = this.objectLayer.clear();
-    type Item = { depth: number; draw: () => void };
+    for (const band of [this.ground, ...this.staticBands.values()]) {
+      for (const child of band.removeChildren()) child.destroy();
+    }
+    type SpriteRef = { key: string; size: number; south: Vec; pick: number };
+    type Item = {
+      depth: number;
+      /** Image (clé, emprise, coin sud, variante), sinon dessin vectoriel. */
+      sprite?: SpriteRef;
+      draw: (g: Graphics) => void;
+      /** Dessin ajouté par-dessus l'image (paniers du marché…). */
+      extra?: (g: Graphics) => void;
+    };
     const items: Item[] = [];
+    const decor = (x: number, y: number, key: string, pick: number): SpriteRef => ({
+      key,
+      size: 1,
+      south: tileToWorld(x + 1, y + 1),
+      pick,
+    });
 
     for (let y = 0; y < state.height; y++) {
       for (let x = 0; x < state.width; x++) {
@@ -163,7 +257,8 @@ export class WorldRenderer {
           const b = hash2(y, x);
           items.push({
             depth: x + y + 1,
-            draw: () => {
+            sprite: decor(x, y, "decor/tree", a),
+            draw: (g) => {
               pine(
                 g,
                 x + 0.3 + a * 0.2,
@@ -176,25 +271,68 @@ export class WorldRenderer {
             },
           });
         } else if (t === TERRAIN.Stump) {
-          items.push({ depth: x + y + 1, draw: () => stump(g, x + 0.5, y + 0.55, winter) });
+          items.push({
+            depth: x + y + 1,
+            sprite: decor(x, y, "decor/stump", hash2(x, y)),
+            draw: (g) => stump(g, x + 0.5, y + 0.55, winter),
+          });
         } else if (t === TERRAIN.Rock) {
           const a = hash2(x, y);
           items.push({
             depth: x + y + 1,
-            draw: () => boulder(g, x + 0.5, y + 0.55, 0.8 + a * 0.5, winter),
+            sprite: decor(x, y, "decor/rock", a),
+            draw: (g) => boulder(g, x + 0.5, y + 0.55, 0.8 + a * 0.5, winter),
           });
         }
       }
     }
     const env = { winter, houseId: rules.houseBuildingId, rules };
+    const roads: Building[] = [];
     for (const b of state.buildings) {
+      if (b.type === rules.roadBuildingId) {
+        roads.push(b);
+        continue;
+      }
       items.push({
-        depth: b.x + b.y + b.size * 2 - (b.type === rules.roadBuildingId ? 100 : 0),
-        draw: () => drawBuilding(g, b, env),
+        depth: b.x + b.y + b.size,
+        sprite: {
+          key: buildingKey(b, rules.houseBuildingId),
+          size: b.size,
+          south: tileToWorld(b.x + b.size, b.y + b.size),
+          pick: hash2(b.id, 7),
+        },
+        draw: (g) => drawBuilding(g, b, env),
+        ...(b.type === "market" ? { extra: (g: Graphics) => marketBaskets(g, b, env) } : {}),
       });
     }
+
+    // Routes : à plat, sous tout le reste.
+    const roadG = new Graphics();
+    this.ground.addChild(roadG);
+    for (const b of roads) {
+      const sprite = this.sprites.make(
+        "building/road",
+        1,
+        tileToWorld(b.x + 1, b.y + 1),
+        hash2(b.x, b.y),
+        winter,
+      );
+      if (sprite) this.ground.addChild(sprite);
+      else drawBuilding(roadG, b, env);
+    }
+
     items.sort((a, b) => a.depth - b.depth);
-    for (const item of items) item.draw();
+    for (const item of items) {
+      const band = this.staticBand(Math.floor(item.depth));
+      const s = item.sprite;
+      const sprite = s ? this.sprites.make(s.key, s.size, s.south, s.pick, winter) : null;
+      if (sprite) {
+        band.addChild(sprite);
+        if (item.extra) item.extra(WorldRenderer.tailGraphics(band));
+      } else {
+        item.draw(WorldRenderer.tailGraphics(band));
+      }
+    }
   }
 
   // --- Animations -----------------------------------------------------------
@@ -202,12 +340,40 @@ export class WorldRenderer {
   private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();
 
-    // Gibier, puis personnages (ouvriers, porteurs, marchandes, prêtres, colons…),
-    // du fond vers l'avant.
-    for (const a of state.animals) drawDeer(g, a, rules, alpha, now);
+    // Gibier et personnages : rangés dans la scène selon leur profondeur
+    // (y du monde / demi-hauteur de tuile = x + y en tuiles).
+    for (const band of this.walkerBands.values()) band.clear();
     const byId = new Map(state.buildings.map((b) => [b.id, b]));
-    const walkers = [...state.walkers].sort((a, b) => a.x + a.y - (b.x + b.y));
-    for (const w of walkers) drawWalker(g, w, rules, alpha, now, jobOf(w, byId, rules), state);
+    type Mover = { depth: number; draw: (g: Graphics) => void };
+    const movers: Mover[] = [];
+    const ticks = rules.nature?.animalTicksPerTile ?? 10;
+    for (const a of state.animals) {
+      const moving = !a.hunted && (a.x !== a.nx || a.y !== a.ny);
+      const t = moving ? Math.min(1, (a.progress + alpha) / ticks) : 0;
+      movers.push({
+        depth: a.x + a.y + 1 + (a.nx - a.x + a.ny - a.y) * t,
+        draw: (g) => drawDeer(g, a, rules, alpha, now),
+      });
+    }
+    for (const w of state.walkers) {
+      const p = walkerPosition(w, rules, alpha);
+      let depth = p.y / (TILE_H / 2);
+      // Fermier dans son champ : devant sa propre ferme.
+      const home = byId.get(w.home);
+      if (
+        home &&
+        w.x >= home.x &&
+        w.y >= home.y &&
+        w.x < home.x + home.size &&
+        w.y < home.y + home.size
+      ) {
+        depth = Math.max(depth, home.x + home.y + home.size);
+      }
+      const job = jobOf(w, byId, rules);
+      movers.push({ depth, draw: (g) => drawWalker(g, w, rules, alpha, now, job, state) });
+    }
+    movers.sort((a, b) => a.depth - b.depth);
+    for (const m of movers) m.draw(this.walkerBand(Math.floor(m.depth)));
 
     // Fumées des maisons habitées.
     for (const b of state.buildings) {
@@ -257,8 +423,25 @@ export class WorldRenderer {
     }
   }
 
-  private drawOverlay(rules: Rules, preview: Preview | null, selected: Building | null): void {
+  private walkerBand(k: number): Graphics {
+    let band = this.walkerBands.get(k);
+    if (!band) {
+      band = new Graphics();
+      band.zIndex = k + 0.5;
+      this.walkerBands.set(k, band);
+      this.scene.addChild(band);
+    }
+    return band;
+  }
+
+  private drawOverlay(
+    state: GameState,
+    rules: Rules,
+    preview: Preview | null,
+    selected: Building | null,
+  ): void {
     const g = this.overlayLayer.clear();
+    drawViewMode(g, this.viewMode, state, rules);
     if (preview) {
       const color = preview.valid ? 0x6fbf73 : 0xd9534f;
       if (preview.radius)

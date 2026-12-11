@@ -1,20 +1,20 @@
 /**
- * Barre du haut : indicateurs essentiels toujours visibles, détails repliables
- * (indispensable sur téléphone), accès aux dieux, objectifs, vitesse et menu.
+ * Barre du haut, sobre comme dans Zeus : menu, trésor, population, moral,
+ * alertes, date et vitesse. Le détail (stocks, emploi, impôts…) est chez les
+ * conseillers du panneau de droite ; les stocks se voient dans la cité même.
  */
 
-import { RESOURCES, dateFromTick, getTaxSetting, isWinterMonth } from "@odin/core";
+import { dateFromTick, isWinterMonth } from "@odin/core";
 import type { GameState, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
-import { GOLD, RESOURCE_ICONS } from "./icons";
+import { GOLD } from "./icons";
 
 export interface HudActions {
-  onTax(setting: number): void;
   onSpeed(speed: number): void;
   onMenu(): void;
-  onGods(): void;
-  onObjectives(): void;
+  /** Ouvre un conseiller (clic sur un indicateur). */
+  onAdvisor(tab: string): void;
 }
 
 /** Vitesses proposées : 10 % à 100 % par pas de 10, puis accéléré. */
@@ -32,6 +32,7 @@ export function stepSpeed(current: number, direction: 1 | -1): number {
 export function speedLabel(speed: number): string {
   return speed === 0 ? "⏸" : `${Math.round(speed * 100)} %`;
 }
+
 type Tone = "warn" | "good" | undefined;
 
 interface StatCell {
@@ -41,12 +42,10 @@ interface StatCell {
 
 export class Hud {
   private stats = new Map<string, StatCell>();
-  private taxSelect: HTMLSelectElement | null = null;
   private pauseButton: HTMLButtonElement | null = null;
   private speedValue: HTMLElement | null = null;
   private speed = 1;
-  private details = false;
-  private alert: HTMLElement | null = null;
+  private alerts: HTMLElement | null = null;
 
   constructor(
     private readonly host: HTMLElement,
@@ -54,17 +53,18 @@ export class Hud {
   ) {}
 
   /** (Re)construit la barre, notamment après un changement de langue. */
-  build(i18n: Translator, rules: Rules, speed: number): void {
+  build(i18n: Translator, _rules: Rules, speed: number): void {
     this.host.replaceChildren();
     this.stats.clear();
-    const stat = (key: string, icon: string, title: string, secondary = false): HTMLElement => {
+    const stat = (key: string, icon: string, title: string, advisor?: string): HTMLElement => {
       const value = el("b", {}, "–");
       const root = el(
-        "span",
-        { class: secondary ? "stat secondary" : "stat", title },
+        advisor ? "button" : "span",
+        { class: "stat", title, "aria-label": title },
         `${icon} `,
         value,
       );
+      if (advisor) root.addEventListener("click", () => this.actions.onAdvisor(advisor));
       this.stats.set(key, { root, value });
       return root;
     };
@@ -79,48 +79,10 @@ export class Hud {
       return b;
     };
 
-    /** Bouton icône + libellé (le libellé disparaît sur téléphone). */
-    const labelled = (icon: string, label: string, action: () => void): HTMLButtonElement => {
-      const b = el(
-        "button",
-        { title: label, "aria-label": label },
-        `${icon} `,
-        el("span", { class: "label" }, label),
-      );
-      b.addEventListener("click", action);
-      return b;
-    };
-
-    this.taxSelect = el("select", { "aria-label": i18n.t("hud.tax"), title: i18n.t("hud.tax") });
-    rules.economy.taxSettings.forEach((setting, index) => {
-      this.taxSelect?.append(
-        el(
-          "option",
-          { value: index },
-          `${GOLD} ${i18n.t(`tax.${setting.id}`)} ${setting.percent} %`,
-        ),
-      );
-    });
-    this.taxSelect.addEventListener("change", () =>
-      this.actions.onTax(Number(this.taxSelect?.value)),
-    );
-
     this.pauseButton = button(
       "⏸",
       i18n.t("hud.pause"),
       () => this.actions.onSpeed(this.speed === 0 ? -1 : 0),
-      "speed",
-    );
-    const slower = button(
-      "−",
-      i18n.t("hud.slower"),
-      () => this.actions.onSpeed(stepSpeed(this.speed, -1)),
-      "speed",
-    );
-    const faster = button(
-      "+",
-      i18n.t("hud.faster"),
-      () => this.actions.onSpeed(stepSpeed(this.speed, 1)),
       "speed",
     );
     this.speedValue = el("span", { class: "speed-value", title: i18n.t("hud.speed") }, "");
@@ -128,46 +90,32 @@ export class Hud {
       "span",
       { class: "speed-group" },
       this.pauseButton,
-      slower,
+      button(
+        "−",
+        i18n.t("hud.slower"),
+        () => this.actions.onSpeed(stepSpeed(this.speed, -1)),
+        "speed",
+      ),
       this.speedValue,
-      faster,
+      button(
+        "+",
+        i18n.t("hud.faster"),
+        () => this.actions.onSpeed(stepSpeed(this.speed, 1)),
+        "speed",
+      ),
     );
     this.setSpeed(speed);
-
-    const detailsButton = button(
-      "⋯",
-      i18n.t("hud.details"),
-      () => {
-        this.details = !this.details;
-        this.host.classList.toggle("show-details", this.details);
-      },
-      "details-toggle",
-    );
-    this.alert = el("span", { class: "alert", hidden: true });
+    this.alerts = el("span", { class: "alerts" });
 
     this.host.append(
       button("☰", i18n.t("menu.menu"), () => this.actions.onMenu(), "menu"),
-      stat("date", "📅", ""),
-      stat("treasury", GOLD, i18n.t("hud.treasury")),
-      stat("population", "👥", i18n.t("hud.population")),
-      stat("mood", "🙂", i18n.t("hud.mood")),
-      ...RESOURCES.map((r) => stat(r, RESOURCE_ICONS[r], i18n.t(`hud.${r}`), r === "iron")),
-      stat("workers", "🛠️", i18n.t("hud.workers"), true),
-      stat("unemployed", "🪑", i18n.t("hud.unemployed"), true),
-      stat("vacant", "📭", i18n.t("hud.jobsVacant"), true),
-      stat("sick", "🤒", i18n.t("hud.sick"), true),
-      stat("strikes", "✊", i18n.t("hud.strikes"), true),
-      this.alert,
+      stat("treasury", GOLD, i18n.t("hud.treasury"), "finance"),
+      stat("population", "👥", i18n.t("hud.population"), "population"),
+      stat("mood", "🙂", i18n.t("hud.mood"), "population"),
+      this.alerts,
       el("span", { class: "spacer" }),
-      el(
-        "span",
-        { class: "controls" },
-        detailsButton,
-        labelled("ᛟ", i18n.t("hud.gods"), () => this.actions.onGods()),
-        labelled("🎯", i18n.t("hud.objectives"), () => this.actions.onObjectives()),
-        this.taxSelect,
-        speedGroup,
-      ),
+      stat("date", "📅", ""),
+      speedGroup,
     );
   }
 
@@ -196,33 +144,26 @@ export class Hud {
       "mood",
       `${i18n.t("hud.mood")} — ${i18n.t("hud.moodTrend", { target: c.moodTarget })}`,
     );
-    this.set("food", String(c.stock.food), c.famine ? "warn" : undefined);
-    this.set("wood", String(c.stock.wood), c.cold ? "warn" : undefined);
-    this.set("stone", String(c.stock.stone));
-    this.set("iron", String(c.stock.iron));
-    this.set("workers", `${c.employed}/${c.jobs}`);
-    this.set(
-      "unemployed",
-      String(c.unemployed),
-      c.workforce >= rules.mood.unemploymentMinWorkforce && c.unemployed * 5 > c.workforce
-        ? "warn"
-        : undefined,
-    );
-    const vacant = Math.max(0, c.jobs - c.employed);
-    this.set("vacant", String(vacant), vacant > 0 ? "warn" : undefined);
-    this.set("sick", String(c.sick), c.sick > 0 ? "warn" : undefined);
-    this.set("strikes", String(c.strikingBuildings), c.strikingBuildings > 0 ? "warn" : undefined);
-    this.title(
-      "treasury",
-      `${i18n.t("hud.treasury")} — ${i18n.t("hud.lastMonth", { taxes: c.lastMonth.taxes, trade: c.lastMonth.trade, wages: c.lastMonth.wages })}`,
-    );
-    if (this.alert) {
-      this.alert.hidden = state.monsters.length === 0;
-      this.alert.textContent = `⚠️ ${i18n.t("hud.monsters", { count: state.monsters.length })}`;
-    }
-    if (this.taxSelect && document.activeElement !== this.taxSelect) {
-      this.taxSelect.value = String(c.taxSetting);
-      this.taxSelect.title = `${i18n.t("hud.tax")} : ${getTaxSetting(rules, c.taxSetting).mood} ${i18n.t("hud.mood")}`;
+
+    // Alertes : seulement ce qui demande d'agir (cliquables vers le conseiller).
+    const alerts: Array<[string, string, string]> = [];
+    if (state.monsters.length > 0)
+      alerts.push(["⚠️", i18n.t("hud.monsters", { count: state.monsters.length }), "overview"]);
+    if (c.famine) alerts.push(["🌾", i18n.t("hud.famineAlert"), "storage"]);
+    if (c.cold) alerts.push(["❄️", i18n.t("hud.coldAlert"), "storage"]);
+    if (c.strikingBuildings > 0)
+      alerts.push(["✊", i18n.t("hud.strikes") + ` : ${c.strikingBuildings}`, "labour"]);
+    if (c.treasury < 0) alerts.push(["⛁", i18n.t("hud.debtAlert"), "finance"]);
+    const key = alerts.map((a) => a[1]).join("|");
+    if (this.alerts && this.alerts.dataset["key"] !== key) {
+      this.alerts.dataset["key"] = key;
+      this.alerts.replaceChildren(
+        ...alerts.map(([icon, text, tab]) => {
+          const b = el("button", { class: "alert", title: text, "aria-label": text }, icon);
+          b.addEventListener("click", () => this.actions.onAdvisor(tab));
+          return b;
+        }),
+      );
     }
   }
 

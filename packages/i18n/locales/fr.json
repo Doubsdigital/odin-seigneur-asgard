@@ -50,7 +50,10 @@
     "objectives": "Objectifs",
     "monsters": "{count} monstre(s) en approche !",
     "slower": "Plus lent",
-    "faster": "Plus vite"
+    "faster": "Plus vite",
+    "famineAlert": "Famine : les greniers sont vides",
+    "coldAlert": "Froid : il manque du bois de chauffage",
+    "debtAlert": "Le trésor est dans le rouge"
   },
   "panel": {
     "godsTitle": "Les dieux d'Asgard",
@@ -345,5 +348,73 @@
     "leisure": "Le skalde",
     "faith": "Le prêtre",
     "buyer": "L'acheteur"
+  },
+  "side": {
+    "views": "Vues",
+    "advisors": "Conseillers",
+    "map": "Carte"
+  },
+  "view": {
+    "normal": "Vue normale",
+    "housing": "Niveau des maisons",
+    "food": "Garde-manger",
+    "water": "Accès à l'eau",
+    "market": "Passage de la marchande",
+    "health": "Soins",
+    "faith": "Foi",
+    "leisure": "Loisirs",
+    "security": "Sécurité",
+    "workers": "Main-d'œuvre"
+  },
+  "advisor": {
+    "overview": {
+      "title": "Aperçu de la cité"
+    },
+    "population": {
+      "title": "Population"
+    },
+    "labour": {
+      "title": "Emploi"
+    },
+    "storage": {
+      "title": "Entrepôts et stocks"
+    },
+    "finance": {
+      "title": "Finances"
+    },
+    "gods": {
+      "title": "Dieux"
+    },
+    "objectives": {
+      "title": "Objectifs"
+    },
+    "indicator": "Indicateur",
+    "value": "Valeur",
+    "advice": "Conseils",
+    "blocked": "{count} maison(s) ne peuvent pas évoluer faute de : {need}",
+    "vacant": "{count} poste(s) vacant(s) : construisez des maisons près des ateliers",
+    "unemployed": "{count} chômeurs : construisez des ateliers",
+    "notDelivering": "{count} atelier(s) ne peuvent pas livrer (entrepôt plein ou inaccessible)",
+    "allGood": "Tout va bien, seigneur.",
+    "popSummary": "{population} habitants · {incoming} colons en route · {empty} parcelles vides · {sick} malades",
+    "level": "Niveau",
+    "houses": "Maisons",
+    "residents": "Habitants",
+    "capacity": "Capacité",
+    "labourSummary": "{workforce} actifs · {employed} employés pour {jobs} postes · {unemployed} chômeurs",
+    "building": "Bâtiment",
+    "count": "Nombre",
+    "resource": "Ressource",
+    "stock": "Stock",
+    "reserve": "Réserve",
+    "reserveHint": "La réserve est le stock du départ et des échanges, gardé à la halle ; le reste est réellement rangé dans les entrepôts.",
+    "stores": "Entrepôts",
+    "content": "Contenu",
+    "lastMonth": "Mois dernier",
+    "item": "Poste",
+    "taxes": "Impôts",
+    "trade": "Commerce",
+    "wages": "Salaires",
+    "balance": "Solde"
   }
 }

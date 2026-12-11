@@ -1,0 +1,100 @@
+/**
+ * Vues thématiques (comme les filtres de Zeus) : la cité s'estompe et une
+ * colonne au-dessus de chaque bâtiment concerné montre l'état du thème choisi.
+ */
+
+import { getBuildingRule } from "@odin/core";
+import type { Building, GameState, Rules, ServiceKind } from "@odin/core";
+import type { Graphics } from "pixi.js";
+import { TILE_H, TILE_W, tileToWorld } from "./iso";
+
+export const VIEW_MODES = [
+  "normal",
+  "housing",
+  "food",
+  "water",
+  "market",
+  "health",
+  "faith",
+  "leisure",
+  "security",
+  "workers",
+] as const;
+export type ViewMode = (typeof VIEW_MODES)[number];
+
+const SERVICE_VIEWS: Partial<Record<ViewMode, ServiceKind>> = {
+  water: "water",
+  market: "market",
+  health: "health",
+  faith: "faith",
+  leisure: "leisure",
+  security: "security",
+};
+
+/** Valeur 0–1 d'un bâtiment pour la vue, ou null s'il n'est pas concerné. */
+export function viewValue(
+  mode: ViewMode,
+  b: Building,
+  state: GameState,
+  rules: Rules,
+): number | null {
+  const house = b.type === rules.houseBuildingId;
+  const service = SERVICE_VIEWS[mode];
+  if (service) {
+    if (!house || b.residents === 0) return null;
+    return (b.access[service] ?? 0) > state.tick ? 1 : 0;
+  }
+  switch (mode) {
+    case "housing":
+      if (!house || b.residents === 0) return null;
+      return (b.level + 1) / rules.housingLevels.length;
+    case "food": {
+      if (!house || b.residents === 0) return null;
+      const daily = Math.ceil(b.residents / rules.food.residentsPerFoodUnit);
+      const target = rules.food.pantryDays ?? 20;
+      return Math.min(1, b.pantry / daily / target);
+    }
+    case "workers": {
+      if (house || b.type === rules.roadBuildingId) return null;
+      const employees = getBuildingRule(rules, b.type).employees;
+      return employees > 0 ? Math.min(1, b.workers / employees) : null;
+    }
+    default:
+      return null;
+  }
+}
+
+function colorFor(v: number): number {
+  if (v >= 0.66) return 0x5fc35f;
+  if (v >= 0.33) return 0xe0b040;
+  return 0xd9534f;
+}
+
+/** Colonne isométrique (prisme) posée au centre du bâtiment. */
+function column(g: Graphics, cx: number, cy: number, height: number, color: number): void {
+  const w = TILE_W * 0.16;
+  const h = TILE_H * 0.16;
+  const top = cy - height;
+  g.poly([cx - w, cy, cx, cy + h, cx, top + h, cx - w, top]).fill({ color, alpha: 0.95 });
+  g.poly([cx, cy + h, cx + w, cy, cx + w, top, cx, top + h]).fill({
+    color: (color & 0xfefefe) >> 1,
+    alpha: 0.95,
+  });
+  g.poly([cx - w, top, cx, top - h, cx + w, top, cx, top + h]).fill({
+    color: 0xffffff,
+    alpha: 0.6,
+  });
+}
+
+export function drawViewMode(g: Graphics, mode: ViewMode, state: GameState, rules: Rules): void {
+  if (mode === "normal") return;
+  const items = state.buildings
+    .map((b) => ({ b, v: viewValue(mode, b, state, rules) }))
+    .filter((i): i is { b: Building; v: number } => i.v !== null)
+    .sort((a, b) => a.b.x + a.b.y - (b.b.x + b.b.y));
+  for (const { b, v } of items) {
+    const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
+    // Socle : l'emprise du bâtiment, teintée.
+    column(g, c.x, c.y, 8 + v * 48, colorFor(v));
+  }
+}
