@@ -37,6 +37,10 @@
         "range": 0,
         "sessions": 10
       }
+    },
+    "appeal": {
+      "value": -2,
+      "range": 2
     }
   },
   {
@@ -61,6 +65,10 @@
         "load": 30,
         "range": 12
       }
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
     }
   },
   {
@@ -84,6 +92,10 @@
         "load": 30,
         "range": 18
       }
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
     }
   },
   {
@@ -104,6 +116,10 @@
         "load": 25,
         "range": 16
       }
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
     }
   },
   {
@@ -127,6 +143,10 @@
         "load": 8,
         "range": 10
       }
+    },
+    "appeal": {
+      "value": -10,
+      "range": 4
     }
   },
   {
@@ -150,6 +170,10 @@
         "load": 6,
         "range": 10
       }
+    },
+    "appeal": {
+      "value": -12,
+      "range": 5
     }
   },
   {
@@ -166,6 +190,10 @@
     "storage": {
       "resources": ["food"],
       "capacity": 2400
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
     }
   },
   {
@@ -182,6 +210,10 @@
     "storage": {
       "resources": ["wood", "stone", "iron"],
       "capacity": 800
+    },
+    "appeal": {
+      "value": -6,
+      "range": 3
     }
   },
   {
@@ -197,6 +229,10 @@
     },
     "trade": {
       "unitsPerMonth": 120
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
     }
   },
   {
@@ -218,6 +254,10 @@
       "capacity": 800,
       "buyLoad": 400,
       "carry": 300
+    },
+    "appeal": {
+      "value": 2,
+      "range": 2
     }
   },
   {
@@ -234,6 +274,10 @@
     "service": {
       "kind": "water",
       "radius": 4
+    },
+    "appeal": {
+      "value": 2,
+      "range": 1
     }
   },
   {
@@ -250,6 +294,10 @@
     "roamer": {
       "service": "health",
       "range": 24
+    },
+    "appeal": {
+      "value": 3,
+      "range": 2
     }
   },
   {
@@ -266,6 +314,10 @@
     "roamer": {
       "service": "leisure",
       "range": 30
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
     }
   },
   {
@@ -287,6 +339,10 @@
     "roamer": {
       "service": "faith",
       "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
     }
   },
   {
@@ -308,6 +364,10 @@
     "roamer": {
       "service": "faith",
       "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
     }
   },
   {
@@ -329,6 +389,39 @@
     "roamer": {
       "service": "faith",
       "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    }
+  },
+  {
+    "id": "garden",
+    "category": "decor",
+    "size": 1,
+    "cost": 12,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "appeal": {
+      "value": 8,
+      "range": 3
+    }
+  },
+  {
+    "id": "runestone",
+    "category": "decor",
+    "size": 1,
+    "cost": 50,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "materials": {
+      "stone": 15
+    },
+    "appeal": {
+      "value": 14,
+      "range": 4
     }
   },
   {
@@ -370,6 +463,10 @@
     "defense": {
       "power": 12,
       "radius": 10
+    },
+    "appeal": {
+      "value": -6,
+      "range": 3
     }
   }
 ]

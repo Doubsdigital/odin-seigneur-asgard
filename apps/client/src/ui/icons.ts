@@ -17,6 +17,7 @@ export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
   storage: "📦",
   service: "⛲",
   religion: "ᛟ",
+  decor: "🌳",
   civic: "🛡️",
 };
 
@@ -39,6 +40,8 @@ export const BUILDING_ICONS: Record<string, string> = {
   temple_odin: "🐦‍⬛",
   temple_thor: "⚡",
   temple_freyja: "🌸",
+  garden: "🌳",
+  runestone: "🗿",
   guard_post: "🗼",
   warrior_hall: "⚔️",
 };

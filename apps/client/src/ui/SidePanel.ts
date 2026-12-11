@@ -26,12 +26,14 @@ const CATEGORY_ORDER: BuildingCategory[] = [
   "storage",
   "service",
   "religion",
+  "decor",
   "civic",
 ];
 
 export const VIEW_ICONS: Record<ViewMode, string> = {
   normal: "🏘️",
   housing: "🏠",
+  appeal: "🌳",
   food: "🌾",
   water: "💧",
   market: "🧺",

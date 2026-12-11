@@ -43,6 +43,14 @@ export class InfoPanel {
       if (next) {
         const missing = next.needs.filter((n) => !building.needsMet.includes(n));
         if (missing.length) line(i18n.t("inspect.needsMissing", { needs: needs(missing) }), "warn");
+        const needed = next.minAppeal ?? -Infinity;
+        line(
+          i18n.t("inspect.appeal", {
+            appeal: building.appeal,
+            needed: Number.isFinite(needed) ? needed : "–",
+          }),
+        );
+        if (building.appeal < needed) line(i18n.t("inspect.appealLow"), "warn");
       }
       if (!building.needsMet.includes("heat")) line(i18n.t("event.cold"), "warn");
       if (building.residents > 0) {
@@ -133,6 +141,13 @@ export class InfoPanel {
     }
     if (rule.defense)
       line(i18n.t("inspect.defense", { power: rule.defense.power, radius: rule.defense.radius }));
+    if (rule.appeal) {
+      const v = rule.appeal.value;
+      line(
+        i18n.t("inspect.appealEffect", { value: v > 0 ? `+${v}` : v, range: rule.appeal.range }),
+        v > 0 ? "good" : "warn",
+      );
+    }
 
     const close = el("button", { class: "close", "aria-label": i18n.t("menu.close") }, "×");
     close.addEventListener("click", this.onClose);

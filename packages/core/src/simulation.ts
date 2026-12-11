@@ -23,6 +23,7 @@ import { isWinterMonth } from "./rules";
 import { dateFromTick } from "./time";
 import { refreshRoadAccess } from "./systems/access";
 import { createDayContext } from "./systems/context";
+import { computeAppeal } from "./systems/appeal";
 import { computeCoverage } from "./systems/coverage";
 import { runMonthlyEconomy } from "./systems/economy";
 import { distributeFoodAndNeeds } from "./systems/food";
@@ -78,6 +79,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   allocateLabour(state, rules);
   produceResources(state, rules, winter);
   computeCoverage(state, rules, ctx);
+  computeAppeal(state, rules);
   distributeFoodAndNeeds(state, rules, ctx);
   heatHouses(state, rules, winter, ctx);
   updateHealth(state, rules, ctx);

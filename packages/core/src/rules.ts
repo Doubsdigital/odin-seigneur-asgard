@@ -22,7 +22,7 @@ export type Need = "water" | "food" | "health" | "leisure" | "security" | "faith
 export type ServiceKind = "water" | "market" | "health" | "leisure" | "security" | "faith";
 
 export type BuildingCategory =
-  "road" | "housing" | "food" | "industry" | "storage" | "service" | "religion" | "civic";
+  "road" | "housing" | "food" | "industry" | "storage" | "service" | "religion" | "decor" | "civic";
 
 /**
  * - "land" : terrain constructible ;
@@ -77,6 +77,12 @@ export interface BuildingRule {
     /** Production par de vrais allers-retours d'ouvriers (sinon : production quotidienne). */
     gather?: GatherRule;
   };
+  /**
+   * Attrait (« desirability » de Zeus) : ajoute `value` aux maisons proches,
+   * en diminuant avec la distance jusqu'à `range` cases. Négatif pour les
+   * ateliers bruyants ou sales.
+   */
+  appeal?: { value: number; range: number };
   /** Service diffusé sans marcheur, dans un rayon fixe (puits, sécurité de la garde). */
   service?: { kind: ServiceKind; radius: number };
   /**
@@ -153,6 +159,8 @@ export interface HousingLevelRule {
   needs: Need[];
   /** Moral minimum de la cité pour atteindre ce niveau. */
   minMood: number;
+  /** Attrait minimum du quartier pour atteindre ce niveau (et y rester). */
+  minAppeal?: number;
   /** Risque d'épidémie de base, en pour-dix-mille par jour. */
   diseaseBase: number;
 }
@@ -189,6 +197,8 @@ export interface Rules {
     /** Jours de réserve qu'une maison accepte de la marchande (défaut 20). */
     pantryDays?: number;
   };
+  /** Attrait apporté par le paysage : eau et forêt proches (optionnel). */
+  appeal?: { waterBonus: number; forestBonus: number; range: number };
   /** Nature : repousse des arbres et gibier (optionnel). */
   nature?: {
     regrowDays: number;

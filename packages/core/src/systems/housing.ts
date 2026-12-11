@@ -1,8 +1,8 @@
 /**
  * Évolution des maisons : de la hutte à la grande halle.
  *
- * - Monte d'un niveau si tous les besoins du niveau suivant sont couverts et si
- *   le moral de la cité est suffisant.
+ * - Monte d'un niveau si tous les besoins du niveau suivant sont couverts, si
+ *   le quartier est assez attrayant et si le moral de la cité est suffisant.
  * - Redescend après plusieurs jours sans les besoins du niveau actuel ; les
  *   habitants en trop quittent la cité.
  */
@@ -46,5 +46,6 @@ export function updateHousing(state: GameState, rules: Rules, ctx: DayContext): 
 }
 
 function needsSatisfied(house: Building, level: HousingLevelRule): boolean {
+  if (house.appeal < (level.minAppeal ?? -Infinity)) return false;
   return level.needs.every((n) => house.needsMet.includes(n));
 }

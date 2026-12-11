@@ -8,7 +8,7 @@
 
 import type { Need, Resource, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const TERRAIN = {
   Grass: 0,
@@ -59,6 +59,8 @@ export interface Building {
   growth: number;
   /** Ateliers : plus rien à exploiter à portée (arbres, gibier, roche, eau). */
   noSource: boolean;
+  /** Maisons : attrait du quartier (jardins, eau, bruit des ateliers…). */
+  appeal: number;
 }
 
 /**

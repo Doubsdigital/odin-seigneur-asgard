@@ -9,34 +9,56 @@
   },
   {
     "id": "cottage",
-    "capacity": 12,
+    "capacity": 10,
     "taxPerResident": 1,
     "needs": ["water"],
-    "minMood": 30,
+    "minMood": 25,
+    "minAppeal": -12,
     "diseaseBase": 5
   },
   {
     "id": "longhouse",
-    "capacity": 20,
+    "capacity": 16,
     "taxPerResident": 1,
     "needs": ["water", "food"],
-    "minMood": 40,
+    "minMood": 35,
+    "minAppeal": -8,
     "diseaseBase": 6
   },
   {
-    "id": "hall",
-    "capacity": 30,
+    "id": "log_house",
+    "capacity": 22,
     "taxPerResident": 2,
     "needs": ["water", "food", "health"],
+    "minMood": 40,
+    "minAppeal": -4,
+    "diseaseBase": 5
+  },
+  {
+    "id": "hall",
+    "capacity": 28,
+    "taxPerResident": 2,
+    "needs": ["water", "food", "health", "faith"],
     "minMood": 50,
+    "minAppeal": 0,
     "diseaseBase": 4
   },
   {
     "id": "great_hall",
-    "capacity": 42,
-    "taxPerResident": 2,
-    "needs": ["water", "food", "health", "leisure", "faith"],
+    "capacity": 36,
+    "taxPerResident": 3,
+    "needs": ["water", "food", "health", "faith", "leisure"],
+    "minMood": 55,
+    "minAppeal": 6,
+    "diseaseBase": 3
+  },
+  {
+    "id": "jarl_house",
+    "capacity": 44,
+    "taxPerResident": 3,
+    "needs": ["water", "food", "health", "faith", "leisure", "security"],
     "minMood": 60,
+    "minAppeal": 12,
     "diseaseBase": 3
   }
 ]

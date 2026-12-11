@@ -105,7 +105,8 @@
     "storage": "Stock et commerce",
     "service": "Services",
     "religion": "Temples",
-    "civic": "Défense"
+    "civic": "Défense",
+    "decor": "Embellissement"
   },
   "resource": {
     "food": "nourriture",
@@ -193,14 +194,24 @@
     "warrior_hall": {
       "name": "Salle des guerriers",
       "desc": "Le hird du jarl : défense puissante contre les monstres."
+    },
+    "garden": {
+      "name": "Jardin",
+      "desc": "Fleurs et bouleaux : rend le quartier plus attrayant, ce qui permet aux maisons d'évoluer."
+    },
+    "runestone": {
+      "name": "Pierre runique",
+      "desc": "Pierre gravée à la gloire des ancêtres : embellit fortement le quartier."
     }
   },
   "housing": {
     "hut": "Hutte",
     "cottage": "Chaumière",
     "longhouse": "Maison longue",
+    "log_house": "Maison de rondins",
     "hall": "Halle",
-    "great_hall": "Grande halle"
+    "great_hall": "Grande halle",
+    "jarl_house": "Demeure de jarl"
   },
   "need": {
     "water": "eau",
@@ -295,7 +306,10 @@
     "marketStock": "Réserve du marché : {amount} / {capacity}",
     "buyerOut": "L'acheteur est parti chercher du grain au grenier.",
     "pantry": "Garde-manger : {days} jours de nourriture.",
-    "pantryEmpty": "Garde-manger vide : la marchande ne passe pas assez souvent."
+    "pantryEmpty": "Garde-manger vide : la marchande ne passe pas assez souvent.",
+    "appeal": "Attrait du quartier : {appeal} (niveau suivant : {needed})",
+    "appealLow": "Quartier pas assez attrayant pour évoluer : ajoutez jardins ou pierres runiques, éloignez les ateliers",
+    "appealEffect": "Attrait : {value} sur {range} cases"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -364,7 +378,8 @@
     "faith": "Foi",
     "leisure": "Loisirs",
     "security": "Sécurité",
-    "workers": "Main-d'œuvre"
+    "workers": "Main-d'œuvre",
+    "appeal": "Attrait du quartier"
   },
   "advisor": {
     "overview": {
@@ -415,6 +430,7 @@
     "taxes": "Impôts",
     "trade": "Commerce",
     "wages": "Salaires",
-    "balance": "Solde"
+    "balance": "Solde",
+    "appealBlocked": "{count} maison(s) ne peuvent pas évoluer : quartier pas assez attrayant"
   }
 }

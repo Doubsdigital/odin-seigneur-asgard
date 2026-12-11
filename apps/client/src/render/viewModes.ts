@@ -11,6 +11,7 @@ import { TILE_H, TILE_W, tileToWorld } from "./iso";
 export const VIEW_MODES = [
   "normal",
   "housing",
+  "appeal",
   "food",
   "water",
   "market",
@@ -45,6 +46,10 @@ export function viewValue(
     return (b.access[service] ?? 0) > state.tick ? 1 : 0;
   }
   switch (mode) {
+    case "appeal":
+      if (!house) return null;
+      // −20 → 0, +30 → 1.
+      return Math.max(0, Math.min(1, (b.appeal + 20) / 50));
     case "housing":
       if (!house || b.residents === 0) return null;
       return (b.level + 1) / rules.housingLevels.length;

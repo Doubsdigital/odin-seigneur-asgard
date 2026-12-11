@@ -150,5 +150,10 @@
     "regrowDays": 25,
     "maxAnimals": 14,
     "animalTicksPerTile": 10
+  },
+  "appeal": {
+    "waterBonus": 4,
+    "forestBonus": 2,
+    "range": 3
   }
 }

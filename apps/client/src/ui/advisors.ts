@@ -76,6 +76,11 @@ function overview(state: GameState, rules: Rules, i18n: Translator): Node[] {
   for (const [need, count] of [...blockingNeeds(state, rules)].sort((a, b) => b[1] - a[1])) {
     advice.push(i18n.t("advisor.blocked", { count, need: i18n.t(`need.${need}`) }));
   }
+  const ugly = houses(state, rules).filter((h) => {
+    const next = rules.housingLevels[h.level + 1];
+    return next?.minAppeal !== undefined && h.appeal < next.minAppeal;
+  }).length;
+  if (ugly > 0) advice.push(i18n.t("advisor.appealBlocked", { count: ugly }));
   const vacant = Math.max(0, c.jobs - c.employed);
   if (vacant > 0) advice.push(i18n.t("advisor.vacant", { count: vacant }));
   if (c.unemployed * 5 > c.workforce && c.workforce > 20)

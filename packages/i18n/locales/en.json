@@ -105,7 +105,8 @@
     "storage": "Storage & trade",
     "service": "Services",
     "religion": "Temples",
-    "civic": "Defence"
+    "civic": "Defence",
+    "decor": "Beautification"
   },
   "resource": {
     "food": "food",
@@ -193,14 +194,24 @@
     "warrior_hall": {
       "name": "Warriors' hall",
       "desc": "The jarl's hird: strong defence against monsters."
+    },
+    "garden": {
+      "name": "Garden",
+      "desc": "Flowers and birches: makes the neighbourhood more appealing, so houses can evolve."
+    },
+    "runestone": {
+      "name": "Runestone",
+      "desc": "A stone carved to honour the ancestors: greatly beautifies the neighbourhood."
     }
   },
   "housing": {
     "hut": "Hut",
     "cottage": "Cottage",
     "longhouse": "Longhouse",
+    "log_house": "Log house",
     "hall": "Hall",
-    "great_hall": "Great hall"
+    "great_hall": "Great hall",
+    "jarl_house": "Jarl's manor"
   },
   "need": {
     "water": "water",
@@ -295,7 +306,10 @@
     "marketStock": "Market stock: {amount} / {capacity}",
     "buyerOut": "The buyer has gone to fetch grain from the granary.",
     "pantry": "Pantry: {days} days of food.",
-    "pantryEmpty": "Empty pantry: the market woman does not come by often enough."
+    "pantryEmpty": "Empty pantry: the market woman does not come by often enough.",
+    "appeal": "Neighbourhood appeal: {appeal} (next level: {needed})",
+    "appealLow": "Neighbourhood not appealing enough to evolve: add gardens or runestones, move workshops away",
+    "appealEffect": "Appeal: {value} over {range} tiles"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -364,7 +378,8 @@
     "faith": "Faith",
     "leisure": "Leisure",
     "security": "Security",
-    "workers": "Labour"
+    "workers": "Labour",
+    "appeal": "Neighbourhood appeal"
   },
   "advisor": {
     "overview": {
@@ -415,6 +430,7 @@
     "taxes": "Taxes",
     "trade": "Trade",
     "wages": "Wages",
-    "balance": "Balance"
+    "balance": "Balance",
+    "appealBlocked": "{count} house(s) cannot evolve: neighbourhood not appealing enough"
   }
 }
