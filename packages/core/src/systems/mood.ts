@@ -8,7 +8,7 @@
  * Moral bas → grèves, émigration ; très bas → émeutes (voir unrest.ts).
  */
 
-import { getTaxSetting } from "../rules";
+import { getDifficulty, getTaxSetting } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
@@ -21,7 +21,8 @@ export function computeMoodTarget(state: GameState, rules: Rules): number {
   const population = houses.reduce((s, h) => s + h.residents, 0);
   if (population === 0) return m.base;
 
-  let target = m.base + getTaxSetting(rules, city.taxSetting).mood;
+  const taxDelta = getDifficulty(rules, city.difficulty).taxMoodDelta[city.taxSetting] ?? 0;
+  let target = m.base + getTaxSetting(rules, city.taxSetting).mood + taxDelta;
 
   if (city.workforce > 0 && city.workforce >= m.unemploymentMinWorkforce) {
     const unemploymentPercent = Math.floor((city.unemployed * 100) / city.workforce);

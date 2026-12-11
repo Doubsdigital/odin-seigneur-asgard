@@ -4,7 +4,7 @@
  * remet à zéro. Sans veilleur, le bâtiment finit par brûler.
  */
 
-import { getBuildingRule, isWinterMonth } from "../rules";
+import { getBuildingRule, getDifficulty, isWinterMonth, scaled } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
@@ -19,9 +19,11 @@ export const FIRE_LIMIT = 100;
 export function updateFire(state: GameState, rules: Rules, ctx: DayContext): void {
   // L'hiver, on chauffe davantage : le risque monte plus vite.
   const winter = isWinterMonth(rules, dateFromTick(state.tick, rules).month);
+  const firePercent = getDifficulty(rules, state.city.difficulty).firePercent;
   for (const b of [...state.buildings]) {
-    const rate = getBuildingRule(rules, b.type).fireRisk;
-    if (!rate) continue;
+    const base = getBuildingRule(rules, b.type).fireRisk;
+    if (!base) continue;
+    const rate = scaled(base, firePercent);
     // Une parcelle vide ne brûle pas.
     if (isHouse(b, rules) && b.residents === 0) continue;
     const before = b.risk;

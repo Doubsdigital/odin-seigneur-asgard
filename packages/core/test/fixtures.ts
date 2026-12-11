@@ -18,8 +18,9 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
     economy: {
       wagePerWorkerPerMonth: 1,
       labourPriority: [],
-      workforcePercent: 50,
       defaultTaxSetting: 1,
+      defaultWageSetting: 0,
+      wageSettings: [{ id: "normal", percent: 100 }],
       bankruptcyThreshold: -100,
       taxSettings: [
         { id: "none", percent: 0, mood: 5 },
@@ -100,6 +101,22 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
       favorMoodBonus: 0,
     },
     monsterSettings: { firstYear: 99, minPopulation: 0, attackPerMille: 0 },
+    difficulty: {
+      default: "test",
+      levels: [
+        {
+          id: "test",
+          costPercent: 100,
+          firePercent: 100,
+          diseasePercent: 100,
+          unrestPercent: 100,
+          eliteTaxPercent: 100,
+          halfTaxLevels: [],
+          taxMoodDelta: [0, 0, 0],
+          workforcePercent: [50],
+        },
+      ],
+    },
     objectives: [],
     defeatAfterPopulation: 1_000_000,
     gods: [

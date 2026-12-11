@@ -67,6 +67,21 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Reste à faire : places du thing / étals construits séparément, mode
   « vider » des entrepôts, sculpteurs et monuments, équilibrage en vraie partie.
 
+## Difficulté et salaires ✅ (d'après Zeus)
+
+- 5 niveaux choisis à la nouvelle partie : Novice, Mortel (équilibre de base),
+  Héros, Géant, Ase — calqués sur débutant → olympien de Zeus.
+- La difficulté règle, comme dans Zeus : le coût des constructions (×0,56 à
+  ×1,81), les risques d'incendie, d'épidémie et de troubles (grèves, émeutes,
+  départs), l'impôt des notables, la demi-taxe des maisons de rondins (Géant
+  et Ase), l'humeur liée aux impôts et la part d'habitants qui travaillent.
+- 6 niveaux de salaire (aucun → très élevé) : plus le salaire est haut, plus
+  d'habitants travaillent (tableau de Zeus) ; aucun ou très bas : plus de
+  colons. Trop de chômeurs (> 25 % et > 50) : plus de colons non plus.
+- Reste lié à la difficulté dans Zeus, à faire plus tard : effondrement des
+  bâtiments (entretien), force des armées ennemies et prix des mercenaires
+  (phase C).
+
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 
 - Temples d'Odin, Thor et Freyja ; faveur qui s'érode, fêtes, bénédictions et colères.

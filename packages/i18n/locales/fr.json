@@ -15,7 +15,8 @@
     "menu": "Menu",
     "resume": "Reprendre",
     "quitToMenu": "Menu principal",
-    "confirmNew": "Commencer une nouvelle partie ? La partie en cours sera perdue si elle n'est pas sauvegardée."
+    "confirmNew": "Commencer une nouvelle partie ? La partie en cours sera perdue si elle n'est pas sauvegardée.",
+    "difficulty": "Difficulté"
   },
   "hud": {
     "treasury": "Trésor",
@@ -59,7 +60,8 @@
     "mead": "Hydromel",
     "oil": "Huile",
     "weapons": "Armes",
-    "elite": "Notables"
+    "elite": "Notables",
+    "wage": "Salaires"
   },
   "panel": {
     "godsTitle": "Les dieux d'Asgard",
@@ -432,7 +434,8 @@
     "invalidTaxSetting": "Taux d'impôt invalide.",
     "unknownGod": "Dieu inconnu.",
     "notAStorage": "Ce bâtiment ne stocke pas cette ressource.",
-    "alreadyBuilt": "Ce bâtiment est unique et existe déjà."
+    "alreadyBuilt": "Ce bâtiment est unique et existe déjà.",
+    "invalidWageSetting": "Niveau de salaire invalide."
   },
   "walker": {
     "market": "La marchande",
@@ -529,6 +532,39 @@
       "bath": "sauna",
       "culture": "maison des sagas"
     },
-    "blockedSource": "{count} maison(s) ne peuvent pas évoluer faute de : {need} ({source})"
+    "blockedSource": "{count} maison(s) ne peuvent pas évoluer faute de : {need} ({source})",
+    "wageOption": "{name} — {pay} par ouvrier/mois ({workers} % des habitants travaillent)",
+    "lowWages": "Salaires trop bas : plus aucun colon ne viendra s'installer.",
+    "difficultyLine": "Difficulté : {name}. Plus le salaire est haut, plus d'habitants acceptent de travailler."
+  },
+  "wage": {
+    "none": "Aucun",
+    "veryLow": "Très bas",
+    "low": "Bas",
+    "normal": "Normal",
+    "high": "Élevé",
+    "veryHigh": "Très élevé"
+  },
+  "difficulty": {
+    "beginner": {
+      "name": "Novice",
+      "desc": "Constructions à moitié prix, peu d'incendies et de maladies, notables généreux, beaucoup d'ouvriers."
+    },
+    "mortal": {
+      "name": "Mortel",
+      "desc": "L'équilibre normal du jeu."
+    },
+    "hero": {
+      "name": "Héros",
+      "desc": "Constructions plus chères, plus d'incendies, d'épidémies et de troubles, moins d'ouvriers."
+    },
+    "titan": {
+      "name": "Géant",
+      "desc": "Bien plus cher et risqué ; les maisons de rondins paient moitié moins d'impôt."
+    },
+    "olympian": {
+      "name": "Ase",
+      "desc": "Le défi ultime : presque deux fois plus cher, impôts mal acceptés, peu d'ouvriers."
+    }
   }
 }

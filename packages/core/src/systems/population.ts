@@ -6,7 +6,7 @@
  * arrivant ; les émigrants repartent à pied (voir walkers.ts).
  */
 
-import { getHousingLevel } from "../rules";
+import { getDifficulty, getHousingLevel, getWageSetting } from "../rules";
 import type { Rules } from "../rules";
 import { isEliteHouse, isHouse } from "../state";
 import type { GameState } from "../state";
@@ -17,7 +17,15 @@ export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext
   const p = rules.population;
   const houses = state.buildings.filter((b) => isHouse(b, rules));
 
-  if (state.city.mood >= p.immigrationMinMood) {
+  // Zeus : des salaires trop bas découragent tous les colons.
+  const lowWages = getWageSetting(rules, state.city.wageSetting).blocksImmigration === true;
+  // Zeus : trop de chômeurs, et les colons ne viennent plus chercher du travail.
+  const { unemployed, workforce } = state.city;
+  const tooManyJobless =
+    p.unemploymentBlockPercent !== undefined &&
+    unemployed > (p.unemploymentBlockMin ?? 0) &&
+    unemployed * 100 > workforce * p.unemploymentBlockPercent;
+  if (state.city.mood >= p.immigrationMinMood && !lowWages && !tooManyJobless) {
     let arrivals = p.immigrationPerDay;
     for (const house of houses) {
       if (arrivals === 0) break;
@@ -37,7 +45,8 @@ export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext
 
   const population = houses.reduce((sum, h) => sum + h.residents, 0);
   if (state.city.mood < p.emigrationBelowMood && population > 0) {
-    let leaving = Math.ceil((population * p.emigrationPercentPerDay) / 100);
+    const unrest = getDifficulty(rules, state.city.difficulty).unrestPercent;
+    let leaving = Math.ceil((population * p.emigrationPercentPerDay * unrest) / 10000);
     const total = leaving;
     for (let i = houses.length - 1; i >= 0 && leaving > 0; i--) {
       const house = houses[i];

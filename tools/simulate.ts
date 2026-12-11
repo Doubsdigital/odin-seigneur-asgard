@@ -15,8 +15,9 @@ import { ReferenceBuilder, defaultRules as rules, prepareReferenceMap } from "@o
 
 const years = Number(process.argv[2] ?? 5);
 const seed = Number(process.argv[3] ?? 1);
+const difficulty = process.argv[4];
 
-const state = createGame(rules, { seed });
+const state = createGame(rules, difficulty ? { seed, difficulty } : { seed });
 prepareReferenceMap(state);
 const builder = new ReferenceBuilder();
 
@@ -25,7 +26,7 @@ const ticksPerSeason = ticksPerDay * daysPerMonth * 3;
 const totalTicks = ticksPerDay * daysPerMonth * monthsPerYear * years;
 const counts = new Map<GameEventType, number>();
 
-console.log(`Simulation : ${years} an(s), graine ${seed}\n`);
+console.log(`Simulation : ${years} an(s), graine ${seed}, difficulté ${state.city.difficulty}\n`);
 console.log(
   " An Mois  Pop Moral Trésor Nourr.  Bois Pierre   Fer Chôm. Vac. Malad. Grève Odin Thor Frey.",
 );

@@ -5,9 +5,16 @@
  * Les comptoirs vendent aux marchands de passage le surplus au-delà de la réserve.
  */
 
-import { RESOURCES, getBuildingRule, getHousingLevel, getTaxSetting } from "../rules";
+import {
+  RESOURCES,
+  getBuildingRule,
+  getDifficulty,
+  getHousingLevel,
+  getTaxSetting,
+  getWageSetting,
+} from "../rules";
 import type { Rules } from "../rules";
-import { isHouse } from "../state";
+import { isEliteHouse, isHouse } from "../state";
 import type { GameState } from "../state";
 import type { GameDate } from "../time";
 import type { DayContext } from "./context";
@@ -22,6 +29,7 @@ export function runMonthlyEconomy(
 ): void {
   const city = state.city;
   const percent = getTaxSetting(rules, city.taxSetting).percent;
+  const difficulty = getDifficulty(rules, city.difficulty);
 
   let taxes = 0;
   const monthTicks = rules.time.ticksPerDay * rules.time.daysPerMonth;
@@ -31,9 +39,16 @@ export function runMonthlyEconomy(
     if (rules.economy.taxNeedsCollector && (house.access.tax ?? -1) <= state.tick - monthTicks)
       continue;
     const perResident = getHousingLevel(rules, house.level).taxPerResident;
-    taxes += Math.floor((house.residents * perResident * percent) / 100);
+    // Difficulté (Zeus) : notables plus ou moins imposés, certains niveaux à demi-tarif.
+    let levelPercent = 100;
+    if (isEliteHouse(house, rules)) levelPercent = difficulty.eliteTaxPercent;
+    else if (difficulty.halfTaxLevels.includes(house.level)) levelPercent = 50;
+    taxes += Math.floor((house.residents * perResident * percent * levelPercent) / 10000);
   }
-  const wages = city.employed * rules.economy.wagePerWorkerPerMonth;
+  const wagePercent = getWageSetting(rules, city.wageSetting).percent;
+  const wages = Math.round(
+    (city.employed * rules.economy.wagePerWorkerPerMonth * wagePercent) / 100,
+  );
   const trade = sellSurplus(state, rules);
 
   city.treasury += taxes + trade - wages;

@@ -8,7 +8,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule } from "../rules";
+import { getBuildingRule, getDifficulty, scaled } from "../rules";
 import type { Rules } from "../rules";
 import type { GameState } from "../state";
 import { removeBuilding } from "../commands";
@@ -19,11 +19,16 @@ import { refreshRoadAccess } from "./access";
 export function updateStrikes(state: GameState, rules: Rules, ctx: DayContext): void {
   const u = rules.unrest;
   const mood = state.city.mood;
+  const unrest = getDifficulty(rules, state.city.difficulty).unrestPercent;
   const before = state.buildings.filter((b) => b.onStrike).length;
 
   for (const b of state.buildings) {
     if (getBuildingRule(rules, b.type).employees === 0) continue;
-    if (!b.onStrike && mood < u.strikeBelowMood && chancePerMille(state, u.strikeStartPerMille)) {
+    if (
+      !b.onStrike &&
+      mood < u.strikeBelowMood &&
+      chancePerMille(state, scaled(u.strikeStartPerMille, unrest))
+    ) {
       b.onStrike = true;
     } else if (
       b.onStrike &&
@@ -43,7 +48,8 @@ export function updateStrikes(state: GameState, rules: Rules, ctx: DayContext): 
 export function updateRiots(state: GameState, rules: Rules, ctx: DayContext): void {
   const u = rules.unrest;
   if (state.city.mood >= u.riotBelowMood) return;
-  if (!chancePerMille(state, u.riotPerMille)) return;
+  const unrest = getDifficulty(rules, state.city.difficulty).unrestPercent;
+  if (!chancePerMille(state, scaled(u.riotPerMille, unrest))) return;
 
   const targets = state.buildings.filter((b) => b.type !== rules.roadBuildingId);
   if (targets.length === 0) return;

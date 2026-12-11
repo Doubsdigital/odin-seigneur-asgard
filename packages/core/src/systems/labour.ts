@@ -10,7 +10,7 @@
  * Quand il en manque, la nourriture est servie en premier (voir `labourPriority`).
  */
 
-import { getBuildingRule } from "../rules";
+import { getBuildingRule, getDifficulty } from "../rules";
 import type { Rules } from "../rules";
 import type { Building, GameState } from "../state";
 
@@ -35,7 +35,7 @@ export function allocateLabour(state: GameState, rules: Rules): void {
   const city = state.city;
   // Les notables ne travaillent pas.
   const healthy = Math.max(0, city.population - city.elite - city.sick);
-  city.workforce = Math.floor((healthy * rules.economy.workforcePercent) / 100);
+  city.workforce = Math.floor((healthy * workforcePercent(state, rules)) / 100);
 
   // Un atelier dont le recruteur n'a encore trouvé personne ne compte pas ses postes.
   const hiring = (b: Building): boolean =>
@@ -68,4 +68,9 @@ export function allocateLabour(state: GameState, rules: Rules): void {
   city.jobs = jobs;
   city.employed = city.workforce - available;
   city.unemployed = available;
+}
+
+/** Part des habitants qui travaillent : dépend de la difficulté et du salaire (Zeus). */
+export function workforcePercent(state: GameState, rules: Rules): number {
+  return getDifficulty(rules, state.city.difficulty).workforcePercent[state.city.wageSetting] ?? 0;
 }

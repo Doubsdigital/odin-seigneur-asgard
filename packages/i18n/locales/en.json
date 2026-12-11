@@ -15,7 +15,8 @@
     "menu": "Menu",
     "resume": "Resume",
     "quitToMenu": "Main menu",
-    "confirmNew": "Start a new game? The current game will be lost if it is not saved."
+    "confirmNew": "Start a new game? The current game will be lost if it is not saved.",
+    "difficulty": "Difficulty"
   },
   "hud": {
     "treasury": "Treasury",
@@ -59,7 +60,8 @@
     "mead": "Mead",
     "oil": "Oil",
     "weapons": "Weapons",
-    "elite": "Nobles"
+    "elite": "Nobles",
+    "wage": "Wages"
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
@@ -432,7 +434,8 @@
     "invalidTaxSetting": "Invalid tax rate.",
     "unknownGod": "Unknown god.",
     "notAStorage": "This building does not store that resource.",
-    "alreadyBuilt": "This building is unique and already exists."
+    "alreadyBuilt": "This building is unique and already exists.",
+    "invalidWageSetting": "Invalid wage level."
   },
   "walker": {
     "market": "The market woman",
@@ -529,6 +532,39 @@
       "bath": "sauna",
       "culture": "saga house"
     },
-    "blockedSource": "{count} house(s) cannot evolve without: {need} ({source})"
+    "blockedSource": "{count} house(s) cannot evolve without: {need} ({source})",
+    "wageOption": "{name} — {pay} per worker/month ({workers} % of residents work)",
+    "lowWages": "Wages too low: no more settlers will come.",
+    "difficultyLine": "Difficulty: {name}. Higher wages make more residents willing to work."
+  },
+  "wage": {
+    "none": "None",
+    "veryLow": "Very low",
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "veryHigh": "Very high"
+  },
+  "difficulty": {
+    "beginner": {
+      "name": "Beginner",
+      "desc": "Half-price buildings, few fires and diseases, generous nobles, many workers."
+    },
+    "mortal": {
+      "name": "Mortal",
+      "desc": "The normal game balance."
+    },
+    "hero": {
+      "name": "Hero",
+      "desc": "Costlier buildings, more fires, epidemics and unrest, fewer workers."
+    },
+    "titan": {
+      "name": "Giant",
+      "desc": "Much costlier and riskier; log houses pay half tax."
+    },
+    "olympian": {
+      "name": "Aesir",
+      "desc": "The ultimate challenge: almost twice the cost, taxes resented, few workers."
+    }
   }
 }

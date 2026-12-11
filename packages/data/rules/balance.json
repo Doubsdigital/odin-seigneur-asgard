@@ -15,8 +15,7 @@
   "eliteHouseBuildingId": "manor",
   "roadBuildingId": "road",
   "economy": {
-    "wagePerWorkerPerMonth": 5,
-    "workforcePercent": 40,
+    "wagePerWorkerPerMonth": 4,
     "defaultTaxSetting": 2,
     "bankruptcyThreshold": -500,
     "taxSettings": [
@@ -51,8 +50,44 @@
         "mood": -14
       }
     ],
-    "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"],
-    "taxNeedsCollector": true
+    "labourPriority": [
+      "food",
+      "storage",
+      "service",
+      "civic",
+      "religion",
+      "industry"
+    ],
+    "taxNeedsCollector": true,
+    "defaultWageSetting": 3,
+    "wageSettings": [
+      {
+        "id": "none",
+        "percent": 0,
+        "blocksImmigration": true
+      },
+      {
+        "id": "veryLow",
+        "percent": 67,
+        "blocksImmigration": true
+      },
+      {
+        "id": "low",
+        "percent": 83
+      },
+      {
+        "id": "normal",
+        "percent": 100
+      },
+      {
+        "id": "high",
+        "percent": 113
+      },
+      {
+        "id": "veryHigh",
+        "percent": 133
+      }
+    ]
   },
   "food": {
     "residentsPerFoodUnit": 10,
@@ -71,14 +106,16 @@
     "immigrationPerDay": 8,
     "immigrationMinMood": 40,
     "emigrationBelowMood": 30,
-    "emigrationPercentPerDay": 3
+    "emigrationPercentPerDay": 3,
+    "unemploymentBlockPercent": 25,
+    "unemploymentBlockMin": 50
   },
   "mood": {
     "base": 50,
     "maxChangePerDay": 2,
     "unemploymentTolerancePercent": 10,
     "unemploymentMinWorkforce": 20,
-    "unemploymentMaxPenalty": 25,
+    "unemploymentMaxPenalty": 10,
     "fullEmploymentBonus": 5,
     "faminePenalty": 20,
     "wellFedBonus": 5,
@@ -129,7 +166,12 @@
     "iron": 0
   },
   "seasons": {
-    "winterMonths": [7, 8, 9, 10],
+    "winterMonths": [
+      7,
+      8,
+      9,
+      10
+    ],
     "firewoodResidentsPerUnit": 20,
     "coldMoodPenalty": 20,
     "coldDiseaseRisk": 15
@@ -171,5 +213,139 @@
     "waterBonus": 4,
     "forestBonus": 2,
     "range": 3
+  },
+  "difficulty": {
+    "default": "mortal",
+    "levels": [
+      {
+        "id": "beginner",
+        "costPercent": 56,
+        "firePercent": 67,
+        "diseasePercent": 67,
+        "unrestPercent": 67,
+        "eliteTaxPercent": 122,
+        "halfTaxLevels": [],
+        "taxMoodDelta": [
+          6,
+          4,
+          4,
+          0,
+          2,
+          4
+        ],
+        "workforcePercent": [
+          42,
+          46,
+          49,
+          52,
+          55,
+          57
+        ]
+      },
+      {
+        "id": "mortal",
+        "costPercent": 100,
+        "firePercent": 100,
+        "diseasePercent": 100,
+        "unrestPercent": 100,
+        "eliteTaxPercent": 100,
+        "halfTaxLevels": [],
+        "taxMoodDelta": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "workforcePercent": [
+          37,
+          41,
+          44,
+          47,
+          50,
+          52
+        ]
+      },
+      {
+        "id": "hero",
+        "costPercent": 125,
+        "firePercent": 125,
+        "diseasePercent": 125,
+        "unrestPercent": 125,
+        "eliteTaxPercent": 89,
+        "halfTaxLevels": [],
+        "taxMoodDelta": [
+          -2,
+          0,
+          0,
+          -2,
+          -2,
+          -2
+        ],
+        "workforcePercent": [
+          32,
+          36,
+          39,
+          42,
+          45,
+          47
+        ]
+      },
+      {
+        "id": "titan",
+        "costPercent": 153,
+        "firePercent": 150,
+        "diseasePercent": 150,
+        "unrestPercent": 150,
+        "eliteTaxPercent": 78,
+        "halfTaxLevels": [
+          3
+        ],
+        "taxMoodDelta": [
+          -4,
+          -2,
+          0,
+          -4,
+          -4,
+          -4
+        ],
+        "workforcePercent": [
+          29,
+          33,
+          36,
+          39,
+          42,
+          44
+        ]
+      },
+      {
+        "id": "olympian",
+        "costPercent": 181,
+        "firePercent": 167,
+        "diseasePercent": 167,
+        "unrestPercent": 167,
+        "eliteTaxPercent": 67,
+        "halfTaxLevels": [
+          3
+        ],
+        "taxMoodDelta": [
+          -6,
+          -2,
+          0,
+          -6,
+          -6,
+          -6
+        ],
+        "workforcePercent": [
+          27,
+          31,
+          34,
+          37,
+          40,
+          42
+        ]
+      }
+    ]
   }
 }

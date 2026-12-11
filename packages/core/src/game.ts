@@ -9,6 +9,8 @@ import { generateTerrain } from "./world/mapgen";
 
 export interface NewGameOptions {
   seed: number;
+  /** Id de difficulté ; par défaut celui des règles. */
+  difficulty?: string;
 }
 
 export function createGame(rules: Rules, options: NewGameOptions): GameState {
@@ -46,6 +48,8 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     city: {
       treasury: rules.startingTreasury,
       taxSetting: rules.economy.defaultTaxSetting,
+      wageSetting: rules.economy.defaultWageSetting,
+      difficulty: options.difficulty ?? rules.difficulty.default,
       mood: rules.startingMood,
       moodTarget: rules.startingMood,
       stock,

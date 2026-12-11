@@ -100,7 +100,9 @@ describe("biens et industrie", () => {
     granary.goods.wool = 25;
     runDays(state, rules, 30);
     expect(granary.goods.wool).toBeLessThan(25);
-    const dressed = state.buildings.filter((b) => b.type === "house" && b.needsMet.includes("wool"));
+    const dressed = state.buildings.filter(
+      (b) => b.type === "house" && b.needsMet.includes("wool"),
+    );
     expect(dressed.length).toBeGreaterThan(0);
   });
 

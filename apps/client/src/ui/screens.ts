@@ -31,12 +31,25 @@ export interface MainMenuActions {
   hasSave: boolean;
   tutorial: boolean;
   onContinue(): void;
-  onNewGame(tutorial: boolean): void;
+  /** Ids des niveaux de difficulté, du plus facile au plus dur. */
+  difficulties: string[];
+  difficulty: string;
+  onNewGame(tutorial: boolean, difficulty: string): void;
   onLocale(locale: Locale): void;
 }
 
 export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
   const tutorial = el("input", { type: "checkbox", checked: a.tutorial });
+  const difficulty = el("select", { "aria-label": i18n.t("menu.difficulty") });
+  for (const id of a.difficulties) {
+    difficulty.append(
+      el("option", { value: id, selected: id === a.difficulty }, i18n.t(`difficulty.${id}.name`)),
+    );
+  }
+  const difficultyDesc = el("p", { class: "hint" }, i18n.t(`difficulty.${a.difficulty}.desc`));
+  difficulty.addEventListener("change", () => {
+    difficultyDesc.textContent = i18n.t(`difficulty.${difficulty.value}.desc`);
+  });
   return [
     el("div", { class: "logo" }, "ᚩ"),
     el("h1", {}, i18n.t("app.title")),
@@ -50,9 +63,11 @@ export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
     ...(a.hasSave ? [button(`▶ ${i18n.t("menu.continue")}`, a.onContinue, "primary big")] : []),
     button(
       `✦ ${i18n.t("menu.newGame")}`,
-      () => a.onNewGame(tutorial.checked),
+      () => a.onNewGame(tutorial.checked, difficulty.value),
       a.hasSave ? "big" : "primary big",
     ),
+    el("label", { class: "row" }, `⚔ ${i18n.t("menu.difficulty")} `, difficulty),
+    difficultyDesc,
     el("label", { class: "row" }, tutorial, ` ${i18n.t("menu.tutorial")}`),
     localeSelect(i18n, a.onLocale),
     el("p", { class: "credits" }, i18n.t("menu.credits")),

@@ -7,7 +7,7 @@
  * (bâtiments, vues, conseillers, carte) s'ouvre en volet à côté.
  */
 
-import { RESOURCES } from "@odin/core";
+import { RESOURCES, buildingCost } from "@odin/core";
 import type { BuildingCategory, BuildingRule, GameState, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { sameTool } from "../input/tools";
@@ -72,6 +72,8 @@ export interface SidePanelActions {
 export class SidePanel {
   private i18n: Translator | null = null;
   private rules: Rules | null = null;
+  /** Difficulté de la partie : les prix affichés en dépendent. */
+  private difficulty: string | null = null;
   private tool: Tool = { kind: "inspect" };
   private view: ViewMode = "normal";
   private drawer: Drawer = { kind: "build", category: "road" };
@@ -113,11 +115,18 @@ export class SidePanel {
 
   /** Grise les bâtiments trop chers (appelé régulièrement). */
   update(state: GameState): void {
+    if (state.city.difficulty !== this.difficulty) {
+      this.difficulty = state.city.difficulty;
+      this.render();
+    }
+    const rules = this.rules;
+    if (!rules) return;
     for (const { rule, node } of this.affordNodes) {
+      const cost = buildingCost(rules, rule, state.city.difficulty);
       const materials = RESOURCES.every(
         (r) => (rule.materials?.[r] ?? 0) <= (state.city.stock[r] ?? 0),
       );
-      node.classList.toggle("unaffordable", state.city.treasury < rule.cost || !materials);
+      node.classList.toggle("unaffordable", state.city.treasury < cost || !materials);
     }
   }
 
@@ -265,7 +274,9 @@ export class SidePanel {
   }
 
   private buildingButton(b: BuildingRule, i18n: Translator): HTMLButtonElement {
-    const costs = [`${b.cost} ${GOLD}`];
+    const rules = this.rules;
+    const cost = rules && this.difficulty ? buildingCost(rules, b, this.difficulty) : b.cost;
+    const costs = [`${cost} ${GOLD}`];
     for (const r of RESOURCES) {
       const amount = b.materials?.[r];
       if (amount) costs.push(`${amount} ${RESOURCE_ICONS[r]}`);

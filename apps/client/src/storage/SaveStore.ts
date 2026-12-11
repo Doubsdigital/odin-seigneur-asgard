@@ -15,6 +15,7 @@ const SAVE_KEY = "odin.save.slot1";
 const AUTO_KEY = "odin.save.auto";
 const LOCALE_KEY = "odin.locale";
 const TUTORIAL_KEY = "odin.tutorial";
+const DIFFICULTY_KEY = "odin.difficulty";
 
 function read(key: string): GameState | null {
   const raw = localStorage.getItem(key);
@@ -76,5 +77,14 @@ export const SaveStore = {
 
   setTutorial(enabled: boolean): void {
     localStorage.setItem(TUTORIAL_KEY, enabled ? "on" : "off");
+  },
+
+  /** Dernière difficulté choisie (null : celle des règles). */
+  difficulty(): string | null {
+    return localStorage.getItem(DIFFICULTY_KEY);
+  },
+
+  setDifficulty(id: string): void {
+    localStorage.setItem(DIFFICULTY_KEY, id);
   },
 };

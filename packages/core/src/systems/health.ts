@@ -7,7 +7,7 @@
  */
 
 import { chancePerTenThousand } from "../rng";
-import { getHousingLevel } from "../rules";
+import { getDifficulty, getHousingLevel } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
@@ -15,6 +15,7 @@ import type { DayContext } from "./context";
 
 export function updateHealth(state: GameState, rules: Rules, ctx: DayContext): void {
   const h = rules.health;
+  const diseasePercent = getDifficulty(rules, state.city.difficulty).diseasePercent;
   let deaths = 0;
 
   for (const house of state.buildings) {
@@ -31,6 +32,7 @@ export function updateHealth(state: GameState, rules: Rules, ctx: DayContext): v
       if (!met.includes("heat")) risk += rules.seasons.coldDiseaseRisk;
       // Le sauna divise le risque par deux.
       if (met.includes("bath")) risk = Math.floor(risk / 2);
+      risk = Math.round((risk * diseasePercent) / 100);
       if (chancePerTenThousand(state, risk)) {
         house.sick = Math.max(1, Math.floor((house.residents * h.outbreakPercent) / 100));
         ctx.events.push({ type: "epidemic", buildingId: house.id, sick: house.sick });

@@ -4,7 +4,7 @@
  * de l'emploi et des finances.
  */
 
-import { RESOURCES, getBuildingRule, isHouse } from "@odin/core";
+import { RESOURCES, getBuildingRule, getDifficulty, getWageSetting, isHouse } from "@odin/core";
 import type { Building, GameState, Need, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -15,6 +15,7 @@ import type { AdvisorId } from "./SidePanel";
 export interface AdvisorActions {
   onTab(id: AdvisorId): void;
   onTax(setting: number): void;
+  onWage(setting: number): void;
   onClose(): void;
 }
 
@@ -238,22 +239,49 @@ function storage(state: GameState, rules: Rules, i18n: Translator): Node[] {
 
 function finance(state: GameState, rules: Rules, i18n: Translator, a: AdvisorActions): Node[] {
   const c = state.city;
+  const difficulty = getDifficulty(rules, c.difficulty);
   const select = el("select", { "aria-label": i18n.t("hud.tax") });
   rules.economy.taxSettings.forEach((setting, index) => {
+    const mood = setting.mood + (difficulty.taxMoodDelta[index] ?? 0);
     select.append(
       el(
         "option",
         { value: index },
-        `${i18n.t(`tax.${setting.id}`)} — ${setting.percent} % (${i18n.t("hud.mood")} ${setting.mood >= 0 ? "+" : ""}${setting.mood})`,
+        `${i18n.t(`tax.${setting.id}`)} — ${setting.percent} % (${i18n.t("hud.mood")} ${mood >= 0 ? "+" : ""}${mood})`,
       ),
     );
   });
   select.value = String(c.taxSetting);
   select.addEventListener("change", () => a.onTax(Number(select.value)));
+  const wage = el("select", { "aria-label": i18n.t("hud.wage") });
+  rules.economy.wageSettings.forEach((setting, index) => {
+    const pay = ((rules.economy.wagePerWorkerPerMonth * setting.percent) / 100).toLocaleString(
+      i18n.locale,
+      { maximumFractionDigits: 1 },
+    );
+    const workers = difficulty.workforcePercent[index] ?? 0;
+    wage.append(
+      el(
+        "option",
+        { value: index },
+        i18n.t("advisor.wageOption", { name: i18n.t(`wage.${setting.id}`), pay, workers }),
+      ),
+    );
+  });
+  wage.value = String(c.wageSetting);
+  wage.addEventListener("change", () => a.onWage(Number(wage.value)));
+  const lowWages = getWageSetting(rules, c.wageSetting).blocksImmigration === true;
   const m = c.lastMonth;
   return [
     el("p", {}, `${GOLD} ${i18n.t("hud.treasury")} : `, el("b", {}, String(c.treasury))),
     el("label", { class: "row" }, `${i18n.t("hud.tax")} `, select),
+    el("label", { class: "row" }, `${i18n.t("hud.wage")} `, wage),
+    ...(lowWages ? [el("p", { class: "warn" }, i18n.t("advisor.lowWages"))] : []),
+    el(
+      "p",
+      { class: "hint" },
+      i18n.t("advisor.difficultyLine", { name: i18n.t(`difficulty.${c.difficulty}.name`) }),
+    ),
     el("h3", {}, i18n.t("advisor.lastMonth")),
     table(
       [i18n.t("advisor.item"), GOLD],

@@ -256,6 +256,38 @@ export interface TaxSettingRule {
   mood: number;
 }
 
+export interface WageSettingRule {
+  id: string;
+  /** Salaire versé, en % du salaire de base. */
+  percent: number;
+  /** Salaires trop bas : plus aucun colon ne vient (Zeus). */
+  blocksImmigration?: boolean;
+}
+
+/**
+ * Niveau de difficulté, d'après Zeus (débutant → olympien). Les pourcentages
+ * s'appliquent aux valeurs de base, calibrées pour le niveau « mortel ».
+ */
+export interface DifficultyRule {
+  id: string;
+  /** Coût en pièces des constructions. */
+  costPercent: number;
+  /** Vitesse de montée du risque d'incendie. */
+  firePercent: number;
+  /** Risque d'épidémie. */
+  diseasePercent: number;
+  /** Grèves, émeutes et départs des mécontents (le « crime » de Zeus). */
+  unrestPercent: number;
+  /** Impôt des notables. */
+  eliteTaxPercent: number;
+  /** Niveaux de maisons communes qui ne paient que la moitié de l'impôt. */
+  halfTaxLevels: number[];
+  /** Ajustement du moral par taux d'impôt (même ordre que taxSettings). */
+  taxMoodDelta: number[];
+  /** Part des habitants qui travaillent, par niveau de salaire (ordre de wageSettings). */
+  workforcePercent: number[];
+}
+
 export interface Rules {
   version: number;
   time: { ticksPerDay: number; daysPerMonth: number; monthsPerYear: number };
@@ -271,9 +303,10 @@ export interface Rules {
     wagePerWorkerPerMonth: number;
     /** Ordre d'affectation des ouvriers quand il en manque (puis ordre de construction). */
     labourPriority: BuildingCategory[];
-    /** Part des habitants en âge de travailler, en %. */
-    workforcePercent: number;
     defaultTaxSetting: number;
+    /** Niveaux de salaire (Zeus : aucun → très élevé). */
+    wageSettings: WageSettingRule[];
+    defaultWageSetting: number;
     taxSettings: TaxSettingRule[];
     bankruptcyThreshold: number;
     /** Si vrai, seules les maisons visitées par un percepteur ce mois-ci paient. */
@@ -308,6 +341,10 @@ export interface Rules {
     immigrationMinMood: number;
     emigrationBelowMood: number;
     emigrationPercentPerDay: number;
+    /** Zeus : plus de colons si le chômage dépasse ce % de la main-d'œuvre… */
+    unemploymentBlockPercent?: number;
+    /** … et ce nombre de chômeurs. */
+    unemploymentBlockMin?: number;
   };
   mood: {
     base: number;
@@ -411,6 +448,7 @@ export interface Rules {
     /** Chance mensuelle (pour mille) d'attaque. */
     attackPerMille: number;
   };
+  difficulty: { default: string; levels: DifficultyRule[] };
   /** Objectifs du scénario : tous atteints = victoire. */
   objectives: Objective[];
   /** Une cité qui a atteint cette population puis tombe à 0 est perdue. */
@@ -454,4 +492,31 @@ export function getTaxSetting(rules: Rules, index: number): TaxSettingRule {
   const rule = rules.economy.taxSettings[index];
   if (!rule) throw new Error(`Taux d'impôt inconnu : ${index}`);
   return rule;
+}
+
+export function getWageSetting(rules: Rules, index: number): WageSettingRule {
+  const rule = rules.economy.wageSettings[index];
+  if (!rule) throw new Error(`Niveau de salaire inconnu : ${index}`);
+  return rule;
+}
+
+export function findDifficulty(rules: Rules, id: string): DifficultyRule | undefined {
+  return rules.difficulty.levels.find((d) => d.id === id);
+}
+
+export function getDifficulty(rules: Rules, id: string): DifficultyRule {
+  const rule = findDifficulty(rules, id);
+  if (!rule) throw new Error(`Difficulté inconnue : ${id}`);
+  return rule;
+}
+
+/** Coût en pièces d'un bâtiment selon la difficulté. */
+export function buildingCost(rules: Rules, rule: BuildingRule, difficulty: string): number {
+  return Math.round((rule.cost * getDifficulty(rules, difficulty).costPercent) / 100);
+}
+
+/** Applique un pourcentage à un taux en gardant au moins 1 si le taux de base est positif. */
+export function scaled(value: number, percent: number): number {
+  if (value <= 0) return 0;
+  return Math.max(1, Math.round((value * percent) / 100));
 }

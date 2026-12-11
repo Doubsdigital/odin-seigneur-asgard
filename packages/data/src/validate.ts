@@ -43,6 +43,19 @@ export function validateRules(rules: Rules): string[] {
   if (rules.economy.defaultTaxSetting < 0 || rules.economy.defaultTaxSetting >= taxCount) {
     errors.push("defaultTaxSetting hors limites");
   }
+  const wageCount = rules.economy.wageSettings.length;
+  if (rules.economy.defaultWageSetting < 0 || rules.economy.defaultWageSetting >= wageCount) {
+    errors.push("defaultWageSetting hors limites");
+  }
+  if (!rules.difficulty.levels.some((d) => d.id === rules.difficulty.default)) {
+    errors.push(`Difficulté par défaut inconnue : ${rules.difficulty.default}`);
+  }
+  for (const d of rules.difficulty.levels) {
+    if (d.taxMoodDelta.length !== taxCount)
+      errors.push(`Difficulté ${d.id} : taxMoodDelta doit avoir ${taxCount} valeurs`);
+    if (d.workforcePercent.length !== wageCount)
+      errors.push(`Difficulté ${d.id} : workforcePercent doit avoir ${wageCount} valeurs`);
+  }
   if (rules.time.ticksPerDay < 1 || rules.time.daysPerMonth < 1 || rules.time.monthsPerYear < 1) {
     errors.push("Calendrier invalide");
   }

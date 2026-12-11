@@ -3,7 +3,7 @@
  * Aucune règle de jeu ici — elles sont toutes dans @odin/core et @odin/data.
  */
 
-import { buildingAt, canPlace, createGame, getBuildingRule } from "@odin/core";
+import { buildingAt, canPlace, createGame, findDifficulty, getBuildingRule } from "@odin/core";
 import type { Building, GameEvent, GameState, Rules } from "@odin/core";
 import { createTranslator, detectLocale } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
@@ -157,7 +157,16 @@ export class App {
   // --- Session -------------------------------------------------------------
 
   private newState(): GameState {
-    return createGame(this.rules, { seed: Math.floor(Math.random() * 2 ** 31) });
+    return createGame(this.rules, {
+      seed: Math.floor(Math.random() * 2 ** 31),
+      difficulty: this.preferredDifficulty(),
+    });
+  }
+
+  /** Difficulté mémorisée si elle existe encore dans les règles, sinon celle par défaut. */
+  private preferredDifficulty(): string {
+    const saved = SaveStore.difficulty();
+    return saved && findDifficulty(this.rules, saved) ? saved : this.rules.difficulty.default;
   }
 
   private createSession(state: GameState): GameSession {
@@ -246,12 +255,17 @@ export class App {
       mainMenu(this.i18n, {
         hasSave,
         tutorial: SaveStore.tutorialEnabled(),
+        difficulties: this.rules.difficulty.levels.map((d) => d.id),
+        difficulty: this.preferredDifficulty(),
         onContinue: () => {
           this.playing = true;
           this.tutorial.setEnabled(SaveStore.tutorialEnabled());
           this.modal.close();
         },
-        onNewGame: (tutorial) => this.startNewGame(tutorial),
+        onNewGame: (tutorial, difficulty) => {
+          SaveStore.setDifficulty(difficulty);
+          this.startNewGame(tutorial);
+        },
         onLocale: (l) => {
           this.setLocale(l);
           this.showMainMenu();
@@ -302,6 +316,11 @@ export class App {
     onTax: (setting) => {
       this.session.issue({ type: "setTax", setting });
       // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
+      this.session.advance();
+      this.refreshPanel();
+    },
+    onWage: (setting) => {
+      this.session.issue({ type: "setWage", setting });
       this.session.advance();
       this.refreshPanel();
     },

@@ -8,6 +8,7 @@
 
 import {
   RESOURCES,
+  buildingCost,
   findBuildingRule,
   findGodRule,
   firstEliteLevel,
@@ -23,6 +24,7 @@ export type Command =
   | { type: "build"; building: string; x: number; y: number }
   | { type: "demolish"; x: number; y: number }
   | { type: "setTax"; setting: number }
+  | { type: "setWage"; setting: number }
   | { type: "festival"; god: string }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
@@ -40,6 +42,7 @@ export type CommandError =
   | "unknownGod"
   | "nothingToDemolish"
   | "invalidTaxSetting"
+  | "invalidWageSetting"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -75,7 +78,8 @@ export function canPlace(
   if (rule.placement === "nearRock" && !terrainNear(state, rule, x, y, TERRAIN.Rock, 2))
     return fail("notNearRock");
   if (rule.unique && state.buildings.some((b) => b.type === rule.id)) return fail("alreadyBuilt");
-  if (state.city.treasury < rule.cost) return fail("notEnoughMoney");
+  if (state.city.treasury < buildingCost(rules, rule, state.city.difficulty))
+    return fail("notEnoughMoney");
   if (!hasMaterials(state, rule)) return fail("notEnoughMaterials");
   return OK;
 }
@@ -113,6 +117,12 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
         command.setting < rules.economy.taxSettings.length
         ? OK
         : fail("invalidTaxSetting");
+    case "setWage":
+      return Number.isInteger(command.setting) &&
+        command.setting >= 0 &&
+        command.setting < rules.economy.wageSettings.length
+        ? OK
+        : fail("invalidWageSetting");
     case "setStorage": {
       const b = state.buildings.find((x) => x.id === command.building);
       const storage = b ? getBuildingRule(rules, b.type).storage : undefined;
@@ -141,6 +151,9 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
     }
     case "setTax":
       state.city.taxSetting = command.setting;
+      break;
+    case "setWage":
+      state.city.wageSetting = command.setting;
       break;
     case "setStorage": {
       const b = state.buildings.find((x) => x.id === command.building);
@@ -199,7 +212,7 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
       state.occupancy[tileIndex(state, x + dx, y + dy)] = building.id;
     }
   }
-  state.city.treasury -= rule.cost;
+  state.city.treasury -= buildingCost(rules, rule, state.city.difficulty);
   for (const r of RESOURCES) {
     const amount = rule.materials?.[r] ?? 0;
     if (amount > 0) takeStock(state, rules, r, amount);

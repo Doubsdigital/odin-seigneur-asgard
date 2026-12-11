@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export const TERRAIN = {
   Grass: 0,
@@ -148,6 +148,9 @@ export type Outcome = "playing" | "won" | "lost";
 export interface CityState {
   treasury: number;
   taxSetting: number;
+  wageSetting: number;
+  /** Niveau de difficulté choisi à la création (id de rules.difficulty). */
+  difficulty: string;
   /** Moral de 0 à 100. */
   mood: number;
   /** Moral vers lequel la cité tend (affiché comme tendance). */
