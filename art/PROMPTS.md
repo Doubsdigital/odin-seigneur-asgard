@@ -449,3 +449,27 @@ Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a
 
 Hiver (facultatif) → `building__skald_hall@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
+**Sanctuaire d'Odin** → `building__sanctuary_odin.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 4x4 tiles. Subject: a grand Norse sanctuary of Odin: a huge three-tiered stave church of dark timber with dragon-head gables, a tall spire topped by a raven, a stone forecourt with a spear-bearing idol and fire braziers at the corners. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sanctuary_odin@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sanctuaire de Thor** → `building__sanctuary_thor.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 4x4 tiles. Subject: a grand Norse sanctuary of Thor: a huge three-tiered stave church of dark timber, golden hammer emblem on the spire, stone forecourt with a great iron hammer statue and fire braziers at the corners. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sanctuary_thor@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Sanctuaire de Freyja** → `building__sanctuary_freyja.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 4x4 tiles. Subject: a grand Norse sanctuary of Freyja: a huge three-tiered stave church with green-tinted shingle roofs, flower garden and golden falcon emblem, a stone forecourt with a statue of the goddess with two cats and fire braziers. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `building__sanctuary_freyja@winter.png` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+

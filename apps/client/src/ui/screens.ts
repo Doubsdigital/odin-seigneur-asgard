@@ -3,7 +3,7 @@
  * partie. Fonctions pures de construction DOM : les actions sont injectées.
  */
 
-import { objectiveProgress } from "@odin/core";
+import { hasSanctuary, objectiveProgress } from "@odin/core";
 import type { GameState, Objective, Rules } from "@odin/core";
 import { AVAILABLE_LOCALES, LOCALES } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
@@ -100,6 +100,7 @@ export function godsPanel(
   rules: Rules,
   i18n: Translator,
   onFestival: (god: string) => void,
+  onHelp: (god: string) => void,
 ): Node[] {
   const max = rules.religion.maxFavor;
   const cards = rules.gods.map((god) => {
@@ -111,6 +112,27 @@ export function godsPanel(
       () => onFestival(god.id),
     );
     festival.disabled = state.city.treasury < rules.religion.festivalCost;
+    // Sanctuaire (Zeus) : le dieu vit dans la cité et répond aux appels.
+    const extra: Node[] = [];
+    if (god.help) {
+      const effect = i18n.t(`god.${god.id}.help`);
+      if (!hasSanctuary(state, rules, god.id)) {
+        extra.push(el("p", { class: "muted" }, `🏛️ ${i18n.t("panel.helpNeedsSanctuary")}`));
+      } else {
+        extra.push(
+          el("p", {}, `👣 ${i18n.t("panel.walks", { effect: i18n.t(`god.${god.id}.walk`) })}`),
+        );
+        const ready = state.helpReady[god.id] ?? 0;
+        if (state.tick >= ready) {
+          extra.push(
+            button(`🙏 ${i18n.t("panel.help", { effect })}`, () => onHelp(god.id), "primary"),
+          );
+        } else {
+          const days = Math.ceil((ready - state.tick) / rules.time.ticksPerDay);
+          extra.push(el("p", { class: "muted" }, `⏳ ${i18n.t("panel.helpWait", { days })}`));
+        }
+      }
+    }
     return el(
       "div",
       { class: "god" },
@@ -132,6 +154,7 @@ export function godsPanel(
           `✨ ${i18n.t(`god.${god.id}.blessing`)} · ⚠️ ${i18n.t(`god.${god.id}.wrath`)}`,
         ),
         festival,
+        ...extra,
       ),
     );
   });

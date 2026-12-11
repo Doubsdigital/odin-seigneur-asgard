@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export const TERRAIN = {
   Grass: 0,
@@ -65,6 +65,25 @@ export interface Building {
   refused: Resource[];
   /** Risque d'incendie (0–100), remis à zéro par le veilleur du guet. */
   risk: number;
+  /** Sanctuaires : matériaux déjà incorporés à l'édifice. */
+  built: Partial<Record<Resource, number>>;
+}
+
+/** Dieu présent sur la carte : en promenade (ami) ou à l'assaut (Loki). */
+export interface Avatar {
+  id: number;
+  god: string;
+  hostile: boolean;
+  x: number;
+  y: number;
+  /** Case précédente (promenade : ne pas faire demi-tour). */
+  px: number;
+  py: number;
+  /** Tick de départ (promenade). */
+  until: number;
+  /** Ticks passés à frapper le bâtiment visé (Loki). */
+  progress: number;
+  destroyed: number;
 }
 
 /**
@@ -196,6 +215,15 @@ export interface GameState {
   walkers: Walker[];
   nextWalkerId: number;
   monsters: Monster[];
+  /** Dieux présents sur la carte. */
+  avatars: Avatar[];
+  nextAvatarId: number;
+  /** Par dieu : tick à partir duquel son aide peut de nouveau être demandée. */
+  helpReady: Record<string, number>;
+  /** Par dieu : tick de sa prochaine promenade. */
+  nextVisit: Record<string, number>;
+  /** Aides divines demandées, appliquées au tick suivant. */
+  pendingHelp: string[];
   nextMonsterId: number;
   animals: Animal[];
   nextAnimalId: number;
@@ -253,4 +281,32 @@ export function isEliteHouse(
 /** Centre de l'emprise ×2 (reste entier pour les emprises paires). */
 export function doubledCenter(b: Pick<Building, "x" | "y" | "size">): { cx2: number; cy2: number } {
   return { cx2: b.x * 2 + b.size - 1, cy2: b.y * 2 + b.size - 1 };
+}
+
+/** Matériaux restant à incorporer à un sanctuaire (0 : achevé ; -1 : pas un sanctuaire). */
+export function sanctuaryRemaining(b: Building, rules: Rules): number {
+  const sanctuary = rules.buildings.find((r) => r.id === b.type)?.sanctuary;
+  if (!sanctuary) return -1;
+  let left = 0;
+  for (const [r, n] of Object.entries(sanctuary.materials) as Array<[Resource, number]>) {
+    left += Math.max(0, n - (b.built[r] ?? 0));
+  }
+  return left;
+}
+
+/** Le sanctuaire achevé d'un dieu, s'il existe. */
+export function completedSanctuary(
+  state: GameState,
+  rules: Rules,
+  god: string,
+): Building | undefined {
+  return state.buildings.find(
+    (b) =>
+      rules.buildings.find((r) => r.id === b.type)?.sanctuary?.god === god &&
+      sanctuaryRemaining(b, rules) === 0,
+  );
+}
+
+export function hasSanctuary(state: GameState, rules: Rules, god: string): boolean {
+  return completedSanctuary(state, rules, god) !== undefined;
 }

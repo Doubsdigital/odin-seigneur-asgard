@@ -77,7 +77,11 @@
     "defeatTitle": "The city has fallen",
     "defeatText": "The last inhabitant has left the ruins. Odin's ravens saw it all. Start again, wiser.",
     "keepPlaying": "Keep playing",
-    "restart": "New game"
+    "restart": "New game",
+    "help": "Ask for help: {effect}",
+    "helpWait": "Help available again in {days} days",
+    "helpNeedsSanctuary": "Help: build and complete the sanctuary",
+    "walks": "In the city: {effect}"
   },
   "objective": {
     "population": "Reach {target} inhabitants",
@@ -202,6 +206,18 @@
       "name": "Temple of Freyja",
       "desc": "Feeds the favour of Freyja, lady of harvests; its priest brings faith."
     },
+    "sanctuary_odin": {
+      "name": "Sanctuary of Odin",
+      "desc": "Great temple built in stages (wood, stone). Once complete, Odin comes to live in the city, walks its streets and answers your calls."
+    },
+    "sanctuary_thor": {
+      "name": "Sanctuary of Thor",
+      "desc": "Great temple built in stages. Once complete, Thor protects the city from fire and chases Loki."
+    },
+    "sanctuary_freyja": {
+      "name": "Sanctuary of Freyja",
+      "desc": "Great temple built in stages. Once complete, Freyja heals the sick and feeds the city."
+    },
     "guard_post": {
       "name": "Guard post",
       "desc": "Quells riots and wounds nearby monsters."
@@ -302,19 +318,25 @@
       "name": "Odin",
       "title": "The All-Father",
       "blessing": "gold",
-      "wrath": "treasury plundered"
+      "wrath": "treasury plundered",
+      "help": "500 gold",
+      "walk": "leaves gold in the houses he visits"
     },
     "thor": {
       "name": "Thor",
       "title": "God of thunder",
       "blessing": "strikes monsters down",
-      "wrath": "lightning strikes a building"
+      "wrath": "lightning strikes a building",
+      "help": "drives out monsters and Loki",
+      "walk": "keeps fire away and chases Loki"
     },
     "freyja": {
       "name": "Freyja",
       "title": "Lady of harvests",
       "blessing": "bountiful harvest",
-      "wrath": "the crops rot"
+      "wrath": "the crops rot",
+      "help": "500 food",
+      "walk": "heals the sick"
     }
   },
   "monster": {
@@ -385,7 +407,10 @@
     "input": "Material: {amount} {resource} in stock",
     "noInput": "Out of {resource}: the workshop waits for its buyer.",
     "elite": "Nobles: they do not work.",
-    "houseGoods": "Goods: {goods}"
+    "houseGoods": "Goods: {goods}",
+    "sanctuary": "Construction: {percent} %",
+    "sanctuaryDone": "Sanctuary complete — the god lives in the city",
+    "sanctuaryMaterial": "{name}: {built}/{total} (on site: {here})"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -418,7 +443,14 @@
     "victory": "Victory! All objectives are completed.",
     "defeat": "The city has fallen…",
     "fire": "Fire! A building ({buildingName}) burned down. Build watch houses.",
-    "fireRisk": "A building is about to catch fire: no watchman has passed by."
+    "fireRisk": "A building is about to catch fire: no watchman has passed by.",
+    "sanctuaryCompleted": "The sanctuary of {godName} is complete: the god comes to live among you!",
+    "godVisit": "{godName} walks through the city.",
+    "godHelp": "{godName} answers your call: {effectName}!",
+    "lokiAppeared": "Loki the trickster appears at the city gates!",
+    "lokiDestroyed": "Loki destroyed a building ({buildingName})!",
+    "lokiLeft": "Loki walks away, sneering.",
+    "lokiBanished": "Loki is driven out of the city!"
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -435,7 +467,9 @@
     "unknownGod": "Unknown god.",
     "notAStorage": "This building does not store that resource.",
     "alreadyBuilt": "This building is unique and already exists.",
-    "invalidWageSetting": "Invalid wage level."
+    "invalidWageSetting": "Invalid wage level.",
+    "noSanctuary": "Complete the god's sanctuary first.",
+    "helpNotReady": "This god already helped: you must wait."
   },
   "walker": {
     "market": "The market woman",

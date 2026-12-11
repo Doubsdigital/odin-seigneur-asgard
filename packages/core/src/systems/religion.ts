@@ -12,7 +12,7 @@
 import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule } from "../rules";
 import type { DivineEffect, GodRule, Rules } from "../rules";
-import { isHouse } from "../state";
+import { isHouse, sanctuaryRemaining } from "../state";
 import type { GameState } from "../state";
 import { removeBuilding } from "../commands";
 import { refreshRoadAccess } from "./access";
@@ -27,9 +27,16 @@ export function updateFavor(state: GameState, rules: Rules): void {
   for (const god of rules.gods) {
     let gain = 0;
     for (const b of state.buildings) {
-      const temple = getBuildingRule(rules, b.type).temple;
-      if (!temple || temple.god !== god.id || b.onStrike || !b.hasRoad) continue;
-      gain += Math.floor((temple.favorPerDay * efficiencyPercent(b, rules)) / 100);
+      const rule = getBuildingRule(rules, b.type);
+      const sanctuary = rule.sanctuary;
+      const perDay =
+        rule.temple?.god === god.id
+          ? rule.temple.favorPerDay
+          : sanctuary?.god === god.id && sanctuaryRemaining(b, rules) === 0
+            ? sanctuary.favorPerDay
+            : 0;
+      if (perDay === 0 || b.onStrike || !b.hasRoad) continue;
+      gain += Math.floor((perDay * efficiencyPercent(b, rules)) / 100);
     }
     const favor = (state.gods[god.id] ?? 0) + gain - god.decayPerDay - extraDecay;
     state.gods[god.id] = Math.max(0, Math.min(max, favor));
@@ -62,7 +69,7 @@ export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayCont
 }
 
 /** Applique un effet divin ; renvoie la quantité concernée (or, nourriture, monstres…). */
-function applyEffect(
+export function applyEffect(
   state: GameState,
   rules: Rules,
   effect: DivineEffect,
@@ -84,7 +91,16 @@ function applyEffect(
       }
       return healed;
     }
+    case "banish":
     case "slayMonsters": {
+      // Les dieux hostiles (Loki) fuient aussi.
+      if (effect.kind === "banish") {
+        for (const a of state.avatars.filter((x) => x.hostile)) {
+          ctx.events.push({ type: "lokiBanished", by: "god" });
+          a.until = -1;
+        }
+        state.avatars = state.avatars.filter((x) => !x.hostile);
+      }
       const slain = state.monsters.length;
       for (const m of state.monsters) {
         ctx.events.push({ type: "monsterSlain", monster: m.type, by: "god" });

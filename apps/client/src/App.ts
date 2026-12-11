@@ -343,17 +343,28 @@ export class App {
       this.openModal(
         [
           tabs,
-          ...godsPanel(state, this.rules, this.i18n, (god) => {
-            this.session.issue({ type: "festival", god });
-            // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
-            this.session.advance();
-            this.messages.push(
-              this.i18n.t("panel.festivalHeld", { god: this.i18n.t(`god.${god}.name`) }),
-              "good",
-            );
-            this.openPanel = keep;
-            this.refreshPanel();
-          }),
+          ...godsPanel(
+            state,
+            this.rules,
+            this.i18n,
+            (god) => {
+              this.session.issue({ type: "festival", god });
+              // La commande s'applique au prochain tick : on l'avance aussitôt (jeu en pause).
+              this.session.advance();
+              this.messages.push(
+                this.i18n.t("panel.festivalHeld", { god: this.i18n.t(`god.${god}.name`) }),
+                "good",
+              );
+              this.openPanel = keep;
+              this.refreshPanel();
+            },
+            (god) => {
+              this.session.issue({ type: "requestHelp", god });
+              this.session.advance();
+              this.openPanel = keep;
+              this.refreshPanel();
+            },
+          ),
         ],
         { wide: true },
       );

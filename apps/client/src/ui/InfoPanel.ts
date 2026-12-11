@@ -7,6 +7,7 @@ import {
   hasLabourAccess,
   isEliteHouse,
   isHouse,
+  sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, GameState, Resource, Rules } from "@odin/core";
 import type { Translator } from "@odin/i18n";
@@ -35,6 +36,27 @@ export class InfoPanel {
 
     if (!building.hasRoad && rule.needsRoad) line(i18n.t("inspect.noRoad"), "warn");
     if (building.onStrike) line(i18n.t("inspect.onStrike"), "warn");
+
+    const sanctuary = rule.sanctuary;
+    if (sanctuary) {
+      if (sanctuaryRemaining(building, rules) === 0) {
+        line(i18n.t("inspect.sanctuaryDone"), "good");
+      } else {
+        const total = Object.values(sanctuary.materials).reduce((s, n) => s + (n ?? 0), 0);
+        const percent = Math.floor(((total - sanctuaryRemaining(building, rules)) * 100) / total);
+        line(i18n.t("inspect.sanctuary", { percent }));
+        for (const [r, n] of Object.entries(sanctuary.materials) as Array<[Resource, number]>) {
+          line(
+            `${RESOURCE_ICONS[r]} ${i18n.t("inspect.sanctuaryMaterial", {
+              name: i18n.t(`resource.${r}`),
+              built: building.built[r] ?? 0,
+              total: n,
+              here: building.goods[r] ?? 0,
+            })}`,
+          );
+        }
+      }
+    }
 
     if (isHouse(building, rules)) {
       const level = rules.housingLevels[building.level];

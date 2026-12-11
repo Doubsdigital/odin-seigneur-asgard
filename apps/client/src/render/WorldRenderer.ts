@@ -21,6 +21,7 @@ import {
   isEliteHouse,
   isHouse,
   isWinterMonth,
+  sanctuaryRemaining,
   terrainAt,
   tileIndex,
 } from "@odin/core";
@@ -34,6 +35,7 @@ import { SpriteBank } from "./sprites";
 import { drawViewMode } from "./viewModes";
 import type { ViewMode } from "./viewModes";
 import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
+import { drawGod } from "./gods";
 
 /** Clé d'image du sol pour chaque terrain. */
 const TERRAIN_KEYS: Record<number, string> = {
@@ -49,6 +51,8 @@ const TERRAIN_KEYS: Record<number, string> = {
  * les domaines de notables continuent la numérotation : level-7, 8, 9).
  */
 export function buildingKey(b: Building, rules: Rules): string {
+  // Sanctuaire en chantier : l'image ne montre que l'édifice achevé.
+  if (sanctuaryRemaining(b, rules) > 0) return `site/${b.type}`;
   if (!isHouse(b, rules)) return `building/${b.type}`;
   if (b.residents === 0) return isEliteHouse(b, rules) ? "building/manor" : "house/empty";
   return `house/level-${b.level}`;
@@ -442,6 +446,15 @@ export class WorldRenderer {
           color: 0xd9534f,
         });
       }
+    }
+
+    // Dieux (promenade) et Loki (assaut).
+    const T = rules.walkers.ticksPerTile;
+    for (const a of state.avatars) {
+      // Promenade : glisse de la case précédente à la case actuelle.
+      const t = a.hostile ? 1 : Math.min(1, ((state.tick % T) + alpha) / T);
+      const c = tileToWorld(a.px + (a.x - a.px) * t + 0.5, a.py + (a.y - a.py) * t + 0.5);
+      drawGod(g, a.god, c.x, c.y + Math.sin(now / 250 + a.id) * 1.5, now);
     }
   }
 

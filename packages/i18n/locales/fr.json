@@ -77,7 +77,11 @@
     "defeatTitle": "La cité est tombée",
     "defeatText": "Le dernier habitant a quitté les ruines. Les corbeaux d'Odin ont tout vu. Recommencez, plus sage.",
     "keepPlaying": "Continuer à jouer",
-    "restart": "Nouvelle partie"
+    "restart": "Nouvelle partie",
+    "help": "Demander l'aide : {effect}",
+    "helpWait": "Aide à nouveau possible dans {days} jours",
+    "helpNeedsSanctuary": "Aide : bâtir et achever son sanctuaire",
+    "walks": "Dans la cité : {effect}"
   },
   "objective": {
     "population": "Atteindre {target} habitants",
@@ -202,6 +206,18 @@
       "name": "Temple de Freyja",
       "desc": "Nourrit la faveur de Freyja, déesse des moissons ; son prêtre apporte la foi."
     },
+    "sanctuary_odin": {
+      "name": "Sanctuaire d'Odin",
+      "desc": "Grand temple bâti par étapes (bois, pierre). Achevé, Odin vient vivre dans la cité, s'y promène et répond à vos appels."
+    },
+    "sanctuary_thor": {
+      "name": "Sanctuaire de Thor",
+      "desc": "Grand temple bâti par étapes. Achevé, Thor protège la cité du feu et chasse Loki."
+    },
+    "sanctuary_freyja": {
+      "name": "Sanctuaire de Freyja",
+      "desc": "Grand temple bâti par étapes. Achevé, Freyja guérit les malades et nourrit la cité."
+    },
     "guard_post": {
       "name": "Poste de garde",
       "desc": "Matte les émeutes et blesse les monstres proches."
@@ -302,19 +318,25 @@
       "name": "Odin",
       "title": "Le Père de Tout",
       "blessing": "or",
-      "wrath": "pillage du trésor"
+      "wrath": "pillage du trésor",
+      "help": "500 pièces d'or",
+      "walk": "laisse de l'or aux maisons qu'il visite"
     },
     "thor": {
       "name": "Thor",
       "title": "Le dieu du tonnerre",
       "blessing": "foudroie les monstres",
-      "wrath": "la foudre frappe un bâtiment"
+      "wrath": "la foudre frappe un bâtiment",
+      "help": "chasse monstres et Loki",
+      "walk": "écarte le feu et chasse Loki"
     },
     "freyja": {
       "name": "Freyja",
       "title": "La dame des moissons",
       "blessing": "moisson abondante",
-      "wrath": "les récoltes pourrissent"
+      "wrath": "les récoltes pourrissent",
+      "help": "500 de nourriture",
+      "walk": "guérit les malades"
     }
   },
   "monster": {
@@ -385,7 +407,10 @@
     "input": "Matière : {amount} {resource} en réserve",
     "noInput": "Plus de {resource} : l'atelier attend son acheteur.",
     "elite": "Notables : ils ne travaillent pas.",
-    "houseGoods": "Biens : {goods}"
+    "houseGoods": "Biens : {goods}",
+    "sanctuary": "Chantier : {percent} %",
+    "sanctuaryDone": "Sanctuaire achevé — le dieu vit dans la cité",
+    "sanctuaryMaterial": "{name} : {built}/{total} (sur place : {here})"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -418,7 +443,14 @@
     "victory": "Victoire ! Tous les objectifs sont accomplis.",
     "defeat": "La cité est tombée…",
     "fire": "Incendie ! Un bâtiment ({buildingName}) a brûlé. Construisez des maisons du guet.",
-    "fireRisk": "Un bâtiment risque de prendre feu : aucun veilleur du guet n'est passé."
+    "fireRisk": "Un bâtiment risque de prendre feu : aucun veilleur du guet n'est passé.",
+    "sanctuaryCompleted": "Le sanctuaire de {godName} est achevé : le dieu vient vivre parmi vous !",
+    "godVisit": "{godName} se promène dans la cité.",
+    "godHelp": "{godName} répond à votre appel : {effectName} !",
+    "lokiAppeared": "Loki le fourbe surgit aux portes de la cité !",
+    "lokiDestroyed": "Loki a détruit un bâtiment ({buildingName}) !",
+    "lokiLeft": "Loki s'éloigne en ricanant.",
+    "lokiBanished": "Loki est chassé de la cité !"
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -435,7 +467,9 @@
     "unknownGod": "Dieu inconnu.",
     "notAStorage": "Ce bâtiment ne stocke pas cette ressource.",
     "alreadyBuilt": "Ce bâtiment est unique et existe déjà.",
-    "invalidWageSetting": "Niveau de salaire invalide."
+    "invalidWageSetting": "Niveau de salaire invalide.",
+    "noSanctuary": "Il faut d'abord achever son sanctuaire.",
+    "helpNotReady": "Ce dieu a déjà aidé la cité : il faut attendre."
   },
   "walker": {
     "market": "La marchande",

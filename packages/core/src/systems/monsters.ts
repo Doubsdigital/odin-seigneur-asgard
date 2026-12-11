@@ -11,7 +11,7 @@
 import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule, isWinterMonth } from "../rules";
 import type { Rules } from "../rules";
-import type { Building, GameState, Monster } from "../state";
+import type { Building, GameState } from "../state";
 import { removeBuilding } from "../commands";
 import type { GameDate } from "../time";
 import { refreshRoadAccess } from "./access";
@@ -120,12 +120,17 @@ export function defendCity(state: GameState, rules: Rules, ctx: DayContext): voi
   state.monsters = state.monsters.filter((m) => m.hp > 0);
 }
 
-/** Bâtiment (hors chemins) le plus proche du monstre ; à égalité, le plus ancien. */
-function nearestTarget(state: GameState, rules: Rules, m: Monster): Building | undefined {
+/** Bâtiment (hors chemins et sanctuaires) le plus proche du monstre ; à égalité, le plus ancien. */
+export function nearestTarget(
+  state: GameState,
+  rules: Rules,
+  m: { x: number; y: number },
+): Building | undefined {
   let best: Building | undefined;
   let bestDistance = Infinity;
   for (const b of state.buildings) {
-    if (b.type === rules.roadBuildingId) continue;
+    // Les sanctuaires résistent aux monstres et aux dieux (Zeus).
+    if (b.type === rules.roadBuildingId || getBuildingRule(rules, b.type).sanctuary) continue;
     const dx = Math.abs(clamp(m.x, b.x, b.x + b.size - 1) - m.x);
     const dy = Math.abs(clamp(m.y, b.y, b.y + b.size - 1) - m.y);
     const distance = Math.max(dx, dy);
@@ -137,6 +142,6 @@ function nearestTarget(state: GameState, rules: Rules, m: Monster): Building | u
   return best;
 }
 
-function clamp(v: number, min: number, max: number): number {
+export function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }

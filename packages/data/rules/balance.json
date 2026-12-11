@@ -50,14 +50,7 @@
         "mood": -14
       }
     ],
-    "labourPriority": [
-      "food",
-      "storage",
-      "service",
-      "civic",
-      "religion",
-      "industry"
-    ],
+    "labourPriority": ["food", "storage", "service", "civic", "religion", "industry"],
     "taxNeedsCollector": true,
     "defaultWageSetting": 3,
     "wageSettings": [
@@ -166,12 +159,7 @@
     "iron": 0
   },
   "seasons": {
-    "winterMonths": [
-      7,
-      8,
-      9,
-      10
-    ],
+    "winterMonths": [7, 8, 9, 10],
     "firewoodResidentsPerUnit": 20,
     "coldMoodPenalty": 20,
     "coldDiseaseRisk": 15
@@ -225,22 +213,8 @@
         "unrestPercent": 67,
         "eliteTaxPercent": 122,
         "halfTaxLevels": [],
-        "taxMoodDelta": [
-          6,
-          4,
-          4,
-          0,
-          2,
-          4
-        ],
-        "workforcePercent": [
-          42,
-          46,
-          49,
-          52,
-          55,
-          57
-        ]
+        "taxMoodDelta": [6, 4, 4, 0, 2, 4],
+        "workforcePercent": [42, 46, 49, 52, 55, 57]
       },
       {
         "id": "mortal",
@@ -250,22 +224,8 @@
         "unrestPercent": 100,
         "eliteTaxPercent": 100,
         "halfTaxLevels": [],
-        "taxMoodDelta": [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "workforcePercent": [
-          37,
-          41,
-          44,
-          47,
-          50,
-          52
-        ]
+        "taxMoodDelta": [0, 0, 0, 0, 0, 0],
+        "workforcePercent": [37, 41, 44, 47, 50, 52]
       },
       {
         "id": "hero",
@@ -275,22 +235,8 @@
         "unrestPercent": 125,
         "eliteTaxPercent": 89,
         "halfTaxLevels": [],
-        "taxMoodDelta": [
-          -2,
-          0,
-          0,
-          -2,
-          -2,
-          -2
-        ],
-        "workforcePercent": [
-          32,
-          36,
-          39,
-          42,
-          45,
-          47
-        ]
+        "taxMoodDelta": [-2, 0, 0, -2, -2, -2],
+        "workforcePercent": [32, 36, 39, 42, 45, 47]
       },
       {
         "id": "titan",
@@ -299,25 +245,9 @@
         "diseasePercent": 150,
         "unrestPercent": 150,
         "eliteTaxPercent": 78,
-        "halfTaxLevels": [
-          3
-        ],
-        "taxMoodDelta": [
-          -4,
-          -2,
-          0,
-          -4,
-          -4,
-          -4
-        ],
-        "workforcePercent": [
-          29,
-          33,
-          36,
-          39,
-          42,
-          44
-        ]
+        "halfTaxLevels": [3],
+        "taxMoodDelta": [-4, -2, 0, -4, -4, -4],
+        "workforcePercent": [29, 33, 36, 39, 42, 44]
       },
       {
         "id": "olympian",
@@ -326,26 +256,18 @@
         "diseasePercent": 167,
         "unrestPercent": 167,
         "eliteTaxPercent": 67,
-        "halfTaxLevels": [
-          3
-        ],
-        "taxMoodDelta": [
-          -6,
-          -2,
-          0,
-          -6,
-          -6,
-          -6
-        ],
-        "workforcePercent": [
-          27,
-          31,
-          34,
-          37,
-          40,
-          42
-        ]
+        "halfTaxLevels": [3],
+        "taxMoodDelta": [-6, -2, 0, -6, -6, -6],
+        "workforcePercent": [27, 31, 34, 37, 40, 42]
       }
     ]
+  },
+  "loki": {
+    "firstYear": 3,
+    "minPopulation": 250,
+    "attackPerMille": 50,
+    "moveEveryTicks": 14,
+    "ticksToDestroy": 60,
+    "maxDestroyed": 3
   }
 }

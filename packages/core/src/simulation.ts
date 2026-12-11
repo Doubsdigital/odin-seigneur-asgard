@@ -31,6 +31,13 @@ import { updateFire } from "./systems/fire";
 import { updateHealth } from "./systems/health";
 import { updateHousing } from "./systems/housing";
 import { allocateLabour } from "./systems/labour";
+import {
+  applyPendingHelp,
+  buildSanctuaries,
+  divineDay,
+  maybeSpawnLoki,
+  moveAvatars,
+} from "./systems/divine";
 import { defendCity, maybeSpawnMonster, moveMonsters } from "./systems/monsters";
 import { updateMood } from "./systems/mood";
 import { updateObjectives } from "./systems/objectives";
@@ -61,6 +68,8 @@ export function step(
   updateWalkers(state, rules);
   moveAnimals(state, rules);
   if (state.monsters.length > 0) moveMonsters(state, rules, createDayContext(events));
+  if (state.avatars.length > 0) moveAvatars(state, rules, createDayContext(events));
+  if (state.pendingHelp.length > 0) applyPendingHelp(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {
     runDay(state, rules, events);
   }
@@ -79,6 +88,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   refreshRoadAccess(state, rules);
   allocateLabour(state, rules);
   produceResources(state, rules, winter);
+  buildSanctuaries(state, rules, ctx);
   computeCoverage(state, rules, ctx);
   computeAppeal(state, rules);
   distributeFoodAndNeeds(state, rules, ctx);
@@ -93,12 +103,14 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   updateStrikes(state, rules, ctx);
   updateRiots(state, rules, ctx);
   defendCity(state, rules, ctx);
+  divineDay(state, rules, ctx);
   refreshCityStats(state, rules);
 
   if (date.day === 0) {
     runMonthlyEconomy(state, rules, ctx, date);
     monthlyDivineEvents(state, rules, ctx);
     maybeSpawnMonster(state, rules, date, ctx);
+    maybeSpawnLoki(state, rules, date, ctx);
   }
   updateObjectives(state, rules, ctx);
 }

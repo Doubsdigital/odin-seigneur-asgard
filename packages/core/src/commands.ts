@@ -15,7 +15,15 @@ import {
   getBuildingRule,
 } from "./rules";
 import type { BuildingRule, Resource, Rules } from "./rules";
-import { TERRAIN, buildingAt, inBounds, isEliteHouse, terrainAt, tileIndex } from "./state";
+import {
+  TERRAIN,
+  buildingAt,
+  hasSanctuary,
+  inBounds,
+  isEliteHouse,
+  terrainAt,
+  tileIndex,
+} from "./state";
 import type { Building, GameState, Terrain } from "./state";
 import { refreshRoadAccess } from "./systems/access";
 import { takeStock } from "./systems/stock";
@@ -26,6 +34,7 @@ export type Command =
   | { type: "setTax"; setting: number }
   | { type: "setWage"; setting: number }
   | { type: "festival"; god: string }
+  | { type: "requestHelp"; god: string }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
 
@@ -43,6 +52,8 @@ export type CommandError =
   | "nothingToDemolish"
   | "invalidTaxSetting"
   | "invalidWageSetting"
+  | "noSanctuary"
+  | "helpNotReady"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -128,6 +139,12 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       const storage = b ? getBuildingRule(rules, b.type).storage : undefined;
       return storage?.resources.includes(command.resource) ? OK : fail("notAStorage");
     }
+    case "requestHelp": {
+      const god = findGodRule(rules, command.god);
+      if (!god?.help) return fail("unknownGod");
+      if (!hasSanctuary(state, rules, god.id)) return fail("noSanctuary");
+      return state.tick >= (state.helpReady[god.id] ?? 0) ? OK : fail("helpNotReady");
+    }
     case "festival":
       if (!findGodRule(rules, command.god)) return fail("unknownGod");
       return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
@@ -160,6 +177,13 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       if (!b) break;
       b.refused = b.refused.filter((r) => r !== command.resource);
       if (!command.accept) b.refused.push(command.resource);
+      break;
+    }
+    case "requestHelp": {
+      const god = findGodRule(rules, command.god);
+      if (!god?.help) break;
+      state.helpReady[god.id] = state.tick + god.help.cooldownDays * rules.time.ticksPerDay;
+      state.pendingHelp.push(god.id);
       break;
     }
     case "festival": {
@@ -204,6 +228,7 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
     pantry: 0,
     growth: 0,
     noSource: false,
+    built: {},
   };
   if (isEliteHouse(building, rules)) building.level = Math.max(0, firstEliteLevel(rules));
   state.buildings.push(building);

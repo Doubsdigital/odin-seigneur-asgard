@@ -24,4 +24,5 @@ export { FIRE_LIMIT, FIRE_WARNING } from "./systems/fire";
 export { storedCap } from "./systems/walkers";
 export { averageFavor } from "./systems/religion";
 export { objectiveProgress } from "./systems/objectives";
+export { sanctuaryPercent } from "./systems/divine";
 export type { ObjectiveProgress } from "./systems/objectives";

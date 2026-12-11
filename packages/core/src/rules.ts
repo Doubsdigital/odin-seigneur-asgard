@@ -181,7 +181,24 @@ export interface BuildingRule {
   defense?: { power: number; radius: number };
   /** Comptoir : unités vendues au maximum chaque mois. */
   trade?: { unitsPerMonth: number };
+  /**
+   * Sanctuaire (Zeus) : grand temple bâti par étapes. Ses ouvriers incorporent
+   * chaque jour jusqu'à `buildPerDay` unités des matériaux (`materials`) que son
+   * acheteur apporte de l'entrepôt. Achevé, il nourrit la faveur du dieu, qui
+   * vient vivre dans la cité et marche dans ses rues.
+   */
+  sanctuary?: {
+    god: string;
+    materials: ResourceAmounts;
+    buildPerDay: number;
+    buyLoad: number;
+    favorPerDay: number;
+  };
 }
+
+/** Effet d'un dieu qui marche dans la cité, sur les maisons et ateliers proches. */
+export type GodAura =
+  { kind: "gold"; perBuilding: number } | { kind: "fireSafety" } | { kind: "heal" };
 
 /** Effet d'une bénédiction ou d'une colère divine. */
 export type DivineEffect =
@@ -191,7 +208,9 @@ export type DivineEffect =
   | { kind: "slayMonsters" }
   | { kind: "loseGold"; percent: number }
   | { kind: "blight"; percent: number }
-  | { kind: "lightning" };
+  | { kind: "lightning" }
+  /** Chasse monstres et dieux hostiles de la cité. */
+  | { kind: "banish" };
 
 export interface GodRule {
   id: string;
@@ -205,6 +224,21 @@ export interface GodRule {
   wrath: DivineEffect;
   /** Un dieu très favorable intervient contre les monstres dès leur arrivée. */
   slaysMonstersAbove?: number;
+  /** Une fois son sanctuaire achevé : promenade dans la cité tous les `everyDays` jours. */
+  visit?: { everyDays: number; days: number; radius: number; aura: GodAura; chasesLoki?: boolean };
+  /** Aide demandée par le joueur (sanctuaire achevé), puis attente de `cooldownDays`. */
+  help?: { effect: DivineEffect; cooldownDays: number };
+}
+
+/** Loki, dieu hostile : il surgit, marche sur la cité et la ravage. */
+export interface LokiRule {
+  firstYear: number;
+  minPopulation: number;
+  /** Chance mensuelle (pour mille). */
+  attackPerMille: number;
+  moveEveryTicks: number;
+  ticksToDestroy: number;
+  maxDestroyed: number;
 }
 
 export interface MonsterRule {
@@ -457,6 +491,7 @@ export interface Rules {
   housingLevels: HousingLevelRule[];
   gods: GodRule[];
   monsters: MonsterRule[];
+  loki?: LokiRule;
 }
 
 export function getBuildingRule(rules: Rules, id: string): BuildingRule {

@@ -186,7 +186,9 @@ export function marketGoods(rule: BuildingRule): Resource[] {
 }
 
 /** Place prévue pour un bien dans un marché ou un atelier de transformation. */
-function buyerCapacity(rule: BuildingRule, resource: Resource): number {
+function buyerCapacity(rule: BuildingRule, resource: Resource, b: Building): number {
+  const sanctuary = rule.sanctuary?.materials[resource];
+  if (sanctuary) return sanctuary - (b.built[resource] ?? 0);
   if (rule.supply && marketGoods(rule).includes(resource)) return rule.supply.capacity;
   if (rule.production?.input?.resource === resource) return rule.production.input.capacity;
   return 0;
@@ -211,11 +213,18 @@ function launchBuyerIfNeeded(
   }
   const input = rule.production?.input;
   if (input) wanted.push([input.resource, input.buyLoad]);
+  // Sanctuaire en chantier : bois, pierre… jusqu'à ce que tout soit livré.
+  if (rule.sanctuary) {
+    for (const r of Object.keys(rule.sanctuary.materials) as Resource[]) {
+      wanted.push([r, rule.sanctuary.buyLoad]);
+    }
+  }
   wanted.sort((x, y) => (b.goods[x[0]] ?? 0) - (b.goods[y[0]] ?? 0));
   for (const [resource, load] of wanted) {
-    if ((b.goods[resource] ?? 0) + load > buyerCapacity(rule, resource)) continue;
+    const room = buyerCapacity(rule, resource, b) - (b.goods[resource] ?? 0);
+    if (room <= 0 || (load > room && !rule.sanctuary)) continue;
     if (state.city.stock[resource] - state.city.reserve[resource] <= 0) continue;
-    if (launchBuyer(state, rules, b, resource, load)) return;
+    if (launchBuyer(state, rules, b, resource, Math.min(load, room))) return;
   }
 }
 
@@ -566,7 +575,8 @@ function stepBuyer(state: GameState, rules: Rules, w: Walker, byId: ById): boole
     );
     if (store) {
       const room =
-        buyerCapacity(getBuildingRule(rules, home.type), resource) - (home.goods[resource] ?? 0);
+        buyerCapacity(getBuildingRule(rules, home.type), resource, home) -
+        (home.goods[resource] ?? 0);
       const taken = Math.max(0, Math.min(w.target, store.goods[resource] ?? 0, room));
       store.goods[resource] = (store.goods[resource] ?? 0) - taken;
       w.amount = taken;

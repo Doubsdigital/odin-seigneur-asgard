@@ -5,7 +5,13 @@
  */
 
 import type { Graphics } from "pixi.js";
-import { firstEliteLevel, getBuildingRule, isEliteHouse, isHouse } from "@odin/core";
+import {
+  firstEliteLevel,
+  getBuildingRule,
+  isEliteHouse,
+  isHouse,
+  sanctuaryRemaining,
+} from "@odin/core";
 import type { Building, Resource, Rules } from "@odin/core";
 import { tileToWorld } from "./iso";
 import { RESOURCE_COLORS, mix, shade } from "./palette";
@@ -451,6 +457,9 @@ const PAINTERS: Record<string, Painter> = {
   temple_odin: (g, b, env) => staveChurch(g, b, 0x5a3a22, 0x3a2a1e, 0x8fb6d9, env),
   temple_thor: (g, b, env) => staveChurch(g, b, 0x6b3a22, 0x2e2a2a, 0xe0c040, env),
   temple_freyja: (g, b, env) => staveChurch(g, b, 0x7a5233, 0x3d5a2e, 0xd98aa8, env),
+  sanctuary_odin: (g, b, env) => sanctuary(g, b, 0x4a3020, 0x2e2a30, 0x8fb6d9, env),
+  sanctuary_thor: (g, b, env) => sanctuary(g, b, 0x5e3020, 0x2a2626, 0xe0c040, env),
+  sanctuary_freyja: (g, b, env) => sanctuary(g, b, 0x6e4a2c, 0x34522a, 0xd98aa8, env),
 
   guard_post: (g, b, env) => {
     prism(g, b.x + 0.15, b.y + 0.15, 0.7, 0.7, 30, WOOD);
@@ -505,6 +514,94 @@ function staveChurch(
   }
   const spire = pt(b.x + 1.5, b.y + 1.5, 68);
   g.circle(spire[0]!, spire[1]!, 3.5).fill({ color: accent });
+}
+
+/** Part bâtie d'un sanctuaire (0–1). */
+function builtShare(b: Building, env: DrawEnv): number {
+  const rule = getBuildingRule(env.rules, b.type).sanctuary;
+  if (!rule) return 1;
+  const total = Object.values(rule.materials).reduce((s, n) => s + (n ?? 0), 0);
+  return total > 0 ? 1 - sanctuaryRemaining(b, env.rules) / total : 1;
+}
+
+/** Échafaudage de perches autour d'un chantier. */
+function scaffold(g: Graphics, b: Building, height: number): void {
+  const n = b.size * 2;
+  for (let i = 0; i <= n; i++) {
+    const t = (i / n) * (b.size - 0.4) + 0.2;
+    for (const [x, y] of [
+      [b.x + t, b.y + b.size - 0.2],
+      [b.x + b.size - 0.2, b.y + t],
+    ] as const) {
+      prism(g, x, y, 0.05, 0.05, height, 0x8a6a40);
+    }
+  }
+}
+
+/**
+ * Sanctuaire (4×4), dessiné selon l'avancement du chantier : fondations, murs
+ * de pierre, charpente, puis grande église en bois debout avec l'idole du dieu.
+ */
+function sanctuary(
+  g: Graphics,
+  b: Building,
+  wall: number,
+  roof: number,
+  accent: number,
+  env: DrawEnv,
+): void {
+  const share = builtShare(b, env);
+  flat(g, b.x + 0.05, b.y + 0.05, 3.9, 3.9, env.winter ? 0xe5ebee : 0x8a8a7a);
+  // Socle de pierre (toujours visible dès le début du chantier).
+  prism(g, b.x + 0.3, b.y + 0.3, 3.4, 3.4, 2 + Math.min(1, share * 4) * 4, 0x9a9488);
+  if (share < 0.25) {
+    // Fondations : blocs épars.
+    for (let i = 0; i < 6; i++) {
+      prism(
+        g,
+        b.x + 0.5 + (i % 3) * 1.0,
+        b.y + 0.6 + Math.floor(i / 3) * 1.6,
+        0.4,
+        0.3,
+        3,
+        0xb0a898,
+        6,
+      );
+    }
+    scaffold(g, b, 10);
+    return;
+  }
+  if (share < 0.6) {
+    // Murs qui montent.
+    const h = 6 + ((share - 0.25) / 0.35) * 14;
+    prism(g, b.x + 0.7, b.y + 0.7, 2.6, 2.6, h, wall, 6);
+    scaffold(g, b, h + 8);
+    return;
+  }
+  const r = roofColor(roof, env);
+  prism(g, b.x + 0.7, b.y + 0.7, 2.6, 2.6, 20, wall, 6);
+  if (share < 1) {
+    // Charpente : premier toit seulement.
+    pyramidRoof(g, b.x + 0.55, b.y + 0.55, 2.9, 2.9, 26, 12, r);
+    scaffold(g, b, 40);
+    return;
+  }
+  pyramidRoof(g, b.x + 0.55, b.y + 0.55, 2.9, 2.9, 26, 12, r);
+  prism(g, b.x + 1.2, b.y + 1.2, 1.6, 1.6, 14, shade(wall, 1.1), 34);
+  pyramidRoof(g, b.x + 1.1, b.y + 1.1, 1.8, 1.8, 48, 12, r);
+  prism(g, b.x + 1.65, b.y + 1.65, 0.7, 0.7, 10, shade(wall, 1.2), 56);
+  pyramidRoof(g, b.x + 1.55, b.y + 1.55, 0.9, 0.9, 66, 24, r);
+  const spire = pt(b.x + 2, b.y + 2, 92);
+  g.circle(spire[0]!, spire[1]!, 4.5).fill({ color: accent });
+  // Braseros allumés aux coins.
+  for (const [dx, dy] of [
+    [0.35, 3.65],
+    [3.65, 3.65],
+    [3.65, 0.35],
+  ] as const) {
+    const p = pt(b.x + dx, b.y + dy, 8);
+    g.circle(p[0]!, p[1]! - 2, 3).fill({ color: 0xffa030 });
+  }
 }
 
 export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
@@ -585,6 +682,9 @@ export function roofHeight(b: Building, rules: Rules): number {
       temple_odin: 66,
       temple_thor: 66,
       temple_freyja: 66,
+      sanctuary_odin: 96,
+      sanctuary_thor: 96,
+      sanctuary_freyja: 96,
       royal_hall: 48,
       watch_house: 30,
       skald_hall: 40,

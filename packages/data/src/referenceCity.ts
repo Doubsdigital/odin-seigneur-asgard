@@ -135,6 +135,9 @@ export function referencePlan(): PlannedBuild[] {
   add("runestone", 12, 23);
   add("garden", 8, 23);
   add("garden", 14, 23);
+  // Phase C : sanctuaires bâtis par étapes, au nord, près des temples.
+  add("sanctuary_thor", 23, 1);
+  add("sanctuary_odin", 30, 1);
   return plan;
 }
 

@@ -9,7 +9,14 @@
  * moteur que le jeu (et qu'un futur serveur).
  */
 
-import { createGame, dateFromTick, isHouse, step } from "@odin/core";
+import {
+  createGame,
+  dateFromTick,
+  getBuildingRule,
+  isHouse,
+  sanctuaryPercent,
+  step,
+} from "@odin/core";
 import type { GameEventType } from "@odin/core";
 import { ReferenceBuilder, defaultRules as rules, prepareReferenceMap } from "@odin/data";
 
@@ -82,6 +89,10 @@ console.log(
     .join(" "),
 );
 console.log(`Bâtiments restant à construire : ${builder.remaining(state)}`);
+for (const b of state.buildings) {
+  if (getBuildingRule(rules, b.type).sanctuary)
+    console.log(`Sanctuaire ${b.type} : ${sanctuaryPercent(b, rules)} %`);
+}
 console.log(
   `Objectifs atteints : ${state.objectivesDone.join(", ") || "aucun"} → ${state.outcome}`,
 );

@@ -82,6 +82,20 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   bâtiments (entretien), force des armées ennemies et prix des mercenaires
   (phase C).
 
+## Phase C1 — Sanctuaires et dieux sur la carte ✅ (d'après Zeus)
+
+- Sanctuaires d'Odin, Thor et Freyja (4×4, uniques) bâtis par étapes : leur
+  acheteur apporte bois et pierre de l'entrepôt, leurs ouvriers les
+  incorporent (fondations → murs → charpente → édifice achevé, ~6 mois).
+- Achevé : faveur renforcée, et le dieu vient vivre dans la cité. Il s'y
+  promène régulièrement : Odin laisse de l'or aux maisons, Thor écarte le feu
+  et chasse Loki, Freyja guérit les malades.
+- Aide sur demande (panneau des dieux), puis délai d'attente : Odin 500 d'or,
+  Thor chasse monstres et Loki, Freyja 500 de nourriture.
+- Loki, dieu hostile : surgit au bord de la carte (dès l'an 3), marche sur la
+  cité et détruit des bâtiments jusqu'à être repu ou chassé.
+- Suite : C2 (héros, quêtes) puis C3 (armée, drakkars, invasions).
+
 ## Jalon 2 — Les dieux d'Asgard ✅ (première version)
 
 - Temples d'Odin, Thor et Freyja ; faveur qui s'érode, fêtes, bénédictions et colères.

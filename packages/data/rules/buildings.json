@@ -601,6 +601,81 @@
     "fireRisk": 1
   },
   {
+    "id": "sanctuary_odin",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "odin",
+      "materials": {
+        "wood": 240,
+        "stone": 480
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "sanctuary_thor",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "thor",
+      "materials": {
+        "wood": 320,
+        "stone": 400
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1
+  },
+  {
+    "id": "sanctuary_freyja",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "freyja",
+      "materials": {
+        "wood": 400,
+        "stone": 320
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1
+  },
+  {
     "id": "garden",
     "category": "decor",
     "size": 1,

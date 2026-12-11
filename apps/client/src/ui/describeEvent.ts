@@ -40,12 +40,19 @@ const TONES: Record<GameEvent["type"], Tone> = {
   objectiveCompleted: "good",
   fire: "bad",
   fireRisk: "bad",
+  sanctuaryCompleted: "good",
+  godVisit: "info",
+  godHelp: "good",
+  lokiAppeared: "bad",
+  lokiDestroyed: "bad",
+  lokiLeft: "info",
+  lokiBanished: "good",
   victory: "good",
   defeat: "bad",
 };
 
 /** Événements trop fréquents pour être affichés un par un. */
-const QUIET: ReadonlySet<GameEvent["type"]> = new Set(["houseEvolved", "emigration"]);
+const QUIET: ReadonlySet<GameEvent["type"]> = new Set(["houseEvolved", "emigration", "godVisit"]);
 
 export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator): Message | null {
   if (QUIET.has(event.type)) return null;
@@ -81,6 +88,17 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
         key = "event.monsterSlainByGod";
         params.godName = i18n.t(`god.${event.god}.name`);
       }
+      break;
+    case "sanctuaryCompleted":
+    case "godVisit":
+      params.godName = i18n.t(`god.${event.god}.name`);
+      break;
+    case "godHelp":
+      params.godName = i18n.t(`god.${event.god}.name`);
+      params.effectName = i18n.t(`god.${event.god}.help`);
+      break;
+    case "lokiDestroyed":
+      params.buildingName = i18n.t(`building.${event.buildingType}.name`);
       break;
     case "fire":
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);

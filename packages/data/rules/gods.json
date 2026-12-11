@@ -11,6 +11,22 @@
     "wrath": {
       "kind": "loseGold",
       "percent": 20
+    },
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 3,
+      "aura": {
+        "kind": "gold",
+        "perBuilding": 2
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "gold",
+        "amount": 500
+      },
+      "cooldownDays": 120
     }
   },
   {
@@ -24,7 +40,22 @@
     "wrath": {
       "kind": "lightning"
     },
-    "slaysMonstersAbove": 85
+    "slaysMonstersAbove": 85,
+    "visit": {
+      "everyDays": 15,
+      "days": 4,
+      "radius": 4,
+      "aura": {
+        "kind": "fireSafety"
+      },
+      "chasesLoki": true
+    },
+    "help": {
+      "effect": {
+        "kind": "banish"
+      },
+      "cooldownDays": 90
+    }
   },
   {
     "id": "freyja",
@@ -38,6 +69,21 @@
     "wrath": {
       "kind": "blight",
       "percent": 50
+    },
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 3,
+      "aura": {
+        "kind": "heal"
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "food",
+        "amount": 500
+      },
+      "cooldownDays": 120
     }
   }
 ]
