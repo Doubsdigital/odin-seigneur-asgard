@@ -5,6 +5,9 @@
   "building/apple_orchard": {
     "file": "building__apple_orchard.png"
   },
+  "building/avenue": {
+    "file": "building__avenue.png"
+  },
   "building/barley_farm": {
     "file": "building__barley_farm.png"
   },
@@ -71,8 +74,35 @@
   "building/royal_hall": {
     "file": "building__royal_hall.png"
   },
+  "building/rune_school": {
+    "file": "building__rune_school.png"
+  },
   "building/runestone": {
     "file": "building__runestone.png"
+  },
+  "building/sanctuary_freyja": {
+    "file": "building__sanctuary_freyja.png"
+  },
+  "building/sanctuary_frigg": {
+    "file": "building__sanctuary_frigg.png"
+  },
+  "building/sanctuary_heimdall": {
+    "file": "building__sanctuary_heimdall.png"
+  },
+  "building/sanctuary_njord": {
+    "file": "building__sanctuary_njord.png"
+  },
+  "building/sanctuary_odin": {
+    "file": "building__sanctuary_odin.png"
+  },
+  "building/sanctuary_skadi": {
+    "file": "building__sanctuary_skadi.png"
+  },
+  "building/sanctuary_thor": {
+    "file": "building__sanctuary_thor.png"
+  },
+  "building/sanctuary_tyr": {
+    "file": "building__sanctuary_tyr.png"
   },
   "building/sauna": {
     "file": "building__sauna.png"
@@ -157,6 +187,9 @@
   },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
+  },
+  "building/wall_gate": {
+    "file": "building__wall_gate.png"
   },
   "building/warrior_hall": {
     "file": "building__warrior_hall.png"
