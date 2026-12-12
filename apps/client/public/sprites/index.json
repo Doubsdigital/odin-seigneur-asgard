@@ -29,11 +29,23 @@
   "decor/mountain.2": {
     "file": "decor__mountain.2.png"
   },
+  "decor/mountain.2@winter": {
+    "file": "decor__mountain.2@winter.png"
+  },
   "decor/mountain.3": {
     "file": "decor__mountain.3.png"
   },
+  "decor/mountain.3@winter": {
+    "file": "decor__mountain.3@winter.png"
+  },
   "decor/mountain.4": {
     "file": "decor__mountain.4.png"
+  },
+  "decor/mountain.4@winter": {
+    "file": "decor__mountain.4@winter.png"
+  },
+  "decor/mountain@winter": {
+    "file": "decor__mountain@winter.png"
   },
   "decor/rock": {
     "file": "decor__rock.png"
@@ -109,6 +121,9 @@
   },
   "decor/volcano": {
     "file": "decor__volcano.png"
+  },
+  "decor/volcano@winter": {
+    "file": "decor__volcano@winter.png"
   },
   "terrain/forest": {
     "file": "terrain__forest.png"
