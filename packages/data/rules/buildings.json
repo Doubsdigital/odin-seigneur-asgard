@@ -518,8 +518,65 @@
     "collapseRisk": 1
   },
   {
+    "id": "rune_school",
+    "category": "culture",
+    "size": 2,
+    "cost": 50,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10,
+      "stone": 10
+    },
+    "school": {
+      "venues": ["thing_stone"]
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "thing_stone",
+    "category": "culture",
+    "size": 2,
+    "cost": 60,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "stone": 20
+    },
+    "roamer": {
+      "service": "wisdom",
+      "range": 30,
+      "performers": true
+    },
+    "appeal": {
+      "value": 6,
+      "range": 3
+    },
+    "collapseRisk": 1
+  },
+  {
+    "id": "skald_school",
+    "category": "culture",
+    "size": 2,
+    "cost": 50,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15
+    },
+    "school": {
+      "venues": ["skald_hall"]
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
     "id": "skald_hall",
-    "category": "service",
+    "category": "culture",
     "size": 3,
     "cost": 90,
     "employees": 5,
@@ -530,11 +587,52 @@
       "stone": 10
     },
     "roamer": {
-      "service": "culture",
-      "range": 30
+      "service": "sagas",
+      "range": 30,
+      "performers": true
     },
     "appeal": {
       "value": 8,
+      "range": 3
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "training_yard",
+    "category": "culture",
+    "size": 2,
+    "cost": 50,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15
+    },
+    "school": {
+      "venues": ["games_field"]
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "games_field",
+    "category": "culture",
+    "size": 3,
+    "cost": 70,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20
+    },
+    "roamer": {
+      "service": "games",
+      "range": 30,
+      "performers": true
+    },
+    "appeal": {
+      "value": 4,
       "range": 3
     },
     "fireRisk": 1,

@@ -142,7 +142,8 @@
     "service": "Services",
     "religion": "Temples",
     "civic": "Defence",
-    "decor": "Beautification"
+    "decor": "Beautification",
+    "culture": "Culture"
   },
   "resource": {
     "food": "food",
@@ -317,8 +318,28 @@
       "desc": "The sauna keeper invites the houses she walks past: hygiene (half as many epidemics), required by estates."
     },
     "skald_hall": {
-      "name": "Saga house",
-      "desc": "The saga teller recites the deeds of the ancestors in the streets: culture, required by jarl estates."
+      "name": "Saga hall",
+      "desc": "Venue for sagas and music: each skald trained at the skald school goes out to recite sagas in the district."
+    },
+    "skald_school": {
+      "name": "Skald school",
+      "desc": "Trains skalds (poetry, harp, lur). Trainees walk to the saga hall without serving on the way."
+    },
+    "rune_school": {
+      "name": "Rune school",
+      "desc": "Trains rune masters and law speakers. They go to the Thing stone."
+    },
+    "thing_stone": {
+      "name": "Thing stone",
+      "desc": "Assembly where laws are recited and disputes settled: rune masters trained at the school bring wisdom to the district."
+    },
+    "training_yard": {
+      "name": "Training yard",
+      "desc": "Trains wrestlers (glíma), ball players and archers. They go to the games field."
+    },
+    "games_field": {
+      "name": "Games field",
+      "desc": "Wrestling, ball games, stone throwing: players trained at the training yard entertain the district."
     }
   },
   "housing": {
@@ -345,7 +366,7 @@
     "oil": "oil",
     "mead": "mead",
     "bath": "sauna",
-    "culture": "sagas"
+    "culture": "culture (2 of 3 pillars)"
   },
   "tax": {
     "none": "None",
@@ -462,7 +483,9 @@
     "reqBuilding": "a building: {building}",
     "reqElite": "{min} nobles",
     "reqFavor": "{god}'s favor at {min}",
-    "notLinked": "Not linked to the entry road (green-banner post at the map edge): no settlers can come and live here."
+    "notLinked": "Not linked to the entry road (green-banner post at the map edge): no settlers can come and live here.",
+    "performers": "Trained performers waiting: {count} (needs a school)",
+    "school": "Sends its trainees to: {venues}"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -565,7 +588,10 @@
     "tax": "The tax collector",
     "fire": "The watchman",
     "bath": "The sauna keeper",
-    "culture": "The saga teller"
+    "wisdom": "The rune master",
+    "sagas": "The skald",
+    "games": "The wrestler",
+    "trainee": "The trainee"
   },
   "side": {
     "views": "Views",
@@ -589,7 +615,7 @@
     "collapse": "Wear (collapse)",
     "goods": "House goods",
     "bath": "Sauna",
-    "culture": "Sagas"
+    "culture": "Culture (pillars received)"
   },
   "advisor": {
     "overview": {
@@ -657,7 +683,7 @@
       "oil": "seal hunter → storehouse → market",
       "mead": "apiary → mead brewery → storehouse → market",
       "bath": "sauna",
-      "culture": "saga house"
+      "culture": "school → venue (2 of 3 pillars: Thing, sagas, games)"
     },
     "blockedSource": "{count} house(s) cannot evolve without: {need} ({source})",
     "wageOption": "{name} — {pay} per worker/month ({workers} % of residents work)",

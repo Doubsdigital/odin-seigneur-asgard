@@ -25,6 +25,7 @@ const CATEGORY_ORDER: BuildingCategory[] = [
   "industry",
   "storage",
   "service",
+  "culture",
   "religion",
   "decor",
   "civic",

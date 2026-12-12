@@ -406,8 +406,48 @@
     {
       "key": "building/skald_hall",
       "size": 3,
-      "fr": "Maison des sagas",
+      "fr": "Halle des sagas",
       "subject": "a Norse saga house: carved timber hall with green turf roof, a campfire and wooden benches in front where tales are told",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/skald_school",
+      "size": 2,
+      "fr": "École des skaldes",
+      "subject": "a small Norse school of skalds: a thatched timber hall with an open porch where young poets practise with a wooden harp and a bronze lur horn",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/rune_school",
+      "size": 2,
+      "fr": "École des runes",
+      "subject": "a Norse rune school: a turf-roofed timber house with small practice runestones in front and a carver at work",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/thing_stone",
+      "size": 2,
+      "fr": "Pierre du Thing",
+      "subject": "a Norse Thing assembly site: a ring of standing stones on a grassy mound around a tall law stone, with a red banner",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/training_yard",
+      "size": 2,
+      "fr": "Cour d'entraînement",
+      "subject": "a Norse training yard: a small thatched hut, wooden training posts, an archery target and a sand patch for wrestling",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/games_field",
+      "size": 3,
+      "fr": "Champ des jeux",
+      "subject": "a Norse games field: a sand wrestling ring surrounded by a low wooden fence, a timber grandstand and a red banner on a tall pole",
       "winterVariant": true,
       "variants": 1
     },

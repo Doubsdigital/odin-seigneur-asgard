@@ -3,7 +3,7 @@
  * colonne au-dessus de chaque bâtiment concerné montre l'état du thème choisi.
  */
 
-import { HOUSE_GOODS, getBuildingRule, isHouse } from "@odin/core";
+import { HOUSE_GOODS, getBuildingRule, isHouse, CULTURE_SERVICES } from "@odin/core";
 import type { Building, GameState, Rules, ServiceKind } from "@odin/core";
 import type { Graphics } from "pixi.js";
 import { TILE_H, TILE_W, tileToWorld } from "./iso";
@@ -37,7 +37,6 @@ const SERVICE_VIEWS: Partial<Record<ViewMode, ServiceKind>> = {
   leisure: "leisure",
   security: "security",
   bath: "bath",
-  culture: "culture",
   tax: "tax",
 };
 
@@ -57,6 +56,12 @@ export function viewValue(
     return (b.access[service] ?? -1) > state.tick - window ? 1 : 0;
   }
   switch (mode) {
+    case "culture": {
+      // Piliers de la culture reçus (sagesse, sagas, jeux) : 0, 1/3, 2/3 ou 1.
+      if (!house || b.residents === 0) return null;
+      const got = CULTURE_SERVICES.filter((s) => (b.access[s] ?? -1) > state.tick).length;
+      return got / CULTURE_SERVICES.length;
+    }
     case "appeal":
       if (!house) return null;
       // −20 → 0, +30 → 1.

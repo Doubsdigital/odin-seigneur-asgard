@@ -225,3 +225,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Les bâtiments s'usent chaque jour (`collapseRisk`, même réglage de difficulté que le feu) ; à 100 %, ils s'effondrent (maisons vides comprises). Le veilleur du guet entretient en passant, comme le bureau d'entretien de Zeus.
 - Alerte à 75 %, conseiller, ligne « Usure » dans la fiche, vue « Usure (effondrement) ».
 - Barrage routier (outil 🚧, 8 pièces selon la difficulté) : posé sur un chemin, il renvoie les marcheurs errants ; porteurs et trajets fixés passent. Un second clic le retire.
+
+## Culture en trois piliers ✅
+
+- Comme dans Zeus : une école forme des élèves qui marchent jusqu'au lieu de spectacle (sans servir en chemin, en passant les barrages) ; le lieu envoie ensuite ses artistes dans le quartier.
+- Sagesse et lois : école des runes → pierre du Thing. Sagas et musique : école des skaldes → halle des sagas. Jeux : cour d'entraînement → champ des jeux.
+- Une maison a « la culture » avec au moins 2 piliers sur 3. Nouvelle catégorie de construction « Culture » 🎭.

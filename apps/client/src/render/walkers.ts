@@ -36,7 +36,11 @@ const SERVICE_LOOKS: Record<string, Look> = {
   // Gardienne du sauna : linge blanc, branches de bouleau.
   bath: { body: 0xeeeae0, hat: 0xc04a3a, item: 0x6f9a44 },
   // Conteur de sagas : manteau vert, harpe dorée.
-  culture: { body: 0x3d5a2e, hat: 0x2a1a10, item: 0xd9a441 },
+  sagas: { body: 0x3d5a2e, hat: 0x2a1a10, item: 0xd9a441 },
+  // Maître des runes : robe grise, bâton gravé.
+  wisdom: { body: 0x6a6a72, hat: 0x3a3a44, item: 0xb89a6a },
+  // Lutteur : tunique ocre, balle de cuir.
+  games: { body: 0xb07a3a, item: 0x7a4a2a },
 };
 
 const JOB_LOOKS: Record<GatherSource, Look> = {
@@ -76,6 +80,8 @@ function lookFor(w: Walker, job: GatherSource | undefined): Look {
       return { body: 0x707070, item: 0x6a6a6a };
     case "trader":
       return { body: 0x2f5a8a, hat: 0xb5402e, item: 0xd9a441 };
+    case "trainee":
+      return { body: 0xd8c8a0, hat: 0x7a5a30 };
   }
   return { body: 0x888888 };
 }

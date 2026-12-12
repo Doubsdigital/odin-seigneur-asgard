@@ -69,6 +69,8 @@ export interface Building {
   risk: number;
   /** Usure (0–100), remise à zéro par le veilleur du guet ; à 100, le bâtiment s'effondre. */
   damage?: number;
+  /** Lieux de spectacle : élèves formés arrivés de l'école (réserve d'artistes). */
+  performers?: number;
   /** Chemins : barrage routier (les marcheurs errants ne le franchissent pas). */
   roadblock?: true;
   /** Sanctuaires : matériaux déjà incorporés à l'édifice. */
@@ -128,7 +130,9 @@ export type WalkerKind =
   /** Bûcheron, chasseur, pêcheur, carrier, mineur, fermier : sort travailler. */
   | "gatherer"
   /** Acheteur du marché : va chercher la nourriture au grenier. */
-  | "buyer";
+  | "buyer"
+  /** Élève d'une école : va jusqu'au lieu de spectacle, sans servir en chemin. */
+  | "trainee";
 
 export interface Walker {
   id: number;

@@ -687,7 +687,7 @@ Les 3 autres faces (pour tourner la carte), dans la même conversation :
 
 Hiver (facultatif) → `building__sauna@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
-**Maison des sagas** → `building__skald_hall.png`
+**Halle des sagas** → `building__skald_hall.png`
 
 ```text
 Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse saga house: carved timber hall with green turf roof, a campfire and wooden benches in front where tales are told. Square image, 1024x1024, transparent background.
@@ -700,6 +700,76 @@ Les 3 autres faces (pour tourner la carte), dans la même conversation :
 - Face ouest → `building__skald_hall@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
 
 Hiver (facultatif) → `building__skald_hall@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**École des skaldes** → `building__skald_school.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a small Norse school of skalds: a thatched timber hall with an open porch where young poets practise with a wooden harp and a bronze lur horn. Square image, 1024x1024, transparent background.
+```
+
+Les 3 autres faces (pour tourner la carte), dans la même conversation :
+
+- Face est → `building__skald_school@east.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image. »
+- Face nord → `building__skald_school@north.png` : « Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image. »
+- Face ouest → `building__skald_school@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
+
+Hiver (facultatif) → `building__skald_school@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**École des runes** → `building__rune_school.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Norse rune school: a turf-roofed timber house with small practice runestones in front and a carver at work. Square image, 1024x1024, transparent background.
+```
+
+Les 3 autres faces (pour tourner la carte), dans la même conversation :
+
+- Face est → `building__rune_school@east.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image. »
+- Face nord → `building__rune_school@north.png` : « Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image. »
+- Face ouest → `building__rune_school@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
+
+Hiver (facultatif) → `building__rune_school@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Pierre du Thing** → `building__thing_stone.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Norse Thing assembly site: a ring of standing stones on a grassy mound around a tall law stone, with a red banner. Square image, 1024x1024, transparent background.
+```
+
+Les 3 autres faces (pour tourner la carte), dans la même conversation :
+
+- Face est → `building__thing_stone@east.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image. »
+- Face nord → `building__thing_stone@north.png` : « Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image. »
+- Face ouest → `building__thing_stone@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
+
+Hiver (facultatif) → `building__thing_stone@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Cour d'entraînement** → `building__training_yard.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: a Norse training yard: a small thatched hut, wooden training posts, an archery target and a sand patch for wrestling. Square image, 1024x1024, transparent background.
+```
+
+Les 3 autres faces (pour tourner la carte), dans la même conversation :
+
+- Face est → `building__training_yard@east.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image. »
+- Face nord → `building__training_yard@north.png` : « Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image. »
+- Face ouest → `building__training_yard@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
+
+Hiver (facultatif) → `building__training_yard@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Champ des jeux** → `building__games_field.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 3x3 tiles. Subject: a Norse games field: a sand wrestling ring surrounded by a low wooden fence, a timber grandstand and a red banner on a tall pole. Square image, 1024x1024, transparent background.
+```
+
+Les 3 autres faces (pour tourner la carte), dans la même conversation :
+
+- Face est → `building__games_field@east.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image. »
+- Face nord → `building__games_field@north.png` : « Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image. »
+- Face ouest → `building__games_field@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
+
+Hiver (facultatif) → `building__games_field@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
 **Sanctuaire d'Odin** → `building__sanctuary_odin.png`
 

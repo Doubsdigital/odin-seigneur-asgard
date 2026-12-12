@@ -142,7 +142,8 @@
     "service": "Services",
     "religion": "Temples",
     "civic": "Défense",
-    "decor": "Embellissement"
+    "decor": "Embellissement",
+    "culture": "Culture"
   },
   "resource": {
     "food": "nourriture",
@@ -317,8 +318,28 @@
       "desc": "La gardienne du sauna invite les maisons sur son passage : hygiène (moitié moins d'épidémies), exigée par les grands domaines."
     },
     "skald_hall": {
-      "name": "Maison des sagas",
-      "desc": "Le conteur de sagas récite les exploits des ancêtres dans les rues : la culture, exigée par les domaines de jarl."
+      "name": "Halle des sagas",
+      "desc": "Lieu de spectacle des sagas et de la musique : chaque skalde formé à l'école des skaldes part réciter des sagas dans le quartier."
+    },
+    "skald_school": {
+      "name": "École des skaldes",
+      "desc": "Forme des skaldes (poésie, harpe, lur). Les élèves marchent jusqu'à la halle des sagas, sans servir en chemin."
+    },
+    "rune_school": {
+      "name": "École des runes",
+      "desc": "Forme les maîtres des runes et récitants des lois. Ils rejoignent la pierre du Thing."
+    },
+    "thing_stone": {
+      "name": "Pierre du Thing",
+      "desc": "Assemblée où l'on récite les lois et règle les litiges : les maîtres des runes formés à l'école portent la sagesse dans le quartier."
+    },
+    "training_yard": {
+      "name": "Cour d'entraînement",
+      "desc": "Forme lutteurs (glíma), joueurs de balle et archers. Ils rejoignent le champ des jeux."
+    },
+    "games_field": {
+      "name": "Champ des jeux",
+      "desc": "Lutte, jeu de balle, lancer de pierre : les joueurs formés à la cour d'entraînement animent le quartier."
     }
   },
   "housing": {
@@ -345,7 +366,7 @@
     "oil": "huile",
     "mead": "hydromel",
     "bath": "sauna",
-    "culture": "sagas"
+    "culture": "culture (2 piliers sur 3)"
   },
   "tax": {
     "none": "Aucun",
@@ -462,7 +483,9 @@
     "reqBuilding": "un bâtiment : {building}",
     "reqElite": "{min} notables",
     "reqFavor": "faveur de {god} à {min}",
-    "notLinked": "Pas reliée à la route d'entrée (poteau à bannière verte au bord de la carte) : aucun colon ne peut venir s'y installer."
+    "notLinked": "Pas reliée à la route d'entrée (poteau à bannière verte au bord de la carte) : aucun colon ne peut venir s'y installer.",
+    "performers": "Artistes formés en réserve : {count} (il faut une école)",
+    "school": "Envoie ses élèves à : {venues}"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",
@@ -565,7 +588,10 @@
     "tax": "Le percepteur",
     "fire": "Le veilleur du guet",
     "bath": "La gardienne du sauna",
-    "culture": "Le conteur de sagas"
+    "wisdom": "Le maître des runes",
+    "sagas": "Le skalde",
+    "games": "Le lutteur",
+    "trainee": "L'élève"
   },
   "side": {
     "views": "Vues",
@@ -589,7 +615,7 @@
     "collapse": "Usure (effondrement)",
     "goods": "Biens des maisons",
     "bath": "Sauna",
-    "culture": "Sagas"
+    "culture": "Culture (piliers reçus)"
   },
   "advisor": {
     "overview": {
@@ -657,7 +683,7 @@
       "oil": "chasseur de phoques → entrepôt → marché",
       "mead": "rucher → brasserie d'hydromel → entrepôt → marché",
       "bath": "sauna",
-      "culture": "maison des sagas"
+      "culture": "école → lieu de spectacle (2 piliers sur 3 : Thing, sagas, jeux)"
     },
     "blockedSource": "{count} maison(s) ne peuvent pas évoluer faute de : {need} ({source})",
     "wageOption": "{name} — {pay} par ouvrier/mois ({workers} % des habitants travaillent)",

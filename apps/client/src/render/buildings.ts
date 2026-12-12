@@ -531,6 +531,70 @@ const PAINTERS: Record<string, Painter> = {
     g.circle(tip[0]!, tip[1]!, 3).fill({ color: 0xb5402e });
   },
 
+  // --- Culture : écoles et lieux de spectacle -------------------------------
+
+  skald_school: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x8a9a6a);
+    longhouse(g, b.x + 0.2, b.y + 0.25, 1.5, 1.1, 10, 16, 0x5a3a22, THATCH, env);
+    // Harpe posée devant l'école.
+    prism(g, b.x + 1.6, b.y + 1.5, 0.08, 0.3, 10, GOLD);
+  },
+
+  rune_school: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x8f8a74);
+    longhouse(g, b.x + 0.2, b.y + 0.25, 1.4, 1.1, 10, 16, DARK_WOOD, TURF, env);
+    // Petites pierres gravées d'exercice.
+    for (let i = 0; i < 3; i++) prism(g, b.x + 0.35 + i * 0.45, b.y + 1.6, 0.18, 0.12, 8, STONE);
+  },
+
+  thing_stone: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x7f9a5a);
+    // Cercle de pierres levées autour de la pierre de loi.
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      prism(
+        g,
+        b.x + 0.92 + Math.cos(a) * 0.7,
+        b.y + 0.92 + Math.sin(a) * 0.7,
+        0.16,
+        0.16,
+        12,
+        STONE,
+      );
+    }
+    prism(g, b.x + 0.82, b.y + 0.82, 0.36, 0.36, 24, 0x8a8478);
+    const top = pt(b.x + 1, b.y + 1, 26);
+    g.circle(top[0]!, top[1]!, 2.5).fill({ color: 0xb5402e });
+  },
+
+  training_yard: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0xb89a6a);
+    longhouse(g, b.x + 0.15, b.y + 0.15, 0.9, 0.8, 8, 12, WOOD, THATCH, env);
+    // Poteaux d'entraînement et cibles.
+    prism(g, b.x + 1.4, b.y + 0.4, 0.1, 0.1, 16, DARK_WOOD);
+    prism(g, b.x + 1.4, b.y + 1.3, 0.1, 0.1, 16, DARK_WOOD);
+    const t = pt(b.x + 0.6, b.y + 1.55, 8);
+    g.circle(t[0]!, t[1]!, 5)
+      .fill({ color: 0xf2efe6 })
+      .circle(t[0]!, t[1]!, 2.5)
+      .fill({ color: 0xb5402e });
+  },
+
+  games_field: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x7aa04a);
+    // Lice de lutte (sable) et palissade basse autour du champ.
+    flat(g, b.x + 0.7, b.y + 0.7, 1.6, 1.6, env.winter ? 0xd8dde0 : 0xd8c08a, 1);
+    for (let i = 0; i < 6; i++) {
+      prism(g, b.x + 0.1 + i * 0.5, b.y + 0.1, 0.35, 0.08, 5, WOOD);
+      prism(g, b.x + 0.1, b.y + 0.1 + i * 0.5, 0.08, 0.35, 5, WOOD);
+    }
+    // Tribune de bois et bannière.
+    prism(g, b.x + 2.4, b.y + 0.4, 0.45, 2.2, 10, WOOD);
+    prism(g, b.x + 2.6, b.y + 0.4, 0.25, 2.2, 6, DARK_WOOD, 10);
+    prism(g, b.x + 0.4, b.y + 2.5, 0.06, 0.06, 26, DARK_WOOD);
+    flat(g, b.x + 0.46, b.y + 2.5, 0.4, 0.05, 0xb5402e, 20);
+  },
+
   temple_odin: (g, b, env) => staveChurch(g, b, 0x5a3a22, 0x3a2a1e, 0x8fb6d9, env),
   temple_thor: (g, b, env) => staveChurch(g, b, 0x6b3a22, 0x2e2a2a, 0xe0c040, env),
   temple_freyja: (g, b, env) => staveChurch(g, b, 0x7a5233, 0x3d5a2e, 0xd98aa8, env),
@@ -812,6 +876,11 @@ export function roofHeight(b: Building, rules: Rules): number {
       royal_hall: 48,
       watch_house: 30,
       skald_hall: 40,
+      skald_school: 26,
+      rune_school: 26,
+      thing_stone: 28,
+      training_yard: 22,
+      games_field: 26,
       sauna: 26,
     }[b.type] ?? 24
   );

@@ -21,7 +21,13 @@
  */
 
 import { nextInt } from "../rng";
-import { HOUSE_GOODS, getBuildingRule, getHousingLevel, isWinterMonth } from "../rules";
+import {
+  HOUSE_GOODS,
+  MAX_PERFORMERS,
+  getBuildingRule,
+  getHousingLevel,
+  isWinterMonth,
+} from "../rules";
 import type { BuildingRule, GatherRule, Resource, Rules } from "../rules";
 import { TERRAIN, buildingAt, isHouse, terrainAt, tileIndex } from "../state";
 import type { Animal, Building, GameState, Walker, WalkerKind } from "../state";
@@ -100,6 +106,14 @@ function spawnWalkers(state: GameState, rules: Rules, ctx: Tick): void {
     if (rule.roamer && count("service") === 0 && state.tick >= b.nextWalkerTick) {
       if (efficiencyPercent(b, rules) >= 50) launchService(state, rules, b);
     }
+    if (
+      rule.school &&
+      count("trainee") === 0 &&
+      state.tick >= b.nextWalkerTick &&
+      efficiencyPercent(b, rules) >= 50
+    ) {
+      launchTrainee(state, rules, b, rule.school.venues);
+    }
     if (count("buyer") === 0 && efficiencyPercent(b, rules) >= 50) {
       launchBuyerIfNeeded(state, rules, b, rule);
     }
@@ -156,6 +170,42 @@ function launchRecruiter(state: GameState, rules: Rules, b: Building): void {
   state.walkers.push(w);
 }
 
+/** Venues qui ont encore de la place pour un élève. */
+function venueWants(b: Building, venues: readonly string[]): boolean {
+  return venues.includes(b.type) && b.hasRoad && (b.performers ?? 0) < MAX_PERFORMERS;
+}
+
+/** L'école envoie un élève formé au lieu de spectacle joignable le plus proche. */
+function launchTrainee(state: GameState, rules: Rules, b: Building, venues: string[]): void {
+  const targets: number[] = [];
+  for (const v of state.buildings) {
+    if (venueWants(v, venues)) targets.push(...accessTiles(state, rules, v));
+  }
+  const path = findRoadPath(
+    state,
+    rules,
+    accessTiles(state, rules, b),
+    targets,
+    rules.walkers.maxCarrierPath,
+  );
+  if (!path) return;
+  const w = newWalker(state, rules, "trainee", b.id, path[0]!, path[1]!);
+  w.path = path.slice(2);
+  state.walkers.push(w);
+  b.nextWalkerTick = state.tick + rules.walkers.restTicks * 2;
+}
+
+/** Arrivé au lieu de spectacle, l'élève y entre : une représentation de plus en réserve. */
+function stepTrainee(state: GameState, rules: Rules, w: Walker, byId: ById): boolean {
+  if (followPath(w)) return true;
+  const home = byId.get(w.home);
+  const venues = home ? getBuildingRule(rules, home.type).school?.venues : undefined;
+  if (!venues) return false;
+  const venue = adjacentBuilding(state, w, (b) => venueWants(b, venues));
+  if (venue) venue.performers = (venue.performers ?? 0) + 1;
+  return false;
+}
+
 function launchService(state: GameState, rules: Rules, b: Building): void {
   const rule = getBuildingRule(rules, b.type);
   if (!rule.roamer) return;
@@ -165,8 +215,11 @@ function launchService(state: GameState, rules: Rules, b: Building): void {
   // La marchande d'un marché approvisionné ne sort qu'avec un panier garni.
   const stalls = rule.supply ? marketGoods(rule) : [];
   if (rule.supply && stalls.every((g) => (b.goods[g] ?? 0) <= 0)) return;
+  // Lieu de spectacle : il faut un artiste formé par une école.
+  if (rule.roamer.performers && (b.performers ?? 0) <= 0) return;
   const w = launchRoamer(state, rules, b, "service", rule.roamer.range);
   if (!w) return;
+  if (rule.roamer.performers) b.performers = (b.performers ?? 0) - 1;
   w.service = rule.roamer.service;
   if (rule.supply) {
     const cargo: Partial<Record<Resource, number>> = {};
@@ -533,6 +586,8 @@ function moveWalker(state: GameState, rules: Rules, w: Walker, ctx: Tick): boole
       return stepCarrier(state, rules, w, ctx.byId);
     case "buyer":
       return stepBuyer(state, rules, w, ctx.byId);
+    case "trainee":
+      return stepTrainee(state, rules, w, ctx.byId);
     case "gatherer":
       return stepGatherer(state, rules, w, ctx);
     case "service":

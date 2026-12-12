@@ -257,6 +257,17 @@ export class InfoPanel {
       line(i18n.t("inspect.collapseRisk", { risk: damage }), damage >= 75 ? "warn" : undefined);
     }
     if (building.roadblock) line(i18n.t("inspect.roadblock"));
+    if (rule.roamer?.performers) {
+      const n = building.performers ?? 0;
+      line(i18n.t("inspect.performers", { count: n }), n === 0 ? "warn" : undefined);
+    }
+    if (rule.school) {
+      line(
+        i18n.t("inspect.school", {
+          venues: rule.school.venues.map((v) => i18n.t(`building.${v}.name`)).join(", "),
+        }),
+      );
+    }
     if (rule.appeal) {
       const v = rule.appeal.value;
       line(

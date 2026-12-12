@@ -46,7 +46,7 @@ export type ResourceAmounts = Partial<Record<Resource, number>>;
 /**
  * Besoins qu'une maison peut exiger pour évoluer. `heat` : bois de chauffage en
  * hiver ; `wool`, `oil`, `mead` : biens livrés par la marchande ; `bath` : sauna ;
- * `culture` : skaldes.
+ * `culture` : au moins deux des trois piliers de la culture (sagesse, sagas, jeux).
  */
 export type Need =
   | "water"
@@ -72,15 +72,28 @@ export type ServiceKind =
   | "faith"
   /** Sauna : hygiène (moins d'épidémies), exigé par les notables. */
   | "bath"
-  /** Skaldes : poésie et sagas, exigées par les notables. */
-  | "culture"
+  /** Culture, pilier « sagesse et lois » : maîtres des runes de la pierre du Thing. */
+  | "wisdom"
+  /** Culture, pilier « sagas et musique » : skaldes de la halle des sagas. */
+  | "sagas"
+  /** Culture, pilier « jeux » : lutteurs et joueurs du champ des jeux. */
+  | "games"
   /** Percepteur : les maisons visitées paient l'impôt. */
   | "tax"
   /** Veilleur du guet : remet à zéro le risque d'incendie des bâtiments visités. */
   | "fire";
 
 export type BuildingCategory =
-  "road" | "housing" | "food" | "industry" | "storage" | "service" | "religion" | "decor" | "civic";
+  | "road"
+  | "housing"
+  | "food"
+  | "industry"
+  | "storage"
+  | "service"
+  | "culture"
+  | "religion"
+  | "decor"
+  | "civic";
 
 /**
  * - "land" : terrain constructible ;
@@ -164,7 +177,19 @@ export interface BuildingRule {
    * Service porté par un marcheur (marchande, guérisseuse, skalde, prêtre) :
    * il parcourt `range` cases de chemin et dessert les maisons devant lesquelles il passe.
    */
-  roamer?: { service: ServiceKind; range: number; requires?: string };
+  roamer?: {
+    service: ServiceKind;
+    range: number;
+    requires?: string;
+    /** Lieu de spectacle : l'artiste ne sort que si une école lui a envoyé un élève formé. */
+    performers?: boolean;
+  };
+  /**
+   * École (comme dans Zeus) : forme des élèves qui marchent jusqu'à l'un des lieux
+   * de spectacle `venues`. Les élèves ne servent pas les maisons en chemin et
+   * passent les barrages ; ce sont les artistes du lieu qui apportent la culture.
+   */
+  school?: { venues: string[] };
   /** Entrepôt : reçoit les ressources listées, livrées à pied ; `capacity` par ressource. */
   storage?: { resources: Resource[]; capacity?: number };
   /**
@@ -725,3 +750,9 @@ export function scaled(value: number, percent: number): number {
   if (value <= 0) return 0;
   return Math.max(1, Math.round((value * percent) / 100));
 }
+
+/** Les trois piliers de la culture ; une maison a « la culture » avec au moins `CULTURE_PILLARS_NEEDED`. */
+export const CULTURE_SERVICES: readonly ServiceKind[] = ["wisdom", "sagas", "games"];
+export const CULTURE_PILLARS_NEEDED = 2;
+/** Élèves formés qu'un lieu de spectacle peut garder en réserve. */
+export const MAX_PERFORMERS = 3;

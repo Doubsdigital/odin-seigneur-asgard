@@ -35,13 +35,13 @@ Priorité : ★★★ indispensable pour « faire Zeus » · ★★ important ·
 
 ## 4. Services et culture
 
-| Zeus                                                                         | Odin                                                      | Prio |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------- | ---- |
-| Fontaines, dispensaires, épidémies                                           | ✅ Puits, guérisseuse, maladies                           |      |
-| Philosophie, athlétisme, théâtre, chacun avec son école                      | 🟡 Maison des sagas, halle d'hydromel, sauna, sans écoles | ★★   |
-| Jeux panhelléniques (épreuves remportées par la cité)                        | ❌                                                        | ★    |
-| Embellissements variés (parcs, haies, statues, colonnades, avenues arborées) | 🟡 Jardin, pierre runique                                 | ★★   |
-| Monuments commémoratifs offerts après une victoire                           | ❌                                                        | ★    |
+| Zeus                                                                         | Odin                                                                                                                                                                                       | Prio |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| Fontaines, dispensaires, épidémies                                           | ✅ Puits, guérisseuse, maladies                                                                                                                                                            |      |
+| Philosophie, athlétisme, théâtre, chacun avec son école                      | ✅ 3 piliers nordiques : sagesse (école des runes → pierre du Thing), sagas (école des skaldes → halle des sagas), jeux (cour d'entraînement → champ des jeux) ; 2 piliers sur 3 = culture | —    |
+| Jeux panhelléniques (épreuves remportées par la cité)                        | ❌                                                                                                                                                                                         | ★    |
+| Embellissements variés (parcs, haies, statues, colonnades, avenues arborées) | 🟡 Jardin, pierre runique                                                                                                                                                                  | ★★   |
+| Monuments commémoratifs offerts après une victoire                           | ❌                                                                                                                                                                                         | ★    |
 
 ## 5. Sécurité et routes
 

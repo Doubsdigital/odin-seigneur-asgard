@@ -12,20 +12,13 @@
  */
 
 import { HOUSE_GOODS } from "../rules";
+import { CULTURE_PILLARS_NEEDED, CULTURE_SERVICES } from "../rules";
 import type { HouseGood, Need, Rules, ServiceKind } from "../rules";
 import { isHouse } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
 
-const DIRECT_NEEDS: readonly Need[] = [
-  "water",
-  "health",
-  "leisure",
-  "security",
-  "faith",
-  "bath",
-  "culture",
-];
+const DIRECT_NEEDS: readonly Need[] = ["water", "health", "leisure", "security", "faith", "bath"];
 
 /** Unités d'un bien consommées par une maison à chaque tournée de consommation. */
 export function goodsPerRound(rules: Rules, residents: number, good: HouseGood): number {
@@ -46,6 +39,8 @@ export function distributeFoodAndNeeds(state: GameState, rules: Rules, ctx: DayC
     if (!isHouse(house, rules)) continue;
     const services = ctx.coverage.get(house.id) ?? new Set();
     const met: Need[] = DIRECT_NEEDS.filter((n) => services.has(n as ServiceKind));
+    const pillars = CULTURE_SERVICES.filter((s) => services.has(s)).length;
+    if (pillars >= CULTURE_PILLARS_NEEDED) met.push("culture");
 
     if (house.residents > 0) {
       const need = Math.ceil(house.residents / rules.food.residentsPerFoodUnit);
