@@ -58,10 +58,17 @@ const index: Record<string, IndexEntry> = existsSync(INDEX)
   ? (JSON.parse(readFileSync(INDEX, "utf8")) as Record<string, IndexEntry>)
   : {};
 
-/** « decor__tree.2@winter.png » → clé « decor/tree.2@winter », base « decor/tree ». */
+/**
+ * « decor__tree.2@winter.png » → clé « decor/tree.2@winter », base « decor/tree ».
+ * Vues pour la rotation de la carte : « building__granary@east.png »
+ * (et « @north », « @west », éventuellement suivies de « @winter »).
+ */
 function parseName(file: string): { key: string; base: string } {
   const key = file.slice(0, -extname(file).length).replaceAll("__", "/");
-  const base = key.replace(/@winter$/, "").replace(/\.\d+$/, "");
+  const base = key
+    .replace(/@winter$/, "")
+    .replace(/@(east|north|west)$/, "")
+    .replace(/\.\d+$/, "");
   return { key, base };
 }
 
@@ -167,6 +174,25 @@ STRICT RULES FOR EVERY IMAGE:
 - No text, no letters, no logos, no frame, no UI, no watermark.
 - Same style, angle and lighting for every image of the series.`;
 
+/** Vues des bâtiments quand la carte tourne (la caméra fait le tour, le soleil reste en haut à gauche de l'écran). */
+const VIEWS: Array<[string, string, string]> = [
+  [
+    "east",
+    "Face est",
+    "Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the EAST: the building is turned a quarter turn on its footprint, so the side that faced the lower-right now faces the lower-left and we see its former right side. Light still comes from the upper-left of the image.",
+  ],
+  [
+    "north",
+    "Face nord",
+    "Exactly the same building, same size, style, footprint and framing, but seen from the NORTH (camera orbited 180°): we now see the back of the building. Light still comes from the upper-left of the image.",
+  ],
+  [
+    "west",
+    "Face ouest",
+    "Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image.",
+  ],
+];
+
 function prompts(): void {
   const lines: string[] = [
     "# Prompts pour les images d'Odin",
@@ -207,9 +233,20 @@ function prompts(): void {
         `Variantes (facultatif) : même prompt avec « another variation », enregistrées \`${file.replace(".png", ".2.png")}\`, \`${file.replace(".png", ".3.png")}\`…`,
         "",
       );
+    if (!flatTile && g !== "decor") {
+      lines.push(
+        "Les 3 autres faces (pour tourner la carte), dans la même conversation :",
+        "",
+        ...VIEWS.map(
+          ([suffix, fr, text]) =>
+            `- ${fr} → \`${file.replace(".png", `@${suffix}.png`)}\` : « ${text} »`,
+        ),
+        "",
+      );
+    }
     if (item.winterVariant)
       lines.push(
-        `Hiver (facultatif) → \`${file.replace(".png", "@winter.png")}\` : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »`,
+        `Hiver (facultatif) → \`${file.replace(".png", "@winter.png")}\` (et \`@east@winter\`, \`@north@winter\`, \`@west@winter\` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »`,
         "",
       );
   }
