@@ -46,6 +46,15 @@ import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
 import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./shapes";
 import { SpriteBank } from "./sprites";
+import {
+  daylight,
+  detailAt,
+  drawCloudShadows,
+  drawDetail,
+  drawFish,
+  drawGulls,
+  drawMist,
+} from "./ambience";
 import { drawViewMode } from "./viewModes";
 import type { ViewMode } from "./viewModes";
 import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
@@ -248,6 +257,14 @@ export class WorldRenderer {
   private readonly fxLayer = new Graphics();
   private readonly overlayLayer = new Graphics();
   private readonly snowLayer = new Graphics();
+  /** Ombres de nuages, brume, oiseaux : au-dessus du décor. */
+  private readonly ambientLayer = new Graphics();
+  /** Voile de lumière (aube, soir, nuit), sur tout l'écran. */
+  private readonly lightLayer = new Graphics();
+  /** Cases d'eau (pour les oiseaux, poissons et brume). */
+  private waterTiles: Array<[number, number]> = [];
+  /** Automne : les deux mois avant l'hiver. */
+  private autumn = false;
   private drawnTerrainKey = "";
   private drawnObjectsKey = "";
   private flakes: Flake[] = [];
@@ -275,10 +292,11 @@ export class WorldRenderer {
       this.patches,
       this.undergrowth,
       this.scene,
+      this.ambientLayer,
       this.fxLayer,
       this.overlayLayer,
     );
-    this.app.stage.addChild(this.world, this.snowLayer);
+    this.app.stage.addChild(this.world, this.lightLayer, this.snowLayer);
     this.flakes = Array.from({ length: 140 }, (_, i) => ({
       x: hash2(i, 1) * 2000,
       y: hash2(i, 2) * 1200,
@@ -331,7 +349,12 @@ export class WorldRenderer {
     const date = dateFromTick(state.tick, rules);
     const winter = isWinterMonth(rules, date.month);
 
-    const terrainKey = `${state.seed}:${state.width}:${winter}:${viewRotation()}`;
+    const winters = rules.seasons.winterMonths;
+    this.autumn =
+      !winter &&
+      (winters.includes((date.month + 1) % rules.time.monthsPerYear) ||
+        winters.includes((date.month + 2) % rules.time.monthsPerYear));
+    const terrainKey = `${state.seed}:${state.width}:${winter}:${this.autumn}:${viewRotation()}`;
     if (terrainKey !== this.drawnTerrainKey) {
       this.drawTerrain(state, winter);
       this.drawnTerrainKey = terrainKey;
@@ -346,6 +369,7 @@ export class WorldRenderer {
     // Eau vivante : la houle dérive lentement, les hauts-fonds respirent.
     this.ocean.tilePosition.set((now * 0.006) % 4096, Math.sin(now / 2600) * 6);
     this.shallows.alpha = 0.85 + Math.sin(now / 1900) * 0.15;
+    this.drawAmbience(state, rules, now);
     this.drawFx(state, rules, now, alpha);
     this.scene.alpha = this.viewMode === "normal" ? 1 : 0.45;
     this.fxLayer.alpha = this.scene.alpha;
@@ -361,6 +385,11 @@ export class WorldRenderer {
     const palette = winter ? WINTER : SUMMER;
     this.drawCoast(state, winter);
     this.drawShallows(state, winter);
+    this.waterTiles = [];
+    for (let y = 0; y < state.height; y++)
+      for (let x = 0; x < state.width; x++)
+        if (state.terrain[y * state.width + x] === TERRAIN.Water && hash2(x * 7, y * 3) > 0.55)
+          this.waterTiles.push([x, y]);
     this.drawGroundPatches(state, winter);
     this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {
@@ -478,7 +507,10 @@ export class WorldRenderer {
       for (let dy = -2; dy <= 2; dy++)
         for (let dx = -2; dx <= 2; dx++)
           if (!water(x + dx, y + dy)) near = Math.min(near, Math.max(Math.abs(dx), Math.abs(dy)));
-      return near > 2 ? null : `rgba(${tint},${near === 1 ? 0.62 : 0.28})`;
+      if (near > 2) return null;
+      // Hiver : glace le long des rives.
+      if (winter && near === 1) return "rgba(232,240,245,0.9)";
+      return `rgba(${tint},${near === 1 ? 0.62 : 0.28})`;
     });
   }
 
@@ -493,6 +525,8 @@ export class WorldRenderer {
       if (t !== TERRAIN.Grass) return null;
       // Bruit à grande échelle : deux octaves de hash lissées par le flou.
       const n = hash2(x >> 3, (y >> 3) + 11) * 0.65 + hash2(x >> 1, (y >> 1) + 23) * 0.35;
+      if (this.autumn && n > 0.4)
+        return `rgba(190,130,50,${Math.min(0.6, (n - 0.4) * 1.5).toFixed(2)})`; // herbe rousse
       if (n > 0.68) return `rgba(176,150,78,${((n - 0.68) * 1.6).toFixed(2)})`; // herbe sèche
       if (n < 0.3) return `rgba(52,96,30,${((0.3 - n) * 1.4).toFixed(2)})`; // herbe grasse
       return null;
@@ -680,6 +714,20 @@ export class WorldRenderer {
             },
           });
         } else if (
+          (t === TERRAIN.Grass || t === TERRAIN.Meadow) &&
+          !state.occupancy[tileIndex(state, x, y)] &&
+          !this.nearWater(state, x, y) &&
+          detailAt(x, y) &&
+          !forestNear(state, x, y)
+        ) {
+          // Petits détails : rochers, buissons, fleurs, troncs couchés.
+          const kind = detailAt(x, y)!;
+          const autumn = this.autumn;
+          items.push({
+            depth: depthAt(x + 0.5, y + 0.5),
+            draw: (g) => drawDetail(g, kind, x, y, winter, autumn),
+          });
+        } else if (
           t === TERRAIN.Grass &&
           !state.occupancy[tileIndex(state, x, y)] &&
           !isSlope(state, x, y) &&
@@ -819,6 +867,11 @@ export class WorldRenderer {
       const band = this.staticBand(Math.floor(item.depth));
       const s = item.sprite;
       const sprite = s ? this.sprites.make(s.key, s.size, s.south, s.pick, winter) : null;
+      if (sprite && this.autumn) {
+        // Automne : bouleaux dorés, sapins un peu plus sombres.
+        if (s!.key === "decor/birch") sprite.tint = 0xffb050;
+        else if (s!.key === "decor/tree") sprite.tint = 0xd8d4b8;
+      }
       if (sprite) {
         band.addChild(sprite);
         if (item.extra) item.extra(WorldRenderer.tailGraphics(band));
@@ -829,6 +882,48 @@ export class WorldRenderer {
   }
 
   // --- Animations -----------------------------------------------------------
+
+  /** Nuages, brume, oiseaux, poissons, lumière du moment et feux la nuit. */
+  private drawAmbience(state: GameState, rules: Rules, now: number): void {
+    const light = daylight(now);
+    const a = this.ambientLayer.clear();
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const [x, y] of [
+      [0, 0],
+      [state.width, 0],
+      [0, state.height],
+      [state.width, state.height],
+    ] as const) {
+      const p = tileToWorld(x, y);
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+      maxY = Math.max(maxY, p.y);
+    }
+    drawCloudShadows(a, { x: minX, y: minY, w: maxX - minX, h: maxY - minY }, now);
+    drawMist(a, this.waterTiles, now, light.mist);
+    drawFish(a, this.waterTiles, now);
+    drawGulls(a, this.waterTiles, now);
+    // Nuit : les maisons habitées s'allument.
+    if (light.night > 0) {
+      for (const b of state.buildings) {
+        if (!isHouse(b, rules) || b.residents <= 0) continue;
+        const c = tileToWorld(b.x + b.size / 2, b.y + b.size / 2);
+        const flicker = 0.85 + Math.sin(now / 180 + b.id) * 0.15;
+        a.circle(c.x, c.y - 10, 22).fill({ color: 0xffa040, alpha: 0.16 * light.night * flicker });
+        a.circle(c.x, c.y - 10, 7).fill({ color: 0xffd080, alpha: 0.5 * light.night * flicker });
+      }
+    }
+    const l = this.lightLayer.clear();
+    if (light.alpha > 0.005)
+      l.rect(0, 0, this.app.screen.width, this.app.screen.height).fill({
+        color: light.color,
+        alpha: light.alpha,
+      });
+  }
 
   private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();

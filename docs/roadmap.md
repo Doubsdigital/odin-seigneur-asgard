@@ -294,3 +294,12 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Chaque carte a des plateaux plats reliés par des pentes d'un seul niveau (0 à 3 ou 4 selon le type ; l'archipel reste bas), niveau 0 au bord de l'eau, plus haut au pied des montagnes.
 - On ne bâtit que sur un sol de niveau ; chemins, avenues, ponts et murs suivent la pente.
 - Affichage : tout est surélevé selon la hauteur, les pentes à l'ombre s'assombrissent, le clic tient compte du relief.
+
+## Terrain façon Zeus, en moderne ✅ (lots 1 et 2)
+
+- Relief seulement autour des montagnes (la plaine reste plate), pentes rocheuses, plateaux dans les cuvettes.
+- Mer continue avec hauts-fonds turquoise (glace en hiver), plages irrégulières, herbe variée, sous-bois et lisières.
+- Petits détails (rochers, buissons, fleurs, troncs), oiseaux de mer, poissons, ombres de nuages, brume.
+- Lumière : aube, plein jour, soir doré, nuit bleutée avec maisons éclairées (cycle de 8 minutes réelles).
+- Automne : bouleaux dorés, herbe rousse.
+- Reste (lot 3) : montagnes plus variées, routes qui s'usent, horizon au bord de la carte, mini-carte peinte.
