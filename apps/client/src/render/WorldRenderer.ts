@@ -35,7 +35,6 @@ import {
   turn,
   depthAt,
   footprint,
-  northCorner,
   setViewRotation,
   southCorner,
   tileToWorld,
@@ -52,6 +51,9 @@ import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
 import { drawGod, drawHero } from "./gods";
 
 /** Clé d'image du sol pour chaque terrain. */
+/** Agrandissement des images de sol pour que les tuiles se recouvrent (pas de jointures). */
+const GROUND_OVERLAP = 1.04;
+
 const TERRAIN_KEYS: Record<number, string> = {
   [TERRAIN.Grass]: "terrain/grass",
   [TERRAIN.Water]: "terrain/water",
@@ -246,11 +248,13 @@ export class WorldRenderer {
         const n = hash2(x, y);
         const key = sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
         if (key && this.sprites.has(key)) {
-          // Image du sol : posée par son coin nord, aussi large qu'une tuile.
-          const north = northCorner(x, y);
-          const tile = this.sprites.make(key, 1, { x: north.x, y: north.y }, n, winter);
+          // Image du sol, centrée sur la tuile et un peu plus grande qu'elle :
+          // les tuiles voisines se chevauchent et cachent leurs bords estompés.
+          const center = tileToWorld(x + 0.5, y + 0.5);
+          const tile = this.sprites.make(key, 1, center, n, winter);
           if (tile) {
-            tile.anchor.set(0.5, 0);
+            tile.anchor.set(0.5, 0.5);
+            tile.scale.set(tile.scale.x * GROUND_OVERLAP, tile.scale.y * GROUND_OVERLAP);
             this.terrainSprites.addChild(tile);
             continue;
           }

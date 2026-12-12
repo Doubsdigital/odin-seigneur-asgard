@@ -8,7 +8,7 @@
  */
 
 import type { Texture } from "pixi.js";
-import { Assets, Sprite } from "pixi.js";
+import { Assets, Sprite, Texture as PixiTexture } from "pixi.js";
 import { TILE_W } from "./iso";
 
 export interface SpriteEntry {
@@ -48,7 +48,10 @@ export class SpriteBank {
       Object.entries(index).map(async ([key, entry]) => {
         try {
           const texture = await Assets.load<Texture>(`${base}sprites/${entry.file}`);
-          this.loaded.set(key, { texture, entry });
+          this.loaded.set(key, {
+            texture: key.startsWith("terrain/") ? trimGround(texture) : texture,
+            entry,
+          });
         } catch {
           // Image illisible : on garde le dessin d'origine.
         }
@@ -99,4 +102,36 @@ export class SpriteBank {
     sprite.position.set(south.x + (entry.dx ?? 0), south.y + (entry.dy ?? 0));
     return sprite;
   }
+}
+
+/** Part de l'image de sol gardée autour du centre : le liseré du bord est rogné. */
+const GROUND_KEEP = 0.84;
+
+/**
+ * Les images de sol générées ont un liseré (plus clair ou plus sombre) le long
+ * du losange, qui dessine un quadrillage une fois les tuiles posées. On agrandit
+ * l'image autour de son centre et on la recoupe au losange : il ne reste que
+ * l'intérieur, sans bord.
+ */
+function trimGround(texture: Texture): Texture {
+  const source = texture.source.resource as CanvasImageSource | undefined;
+  const w = texture.width;
+  const h = texture.height;
+  if (!source || typeof document === "undefined") return texture;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return texture;
+  ctx.beginPath();
+  ctx.moveTo(w / 2, 0);
+  ctx.lineTo(w, h / 2);
+  ctx.lineTo(w / 2, h);
+  ctx.lineTo(0, h / 2);
+  ctx.closePath();
+  ctx.clip();
+  const sw = w * GROUND_KEEP;
+  const sh = h * GROUND_KEEP;
+  ctx.drawImage(source, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, w, h);
+  return PixiTexture.from(canvas);
 }
