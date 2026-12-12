@@ -220,6 +220,10 @@ export class ReferenceBuilder {
       )
         applyCommand(state, rules, { type: "openRoute", city });
     }
+    // Livre les demandes des cités dès que le stock le permet.
+    const req = state.world.request;
+    if (req && state.city.stock[req.resource] >= req.amount + 50)
+      applyCommand(state, rules, { type: "fulfillRequest" });
     // Pillards trop forts pour la garnison : on paie le tribut si le trésor le permet.
     if (state.invasion && cityDefense(state, rules) < state.invasion.strength)
       applyCommand(state, rules, { type: "payTribute" });

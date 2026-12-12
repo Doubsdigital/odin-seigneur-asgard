@@ -270,12 +270,43 @@ export interface WorldCityRule {
   sells: Partial<Record<Resource, TradeOffer>>;
 }
 
+/** Diplomatie (d'après Zeus) : relations, demandes des cités, cadeaux, alliés. */
+export interface DiplomacyRule {
+  /** Relation de départ selon l'attitude de la cité (0–100). */
+  startRelation: Record<CityAttitude, number>;
+  /** Chaque mois, la relation revient d'un point vers sa valeur de départ. */
+  driftPerMonth: number;
+  /** Chance mensuelle (pour mille) qu'une cité demande des marchandises. */
+  requestPerMille: number;
+  requestDays: number;
+  requestMin: number;
+  requestMax: number;
+  /** Or reçu en récompense, en % du prix de vente des marchandises livrées. */
+  rewardPercent: number;
+  requestGain: number;
+  requestLoss: number;
+  /** Cadeau en or : 1 point de relation par tranche, plafonné par cadeau. */
+  giftGold: number;
+  giftGoldPerPoint: number;
+  /** En dessous, impossible d'ouvrir une route avec cette cité. */
+  minRouteRelation: number;
+  /** Au-dessus : cité alliée, elle envoie des guerriers contre les pillards. */
+  allyRelation: number;
+  allyDefense: number;
+  /** Au-dessus, la cité rivale ne lance plus d'invasion. */
+  peaceRelation: number;
+  /** Tribut payé : la rivale est un peu apaisée ; invasion repoussée : elle enrage. */
+  tributeGain: number;
+  repelledLoss: number;
+}
+
 export interface WorldRule {
   /** Position de notre cité sur la carte du monde. */
   home: { x: number; y: number };
   /** Routes ouvertes dès le début de la partie (le marché voisin). */
   startRoutes?: string[];
   cities: WorldCityRule[];
+  diplomacy?: DiplomacyRule;
 }
 
 /** Armée : huscarls formés à la halle des guerriers, drakkars bâtis au chantier naval. */

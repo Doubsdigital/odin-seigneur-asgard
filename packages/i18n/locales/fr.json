@@ -500,7 +500,13 @@
     "invasionWarning": "Des voiles à l'horizon ! Des pillards (force {strength}) débarquent dans {days} jours. Tribut possible : {tribute} ⛁ (conseiller Armée).",
     "tributePaid": "Tribut payé ({gold} ⛁) : les pillards font demi-tour.",
     "invasionRepelled": "Les pillards sont repoussés (force {strength} contre {defense}) ! {lost} huscarls sont tombés.",
-    "invasionLost": "Les pillards ont gagné (force {strength} contre {defense}) : {gold} ⛁ pillés, {burned} bâtiments incendiés."
+    "invasionLost": "Les pillards ont gagné (force {strength} contre {defense}) : {gold} ⛁ pillés, {burned} bâtiments incendiés.",
+    "cityRequest": "{cityName} demande {amount} {resourceName} sous {days} jours (conseiller Monde).",
+    "requestFulfilled": "{cityName} vous remercie pour la livraison : {gold} ⛁ et une relation renforcée.",
+    "requestFailed": "Vous n'avez pas livré {cityName} : la cité est vexée.",
+    "becameAlly": "{cityName} devient votre alliée : ses guerriers vous aideront contre les pillards !",
+    "invasionWarningFrom": "Des voiles de {cityName} à l'horizon ! Des pillards (force {strength}) débarquent dans {days} jours. Tribut possible : {tribute} ⛁ (conseiller Armée).",
+    "invasionRepelledAllies": "Les pillards sont repoussés avec l'aide de vos alliés (force {strength} contre {defense}) ! {lost} huscarls sont tombés."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -526,7 +532,10 @@
     "unknownCity": "Cité inconnue.",
     "noTrade": "Pas de commerce possible avec cette cité.",
     "routeAlreadyOpen": "Cette route est déjà ouverte.",
-    "unknownResource": "Ressource inconnue."
+    "unknownResource": "Ressource inconnue.",
+    "noRequest": "Aucune demande en cours.",
+    "notEnoughGoods": "Pas assez de marchandises en stock.",
+    "relationTooLow": "Relation trop froide avec cette cité."
   },
   "walker": {
     "market": "La marchande",
@@ -698,7 +707,8 @@
     "raiders": "Une flotte de pillards (force {strength}) débarque dans {days} jours.",
     "weWin": "Notre force suffit pour les repousser.",
     "weLose": "Nous sommes trop faibles : ils pilleront le trésor et brûleront des bâtiments.",
-    "payTribute": "Payer le tribut ({gold}) pour qu'ils repartent"
+    "payTribute": "Payer le tribut ({gold}) pour qu'ils repartent",
+    "allies": "Cités alliées"
   },
   "world": {
     "hint": "Ouvrez des routes commerciales vers les cités du monde, puis réglez ce que vos comptoirs vendent ou achètent chaque mois. Chaque cité limite ses quantités par an.",
@@ -729,7 +739,22 @@
       "none": "—",
       "sell": "Vendre",
       "buy": "Acheter"
-    }
+    },
+    "relation": "Relation : {value} / 100",
+    "status": {
+      "ally": "alliée",
+      "fair": "cordiale",
+      "cold": "froide",
+      "hostile": "hostile",
+      "peace": "apaisée"
+    },
+    "allyHint": "À {ally} et plus, la cité devient alliée : elle envoie des guerriers (force {defense}) quand les pillards débarquent. Livrer ses demandes et offrir des cadeaux améliore la relation.",
+    "rivalHint": "À {peace} et plus, Jomsborg est apaisée et cesse ses raids. Tributs et cadeaux l'apaisent ; repousser ses pillards l'irrite.",
+    "gift": "Offrir un cadeau ({gold} ⛁)",
+    "giftSent": "Cadeau envoyé à {city} : la relation s'améliore.",
+    "relationTooLow": "Relation trop froide pour ouvrir une route (il faut {min}).",
+    "request": "{city} demande {amount} {resource} dans {days} jours (en stock : {have}).",
+    "fulfill": "Livrer {amount} {resource}"
   },
   "city": {
     "kaupang": {

@@ -38,6 +38,8 @@ export type Command =
   | { type: "sendOnQuest" }
   | { type: "payTribute" }
   | { type: "openRoute"; city: string }
+  | { type: "fulfillRequest" }
+  | { type: "sendGift"; city: string }
   | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
@@ -65,6 +67,9 @@ export type CommandError =
   | "noTrade"
   | "routeAlreadyOpen"
   | "unknownResource"
+  | "noRequest"
+  | "notEnoughGoods"
+  | "relationTooLow"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -172,7 +177,19 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       if (!c) return fail("unknownCity");
       if (c.routeCost <= 0 || c.attitude === "rival") return fail("noTrade");
       if (state.world.routes.includes(c.id)) return fail("routeAlreadyOpen");
+      const minRelation = rules.world.diplomacy?.minRouteRelation ?? 0;
+      if ((state.world.relations[c.id] ?? 50) < minRelation) return fail("relationTooLow");
       return state.city.treasury >= c.routeCost ? OK : fail("notEnoughMoney");
+    }
+    case "fulfillRequest": {
+      const req = state.world.request;
+      if (!req) return fail("noRequest");
+      return state.city.stock[req.resource] >= req.amount ? OK : fail("notEnoughGoods");
+    }
+    case "sendGift": {
+      const d = rules.world.diplomacy;
+      if (!d || !rules.world.cities.some((c) => c.id === command.city)) return fail("unknownCity");
+      return state.city.treasury >= d.giftGold ? OK : fail("notEnoughMoney");
     }
     case "setTradeOrder":
       return RESOURCES.includes(command.resource) && command.keep >= 0
@@ -233,6 +250,25 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       if (!c) break;
       state.city.treasury -= c.routeCost;
       state.world.routes.push(c.id);
+      break;
+    }
+    case "fulfillRequest": {
+      const req = state.world.request;
+      const d = rules.world.diplomacy;
+      if (!req || !d) break;
+      takeStock(state, rules, req.resource, req.amount);
+      state.world.pendingFulfilled = true;
+      break;
+    }
+    case "sendGift": {
+      const d = rules.world.diplomacy;
+      if (!d) break;
+      state.city.treasury -= d.giftGold;
+      const gain = Math.floor(d.giftGold / d.giftGoldPerPoint);
+      state.world.relations[command.city] = Math.min(
+        100,
+        (state.world.relations[command.city] ?? 50) + gain,
+      );
       break;
     }
     case "setTradeOrder":

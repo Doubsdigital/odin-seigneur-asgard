@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 export const TERRAIN = {
   Grass: 0,
@@ -199,6 +199,14 @@ export interface WorldState {
   /** Unités échangées cette année, par « cité:ressource ». */
   traded: Record<string, number>;
   orders: Partial<Record<Resource, TradeOrder>>;
+  /** Relation avec chaque cité (0–100). */
+  relations: Record<string, number>;
+  /** Demande en cours d'une cité : marchandises à livrer avant `deadline`. */
+  request: { city: string; resource: Resource; amount: number; deadline: number } | null;
+  /** Livraison faite (récompense et événement au tick suivant). */
+  pendingFulfilled?: boolean;
+  /** Cités alliées (relation au-dessus du seuil d'alliance). */
+  allies: string[];
 }
 
 export interface CityState {

@@ -59,6 +59,10 @@ const TONES: Record<GameEvent["type"], Tone> = {
   tributePaid: "info",
   invasionRepelled: "good",
   invasionLost: "bad",
+  cityRequest: "info",
+  requestFulfilled: "good",
+  requestFailed: "bad",
+  becameAlly: "good",
   victory: "good",
   defeat: "bad",
 };
@@ -134,6 +138,24 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
     case "questFailed":
       params.heroName = i18n.t(`hero.${event.hero}.name`);
       params.godName = i18n.t(`god.${event.god}.name`);
+      break;
+    case "cityRequest":
+      params.cityName = i18n.t(`city.${event.city}.name`);
+      params.resourceName = i18n.t(`resource.${event.resource}`);
+      break;
+    case "requestFulfilled":
+    case "requestFailed":
+    case "becameAlly":
+      params.cityName = i18n.t(`city.${event.city}.name`);
+      break;
+    case "invasionWarning":
+      if (event.city) {
+        key = "event.invasionWarningFrom";
+        params.cityName = i18n.t(`city.${event.city}.name`);
+      }
+      break;
+    case "invasionRepelled":
+      if (event.allies > 0) key = "event.invasionRepelledAllies";
       break;
     case "lokiDestroyed":
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);

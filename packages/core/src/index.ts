@@ -26,6 +26,6 @@ export { averageFavor } from "./systems/religion";
 export { objectiveProgress } from "./systems/objectives";
 export { sanctuaryPercent } from "./systems/divine";
 export { requirementMet } from "./systems/heroes";
-export { cityDefense } from "./systems/army";
+export { alliedDefense, cityDefense } from "./systems/army";
 export { entryNetwork, layRoad, linkedToEntry } from "./world/entry";
 export type { ObjectiveProgress } from "./systems/objectives";

@@ -15,6 +15,8 @@ export interface WorldActions {
   onTradeOrder(resource: Resource, mode: "none" | "sell" | "buy", keep: number): void;
   /** Redessine le panneau (sélection d'une cité sur la carte). */
   onRefresh(): void;
+  onFulfill(): void;
+  onGift(city: string): void;
 }
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -148,6 +150,76 @@ function offers(
   return parts.length > 0 ? parts.join(" · ") : "—";
 }
 
+/** Relation (0–100), statut et bouton de cadeau. */
+function relationNodes(
+  state: GameState,
+  rules: Rules,
+  c: WorldCityRule,
+  i18n: Translator,
+  a: WorldActions,
+): Node[] {
+  const d = rules.world.diplomacy;
+  if (!d) return [];
+  const value = state.world.relations[c.id] ?? 50;
+  const status =
+    c.attitude === "rival"
+      ? value >= d.peaceRelation
+        ? "peace"
+        : "hostile"
+      : value >= d.allyRelation
+        ? "ally"
+        : value >= d.minRouteRelation
+          ? "fair"
+          : "cold";
+  const bar = el("progress", { max: 100, value, class: "relation-bar" });
+  const gift = el("button", {}, `🎁 ${i18n.t("world.gift", { gold: d.giftGold })}`);
+  gift.disabled = state.city.treasury < d.giftGold;
+  gift.addEventListener("click", () => a.onGift(c.id));
+  const hint =
+    c.attitude === "rival"
+      ? i18n.t("world.rivalHint", { peace: d.peaceRelation })
+      : i18n.t("world.allyHint", { ally: d.allyRelation, defense: d.allyDefense });
+  return [
+    el(
+      "p",
+      { class: status === "ally" || status === "peace" ? "good" : status === "fair" ? "" : "warn" },
+      `🤝 ${i18n.t("world.relation", { value })} — ${i18n.t(`world.status.${status}`)} `,
+      bar,
+    ),
+    el("p", { class: "muted" }, hint),
+    gift,
+  ];
+}
+
+/** Demande en cours d'une cité, avec le bouton de livraison. */
+function requestNodes(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node[] {
+  const req = state.world.request;
+  if (!req) return [];
+  const days = Math.max(0, Math.ceil((req.deadline - state.tick) / rules.time.ticksPerDay));
+  const have = state.city.stock[req.resource];
+  const send = el(
+    "button",
+    { class: "primary" },
+    `📦 ${i18n.t("world.fulfill", { amount: req.amount, resource: i18n.t(`resource.${req.resource}`) })}`,
+  );
+  send.disabled = have < req.amount;
+  send.addEventListener("click", () => a.onFulfill());
+  return [
+    el(
+      "p",
+      { class: "warn" },
+      `📜 ${i18n.t("world.request", {
+        city: i18n.t(`city.${req.city}.name`),
+        amount: req.amount,
+        resource: i18n.t(`resource.${req.resource}`),
+        days,
+        have,
+      })}`,
+    ),
+    send,
+  ];
+}
+
 function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node[] {
   const c = rules.world.cities.find((x) => x.id === selected);
   if (!c) return [el("p", { class: "muted" }, i18n.t("world.pick"))];
@@ -155,6 +227,7 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
   const nodes: Node[] = [
     el("h3", {}, `${i18n.t(`city.${c.id}.name`)} — ${i18n.t(`world.attitude.${c.attitude}`)}`),
     el("p", { class: "muted" }, i18n.t(`city.${c.id}.desc`)),
+    ...relationNodes(state, rules, c, i18n, a),
   ];
   if (c.attitude === "rival" || c.routeCost <= 0) {
     nodes.push(el("p", { class: "warn" }, i18n.t("world.noTrade")));
@@ -172,7 +245,11 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
       { class: "primary" },
       `⛵ ${i18n.t("world.openRoute", { cost: c.routeCost })}`,
     );
-    b.disabled = state.city.treasury < c.routeCost;
+    const minRelation = rules.world.diplomacy?.minRouteRelation ?? 0;
+    const tooLow = (state.world.relations[c.id] ?? 50) < minRelation;
+    b.disabled = state.city.treasury < c.routeCost || tooLow;
+    if (tooLow)
+      nodes.push(el("p", { class: "warn" }, i18n.t("world.relationTooLow", { min: minRelation })));
     b.addEventListener("click", () => a.onOpenRoute(c.id));
     nodes.push(b);
   }
@@ -260,6 +337,7 @@ export function worldPanel(
   return [
     el("p", { class: "muted" }, i18n.t("world.hint")),
     ...(hasPost ? [] : [el("p", { class: "warn" }, i18n.t("world.noPost"))]),
+    ...requestNodes(state, rules, i18n, a),
     map(state, rules, i18n, a),
     ...cityCard(state, rules, i18n, a),
     el("h3", {}, i18n.t("world.ordersTitle")),

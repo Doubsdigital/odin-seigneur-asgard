@@ -239,5 +239,28 @@
       "buys": {},
       "sells": {}
     }
-  ]
+  ],
+  "diplomacy": {
+    "startRelation": {
+      "friendly": 60,
+      "neutral": 40,
+      "rival": 10
+    },
+    "driftPerMonth": 1,
+    "requestPerMille": 250,
+    "requestDays": 120,
+    "requestMin": 30,
+    "requestMax": 120,
+    "rewardPercent": 200,
+    "requestGain": 15,
+    "requestLoss": 12,
+    "giftGold": 250,
+    "giftGoldPerPoint": 25,
+    "minRouteRelation": 30,
+    "allyRelation": 80,
+    "allyDefense": 50,
+    "peaceRelation": 50,
+    "tributeGain": 10,
+    "repelledLoss": 5
+  }
 }

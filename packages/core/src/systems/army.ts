@@ -21,15 +21,22 @@ import { refreshRoadAccess } from "./access";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
 import { takeStock } from "./stock";
+import { changeRelation, raidingCity } from "./diplomacy";
 
 function working(b: Building, rules: Rules): boolean {
   return b.hasRoad && !b.onStrike && efficiencyPercent(b, rules) > 0;
+}
+
+/** Guerriers envoyés par les cités alliées. */
+export function alliedDefense(state: GameState, rules: Rules): number {
+  return state.world.allies.length * (rules.world.diplomacy?.allyDefense ?? 0);
 }
 
 /** Force de la cité face aux pillards. */
 export function cityDefense(state: GameState, rules: Rules): number {
   const army = rules.army;
   let power = army ? state.huscarls * army.huscarlPower + state.drakkars * army.drakkarPower : 0;
+  power += alliedDefense(state, rules);
   for (const b of state.buildings) {
     const defense = getBuildingRule(rules, b.type).defense;
     if (defense && working(b, rules)) {
@@ -73,6 +80,8 @@ export function armyDay(state: GameState, rules: Rules, ctx: DayContext): void {
   if (state.pendingTribute) {
     state.pendingTribute = false;
     state.invasion = null;
+    const rival = raidingCity(state, rules);
+    if (rival) changeRelation(state, rival, rules.world.diplomacy?.tributeGain ?? 0);
     ctx.events.push({ type: "tributePaid", gold: inv.tribute });
     return;
   }
@@ -86,7 +95,15 @@ export function armyDay(state: GameState, rules: Rules, ctx: DayContext): void {
     );
     state.huscarls -= lost;
     state.invasionsRepelled++;
-    ctx.events.push({ type: "invasionRepelled", strength: inv.strength, defense, lost });
+    const rival = raidingCity(state, rules);
+    if (rival) changeRelation(state, rival, -(rules.world.diplomacy?.repelledLoss ?? 0));
+    ctx.events.push({
+      type: "invasionRepelled",
+      strength: inv.strength,
+      defense,
+      lost,
+      allies: state.world.allies.length,
+    });
     return;
   }
   const s = rules.invasions;
@@ -114,7 +131,10 @@ export function armyMonth(state: GameState, rules: Rules, date: GameDate, ctx: D
 
   const s = rules.invasions;
   if (!s || state.invasion || date.year < s.firstYear) return;
-  if (state.city.population < s.minPopulation || !chancePerMille(state, s.perMille)) return;
+  if (state.city.population < s.minPopulation) return;
+  // Jomsborg apaisée : plus de raids.
+  const rival = raidingCity(state, rules);
+  if (rival === undefined || !chancePerMille(state, s.perMille)) return;
   const level = getDifficulty(rules, state.city.difficulty);
   const base = Math.floor(s.baseStrength * Math.sqrt(date.year + 1));
   const strength = scaled(base, level.invasionPercent ?? 100);
@@ -124,5 +144,11 @@ export function armyMonth(state: GameState, rules: Rules, date: GameDate, ctx: D
     arrives: state.tick + s.warningDays * rules.time.ticksPerDay,
     tribute,
   };
-  ctx.events.push({ type: "invasionWarning", strength, days: s.warningDays, tribute });
+  ctx.events.push({
+    type: "invasionWarning",
+    strength,
+    days: s.warningDays,
+    tribute,
+    ...(rival ? { city: rival } : {}),
+  });
 }

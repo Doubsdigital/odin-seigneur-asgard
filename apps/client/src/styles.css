@@ -594,3 +594,8 @@ button.primary {
 .keep-input {
   width: 5em;
 }
+
+.relation-bar {
+  width: 6em;
+  vertical-align: middle;
+}

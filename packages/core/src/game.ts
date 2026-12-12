@@ -56,7 +56,19 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     pendingTribute: false,
     entry: null,
     exit: null,
-    world: { routes: [...(rules.world.startRoutes ?? [])], traded: {}, orders: {} },
+    world: {
+      routes: [...(rules.world.startRoutes ?? [])],
+      traded: {},
+      orders: {},
+      relations: Object.fromEntries(
+        rules.world.cities.map((c) => [
+          c.id,
+          rules.world.diplomacy?.startRelation[c.attitude] ?? 50,
+        ]),
+      ),
+      request: null,
+      allies: [],
+    },
     nextMonsterId: 1,
     animals: [],
     nextAnimalId: 1,

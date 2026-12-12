@@ -500,7 +500,13 @@
     "invasionWarning": "Sails on the horizon! Raiders (strength {strength}) land in {days} days. Tribute possible: {tribute} ⛁ (Army advisor).",
     "tributePaid": "Tribute paid ({gold} ⛁): the raiders turn back.",
     "invasionRepelled": "The raiders are driven back (strength {strength} vs {defense})! {lost} huscarls fell.",
-    "invasionLost": "The raiders won (strength {strength} vs {defense}): {gold} ⛁ looted, {burned} buildings burned."
+    "invasionLost": "The raiders won (strength {strength} vs {defense}): {gold} ⛁ looted, {burned} buildings burned.",
+    "cityRequest": "{cityName} asks for {amount} {resourceName} within {days} days (World advisor).",
+    "requestFulfilled": "{cityName} thanks you for the delivery: {gold} ⛁ and a stronger relation.",
+    "requestFailed": "You did not deliver to {cityName}: the city is offended.",
+    "becameAlly": "{cityName} becomes your ally: its warriors will help you against raiders!",
+    "invasionWarningFrom": "Sails from {cityName} on the horizon! Raiders (strength {strength}) land in {days} days. Tribute possible: {tribute} ⛁ (Army advisor).",
+    "invasionRepelledAllies": "The raiders are driven back with your allies' help (strength {strength} vs {defense})! {lost} huscarls fell."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -526,7 +532,10 @@
     "unknownCity": "Unknown city.",
     "noTrade": "No trade possible with this city.",
     "routeAlreadyOpen": "This route is already open.",
-    "unknownResource": "Unknown resource."
+    "unknownResource": "Unknown resource.",
+    "noRequest": "No request pending.",
+    "notEnoughGoods": "Not enough goods in store.",
+    "relationTooLow": "Relation too cold with this city."
   },
   "walker": {
     "market": "The market woman",
@@ -698,7 +707,8 @@
     "raiders": "A raider fleet (strength {strength}) lands in {days} days.",
     "weWin": "Our strength is enough to drive them back.",
     "weLose": "We are too weak: they will loot the treasury and burn buildings.",
-    "payTribute": "Pay tribute ({gold}) to send them away"
+    "payTribute": "Pay tribute ({gold}) to send them away",
+    "allies": "Allied cities"
   },
   "world": {
     "hint": "Open trade routes to the cities of the world, then choose what your trading posts sell or buy each month. Each city limits its quantities per year.",
@@ -729,7 +739,22 @@
       "none": "—",
       "sell": "Sell",
       "buy": "Buy"
-    }
+    },
+    "relation": "Relation: {value} / 100",
+    "status": {
+      "ally": "allied",
+      "fair": "cordial",
+      "cold": "cold",
+      "hostile": "hostile",
+      "peace": "appeased"
+    },
+    "allyHint": "At {ally} or more, the city becomes an ally: it sends warriors (strength {defense}) when raiders land. Meeting its requests and sending gifts improves the relation.",
+    "rivalHint": "At {peace} or more, Jomsborg is appeased and stops raiding. Tributes and gifts appease it; driving back its raiders angers it.",
+    "gift": "Send a gift ({gold} ⛁)",
+    "giftSent": "Gift sent to {city}: the relation improves.",
+    "relationTooLow": "Relation too cold to open a route ({min} needed).",
+    "request": "{city} asks for {amount} {resource} within {days} days (in store: {have}).",
+    "fulfill": "Deliver {amount} {resource}"
   },
   "city": {
     "kaupang": {

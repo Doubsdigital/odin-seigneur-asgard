@@ -6,6 +6,7 @@
 
 import {
   RESOURCES,
+  alliedDefense,
   cityDefense,
   getBuildingRule,
   getDifficulty,
@@ -327,10 +328,13 @@ function army(state: GameState, rules: Rules, i18n: Translator, a: AdvisorAction
           r ? `${state.drakkars} / ${yards * r.drakkarsPerYard}` : 0,
           r ? state.drakkars * r.drakkarPower : 0,
         ],
+        [`🤝 ${i18n.t("army.allies")}`, state.world.allies.length, alliedDefense(state, rules)],
         [
           `🛡️ ${i18n.t("army.garrison")}`,
           "",
-          defense - (r ? state.huscarls * r.huscarlPower + state.drakkars * r.drakkarPower : 0),
+          defense -
+            alliedDefense(state, rules) -
+            (r ? state.huscarls * r.huscarlPower + state.drakkars * r.drakkarPower : 0),
         ],
         [i18n.t("army.total"), "", defense],
       ],

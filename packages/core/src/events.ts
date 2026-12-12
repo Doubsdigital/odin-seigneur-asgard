@@ -5,6 +5,8 @@
  * L'interface traduit avec la clé i18n `event.<type>`.
  */
 
+import type { Resource } from "./rules";
+
 import type { DivineEffect } from "./rules";
 
 export type GameEvent =
@@ -64,10 +66,14 @@ export type GameEvent =
   | { type: "questFailed"; god: string; hero: string }
   | { type: "huscarlTrained"; total: number }
   | { type: "drakkarBuilt"; total: number }
-  | { type: "invasionWarning"; strength: number; days: number; tribute: number }
+  | { type: "invasionWarning"; strength: number; days: number; tribute: number; city?: string }
   | { type: "tributePaid"; gold: number }
-  | { type: "invasionRepelled"; strength: number; defense: number; lost: number }
+  | { type: "invasionRepelled"; strength: number; defense: number; lost: number; allies: number }
   | { type: "invasionLost"; strength: number; defense: number; gold: number; burned: number }
+  | { type: "cityRequest"; city: string; resource: Resource; amount: number; days: number }
+  | { type: "requestFulfilled"; city: string; gold: number }
+  | { type: "requestFailed"; city: string }
+  | { type: "becameAlly"; city: string }
   | { type: "victory" }
   | { type: "defeat" };
 

@@ -117,7 +117,7 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 ## Jalon 3 — Le monde (en cours, voir phase D)
 
 - ✅ D1 : carte du monde et commerce par routes.
-- D2 : relations, demandes et cadeaux entre cités ; pillards venus de Jomsborg.
+- ✅ D2 : relations, demandes et cadeaux entre cités ; pillards venus de Jomsborg.
 - D3 : campagne en épisodes.
 - Campagne narrative en épisodes + éditeur de scénarios.
 
@@ -181,3 +181,15 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Vitesse : 50 % par défaut = l'ancienne vitesse 10 % (personnages bien plus lents).
 - Équilibrage laissé aux vraies parties : la cité de référence ne gagne pas
   forcément au Géant ; seul le Mortel doit prospérer et Ase ne doit pas être gagné.
+
+## Phase D2 — Diplomatie ✅ (d'après Zeus)
+
+- Chaque cité a une relation (0–100) : amie 60, neutre 40, rivale 10 au départ,
+  qui revient doucement vers ce niveau chaque mois.
+- Demandes : une cité demande 30 à 120 d'une marchandise sous 120 jours.
+  Livrée : or (2 × le prix) et +15 de relation. Ignorée : −12.
+- Cadeau : 250 ⛁ = +10 de relation.
+- En dessous de 30, impossible d'ouvrir une route. À 80 : cité alliée, qui
+  envoie des guerriers (force 50) quand les pillards débarquent.
+- Les pillards viennent de Jomsborg. Tribut : +10 ; raid repoussé : −5.
+  À 50, Jomsborg est apaisée et ne lance plus de raids.

@@ -345,6 +345,20 @@ export class App {
         this.refreshPanel();
       },
       onRefresh: () => this.refreshPanel(),
+      onFulfill: () => {
+        this.session.issue({ type: "fulfillRequest" });
+        this.session.advance();
+        this.refreshPanel();
+      },
+      onGift: (city) => {
+        this.session.issue({ type: "sendGift", city });
+        this.session.advance();
+        this.messages.push(
+          this.i18n.t("world.giftSent", { city: this.i18n.t(`city.${city}.name`) }),
+          "good",
+        );
+        this.refreshPanel();
+      },
     },
   };
 
