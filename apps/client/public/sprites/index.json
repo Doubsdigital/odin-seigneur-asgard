@@ -5,11 +5,17 @@
   "building/barley_farm": {
     "file": "building__barley_farm.png"
   },
+  "building/caravan_post": {
+    "file": "building__caravan_post.png"
+  },
   "building/fishing_hut": {
     "file": "building__fishing_hut.png"
   },
   "building/goat_farm": {
     "file": "building__goat_farm.png"
+  },
+  "building/granary": {
+    "file": "building__granary.png"
   },
   "building/horse_farm": {
     "file": "building__horse_farm.png"
@@ -17,8 +23,32 @@
   "building/hunting_lodge": {
     "file": "building__hunting_lodge.png"
   },
+  "building/iron_mine": {
+    "file": "building__iron_mine.png"
+  },
+  "building/market": {
+    "file": "building__market.png"
+  },
+  "building/quarry": {
+    "file": "building__quarry.png"
+  },
+  "building/stall_wool": {
+    "file": "building__stall_wool.png"
+  },
+  "building/storehouse": {
+    "file": "building__storehouse.png"
+  },
+  "building/torg": {
+    "file": "building__torg.png"
+  },
+  "building/trading_post": {
+    "file": "building__trading_post.png"
+  },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
+  },
+  "building/woodcutter": {
+    "file": "building__woodcutter.png"
   },
   "decor/birch": {
     "file": "decor__birch.png"
