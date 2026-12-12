@@ -23,6 +23,7 @@ import {
   getBuildingRule,
   isEliteHouse,
   isHouse,
+  isRoadType,
   isWinterMonth,
   sanctuaryRemaining,
   terrainAt,
@@ -240,6 +241,8 @@ export class WorldRenderer {
   private readonly shallows = new Sprite();
   /** Taches d'herbe sèche ou grasse (flou). */
   private readonly patches = new Sprite();
+  /** Terre battue autour des chemins (usure, flou). */
+  private readonly roadWear = new Sprite();
   /** Sous-bois assombri sous les forêts (flou). */
   private readonly undergrowth = new Sprite();
   /** Falaises du bord de la carte, côté terre. */
@@ -295,6 +298,7 @@ export class WorldRenderer {
       this.terrainSprites,
       this.patches,
       this.undergrowth,
+      this.roadWear,
       this.scene,
       this.ambientLayer,
       this.fxLayer,
@@ -679,7 +683,40 @@ export class WorldRenderer {
     return g;
   }
 
+  /**
+   * Usure : la terre battue déborde des chemins (plus aux carrefours, où l'on
+   * passe davantage), comme les bords de route usés de Zeus.
+   */
+  private drawRoadWear(state: GameState, rules: Rules, winter: boolean): void {
+    const road = new Set<number>();
+    for (const b of state.buildings)
+      if (isRoadType(rules, b.type)) road.add(tileIndex(state, b.x, b.y));
+    const color = winter ? "185,175,160" : "122,92,58";
+    blurredOverlay(this.roadWear, state, 5, (x, y) => {
+      if (!road.has(tileIndex(state, x, y))) {
+        // Bas-côtés piétinés, et pas seulement sous le chemin.
+        const side = [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ].some(([dx, dy]) => road.has(tileIndex(state, x + dx!, y + dy!)));
+        return side && hash2(x * 5, y * 3) > 0.35 ? `rgba(${color},0.22)` : null;
+      }
+      let n = 0;
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ] as const)
+        if (road.has(tileIndex(state, x + dx, y + dy)) && x + dx >= 0 && y + dy >= 0) n++;
+      return `rgba(${color},${n >= 3 ? 0.6 : 0.42})`;
+    });
+  }
+
   private drawObjects(state: GameState, rules: Rules, winter: boolean): void {
+    this.drawRoadWear(state, rules, winter);
     for (const band of [this.ground, ...this.staticBands.values()]) {
       for (const child of band.removeChildren()) child.destroy();
     }
