@@ -5,11 +5,23 @@
   "decor/birch.2": {
     "file": "decor__birch.2.png"
   },
+  "decor/birch.2@winter": {
+    "file": "decor__birch.2@winter.png"
+  },
   "decor/birch.3": {
     "file": "decor__birch.3.png"
   },
+  "decor/birch.3@winter": {
+    "file": "decor__birch.3@winter.png"
+  },
   "decor/birch.4": {
     "file": "decor__birch.4.png"
+  },
+  "decor/birch.4@winter": {
+    "file": "decor__birch.4@winter.png"
+  },
+  "decor/birch@winter": {
+    "file": "decor__birch@winter.png"
   },
   "decor/mountain": {
     "file": "decor__mountain.png"
@@ -29,11 +41,23 @@
   "decor/rock.2": {
     "file": "decor__rock.2.png"
   },
+  "decor/rock.2@winter": {
+    "file": "decor__rock.2@winter.png"
+  },
   "decor/rock.3": {
     "file": "decor__rock.3.png"
   },
+  "decor/rock.3@winter": {
+    "file": "decor__rock.3@winter.png"
+  },
   "decor/rock.4": {
     "file": "decor__rock.4.png"
+  },
+  "decor/rock.4@winter": {
+    "file": "decor__rock.4@winter.png"
+  },
+  "decor/rock@winter": {
+    "file": "decor__rock@winter.png"
   },
   "decor/stump": {
     "file": "decor__stump.png"
@@ -41,11 +65,23 @@
   "decor/stump.2": {
     "file": "decor__stump.2.png"
   },
+  "decor/stump.2@winter": {
+    "file": "decor__stump.2@winter.png"
+  },
   "decor/stump.3": {
     "file": "decor__stump.3.png"
   },
+  "decor/stump.3@winter": {
+    "file": "decor__stump.3@winter.png"
+  },
   "decor/stump.4": {
     "file": "decor__stump.4.png"
+  },
+  "decor/stump.4@winter": {
+    "file": "decor__stump.4@winter.png"
+  },
+  "decor/stump@winter": {
+    "file": "decor__stump@winter.png"
   },
   "decor/tree": {
     "file": "decor__tree.png"
@@ -53,11 +89,23 @@
   "decor/tree.2": {
     "file": "decor__tree.2.png"
   },
+  "decor/tree.2@winter": {
+    "file": "decor__tree.2@winter.png"
+  },
   "decor/tree.3": {
     "file": "decor__tree.3.png"
   },
+  "decor/tree.3@winter": {
+    "file": "decor__tree.3@winter.png"
+  },
   "decor/tree.4": {
     "file": "decor__tree.4.png"
+  },
+  "decor/tree.4@winter": {
+    "file": "decor__tree.4@winter.png"
+  },
+  "decor/tree@winter": {
+    "file": "decor__tree@winter.png"
   },
   "decor/volcano": {
     "file": "decor__volcano.png"
@@ -65,17 +113,32 @@
   "terrain/forest": {
     "file": "terrain__forest.png"
   },
+  "terrain/forest@winter": {
+    "file": "terrain__forest@winter.png"
+  },
   "terrain/grass": {
     "file": "terrain__grass.png"
   },
   "terrain/grass.2": {
     "file": "terrain__grass.2.png"
   },
+  "terrain/grass.2@winter": {
+    "file": "terrain__grass.2@winter.png"
+  },
   "terrain/grass.3": {
     "file": "terrain__grass.3.png"
   },
+  "terrain/grass.3@winter": {
+    "file": "terrain__grass.3@winter.png"
+  },
   "terrain/grass.4": {
     "file": "terrain__grass.4.png"
+  },
+  "terrain/grass.4@winter": {
+    "file": "terrain__grass.4@winter.png"
+  },
+  "terrain/grass@winter": {
+    "file": "terrain__grass@winter.png"
   },
   "terrain/meadow": {
     "file": "terrain__meadow.png"
@@ -83,17 +146,35 @@
   "terrain/meadow.2": {
     "file": "terrain__meadow.2.png"
   },
+  "terrain/meadow.2@winter": {
+    "file": "terrain__meadow.2@winter.png"
+  },
   "terrain/meadow.3": {
     "file": "terrain__meadow.3.png"
+  },
+  "terrain/meadow.3@winter": {
+    "file": "terrain__meadow.3@winter.png"
   },
   "terrain/meadow.4": {
     "file": "terrain__meadow.4.png"
   },
+  "terrain/meadow.4@winter": {
+    "file": "terrain__meadow.4@winter.png"
+  },
+  "terrain/meadow@winter": {
+    "file": "terrain__meadow@winter.png"
+  },
   "terrain/rock": {
     "file": "terrain__rock.png"
   },
+  "terrain/rock@winter": {
+    "file": "terrain__rock@winter.png"
+  },
   "terrain/sand": {
     "file": "terrain__sand.png"
+  },
+  "terrain/sand@winter": {
+    "file": "terrain__sand@winter.png"
   },
   "terrain/water": {
     "file": "terrain__water.png"
@@ -101,10 +182,22 @@
   "terrain/water.2": {
     "file": "terrain__water.2.png"
   },
+  "terrain/water.2@winter": {
+    "file": "terrain__water.2@winter.png"
+  },
   "terrain/water.3": {
     "file": "terrain__water.3.png"
   },
+  "terrain/water.3@winter": {
+    "file": "terrain__water.3@winter.png"
+  },
   "terrain/water.4": {
     "file": "terrain__water.4.png"
+  },
+  "terrain/water.4@winter": {
+    "file": "terrain__water.4@winter.png"
+  },
+  "terrain/water@winter": {
+    "file": "terrain__water@winter.png"
   }
 }
