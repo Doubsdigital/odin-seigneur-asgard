@@ -124,6 +124,9 @@ export interface Avatar {
   /** Ticks passés à frapper le bâtiment visé (Loki). */
   progress: number;
   destroyed: number;
+  /** Duel en cours contre un autre dieu : adversaire et tick de fin. */
+  duelWith?: number;
+  duelUntil?: number;
 }
 
 /**

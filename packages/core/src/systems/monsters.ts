@@ -38,14 +38,26 @@ export function maybeSpawnMonster(
   const type = candidates[nextInt(state, candidates.length)];
   if (!type) return;
 
-  ctx.events.push({ type: "monsterAppeared", monster: type.id });
-  const god = championGod(state, rules);
-  if (god) {
+  spawnMonster(state, rules, type.id, ctx);
+}
+
+/** Un monstre surgit au bord de la carte (envoyé par un dieu en colère : `god`). */
+export function spawnMonster(
+  state: GameState,
+  rules: Rules,
+  typeId: string,
+  ctx: DayContext,
+  god?: string,
+): void {
+  const type = rules.monsters.find((m) => m.id === typeId);
+  if (!type) return;
+  ctx.events.push({ type: "monsterAppeared", monster: type.id, ...(god ? { god } : {}) });
+  const champion = championGod(state, rules);
+  if (champion && champion.id !== god) {
     state.monstersSlain++;
-    ctx.events.push({ type: "monsterSlain", monster: type.id, by: "god", god: god.id });
+    ctx.events.push({ type: "monsterSlain", monster: type.id, by: "god", god: champion.id });
     return;
   }
-
   const along = nextInt(state, state.width);
   const last = state.width - 1;
   const spawns: Array<[number, number]> = [

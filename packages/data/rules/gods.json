@@ -27,7 +27,8 @@
         "amount": 500
       },
       "cooldownDays": 120
-    }
+    },
+    "monster": "draugr"
   },
   {
     "id": "thor",
@@ -55,7 +56,8 @@
         "kind": "banish"
       },
       "cooldownDays": 90
-    }
+    },
+    "monster": "frost_giant"
   },
   {
     "id": "freyja",
@@ -84,7 +86,8 @@
         "amount": 500
       },
       "cooldownDays": 120
-    }
+    },
+    "monster": "troll"
   },
   {
     "id": "tyr",
@@ -112,6 +115,126 @@
       "effect": {
         "kind": "warriors",
         "amount": 10
+      },
+      "cooldownDays": 120
+    },
+    "monster": "fenrir_wolf"
+  },
+  {
+    "id": "njord",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "food",
+      "amount": 350
+    },
+    "wrath": {
+      "kind": "blight",
+      "percent": 30
+    },
+    "monster": "sea_serpent",
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 3,
+      "aura": {
+        "kind": "gold",
+        "perBuilding": 1
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "food",
+        "amount": 600
+      },
+      "cooldownDays": 120
+    }
+  },
+  {
+    "id": "frigg",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "heal"
+    },
+    "wrath": {
+      "kind": "loseGold",
+      "percent": 15
+    },
+    "monster": "nidhogg",
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 4,
+      "aura": {
+        "kind": "heal"
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "gold",
+        "amount": 400
+      },
+      "cooldownDays": 120
+    }
+  },
+  {
+    "id": "heimdall",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "slayMonsters"
+    },
+    "wrath": {
+      "kind": "lightning"
+    },
+    "monster": "fire_giant",
+    "slaysMonstersAbove": 90,
+    "visit": {
+      "everyDays": 15,
+      "days": 4,
+      "radius": 4,
+      "aura": {
+        "kind": "fireSafety"
+      },
+      "chasesLoki": true
+    },
+    "help": {
+      "effect": {
+        "kind": "banish"
+      },
+      "cooldownDays": 90
+    }
+  },
+  {
+    "id": "skadi",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "food",
+      "amount": 250
+    },
+    "wrath": {
+      "kind": "blight",
+      "percent": 40
+    },
+    "monster": "frost_giant",
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 3,
+      "aura": {
+        "kind": "heal"
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "warriors",
+        "amount": 6
       },
       "cooldownDays": 120
     }

@@ -14,14 +14,26 @@ const LOOKS: Record<string, GodLook> = {
   thor: { robe: 0x9a2f24, trim: 0x5a2a18, hair: 0xd0782a, glow: 0xfff08a },
   freyja: { robe: 0x3f8f5a, trim: 0xe8d8a0, hair: 0xf0d060, glow: 0xffd0f0 },
   tyr: { robe: 0x6a6f78, trim: 0x3a2a1a, hair: 0x8a5a2a, glow: 0xffc080 },
+  njord: { robe: 0x2f6a7a, trim: 0x1a3a44, hair: 0xb0b8bc, glow: 0x80e0ff },
+  frigg: { robe: 0x7a4a6a, trim: 0xe8d8b0, hair: 0xe8d8b8, glow: 0xffe0f8 },
+  heimdall: { robe: 0xd8d0b8, trim: 0x8a7a50, hair: 0xe8c860, glow: 0xfff8d0 },
+  skadi: { robe: 0xdfe8f0, trim: 0x5a6a7a, hair: 0x2a2a2a, glow: 0xd0f0ff },
   loki: { robe: 0x1f3a24, trim: 0x111a12, hair: 0x2a2a2a, glow: 0x60ff60 },
 };
 
-export function drawGod(g: Graphics, god: string, x: number, y: number, now: number): void {
+export function drawGod(
+  g: Graphics,
+  god: string,
+  x: number,
+  y: number,
+  now: number,
+  hostile = false,
+): void {
   const look = LOOKS[god] ?? LOOKS.odin!;
   const pulse = 0.5 + Math.sin(now / 300) * 0.2;
-  // Halo.
-  g.ellipse(x, y - 26, 22, 34).fill({ color: look.glow, alpha: 0.18 * pulse + 0.08 });
+  // Halo (rouge sang pour un dieu en colère qui attaque la cité).
+  const glow = hostile && god !== "loki" ? 0xff3020 : look.glow;
+  g.ellipse(x, y - 26, 22, 34).fill({ color: glow, alpha: 0.18 * pulse + 0.08 });
   g.ellipse(x, y, 13, 5).fill({ color: 0x000000, alpha: 0.3 });
   // Robe / manteau.
   g.poly([x - 11, y, x + 11, y, x + 6, y - 30, x - 6, y - 30]).fill({ color: look.robe });
@@ -44,6 +56,29 @@ export function drawGod(g: Graphics, god: string, x: number, y: number, now: num
       // Corbeaux.
       g.ellipse(x - 14, y - 52 + Math.sin(now / 200) * 2, 4, 2).fill({ color: 0x111111 });
       g.ellipse(x + 2, y - 58 + Math.cos(now / 220) * 2, 4, 2).fill({ color: 0x111111 });
+      break;
+    case "njord":
+      // Trident de pêcheur et filet.
+      g.rect(x + 13, y - 50, 2, 50).fill({ color: 0x8a6a40 });
+      g.poly([x + 10, y - 50, x + 11, y - 58, x + 12, y - 50]).fill({ color: 0xc0c8d0 });
+      g.poly([x + 13, y - 50, x + 14, y - 60, x + 15, y - 50]).fill({ color: 0xc0c8d0 });
+      g.poly([x + 16, y - 50, x + 17, y - 58, x + 18, y - 50]).fill({ color: 0xc0c8d0 });
+      break;
+    case "frigg":
+      // Quenouille et fil d'or.
+      g.rect(x - 15, y - 40, 2, 30).fill({ color: 0x8a6a40 });
+      g.ellipse(x - 14, y - 42, 4, 6).fill({ color: 0xf0e0a0 });
+      break;
+    case "heimdall":
+      // Gjallarhorn.
+      g.poly([x + 6, y - 30, x + 22, y - 40, x + 24, y - 34, x + 8, y - 27]).fill({
+        color: 0xe8d8a0,
+      });
+      break;
+    case "skadi":
+      // Arc et skis.
+      g.arc(x - 13, y - 28, 12, -1.2, 1.2).stroke({ width: 2, color: 0x6a4a2a });
+      g.rect(x - 14, y - 1, 28, 2).fill({ color: 0x8a6a40 });
       break;
     case "tyr":
       // Épée levée de la main gauche (Tyr a perdu la droite) et bouclier rond.

@@ -146,7 +146,7 @@
     "civic": "Defence",
     "decor": "Beautification",
     "culture": "Culture",
-    "defense": "Defence"
+    "defense": "Ramparts"
   },
   "resource": {
     "food": "food",
@@ -387,6 +387,38 @@
     "watch_tower": {
       "name": "Watch tower",
       "desc": "Its archers strike monsters up to 8 tiles away and strengthen the city against raiders; it also keeps order nearby."
+    },
+    "temple_njord": {
+      "name": "Temple of Njord",
+      "desc": "Raises the favour of Njord; the priest brings faith. When angry, Njord sends a monster against the city."
+    },
+    "sanctuary_njord": {
+      "name": "Sanctuary of Njord",
+      "desc": "Great temple built in stages. Once complete, Njord walks the city and can be asked for help."
+    },
+    "temple_frigg": {
+      "name": "Temple of Frigg",
+      "desc": "Raises the favour of Frigg; the priest brings faith. When angry, Frigg sends a monster against the city."
+    },
+    "sanctuary_frigg": {
+      "name": "Sanctuary of Frigg",
+      "desc": "Great temple built in stages. Once complete, Frigg walks the city and can be asked for help."
+    },
+    "temple_heimdall": {
+      "name": "Temple of Heimdall",
+      "desc": "Raises the favour of Heimdall; the priest brings faith. When angry, Heimdall sends a monster against the city."
+    },
+    "sanctuary_heimdall": {
+      "name": "Sanctuary of Heimdall",
+      "desc": "Great temple built in stages. Once complete, Heimdall walks the city and can be asked for help."
+    },
+    "temple_skadi": {
+      "name": "Temple of Skadi",
+      "desc": "Raises the favour of Skadi; the priest brings faith. When angry, Skadi sends a monster against the city."
+    },
+    "sanctuary_skadi": {
+      "name": "Sanctuary of Skadi",
+      "desc": "Great temple built in stages. Once complete, Skadi walks the city and can be asked for help."
     }
   },
   "housing": {
@@ -455,13 +487,48 @@
       "wrath": "the treasury loses part of its gold",
       "help": "sends 10 warriors to the garrison",
       "walk": "brings a little gold to the houses"
+    },
+    "njord": {
+      "name": "Njord",
+      "title": "God of the sea and winds",
+      "blessing": "miraculous catch",
+      "wrath": "crops rot",
+      "help": "600 food",
+      "walk": "leaves a little gold"
+    },
+    "frigg": {
+      "name": "Frigg",
+      "title": "Queen of Asgard, keeper of homes",
+      "blessing": "heals all the sick",
+      "wrath": "the treasury loses part of its gold",
+      "help": "400 gold",
+      "walk": "heals the sick"
+    },
+    "heimdall": {
+      "name": "Heimdall",
+      "title": "Guardian of the Bifröst",
+      "blessing": "slays the monsters",
+      "wrath": "lightning strikes a building",
+      "help": "drives out monsters and hostile gods",
+      "walk": "keeps fire away and drives out hostile gods"
+    },
+    "skadi": {
+      "name": "Skadi",
+      "title": "Huntress of the snows",
+      "blessing": "plenty of game",
+      "wrath": "crops freeze",
+      "help": "6 warriors for the garrison",
+      "walk": "heals the sick"
     }
   },
   "monster": {
     "frost_giant": "A frost giant",
     "draugr": "A draugr",
     "fenrir_wolf": "A wolf of Fenrir",
-    "sea_serpent": "A sea serpent"
+    "sea_serpent": "A sea serpent",
+    "troll": "A mountain troll",
+    "fire_giant": "Surt, the fire giant",
+    "nidhogg": "Nidhogg, the root dragon"
   },
   "month": {
     "0": "Harpa",
@@ -608,7 +675,11 @@
     "expeditionLost": "The army is driven back at {cityName} ({lost} huscarls fell). The city resents you.",
     "expeditionReturned": "The army is back from {cityName}: {huscarls} huscarls and {drakkars} drakkars return to port.",
     "vassalTribute": "Your vassals pay their tribute: {gold} ⛁.",
-    "squadJoined": "The squad reaches the landing: {huscarls} huscarls join the fray!"
+    "squadJoined": "The squad reaches the landing: {huscarls} huscarls join the fray!",
+    "monsterSentBy": "{godName} is angry and sends {monsterName} against the city!",
+    "godAttacks": "{godName}, furious, comes in person to ravage the city!",
+    "godDuelWon": "{godName} defeated {foeName} in a duel and drives them out of the city!",
+    "godDuelLost": "{foeName} defeated {godName} in a duel: {godName} goes home."
   },
   "error": {
     "unknownBuilding": "Unknown building.",

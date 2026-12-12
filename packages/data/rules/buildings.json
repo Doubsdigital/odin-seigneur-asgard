@@ -850,6 +850,114 @@
     "collapseRisk": 1
   },
   {
+    "id": "temple_njord",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "njord",
+      "favorPerDay": 3
+    },
+    "roamer": {
+      "service": "faith",
+      "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "temple_frigg",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "frigg",
+      "favorPerDay": 3
+    },
+    "roamer": {
+      "service": "faith",
+      "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "temple_heimdall",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "heimdall",
+      "favorPerDay": 3
+    },
+    "roamer": {
+      "service": "faith",
+      "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "temple_skadi",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "skadi",
+      "favorPerDay": 3
+    },
+    "roamer": {
+      "service": "faith",
+      "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
     "id": "sanctuary_odin",
     "category": "religion",
     "size": 4,
@@ -938,6 +1046,110 @@
     "unique": true,
     "sanctuary": {
       "god": "tyr",
+      "materials": {
+        "wood": 320,
+        "stone": 400
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "sanctuary_njord",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "njord",
+      "materials": {
+        "wood": 320,
+        "stone": 400
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "sanctuary_frigg",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "frigg",
+      "materials": {
+        "wood": 320,
+        "stone": 400
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "sanctuary_heimdall",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "heimdall",
+      "materials": {
+        "wood": 320,
+        "stone": 400
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "sanctuary_skadi",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "skadi",
       "materials": {
         "wood": 320,
         "stone": 400

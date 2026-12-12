@@ -150,9 +150,11 @@ function applyAura(
 
 /** Chaque tick : promenades (par les chemins) et assaut de Loki (à travers tout). */
 export function moveAvatars(state: GameState, rules: Rules, ctx: DayContext): void {
+  if (state.avatars.length > 1) duels(state, ctx);
   const loki = rules.loki;
   const left: Avatar[] = [];
   for (const a of state.avatars) {
+    if (a.duelUntil !== undefined) continue;
     if (!a.hostile) {
       if (state.tick >= a.until) {
         left.push(a);
@@ -204,6 +206,76 @@ function wander(state: GameState, rules: Rules, a: Avatar): void {
   a.y = choices[pick + 1]!;
 }
 
+/** Un dieu en colère (ou Loki) surgit au bord de la carte et ravage la cité. */
+export function godAttacks(state: GameState, rules: Rules, god: string, ctx: DayContext): void {
+  if (!rules.loki || state.avatars.some((a) => a.hostile)) return;
+  const along = nextInt(state, state.width);
+  const last = state.width - 1;
+  const spawns: Array<[number, number]> = [
+    [along, 0],
+    [last, along],
+    [along, last],
+    [0, along],
+  ];
+  const [x, y] = spawns[nextInt(state, spawns.length)] ?? [0, 0];
+  state.avatars.push({
+    id: state.nextAvatarId++,
+    god,
+    hostile: true,
+    x,
+    y,
+    px: x,
+    py: y,
+    until: 0,
+    progress: 0,
+    destroyed: 0,
+  });
+  ctx.events.push(god === "loki" ? { type: "lokiAppeared" } : { type: "godAttacks", god });
+}
+
+/** Durée d'un duel entre dieux (ticks). */
+export const DUEL_TICKS = 40;
+
+/**
+ * Combats de dieux (Zeus) : un dieu ami en promenade qui croise un dieu hostile
+ * l'affronte. Plus la cité l'honore, plus il a de chances de vaincre ; vaincu, le
+ * dieu hostile quitte la cité, sinon c'est le dieu ami qui rentre chez lui.
+ */
+function duels(state: GameState, ctx: DayContext): void {
+  const byId = new Map(state.avatars.map((a) => [a.id, a]));
+  const gone = new Set<number>();
+  for (const a of state.avatars) {
+    if (a.hostile || a.duelUntil !== undefined) continue;
+    const foe = state.avatars.find(
+      (h) =>
+        h.hostile &&
+        h.duelUntil === undefined &&
+        Math.max(Math.abs(h.x - a.x), Math.abs(h.y - a.y)) <= 2,
+    );
+    if (!foe) continue;
+    a.duelWith = foe.id;
+    foe.duelWith = a.id;
+    a.duelUntil = foe.duelUntil = state.tick + DUEL_TICKS;
+  }
+  for (const a of state.avatars) {
+    if (a.hostile || a.duelUntil === undefined || state.tick < a.duelUntil) continue;
+    const foe = byId.get(a.duelWith ?? -1);
+    delete a.duelWith;
+    delete a.duelUntil;
+    if (!foe) continue;
+    const favor = state.gods[a.god] ?? 0;
+    const won = nextInt(state, 100) < 40 + Math.floor(favor / 2);
+    ctx.events.push({ type: "godDuel", god: a.god, foe: foe.god, won });
+    if (won) gone.add(foe.id);
+    else {
+      gone.add(a.id);
+      delete foe.duelWith;
+      delete foe.duelUntil;
+    }
+  }
+  if (gone.size > 0) state.avatars = state.avatars.filter((a) => !gone.has(a.id));
+}
+
 /** Chaque mois : Loki peut surgir au bord de la carte. */
 export function maybeSpawnLoki(
   state: GameState,
@@ -216,26 +288,5 @@ export function maybeSpawnLoki(
   if (state.city.population < loki.minPopulation) return;
   if (state.avatars.some((a) => a.hostile)) return;
   if (!chancePerMille(state, loki.attackPerMille)) return;
-  const along = nextInt(state, state.width);
-  const last = state.width - 1;
-  const spawns: Array<[number, number]> = [
-    [along, 0],
-    [last, along],
-    [along, last],
-    [0, along],
-  ];
-  const [x, y] = spawns[nextInt(state, spawns.length)] ?? [0, 0];
-  state.avatars.push({
-    id: state.nextAvatarId++,
-    god: "loki",
-    hostile: true,
-    x,
-    y,
-    px: x,
-    py: y,
-    until: 0,
-    progress: 0,
-    destroyed: 0,
-  });
-  ctx.events.push({ type: "lokiAppeared" });
+  godAttacks(state, rules, "loki", ctx);
 }

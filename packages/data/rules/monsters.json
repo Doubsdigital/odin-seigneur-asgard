@@ -30,5 +30,29 @@
     "ticksToDestroy": 50,
     "maxDestroyed": 4,
     "winterOnly": false
+  },
+  {
+    "id": "troll",
+    "hp": 70,
+    "moveEveryTicks": 18,
+    "ticksToDestroy": 50,
+    "maxDestroyed": 4,
+    "winterOnly": false
+  },
+  {
+    "id": "fire_giant",
+    "hp": 120,
+    "moveEveryTicks": 20,
+    "ticksToDestroy": 40,
+    "maxDestroyed": 6,
+    "winterOnly": false
+  },
+  {
+    "id": "nidhogg",
+    "hp": 100,
+    "moveEveryTicks": 10,
+    "ticksToDestroy": 45,
+    "maxDestroyed": 5,
+    "winterOnly": false
   }
 ]

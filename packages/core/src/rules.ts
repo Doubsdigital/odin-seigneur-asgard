@@ -262,6 +262,8 @@ export interface GodRule {
   wrathBelow: number;
   blessing: DivineEffect;
   wrath: DivineEffect;
+  /** Colère : ce monstre est envoyé sur la cité (d'après Zeus). */
+  monster?: string;
   /** Un dieu très favorable intervient contre les monstres dès leur arrivée. */
   slaysMonstersAbove?: number;
   /** Une fois son sanctuaire achevé : promenade dans la cité tous les `everyDays` jours. */

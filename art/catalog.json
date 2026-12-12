@@ -396,6 +396,38 @@
       "variants": 1
     },
     {
+      "key": "building/temple_njord",
+      "size": 3,
+      "fr": "Temple de Njord",
+      "subject": "a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_frigg",
+      "size": 3,
+      "fr": "Temple de Frigg",
+      "subject": "a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_heimdall",
+      "size": 3,
+      "fr": "Temple de Heimdall",
+      "subject": "a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_skadi",
+      "size": 3,
+      "fr": "Temple de Skadi",
+      "subject": "a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/garden",
       "size": 1,
       "fr": "Jardin (1×1)",
@@ -568,6 +600,38 @@
       "size": 4,
       "fr": "Sanctuaire de Tyr",
       "subject": "a grand Norse sanctuary of Tyr: a huge tiered stave church of dark timber with iron-grey roofs, a giant sword monument in a stone forecourt, red war banners and fire braziers",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sanctuary_njord",
+      "size": 4,
+      "fr": "Sanctuaire de Njord",
+      "subject": "a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sanctuary_frigg",
+      "size": 4,
+      "fr": "Sanctuaire de Frigg",
+      "subject": "a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sanctuary_heimdall",
+      "size": 4,
+      "fr": "Sanctuaire de Heimdall",
+      "subject": "a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sanctuary_skadi",
+      "size": 4,
+      "fr": "Sanctuaire de Skadi",
+      "subject": "a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers",
       "winterVariant": true,
       "variants": 1
     },

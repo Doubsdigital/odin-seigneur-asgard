@@ -146,7 +146,7 @@
     "civic": "Défense",
     "decor": "Embellissement",
     "culture": "Culture",
-    "defense": "Défense"
+    "defense": "Remparts"
   },
   "resource": {
     "food": "nourriture",
@@ -387,6 +387,38 @@
     "watch_tower": {
       "name": "Tour de guet",
       "desc": "Ses archers frappent les monstres jusqu'à 8 cases et renforcent la cité contre les pillards ; elle assure aussi l'ordre alentour."
+    },
+    "temple_njord": {
+      "name": "Temple de Njord",
+      "desc": "Nourrit la faveur de Njord ; son prêtre apporte la foi. En colère, Njord envoie un monstre sur la cité."
+    },
+    "sanctuary_njord": {
+      "name": "Sanctuaire de Njord",
+      "desc": "Grand temple bâti par étapes. Achevé, Njord se promène dans la cité et on peut demander son aide."
+    },
+    "temple_frigg": {
+      "name": "Temple de Frigg",
+      "desc": "Nourrit la faveur de Frigg ; son prêtre apporte la foi. En colère, Frigg envoie un monstre sur la cité."
+    },
+    "sanctuary_frigg": {
+      "name": "Sanctuaire de Frigg",
+      "desc": "Grand temple bâti par étapes. Achevé, Frigg se promène dans la cité et on peut demander son aide."
+    },
+    "temple_heimdall": {
+      "name": "Temple de Heimdall",
+      "desc": "Nourrit la faveur de Heimdall ; son prêtre apporte la foi. En colère, Heimdall envoie un monstre sur la cité."
+    },
+    "sanctuary_heimdall": {
+      "name": "Sanctuaire de Heimdall",
+      "desc": "Grand temple bâti par étapes. Achevé, Heimdall se promène dans la cité et on peut demander son aide."
+    },
+    "temple_skadi": {
+      "name": "Temple de Skadi",
+      "desc": "Nourrit la faveur de Skadi ; son prêtre apporte la foi. En colère, Skadi envoie un monstre sur la cité."
+    },
+    "sanctuary_skadi": {
+      "name": "Sanctuaire de Skadi",
+      "desc": "Grand temple bâti par étapes. Achevé, Skadi se promène dans la cité et on peut demander son aide."
     }
   },
   "housing": {
@@ -455,13 +487,48 @@
       "wrath": "le trésor perd une part de son or",
       "help": "envoie 10 guerriers à la garnison",
       "walk": "apporte un peu d'or aux maisons"
+    },
+    "njord": {
+      "name": "Njord",
+      "title": "Le dieu de la mer et des vents",
+      "blessing": "pêche miraculeuse",
+      "wrath": "les récoltes pourrissent",
+      "help": "600 de nourriture",
+      "walk": "laisse un peu d'or"
+    },
+    "frigg": {
+      "name": "Frigg",
+      "title": "La reine d'Asgard, gardienne des foyers",
+      "blessing": "guérit tous les malades",
+      "wrath": "le trésor perd une part de son or",
+      "help": "400 pièces d'or",
+      "walk": "guérit les malades"
+    },
+    "heimdall": {
+      "name": "Heimdall",
+      "title": "Le gardien du pont Bifröst",
+      "blessing": "abat les monstres",
+      "wrath": "la foudre frappe un bâtiment",
+      "help": "chasse monstres et dieux hostiles",
+      "walk": "écarte le feu et chasse les dieux hostiles"
+    },
+    "skadi": {
+      "name": "Skadi",
+      "title": "La chasseresse des neiges",
+      "blessing": "gibier abondant",
+      "wrath": "les récoltes gèlent",
+      "help": "6 guerriers pour la garnison",
+      "walk": "guérit les malades"
     }
   },
   "monster": {
     "frost_giant": "Un géant du givre",
     "draugr": "Un draugr",
     "fenrir_wolf": "Un loup de Fenrir",
-    "sea_serpent": "Un serpent de mer"
+    "sea_serpent": "Un serpent de mer",
+    "troll": "Un troll des montagnes",
+    "fire_giant": "Surt, le géant de feu",
+    "nidhogg": "Nidhogg, le dragon des racines"
   },
   "month": {
     "0": "Harpa",
@@ -608,7 +675,11 @@
     "expeditionLost": "L'armée est repoussée à {cityName} ({lost} huscarls sont tombés). La cité vous en veut.",
     "expeditionReturned": "L'armée revient de {cityName} : {huscarls} huscarls et {drakkars} drakkars rentrent au port.",
     "vassalTribute": "Vos vassales paient leur tribut : {gold} ⛁.",
-    "squadJoined": "La troupe arrive au débarquement : {huscarls} huscarls entrent dans la mêlée !"
+    "squadJoined": "La troupe arrive au débarquement : {huscarls} huscarls entrent dans la mêlée !",
+    "monsterSentBy": "{godName} est en colère et envoie {monsterName} sur la cité !",
+    "godAttacks": "{godName}, furieux, descend en personne ravager la cité !",
+    "godDuelWon": "{godName} a vaincu {foeName} en duel et le chasse de la cité !",
+    "godDuelLost": "{foeName} a vaincu {godName} en duel : {godName} rentre chez lui."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",

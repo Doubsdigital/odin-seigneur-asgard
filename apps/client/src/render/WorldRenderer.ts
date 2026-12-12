@@ -646,7 +646,25 @@ export class WorldRenderer {
       // Promenade : glisse de la case précédente à la case actuelle.
       const t = a.hostile ? 1 : Math.min(1, ((state.tick % T) + alpha) / T);
       const c = tileToWorld(a.px + (a.x - a.px) * t + 0.5, a.py + (a.y - a.py) * t + 0.5);
-      drawGod(g, a.god, c.x, c.y + Math.sin(now / 250 + a.id) * 1.5, now);
+      drawGod(g, a.god, c.x, c.y + Math.sin(now / 250 + a.id) * 1.5, now, a.hostile);
+      // Duel : éclairs entre les deux dieux.
+      const foe =
+        a.duelUntil !== undefined && !a.hostile
+          ? state.avatars.find((x) => x.id === a.duelWith)
+          : undefined;
+      if (foe) {
+        const f = tileToWorld(foe.x + 0.5, foe.y + 0.5);
+        const flicker = Math.floor(now / 70) % 3;
+        let px = c.x;
+        let py = c.y - 30;
+        for (let k = 1; k <= 5; k++) {
+          const nx = c.x + ((f.x - c.x) * k) / 5 + (k < 5 ? (((k + flicker) % 2) * 2 - 1) * 8 : 0);
+          const ny = c.y - 30 + ((f.y - c.y) * k) / 5;
+          g.moveTo(px, py).lineTo(nx, ny).stroke({ width: 2.5, color: 0xfff6a0, alpha: 0.9 });
+          px = nx;
+          py = ny;
+        }
+      }
     }
 
     // Poteaux de la route d'entrée (bannière verte) et de sortie (bannière rouge).
@@ -776,6 +794,33 @@ export function actionRadius(rules: Rules, type: string): number | undefined {
 
 function drawMonster(g: Graphics, type: string, x: number, y: number): void {
   g.ellipse(x, y, 14, 6).fill({ color: 0x000000, alpha: 0.3 });
+  if (type === "nidhogg") {
+    // Nidhogg, le dragon qui ronge les racines : ailes sombres, cou long.
+    g.poly([x - 20, y - 20, x - 4, y - 38, x - 2, y - 18]).fill({ color: 0x2a2a3a });
+    g.poly([x + 20, y - 20, x + 4, y - 38, x + 2, y - 18]).fill({ color: 0x2a2a3a });
+    g.ellipse(x, y - 12, 14, 8).fill({ color: 0x3a4a3a });
+    g.poly([x + 8, y - 16, x + 20, y - 30, x + 24, y - 26, x + 12, y - 12]).fill({
+      color: 0x3a4a3a,
+    });
+    g.circle(x + 22, y - 29, 2).fill({ color: 0xff5020 });
+    return;
+  }
+  if (type === "fire_giant" || type === "troll") {
+    const fire = type === "fire_giant";
+    const body = fire ? 0x8a2a1a : 0x6a7a4a;
+    const s = fire ? 1.7 : 1.3;
+    if (fire) g.ellipse(x, y - 30 * s, 16 * s, 26 * s).fill({ color: 0xff7020, alpha: 0.18 });
+    g.rect(x - 7 * s, y - 8 * s, 5 * s, 9 * s).fill({ color: shade(body, 0.7) });
+    g.rect(x + 2 * s, y - 8 * s, 5 * s, 9 * s).fill({ color: shade(body, 0.7) });
+    g.roundRect(x - 10 * s, y - 28 * s, 20 * s, 21 * s, 6 * s).fill({ color: body });
+    g.circle(x, y - 32 * s, 6 * s).fill({ color: shade(body, 1.15) });
+    if (!fire) g.ellipse(x, y - 30 * s, 3 * s, 2 * s).fill({ color: shade(body, 0.8) });
+    g.circle(x - 2 * s, y - 33 * s, 1.3 * s).fill({ color: fire ? 0xffe040 : 0xffd040 });
+    g.circle(x + 2 * s, y - 33 * s, 1.3 * s).fill({ color: fire ? 0xffe040 : 0xffd040 });
+    // Épée de flammes (Surt) ou gourdin (troll).
+    g.rect(x + 10 * s, y - 30 * s, 3 * s, 24 * s).fill({ color: fire ? 0xffa030 : 0x5a4a30 });
+    return;
+  }
   if (type === "sea_serpent") {
     // Serpent de mer : anneaux écailleux et tête crêtée.
     for (let i = 0; i < 4; i++) {

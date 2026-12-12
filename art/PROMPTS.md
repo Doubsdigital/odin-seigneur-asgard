@@ -2003,6 +2003,214 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Temple de Njord — Face principale** → `building__temple_njord.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face est** → `building__temple_njord@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face nord** → `building__temple_njord@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face ouest** → `building__temple_njord@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face principale** → `building__temple_frigg.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face est** → `building__temple_frigg@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face nord** → `building__temple_frigg@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face ouest** → `building__temple_frigg@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face principale** → `building__temple_heimdall.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face est** → `building__temple_heimdall@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face nord** → `building__temple_heimdall@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face ouest** → `building__temple_heimdall@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face principale** → `building__temple_skadi.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face est** → `building__temple_skadi@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face nord** → `building__temple_skadi@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face ouest** → `building__temple_skadi@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Jardin (1×1) — Face principale** → `building__garden.png`
 
 ```text
@@ -3138,6 +3346,214 @@ Square image, 1024×1024.
 
 ```text
 Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Tyr: a huge tiered stave church of dark timber with iron-grey roofs, a giant sword monument in a stone forecourt, red war banners and fire braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face principale** → `building__sanctuary_njord.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face est** → `building__sanctuary_njord@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face nord** → `building__sanctuary_njord@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face ouest** → `building__sanctuary_njord@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face principale** → `building__sanctuary_frigg.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face est** → `building__sanctuary_frigg@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face nord** → `building__sanctuary_frigg@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face ouest** → `building__sanctuary_frigg@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face principale** → `building__sanctuary_heimdall.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face est** → `building__sanctuary_heimdall@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face nord** → `building__sanctuary_heimdall@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face ouest** → `building__sanctuary_heimdall@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face principale** → `building__sanctuary_skadi.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face est** → `building__sanctuary_skadi@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face nord** → `building__sanctuary_skadi@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face ouest** → `building__sanctuary_skadi@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
 True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
 Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
 Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
@@ -5609,6 +6025,214 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Temple de Njord — Face principale** → `building__temple_njord@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face est** → `building__temple_njord@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face nord** → `building__temple_njord@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Njord — Face ouest** → `building__temple_njord@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Njord: sea-green timber, ship prows carved on the gables, nets and oars hung by the door.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face principale** → `building__temple_frigg@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face est** → `building__temple_frigg@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face nord** → `building__temple_frigg@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Frigg — Face ouest** → `building__temple_frigg@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Frigg: dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face principale** → `building__temple_heimdall@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face est** → `building__temple_heimdall@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face nord** → `building__temple_heimdall@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Heimdall — Face ouest** → `building__temple_heimdall@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Heimdall: pale timber, a great golden horn carved above the door, rainbow-painted ridge.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face principale** → `building__temple_skadi@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face est** → `building__temple_skadi@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face nord** → `building__temple_skadi@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Temple de Skadi — Face ouest** → `building__temple_skadi@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse stave temple to Skadi: frost-blue timber, bows and skis carved on the walls, snowy roof.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Jardin (1×1) — Face principale** → `building__garden@winter.png`
 
 ```text
@@ -6744,6 +7368,214 @@ Square image, 1024×1024.
 
 ```text
 Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Tyr: a huge tiered stave church of dark timber with iron-grey roofs, a giant sword monument in a stone forecourt, red war banners and fire braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face principale** → `building__sanctuary_njord@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face est** → `building__sanctuary_njord@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face nord** → `building__sanctuary_njord@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Njord — Face ouest** → `building__sanctuary_njord@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Njord: a huge tiered stave church, sea-green timber, ship prows carved on the gables, nets and oars hung by the door, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face principale** → `building__sanctuary_frigg@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face est** → `building__sanctuary_frigg@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face nord** → `building__sanctuary_frigg@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Frigg — Face ouest** → `building__sanctuary_frigg@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Frigg: a huge tiered stave church, dark rose-stained timber, spindles and distaffs carved on the door, warm hearth glow, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face principale** → `building__sanctuary_heimdall@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face est** → `building__sanctuary_heimdall@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face nord** → `building__sanctuary_heimdall@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Heimdall — Face ouest** → `building__sanctuary_heimdall@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Heimdall: a huge tiered stave church, pale timber, a great golden horn carved above the door, rainbow-painted ridge, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face principale** → `building__sanctuary_skadi@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face est** → `building__sanctuary_skadi@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face nord** → `building__sanctuary_skadi@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Sanctuaire de Skadi — Face ouest** → `building__sanctuary_skadi@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a grand Norse sanctuary of Skadi: a huge tiered stave church, frost-blue timber, bows and skis carved on the walls, snowy roof, a stone forecourt with braziers.
 True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 4×4 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
 Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
 Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.

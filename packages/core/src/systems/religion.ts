@@ -9,6 +9,8 @@
  *   attirer son regard).
  */
 
+import { spawnMonster } from "./monsters";
+import { godAttacks } from "./divine";
 import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule, isRoadType } from "../rules";
 import type { DivineEffect, GodRule, Rules } from "../rules";
@@ -64,6 +66,9 @@ export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayCont
     ) {
       const amount = applyEffect(state, rules, god.wrath, ctx);
       ctx.events.push({ type: "wrath", god: god.id, effect: god.wrath.kind, amount });
+      // Comme dans Zeus : le dieu envoie son monstre, et s'il est furieux, il vient lui-même.
+      if (god.monster) spawnMonster(state, rules, god.monster, ctx, god.id);
+      if (favor <= Math.floor(god.wrathBelow / 2)) godAttacks(state, rules, god.id, ctx);
     }
   }
 }

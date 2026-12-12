@@ -69,6 +69,8 @@ const TONES: Record<GameEvent["type"], Tone> = {
   expeditionReturned: "info",
   vassalTribute: "good",
   squadJoined: "good",
+  godAttacks: "bad",
+  godDuel: "info",
   becameAlly: "good",
   victory: "good",
   defeat: "bad",
@@ -112,8 +114,22 @@ export function describeEvent(
       params.effectName = i18n.t(`god.${event.god}.${event.type}`);
       break;
     case "monsterAppeared":
+      params.monsterName = i18n.t(`monster.${event.monster}`);
+      if (event.god) {
+        key = "event.monsterSentBy";
+        params.godName = i18n.t(`god.${event.god}.name`);
+      }
+      break;
     case "monsterLeft":
       params.monsterName = i18n.t(`monster.${event.monster}`);
+      break;
+    case "godAttacks":
+      params.godName = i18n.t(`god.${event.god}.name`);
+      break;
+    case "godDuel":
+      key = event.won ? "event.godDuelWon" : "event.godDuelLost";
+      params.godName = i18n.t(`god.${event.god}.name`);
+      params.foeName = i18n.t(`god.${event.foe}.name`);
       break;
     case "monsterSlain":
       params.monsterName = i18n.t(`monster.${event.monster}`);
