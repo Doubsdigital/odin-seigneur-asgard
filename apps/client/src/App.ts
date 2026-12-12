@@ -62,6 +62,8 @@ export class App {
   private resumeSpeed = DEFAULT_SPEED;
   /** Faux tant que le joueur n'a pas quitté le menu principal : rien à sauvegarder. */
   private playing = false;
+  /** Orientation (quarts de tour) du prochain bâtiment posé. */
+  private buildRotation = 0;
 
   constructor(private readonly rules: Rules) {
     const locale: Locale = SaveStore.loadLocale() ?? detectLocale(navigator.languages);
@@ -75,6 +77,8 @@ export class App {
     this.hud = new Hud(byId("hud"), {
       onSpeed: (speed) => this.setSpeed(speed < 0 ? this.resumeSpeed : speed),
       onMenu: () => this.showGameMenu(),
+      onRotate: (step) => this.rotateMap(step),
+      onRotateBuilding: () => this.rotateBuilding(),
       onAdvisor: (tab) => this.showPanel(tab as AdvisorId),
     });
     this.minimap = new Minimap({
@@ -130,6 +134,9 @@ export class App {
       }
       if (e.key === "+" || e.key === "=") this.setSpeed(stepSpeed(this.loop.speed, 1));
       if (e.key === "-") this.setSpeed(stepSpeed(this.loop.speed, -1));
+      if (e.key === "q" || e.key === "Q") this.rotateMap(-1);
+      if (e.key === "e" || e.key === "E") this.rotateMap(1);
+      if (e.key === "r" || e.key === "R") this.rotateBuilding();
     });
     window.addEventListener("beforeunload", () => this.autosave());
     document.addEventListener("visibilitychange", () => {
@@ -494,6 +501,7 @@ export class App {
           building: this.tool.building,
           x: origin.x,
           y: origin.y,
+          ...(this.buildRotation ? { rotation: this.buildRotation } : {}),
         });
         break;
       }
@@ -555,6 +563,18 @@ export class App {
     }
   }
 
+  /** Tourne la carte d'un quart de tour. */
+  private rotateMap(step: number): void {
+    this.renderer.rotate(step, this.session.state.width);
+  }
+
+  /** Tourne le prochain bâtiment à poser d'un quart de tour (dans le sens de la vue). */
+  private rotateBuilding(): void {
+    this.buildRotation = (this.buildRotation + 1) % 4;
+    if (this.tool.kind !== "build")
+      this.messages.push(this.i18n.t("hud.rotateBuildingHint"), "info");
+  }
+
   private preview(): Preview | null {
     if (!this.hover || this.modal.isOpen) return null;
     if (this.tool.kind === "build") {
@@ -568,7 +588,13 @@ export class App {
         origin.y,
       ).ok;
       const radius = actionRadius(this.rules, this.tool.building);
-      return { ...origin, size, valid, ...(radius ? { radius } : {}) };
+      return {
+        ...origin,
+        size,
+        valid,
+        rotation: this.buildRotation,
+        ...(radius ? { radius } : {}),
+      };
     }
     if (this.tool.kind === "demolish") {
       const target = buildingAt(this.session.state, this.hover.x, this.hover.y);

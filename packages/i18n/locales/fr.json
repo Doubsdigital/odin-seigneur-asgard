@@ -62,7 +62,11 @@
     "oil": "Huile",
     "weapons": "Armes",
     "elite": "Notables",
-    "wage": "Salaires"
+    "wage": "Salaires",
+    "rotateLeft": "Tourner la carte vers la gauche (Q)",
+    "rotateRight": "Tourner la carte vers la droite (E)",
+    "rotateBuilding": "Tourner le bâtiment à poser (R)",
+    "rotateBuildingHint": "Choisissez un bâtiment à construire : il sera posé tourné."
   },
   "panel": {
     "godsTitle": "Les dieux d'Asgard",

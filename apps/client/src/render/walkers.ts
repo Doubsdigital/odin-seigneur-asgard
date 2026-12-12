@@ -164,7 +164,7 @@ function facing(w: Walker, state: GameState, job: GatherSource | undefined): num
   if (job === "field" || job === "game" || !w.target) return 1;
   const tx = w.target % state.width;
   const ty = Math.floor(w.target / state.width);
-  return tx - ty >= w.x - w.y ? 1 : -1;
+  return tileToWorld(tx, ty).x >= tileToWorld(w.x, w.y).x ? 1 : -1;
 }
 
 type Mapper = (d: number) => number;
@@ -279,7 +279,7 @@ export function drawDeer(g: Graphics, a: Animal, rules: Rules, alpha: number, no
   const moving = !a.hunted && (a.x !== a.nx || a.y !== a.ny);
   const t = moving ? Math.min(1, (a.progress + alpha) / ticks) : 0;
   const p = tileToWorld(a.x + 0.5 + (a.nx - a.x) * t, a.y + 0.5 + (a.ny - a.y) * t);
-  const dir = a.nx - a.ny >= a.x - a.y ? 1 : -1;
+  const dir = tileToWorld(a.nx, a.ny).x >= tileToWorld(a.x, a.y).x ? 1 : -1;
   const graze = !moving && !a.hunted && Math.sin(now / 900 + a.id) > 0.3;
   const s = 1.6;
   const body = 0x9a6a3a;

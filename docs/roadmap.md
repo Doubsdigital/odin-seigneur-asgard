@@ -207,3 +207,15 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Nouveaux objectifs : routes ouvertes, cités alliées, invasions repoussées,
   quêtes réussies ; un sanctuaire ne compte qu'achevé.
 - Cité de référence : épisodes 1 à 3 gagnés ; 4 et 5 à éprouver en vraie partie.
+
+## Rotation de la carte et des bâtiments ✅
+
+- Boutons ⟲ ⟳ en haut (touches Q et E) : la carte tourne par quarts de tour,
+  sol, bâtiments, personnages, clic et minicarte compris.
+- Bouton 🏠↻ (touche R) : le prochain bâtiment est posé tourné d'un quart de
+  tour ; une flèche jaune montre sa façade. Simple affichage, sans effet sur
+  la simulation.
+- Dessin par le code : murs et toits recalculés selon l'angle ; les détails
+  tracés sur une face qui tourne le dos sont retirés, les morceaux retriés.
+- Images : faces `@east`, `@north`, `@west` utilisées si elles existent,
+  sinon la face de base.

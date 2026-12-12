@@ -15,7 +15,8 @@ import {
   sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, Resource, Rules } from "@odin/core";
-import { footprint, tileToWorld } from "./iso";
+import { footprint, setLocalRotation, tileToWorld, viewRotation } from "./iso";
+import { paintRecorded } from "./record";
 import { RESOURCE_COLORS, mix, shade } from "./palette";
 import { cylinder, flat, gableRoof, prism, pt, pyramidRoof } from "./shapes";
 
@@ -137,16 +138,13 @@ const HOUSES: Painter[] = [
   },
 ];
 
-/** Ombre portée douce vers le bas à droite (soleil en haut à gauche). */
+/** Ombre portée douce vers la droite de l'écran (soleil en haut à gauche), quel que soit l'angle. */
 function castShadow(g: Graphics, b: Building): void {
   const s = b.size;
-  const pts = [
-    ...pt(b.x + s * 0.15, b.y + s * 0.1),
-    ...pt(b.x + s * 1.15, b.y + s * 0.1),
-    ...pt(b.x + s * 1.15, b.y + s * 0.95),
-    ...pt(b.x + s * 0.15, b.y + s * 0.95),
-  ];
-  g.poly(pts).fill({ color: 0x1a2410, alpha: 0.22 });
+  const f = footprint(b.x + s * 0.1, b.y + s * 0.1, s * 0.85);
+  const dx = s * 9;
+  const dy = s * 2;
+  g.poly(f.map((v, i) => v + (i % 2 === 0 ? dx : dy))).fill({ color: 0x1a2410, alpha: 0.22 });
 }
 
 const COBBLES = new Map<boolean, Texture>();
@@ -696,7 +694,21 @@ function sanctuary(
 }
 
 export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
-  if (b.type !== env.rules.roadBuildingId) castShadow(g, b);
+  if (b.type === env.rules.roadBuildingId) return paintBuilding(g, b, env);
+  castShadow(g, b);
+  const k = b.rotation ?? 0;
+  if ((viewRotation() + k) % 4 === 0) return paintBuilding(g, b, env);
+  // Vu sous un autre angle : rotation propre du bâtiment autour de son centre,
+  // puis tri des morceaux et retrait des faces qui tournent le dos.
+  setLocalRotation(k, b.x + b.size / 2, b.y + b.size / 2);
+  try {
+    paintRecorded(g, (rg) => paintBuilding(rg, b, env));
+  } finally {
+    setLocalRotation(0);
+  }
+}
+
+function paintBuilding(g: Graphics, b: Building, env: DrawEnv): void {
   if (isEliteHouse(b, env.rules)) {
     const tier = Math.max(0, b.level - firstEliteLevel(env.rules));
     MANORS[Math.min(tier, MANORS.length - 1)]!(g, b, env);

@@ -5,6 +5,7 @@
 
 import { TERRAIN, dateFromTick, isHouse, isWinterMonth, tileIndex } from "@odin/core";
 import type { GameState, Rules } from "@odin/core";
+import { fromView, toView, viewRotation } from "../render/iso";
 import type { Vec } from "../render/iso";
 
 const SUMMER = ["#6f9a4e", "#2f6f9f", "#3f6a32", "#80876a", "#6f9a4e"];
@@ -32,7 +33,8 @@ export class Minimap {
       const py = ((e.clientY - r.top) / r.height) * this.canvas.height;
       const a = (px - this.canvas.width / 2) / this.scale;
       const b = (2 * py) / this.scale;
-      this.view.centerOn((a + b) / 2, (b - a) / 2);
+      const t = fromView((a + b) / 2, (b - a) / 2);
+      this.view.centerOn(t.x, t.y);
     };
     this.canvas.addEventListener("pointerdown", (e) => {
       this.canvas.setPointerCapture(e.pointerId);
@@ -43,7 +45,8 @@ export class Minimap {
     });
   }
 
-  private point(x: number, y: number): [number, number] {
+  private point(tx: number, ty: number): [number, number] {
+    const { x, y } = toView(tx, ty);
     return [(x - y) * this.scale + this.canvas.width / 2, ((x + y) * this.scale) / 2];
   }
 
@@ -62,7 +65,7 @@ export class Minimap {
     }
     this.scale = cw / (this.width + this.height);
     const winter = isWinterMonth(rules, dateFromTick(state.tick, rules).month);
-    const key = `${state.seed}:${state.revision}:${winter}:${Math.floor(state.tick / 200)}`;
+    const key = `${state.seed}:${state.revision}:${winter}:${Math.floor(state.tick / 200)}:${viewRotation()}`;
     if (key !== this.baseKey) {
       this.baseKey = key;
       this.drawBase(state, rules, winter);
@@ -98,7 +101,8 @@ export class Minimap {
     const colors = winter ? WINTER : SUMMER;
     const s = this.scale;
     const tile = (x: number, y: number, color: string): void => {
-      const [px, py] = this.point(x, y);
+      const [px, cy] = this.point(x + 0.5, y + 0.5);
+      const py = cy - s / 2;
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.moveTo(px, py);

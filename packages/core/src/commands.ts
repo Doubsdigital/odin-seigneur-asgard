@@ -29,7 +29,7 @@ import { refreshRoadAccess } from "./systems/access";
 import { takeStock } from "./systems/stock";
 
 export type Command =
-  | { type: "build"; building: string; x: number; y: number }
+  | { type: "build"; building: string; x: number; y: number; rotation?: number }
   | { type: "demolish"; x: number; y: number }
   | { type: "setTax"; setting: number }
   | { type: "setWage"; setting: number }
@@ -208,7 +208,7 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
 
   switch (command.type) {
     case "build":
-      placeBuilding(state, rules, command.building, command.x, command.y);
+      placeBuilding(state, rules, command.building, command.x, command.y, false, command.rotation);
       break;
     case "demolish": {
       const target = buildingAt(state, command.x, command.y);
@@ -306,6 +306,7 @@ export function placeBuilding(
   x: number,
   y: number,
   free = false,
+  rotation = 0,
 ): void {
   const rule = getBuildingRule(rules, type);
   const building: Building = {
@@ -314,6 +315,7 @@ export function placeBuilding(
     x,
     y,
     size: rule.size,
+    ...(rotation % 4 !== 0 ? { rotation: ((rotation % 4) + 4) % 4 } : {}),
     hasRoad: false,
     workers: 0,
     onStrike: false,

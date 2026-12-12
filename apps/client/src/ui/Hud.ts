@@ -13,6 +13,10 @@ import { GOLD } from "./icons";
 export interface HudActions {
   onSpeed(speed: number): void;
   onMenu(): void;
+  /** Tourne la carte d'un quart de tour (+1 sens horaire, −1 inverse). */
+  onRotate(step: number): void;
+  /** Tourne le prochain bâtiment à poser. */
+  onRotateBuilding(): void;
   /** Ouvre un conseiller (clic sur un indicateur). */
   onAdvisor(tab: string): void;
 }
@@ -115,6 +119,13 @@ export class Hud {
       this.alerts,
       el("span", { class: "spacer" }),
       stat("date", "📅", ""),
+      el(
+        "span",
+        { class: "speed-group" },
+        button("⟲", i18n.t("hud.rotateLeft"), () => this.actions.onRotate(-1), "speed"),
+        button("⟳", i18n.t("hud.rotateRight"), () => this.actions.onRotate(1), "speed"),
+        button("🏠↻", i18n.t("hud.rotateBuilding"), () => this.actions.onRotateBuilding(), "speed"),
+      ),
       speedGroup,
     );
   }

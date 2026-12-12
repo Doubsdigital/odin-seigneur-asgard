@@ -27,6 +27,8 @@ export interface Building {
   x: number;
   y: number;
   size: number;
+  /** Orientation choisie à la pose, en quarts de tour (0–3). Affichage seulement. */
+  rotation?: number;
   hasRoad: boolean;
   /** Ouvriers affectés ce jour. */
   workers: number;

@@ -10,7 +10,7 @@
 import { Texture } from "pixi.js";
 import { TERRAIN } from "@odin/core";
 import type { GameState } from "@odin/core";
-import { TILE_H, TILE_W } from "./iso";
+import { TILE_H, TILE_W, fromView } from "./iso";
 
 const N = 256; // côté de la texture de bruit (répétée)
 
@@ -160,8 +160,10 @@ export function paintGround(state: GameState, winter: boolean): PaintedGround {
       const big = noise(NOISE, px >> 2, py >> 1);
       const mid = noise(NOISE2, px, py * 2);
       const fine = noise(NOISE, px * 3, py * 5);
-      const u = tx - 0.5;
-      const v = ty - 0.5;
+      // Carte tournée : on retrouve la tuile réelle sous ce point de la vue.
+      const real = fromView(tx, ty);
+      const u = real.x - 0.5;
+      const v = real.y - 0.5;
       const w = sample(state, water, u, v) + (mid - 0.5) * 0.3;
 
       let c: RGB;

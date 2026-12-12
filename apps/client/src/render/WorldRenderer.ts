@@ -28,7 +28,17 @@ import {
 } from "@odin/core";
 import type { Building, GameState, Rules } from "@odin/core";
 import { drawBuilding, marketBaskets, roofHeight } from "./buildings";
-import { TILE_H, footprint, tileToWorld, worldToTile } from "./iso";
+import {
+  TILE_H,
+  depthAt,
+  footprint,
+  northCorner,
+  setViewRotation,
+  southCorner,
+  tileToWorld,
+  viewRotation,
+  worldToTile,
+} from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
 import { boulder, pine, stump } from "./shapes";
@@ -66,6 +76,8 @@ export interface Preview {
   valid: boolean;
   /** Rayon d'action du bâtiment (service, entrepôt, défense), s'il en a un. */
   radius?: number;
+  /** Orientation du bâtiment à poser : une flèche montre sa façade. */
+  rotation?: number;
 }
 
 interface Flake {
@@ -129,6 +141,23 @@ export class WorldRenderer {
     }));
   }
 
+  /** Tourne la carte d'un quart de tour (+1 ou −1) en gardant le même centre. */
+  rotate(step: number, mapSize: number): void {
+    const center = this.screenToTileExact(this.app.screen.width / 2, this.app.screen.height / 2);
+    setViewRotation(viewRotation() + step, mapSize);
+    this.drawnTerrainKey = "";
+    this.centerOn(center.x, center.y);
+  }
+
+  get rotation(): number {
+    return viewRotation();
+  }
+
+  private screenToTileExact(sx: number, sy: number): Vec {
+    const t = this.screenToTile(sx, sy);
+    return { x: t.x + 0.5, y: t.y + 0.5 };
+  }
+
   centerOn(tileX: number, tileY: number): void {
     const p = tileToWorld(tileX, tileY);
     const s = this.world.scale.x;
@@ -155,7 +184,7 @@ export class WorldRenderer {
     const date = dateFromTick(state.tick, rules);
     const winter = isWinterMonth(rules, date.month);
 
-    const terrainKey = `${state.seed}:${state.width}:${winter}`;
+    const terrainKey = `${state.seed}:${state.width}:${winter}:${viewRotation()}`;
     if (terrainKey !== this.drawnTerrainKey) {
       this.drawTerrain(state, winter);
       this.drawnTerrainKey = terrainKey;
@@ -197,7 +226,7 @@ export class WorldRenderer {
         const key = sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
         if (key && this.sprites.has(key)) {
           // Image du sol : posée par son coin nord, aussi large qu'une tuile.
-          const north = tileToWorld(x, y);
+          const north = northCorner(x, y);
           const tile = this.sprites.make(key, 1, { x: north.x, y: north.y }, n, winter);
           if (tile) {
             tile.anchor.set(0.5, 0);
@@ -217,6 +246,12 @@ export class WorldRenderer {
         }
       }
     }
+  }
+
+  /** Face de l'image selon l'angle de vue et l'orientation du bâtiment (repli : face de base). */
+  private faced(key: string, rotation: number): string {
+    const suffix = ["", "@east", "@north", "@west"][(viewRotation() + rotation) % 4]!;
+    return suffix && this.sprites.has(key + suffix) ? key + suffix : key;
   }
 
   private nearWater(state: GameState, x: number, y: number): boolean {
@@ -268,7 +303,7 @@ export class WorldRenderer {
     const decor = (x: number, y: number, key: string, pick: number): SpriteRef => ({
       key,
       size: 1,
-      south: tileToWorld(x + 1, y + 1),
+      south: southCorner(x, y, 1),
       pick,
     });
 
@@ -279,7 +314,7 @@ export class WorldRenderer {
           const a = hash2(x, y);
           const b = hash2(y, x);
           items.push({
-            depth: x + y + 1,
+            depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/tree", a),
             draw: (g) => {
               pine(
@@ -295,14 +330,14 @@ export class WorldRenderer {
           });
         } else if (t === TERRAIN.Stump) {
           items.push({
-            depth: x + y + 1,
+            depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/stump", hash2(x, y)),
             draw: (g) => stump(g, x + 0.5, y + 0.55, winter),
           });
         } else if (t === TERRAIN.Rock) {
           const a = hash2(x, y);
           items.push({
-            depth: x + y + 1,
+            depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/rock", a),
             draw: (g) => boulder(g, x + 0.5, y + 0.55, 0.8 + a * 0.5, winter),
           });
@@ -317,11 +352,11 @@ export class WorldRenderer {
         continue;
       }
       items.push({
-        depth: b.x + b.y + b.size,
+        depth: depthAt(b.x + b.size / 2, b.y + b.size / 2),
         sprite: {
-          key: buildingKey(b, rules),
+          key: this.faced(buildingKey(b, rules), b.rotation ?? 0),
           size: b.size,
-          south: tileToWorld(b.x + b.size, b.y + b.size),
+          south: southCorner(b.x, b.y, b.size),
           pick: hash2(b.id, 7),
         },
         draw: (g) => drawBuilding(g, b, env),
@@ -336,7 +371,7 @@ export class WorldRenderer {
       const sprite = this.sprites.make(
         "building/road",
         1,
-        tileToWorld(b.x + 1, b.y + 1),
+        southCorner(b.x, b.y, 1),
         hash2(b.x, b.y),
         winter,
       );
@@ -374,7 +409,7 @@ export class WorldRenderer {
       const moving = !a.hunted && (a.x !== a.nx || a.y !== a.ny);
       const t = moving ? Math.min(1, (a.progress + alpha) / ticks) : 0;
       movers.push({
-        depth: a.x + a.y + 1 + (a.nx - a.x + a.ny - a.y) * t,
+        depth: depthAt(a.x + 0.5 + (a.nx - a.x) * t, a.y + 0.5 + (a.ny - a.y) * t),
         draw: (g) => drawDeer(g, a, rules, alpha, now),
       });
     }
@@ -390,7 +425,7 @@ export class WorldRenderer {
         w.x < home.x + home.size &&
         w.y < home.y + home.size
       ) {
-        depth = Math.max(depth, home.x + home.y + home.size);
+        depth = Math.max(depth, depthAt(home.x + home.size / 2, home.y + home.size / 2));
       }
       const job = jobOf(w, byId, rules);
       movers.push({ depth, draw: (g) => drawWalker(g, w, rules, alpha, now, job, state) });
@@ -514,6 +549,7 @@ export class WorldRenderer {
       g.poly(footprint(preview.x, preview.y, preview.size))
         .fill({ color, alpha: 0.45 })
         .stroke({ width: 2, color });
+      if (preview.rotation !== undefined) this.drawFront(g, preview);
     }
     if (selected) {
       const radius = actionRadius(rules, selected.type);
@@ -523,6 +559,39 @@ export class WorldRenderer {
         color: 0xd9a441,
       });
     }
+  }
+
+  /** Flèche sur le côté de la façade (côté +y quand l'orientation vaut 0). */
+  private drawFront(g: Graphics, p: Preview): void {
+    const i = (2 + (p.rotation ?? 0)) % 4;
+    const s = p.size;
+    const corners: Array<[number, number]> = [
+      [p.x, p.y],
+      [p.x + s, p.y],
+      [p.x + s, p.y + s],
+      [p.x, p.y + s],
+    ];
+    const out: Array<[number, number]> = [
+      [0, -1],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+    ];
+    const [ax, ay] = corners[i]!;
+    const [bx, by] = corners[(i + 1) % 4]!;
+    const [ox, oy] = out[i]!;
+    const mx = (ax + bx) / 2;
+    const my = (ay + by) / 2;
+    const ex = (bx - ax) / s;
+    const ey = (by - ay) / s;
+    const pts = [
+      tileToWorld(mx - ex * 0.35, my - ey * 0.35),
+      tileToWorld(mx + ex * 0.35, my + ey * 0.35),
+      tileToWorld(mx + ox * 0.5, my + oy * 0.5),
+    ];
+    g.poly(pts.flatMap((q) => [q.x, q.y]))
+      .fill({ color: 0xffe08a })
+      .stroke({ width: 1.5, color: 0x3a2a10 });
   }
 
   private drawRange(

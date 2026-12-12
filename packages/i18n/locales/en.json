@@ -62,7 +62,11 @@
     "oil": "Oil",
     "weapons": "Weapons",
     "elite": "Nobles",
-    "wage": "Wages"
+    "wage": "Wages",
+    "rotateLeft": "Rotate the map left (Q)",
+    "rotateRight": "Rotate the map right (E)",
+    "rotateBuilding": "Rotate the building to place (R)",
+    "rotateBuildingHint": "Pick a building to construct: it will be placed rotated."
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
