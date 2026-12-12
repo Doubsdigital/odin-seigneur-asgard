@@ -437,6 +437,9 @@
   "terrain/cliff": {
     "file": "terrain__cliff.png"
   },
+  "terrain/cliff@winter": {
+    "file": "terrain__cliff@winter.png"
+  },
   "terrain/dirt": {
     "file": "terrain__dirt.png"
   },
