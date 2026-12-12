@@ -1,4 +1,25 @@
 {
+  "building/apple_orchard": {
+    "file": "building__apple_orchard.png"
+  },
+  "building/barley_farm": {
+    "file": "building__barley_farm.png"
+  },
+  "building/fishing_hut": {
+    "file": "building__fishing_hut.png"
+  },
+  "building/goat_farm": {
+    "file": "building__goat_farm.png"
+  },
+  "building/horse_farm": {
+    "file": "building__horse_farm.png"
+  },
+  "building/hunting_lodge": {
+    "file": "building__hunting_lodge.png"
+  },
+  "building/vegetable_farm": {
+    "file": "building__vegetable_farm.png"
+  },
   "decor/birch": {
     "file": "decor__birch.png"
   },
@@ -133,6 +154,15 @@
   },
   "house/level-1": {
     "file": "house__level-1.png"
+  },
+  "house/level-10": {
+    "file": "house__level-10.png"
+  },
+  "house/level-11": {
+    "file": "house__level-11.png"
+  },
+  "house/level-12": {
+    "file": "house__level-12.png"
   },
   "house/level-2": {
     "file": "house__level-2.png"
