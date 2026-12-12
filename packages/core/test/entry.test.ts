@@ -46,6 +46,7 @@ describe("route d'entrée", () => {
   it("les colons viennent par l'entrée, et seulement vers les maisons reliées", () => {
     const rules = entryRules();
     const state = createGame(rules, { seed: 3 });
+    delete state.elevation; // test des routes, pas du relief
     const entry = state.entry!;
     // Une maison au bord de la route d'entrée, une autre sur un chemin isolé.
     build(state, rules, "house", entry.x - 2, entry.y - 2);

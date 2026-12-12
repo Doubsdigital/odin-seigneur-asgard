@@ -22,6 +22,7 @@ import type { BuildingRule, Resource, Rules } from "./rules";
 import {
   TERRAIN,
   buildingAt,
+  isLevel,
   isOpenGround,
   ruinAt,
   hasSanctuary,
@@ -60,6 +61,7 @@ export type CommandError =
   | "unknownBuilding"
   | "outOfBounds"
   | "blockedTerrain"
+  | "slope"
   | "occupied"
   | "notOnShore"
   | "notNearForest"
@@ -119,6 +121,14 @@ export function canPlace(
       if (ruinAt(state, tx, ty)) return fail("ruinsInTheWay");
     }
   }
+  // Relief : les bâtiments veulent un sol de niveau ; chemins, murs et ponts suivent la pente.
+  if (
+    !isRoadType(rules, rule.id) &&
+    !rule.wall &&
+    rule.placement !== "water" &&
+    !isLevel(state, x, y, rule.size)
+  )
+    return fail("slope");
   if (rule.placement === "shore" && !terrainNear(state, rule, x, y, TERRAIN.Water, 1))
     return fail("notOnShore");
   if (rule.placement === "nearForest" && !terrainNear(state, rule, x, y, TERRAIN.Forest, 2))

@@ -305,6 +305,7 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
 export function flatGame(rules: Rules, seed = 42): GameState {
   const state = createGame(rules, { seed });
   state.terrain = state.terrain.map(() => TERRAIN.Grass);
+  delete state.elevation;
   return state;
 }
 

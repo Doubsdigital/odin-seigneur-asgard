@@ -72,18 +72,78 @@ export function projectRaw(x: number, y: number): Vec {
   return { x: ((x - y) * TILE_W) / 2, y: ((x + y) * TILE_H) / 2 };
 }
 
-/** Point (x, y) de tuile dans le repère du monde. */
+/** Hauteur d'un palier de relief, en pixels du monde. */
+export const LEVEL_H = 10;
+
+const relief: { data: readonly number[] | null; w: number; h: number; fixed: number | null } = {
+  data: null,
+  w: 0,
+  h: 0,
+  fixed: null,
+};
+
+/** Relief de la carte (hauteurs des coins, (w + 1) × (h + 1)), ou null : carte plate. */
+export function setElevation(
+  data: readonly number[] | undefined,
+  width: number,
+  height: number,
+): void {
+  relief.data = data ?? null;
+  relief.w = width;
+  relief.h = height;
+}
+
+/**
+ * Hauteur imposée le temps de dessiner un bâtiment (posé de niveau) : ses
+ * avancées de toit ne doivent pas épouser le relief des cases voisines.
+ */
+export function setFixedHeight(h: number | null): void {
+  relief.fixed = h;
+}
+
+/** Hauteur (en paliers, interpolée) du sol au point (x, y) de tuile. */
+export function heightAt(x: number, y: number): number {
+  const d = relief.data;
+  if (!d) return 0;
+  const W = relief.w + 1;
+  const cx = Math.max(0, Math.min(relief.w, x));
+  const cy = Math.max(0, Math.min(relief.h, y));
+  const x0 = Math.min(relief.w - 1, Math.floor(cx));
+  const y0 = Math.min(relief.h - 1, Math.floor(cy));
+  const fx = cx - x0;
+  const fy = cy - y0;
+  const v = (i: number, j: number): number => d[(y0 + j) * W + x0 + i] ?? 0;
+  return (v(0, 0) * (1 - fx) + v(1, 0) * fx) * (1 - fy) + (v(0, 1) * (1 - fx) + v(1, 1) * fx) * fy;
+}
+
+/** Point (x, y) de tuile dans le repère du monde (relief compris). */
 export function tileToWorld(x: number, y: number): Vec {
-  const v = toView(x, y);
-  return projectRaw(v.x, v.y);
+  const p = local.k ? turn(x, y, local.k, local.cx, local.cy) : { x, y };
+  const c = view.size / 2;
+  const v = view.r ? turn(p.x, p.y, view.r, c, c) : p;
+  const raw = projectRaw(v.x, v.y);
+  const h = relief.fixed ?? (relief.data ? heightAt(p.x, p.y) : 0);
+  if (h) raw.y -= h * LEVEL_H;
+  return raw;
 }
 
 /** Tuile sous un point du monde. */
 export function worldToTile(wx: number, wy: number): Vec {
-  const a = wx / (TILE_W / 2);
-  const b = wy / (TILE_H / 2);
-  const t = fromView((a + b) / 2, (b - a) / 2);
+  const t = worldToTileExact(wx, wy);
   return { x: Math.floor(t.x), y: Math.floor(t.y) };
+}
+
+/** Inverse exacte (fractionnaire), relief compris : quelques approximations successives. */
+export function worldToTileExact(wx: number, wy: number): Vec {
+  const flat = (y: number): Vec => {
+    const a = wx / (TILE_W / 2);
+    const b = y / (TILE_H / 2);
+    return fromView((a + b) / 2, (b - a) / 2);
+  };
+  let t = flat(wy);
+  if (!relief.data) return t;
+  for (let i = 0; i < 6; i++) t = flat(wy + heightAt(t.x, t.y) * LEVEL_H);
+  return t;
 }
 
 /** Profondeur d'affichage d'un point (plus grand = plus près de l'écran). */

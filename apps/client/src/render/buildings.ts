@@ -12,10 +12,18 @@ import {
   getBuildingRule,
   isEliteHouse,
   isHouse,
+  isRoadType,
   sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, Resource, Rules } from "@odin/core";
-import { footprint, setLocalRotation, tileToWorld, viewRotation } from "./iso";
+import {
+  footprint,
+  heightAt,
+  setFixedHeight,
+  setLocalRotation,
+  tileToWorld,
+  viewRotation,
+} from "./iso";
 import { paintRecorded } from "./record";
 import { RESOURCE_COLORS, mix, shade } from "./palette";
 import { cylinder, flat, gableRoof, prism, pt, pyramidRoof } from "./shapes";
@@ -952,6 +960,18 @@ function sanctuary(
 }
 
 export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
+  if (isRoadType(env.rules, b.type) || getBuildingRule(env.rules, b.type).wall)
+    return drawBuildingAtGround(g, b, env);
+  // Bâtiment posé de niveau : tout son dessin à la hauteur de son emprise.
+  setFixedHeight(heightAt(b.x, b.y));
+  try {
+    drawBuildingAtGround(g, b, env);
+  } finally {
+    setFixedHeight(null);
+  }
+}
+
+function drawBuildingAtGround(g: Graphics, b: Building, env: DrawEnv): void {
   if (b.type === env.rules.roadBuildingId) return paintBuilding(g, b, env);
   castShadow(g, b);
   const k = b.rotation ?? 0;

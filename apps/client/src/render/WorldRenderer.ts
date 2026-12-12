@@ -35,6 +35,7 @@ import {
   turn,
   depthAt,
   footprint,
+  setElevation,
   setViewRotation,
   southCorner,
   tileToWorld,
@@ -53,6 +54,21 @@ import { drawGod, drawHero } from "./gods";
 /** Clé d'image du sol pour chaque terrain. */
 /** Agrandissement des images de sol pour que les tuiles se recouvrent (pas de jointures). */
 const GROUND_OVERLAP = 1.04;
+
+/**
+ * Ombrage du relief : une pente tournée vers la lumière (venue du nord-ouest
+ * de l'écran) reste claire, une pente tournée vers le sud-est s'assombrit.
+ */
+function slopeTint(state: GameState, x: number, y: number): number {
+  if (!state.elevation) return 0xffffff;
+  const W = state.width + 1;
+  const h = (i: number, j: number): number => state.elevation![(y + j) * W + x + i] ?? 0;
+  const gx = (h(1, 0) + h(1, 1) - h(0, 0) - h(0, 1)) / 2;
+  const gy = (h(0, 1) + h(1, 1) - h(0, 0) - h(1, 0)) / 2;
+  const b = Math.max(0.78, Math.min(1, 1 - 0.1 * (gx + gy)));
+  const c = Math.round(b * 255);
+  return (c << 16) | (c << 8) | c;
+}
 
 /** Ordre des sols pour les fondus : un sol plus « fort » déborde sur les plus faibles. */
 const GROUND_RANK: Record<string, number> = {
@@ -213,6 +229,7 @@ export class WorldRenderer {
     selected: Building | null,
     alpha = 0,
   ): void {
+    setElevation(state.elevation, state.width, state.height);
     const date = dateFromTick(state.tick, rules);
     const winter = isWinterMonth(rules, date.month);
 
@@ -280,17 +297,38 @@ export class WorldRenderer {
           });
           if (spills) {
             const blend = this.sprites.makeFeathered(key, tileToWorld(x + 0.5, y + 0.5), n, winter);
-            if (blend) blends.push({ sprite: blend, rank });
+            if (blend) {
+              blend.tint = slopeTint(state, x, y);
+              blends.push({ sprite: blend, rank });
+            }
           }
         }
         if (key && this.sprites.has(key)) {
           // Image du sol, centrée sur la tuile et un peu plus grande qu'elle :
           // les tuiles voisines se chevauchent et cachent leurs bords estompés.
-          const center = tileToWorld(x + 0.5, y + 0.5);
+          // Sur une pente, la tuile est étirée pour couvrir le losange incliné.
+          const corners = footprint(x, y, 1);
+          let minX = Infinity;
+          let maxX = -Infinity;
+          let minY = Infinity;
+          let maxY = -Infinity;
+          for (let i = 0; i < corners.length; i += 2) {
+            minX = Math.min(minX, corners[i]!);
+            maxX = Math.max(maxX, corners[i]!);
+            minY = Math.min(minY, corners[i + 1]!);
+            maxY = Math.max(maxY, corners[i + 1]!);
+          }
+          const center = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
           const tile = this.sprites.make(key, 1, center, n, winter);
           if (tile) {
             tile.anchor.set(0.5, 0.5);
-            tile.scale.set(tile.scale.x * GROUND_OVERLAP, tile.scale.y * GROUND_OVERLAP);
+            tile.width = (maxX - minX) * GROUND_OVERLAP;
+            tile.height = (maxY - minY) * GROUND_OVERLAP;
+            if (state.elevation) {
+              // Sous-couche de la couleur du sol : bouche les jours entre paliers.
+              g.poly(corners).fill({ color: shade(palette[t], 0.9) });
+            }
+            tile.tint = slopeTint(state, x, y);
             this.terrainSprites.addChild(tile);
             continue;
           }

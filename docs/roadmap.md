@@ -288,3 +288,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - **Sol fondu** : les images de sol peintes se fondent entre elles (herbe dans le sable, prés dans l'herbe, roche dans l'herbe) au lieu de bords de cases nets ; le liseré des images est rogné.
 - **Massifs** : un bloc de 2 × 2 cases de montagne devient un seul grand pic.
 - **Chaînes de montagnes à cols** (comme dans Zeus) : une chaîne nord-sud coupe chaque carte (sauf l'archipel), percée de deux cols étroits de 2 à 3 cases, dont un sur la route d'entrée ; les hautes terres ont en plus une chaîne est-ouest avec son col. Les cols restent dégagés pour y poser une route, une porte ou une tour.
+
+## Relief en paliers ✅
+
+- Chaque carte a des plateaux plats reliés par des pentes d'un seul niveau (0 à 3 ou 4 selon le type ; l'archipel reste bas), niveau 0 au bord de l'eau, plus haut au pied des montagnes.
+- On ne bâtit que sur un sol de niveau ; chemins, avenues, ponts et murs suivent la pente.
+- Affichage : tout est surélevé selon la hauteur, les pentes à l'ombre s'assombrissent, le clic tient compte du relief.

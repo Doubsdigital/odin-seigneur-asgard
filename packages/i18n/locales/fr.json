@@ -775,7 +775,8 @@
     "alreadyVassal": "Cette cité est déjà votre vassale.",
     "notEnoughDrakkars": "Pas assez de drakkars pour porter ces huscarls.",
     "notEnoughHuscarls": "Pas assez de huscarls.",
-    "unreachable": "La troupe ne peut pas aller là."
+    "unreachable": "La troupe ne peut pas aller là.",
+    "slope": "Le terrain est en pente : il faut un sol de niveau (chemins et murs, eux, suivent la pente)."
   },
   "walker": {
     "market": "La marchande",

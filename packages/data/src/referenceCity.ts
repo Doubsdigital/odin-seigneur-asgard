@@ -27,6 +27,7 @@ export interface PlannedBuild {
 /** Carte de test : herbe, rivage à l'ouest, forêt et rochers à l'est. */
 export function prepareReferenceMap(state: GameState, rules: Rules): void {
   state.terrain = state.terrain.map(() => TERRAIN.Grass);
+  delete state.elevation;
   const set = (x: number, y: number, t: (typeof TERRAIN)[keyof typeof TERRAIN]): void => {
     state.terrain[tileIndex(state, x, y)] = t;
   };

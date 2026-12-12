@@ -303,6 +303,11 @@ export interface GameState {
   height: number;
   /** Terrain par tuile, index = y * width + x. */
   terrain: Terrain[];
+  /**
+   * Relief (comme dans Zeus) : hauteur (0–4) de chaque coin de case, grille de
+   * (width + 1) × (height + 1). Absent = carte plate (anciennes sauvegardes).
+   */
+  elevation?: number[];
   /** Id du bâtiment occupant chaque tuile, 0 = libre. */
   occupancy: number[];
   buildings: Building[];
@@ -494,4 +499,18 @@ export interface Battle {
 /** Ruines qui couvrent cette case. */
 export function ruinAt(state: GameState, x: number, y: number): Ruin | undefined {
   return state.ruins?.find((r) => x >= r.x && x < r.x + r.size && y >= r.y && y < r.y + r.size);
+}
+
+/** Hauteur du coin (x, y) d'une case (0 hors relief). */
+export function cornerHeight(state: GameState, x: number, y: number): number {
+  return state.elevation?.[y * (state.width + 1) + x] ?? 0;
+}
+
+/** L'emprise (x, y, taille) est-elle de niveau ? (On ne bâtit pas sur une pente.) */
+export function isLevel(state: GameState, x: number, y: number, size: number): boolean {
+  if (!state.elevation) return true;
+  const h = cornerHeight(state, x, y);
+  for (let dy = 0; dy <= size; dy++)
+    for (let dx = 0; dx <= size; dx++) if (cornerHeight(state, x + dx, y + dy) !== h) return false;
+  return true;
 }

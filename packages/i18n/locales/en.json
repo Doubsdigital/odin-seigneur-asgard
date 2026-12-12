@@ -775,7 +775,8 @@
     "alreadyVassal": "This city is already your vassal.",
     "notEnoughDrakkars": "Not enough drakkars to carry these huscarls.",
     "notEnoughHuscarls": "Not enough huscarls.",
-    "unreachable": "The squad cannot get there."
+    "unreachable": "The squad cannot get there.",
+    "slope": "The ground slopes: buildings need level ground (roads and walls can follow slopes)."
   },
   "walker": {
     "market": "The market woman",

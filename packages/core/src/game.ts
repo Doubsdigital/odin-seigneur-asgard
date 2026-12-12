@@ -6,7 +6,7 @@ import { layEntryRoad } from "./world/entry";
 import type { Resource, Rules } from "./rules";
 import { SCHEMA_VERSION } from "./state";
 import type { GameState } from "./state";
-import { generateTerrain } from "./world/mapgen";
+import { generateElevation, generateTerrain } from "./world/mapgen";
 import type { MapKind } from "./world/mapgen";
 
 export interface NewGameOptions {
@@ -27,6 +27,14 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
   const { width, height } = rules.map;
   const rng = { rngState: seedToRngState(options.seed) };
   const terrain = generateTerrain(width, height, rng, options.map ?? "fjord");
+  // Relief tiré à part : il ne décale pas le hasard de la partie.
+  const elevation = generateElevation(
+    terrain,
+    width,
+    height,
+    { rngState: seedToRngState(options.seed ^ 0x5eed) },
+    options.map ?? "fjord",
+  );
   const stock = Object.fromEntries(
     RESOURCES.map((r) => [r, rules.startingStock[r] ?? 0]),
   ) as Record<Resource, number>;
@@ -39,6 +47,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     width,
     height,
     terrain,
+    elevation,
     occupancy: new Array<number>(width * height).fill(0),
     buildings: [],
     nextBuildingId: 1,

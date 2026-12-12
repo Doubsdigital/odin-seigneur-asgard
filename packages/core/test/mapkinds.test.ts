@@ -1,7 +1,7 @@
 /** Types de carte de la partie libre. */
 
 import { describe, expect, it } from "vitest";
-import { MAP_KINDS, TERRAIN, createGame } from "../src";
+import { MAP_KINDS, TERRAIN, canPlace, createGame, isLevel } from "../src";
 import type { MapKind } from "../src";
 import { generateTerrain } from "../src/world/mapgen";
 import { seedToRngState } from "../src/rng";
@@ -79,5 +79,36 @@ describe("chaînes de montagnes et cols", () => {
         expect(count(t, TERRAIN.Mountain), `${kind} ${seed}`).toBeGreaterThan(80);
       }
     }
+  });
+});
+
+describe("relief", () => {
+  it("des plateaux plats reliés par des pentes d'un seul niveau, au niveau 0 au bord de l'eau", () => {
+    const rules = testRules();
+    const state = createGame(rules, { seed: 9, map: "highlands" });
+    const e = state.elevation!;
+    const W = state.width + 1;
+    expect(e.length).toBe(W * (state.height + 1));
+    expect(Math.max(...e)).toBeGreaterThan(1);
+    for (let y = 0; y < state.height; y++)
+      for (let x = 0; x < W - 1; x++)
+        expect(Math.abs(e[y * W + x]! - e[y * W + x + 1]!)).toBeLessThanOrEqual(1);
+    // Une maison refuse la pente, un chemin l'accepte.
+    const size = rules.buildings.find((b) => b.id === "house")!.size;
+    const grass = (x: number, y: number): boolean => {
+      for (let dy = 0; dy < size; dy++)
+        for (let dx = 0; dx < size; dx++)
+          if (state.terrain[(y + dy) * state.width + x + dx] !== TERRAIN.Grass) return false;
+      return true;
+    };
+    let slope: [number, number] | null = null;
+    for (let y = 2; y < state.height - 4 && !slope; y++)
+      for (let x = 2; x < state.width - 4 && !slope; x++)
+        if (grass(x, y) && !isLevel(state, x, y, size)) slope = [x, y];
+    expect(slope).not.toBeNull();
+    const [sx, sy] = slope!;
+    state.city.treasury = 10000;
+    expect(canPlace(state, rules, "house", sx, sy)).toEqual({ ok: false, error: "slope" });
+    expect(canPlace(state, rules, "road", sx, sy)).toEqual({ ok: true });
   });
 });

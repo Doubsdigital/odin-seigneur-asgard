@@ -294,3 +294,92 @@ function scatterClusters(
     }
   }
 }
+
+/**
+ * Relief en paliers (Zeus) : de grands plateaux plats, reliés par des pentes
+ * d'un seul niveau. Hauteur des coins de case, 0 au bord de l'eau, plus haut
+ * au pied des montagnes. Grille (width + 1) × (height + 1).
+ */
+export function generateElevation(
+  terrain: readonly Terrain[],
+  width: number,
+  height: number,
+  rng: RngHolder,
+  kind: MapKind = "fjord",
+): number[] {
+  const W = width + 1;
+  const H = height + 1;
+  const max = kind === "islands" ? 2 : kind === "fjord" ? 3 : 4;
+  // Bruit lissé : valeurs au hasard tous les `step` coins, interpolées.
+  const step = 9;
+  const gw = Math.ceil(W / step) + 2;
+  const gh = Math.ceil(H / step) + 2;
+  const grid: number[] = [];
+  for (let i = 0; i < gw * gh; i++) grid.push(nextInt(rng, 1001));
+  const tileAt = (x: number, y: number): Terrain | undefined =>
+    x >= 0 && y >= 0 && x < width && y < height ? terrain[y * width + x] : undefined;
+  const out: number[] = new Array<number>(W * H).fill(0);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const gx = Math.floor(x / step);
+      const gy = Math.floor(y / step);
+      const fx = x - gx * step;
+      const fy = y - gy * step;
+      const v = (i: number, j: number): number => grid[(gy + j) * gw + gx + i]!;
+      const top = v(0, 0) * (step - fx) + v(1, 0) * fx;
+      const bottom = v(0, 1) * (step - fx) + v(1, 1) * fx;
+      let n = (top * (step - fy) + bottom * fy) / (step * step);
+      // Les montagnes relèvent le sol autour d'elles.
+      let nearMountain = false;
+      for (let dy = -2; dy <= 1 && !nearMountain; dy++)
+        for (let dx = -2; dx <= 1; dx++) {
+          const t = tileAt(x + dx, y + dy);
+          if (t === TERRAIN.Mountain || t === TERRAIN.Volcano) nearMountain = true;
+        }
+      if (nearMountain) n += 350;
+      out[y * W + x] = Math.max(0, Math.min(max, Math.floor((n * (max + 1)) / 1350)));
+    }
+  }
+  // Le bord de l'eau et le bord de la carte restent au niveau 0.
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (x === 0 || y === 0 || x === W - 1 || y === H - 1) out[y * W + x] = 0;
+      for (const [dx, dy] of [
+        [0, 0],
+        [-1, 0],
+        [0, -1],
+        [-1, -1],
+      ] as const)
+        if (tileAt(x + dx, y + dy) === TERRAIN.Water) out[y * W + x] = 0;
+    }
+  }
+  // Pentes d'un seul niveau : un coin ne dépasse jamais un voisin de plus de 1.
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let low = out[y * W + x]!;
+        for (const [dx, dy] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+          [1, 1],
+          [-1, -1],
+          [1, -1],
+          [-1, 1],
+        ] as const) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          low = Math.min(low, out[ny * W + nx]! + 1);
+        }
+        if (low < out[y * W + x]!) {
+          out[y * W + x] = low;
+          changed = true;
+        }
+      }
+    }
+  }
+  return out;
+}
