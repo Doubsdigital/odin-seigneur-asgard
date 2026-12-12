@@ -132,9 +132,9 @@ export function drawMist(
     const c = tileToWorld(x + 0.5, y + 0.5);
     const drift = Math.sin(now / 7000 + i) * 30;
     for (let k = 0; k < 3; k++)
-      g.ellipse(c.x + drift + k * 14, c.y - 6, 70 - k * 18, 16 - k * 4).fill({
+      g.ellipse(c.x + drift + k * 20, c.y - 6, 120 - k * 30, 26 - k * 6).fill({
         color: 0xf2f6f8,
-        alpha: 0.05 * strength,
+        alpha: 0.022 * strength,
       });
   }
 }

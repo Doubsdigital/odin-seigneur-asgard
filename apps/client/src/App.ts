@@ -645,7 +645,7 @@ export class App {
     if (this.selectedId !== null && !selected) this.select(null);
 
     this.renderer.render(state, this.rules, this.preview(), selected, alpha);
-    this.minimap.update(state, this.rules);
+    this.minimap.update(state, this.rules, this.renderer.painted);
 
     const now = performance.now();
     if (now - this.lastHudRefresh > HUD_REFRESH_MS) {

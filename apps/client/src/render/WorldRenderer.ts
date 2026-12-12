@@ -46,6 +46,8 @@ import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
 import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./shapes";
 import { SpriteBank } from "./sprites";
+import { paintMap } from "./paintedMap";
+import type { GroundSources, PaintedMap } from "./paintedMap";
 import {
   daylight,
   detailAt,
@@ -261,6 +263,8 @@ export class WorldRenderer {
   private readonly ambientLayer = new Graphics();
   /** Voile de lumière (aube, soir, nuit), sur tout l'écran. */
   private readonly lightLayer = new Graphics();
+  /** Sol peint de la carte (repris par la mini-carte). */
+  painted: PaintedMap | null = null;
   /** Cases d'eau (pour les oiseaux, poissons et brume). */
   private waterTiles: Array<[number, number]> = [];
   /** Automne : les deux mois avant l'hiver. */
@@ -390,6 +394,29 @@ export class WorldRenderer {
       for (let x = 0; x < state.width; x++)
         if (state.terrain[y * state.width + x] === TERRAIN.Water && hash2(x * 7, y * 3) > 0.55)
           this.waterTiles.push([x, y]);
+    // Sol peint d'un seul tenant à partir des images (comme Zeus) : pas de quadrillage.
+    const src = (k: string): CanvasImageSource | undefined =>
+      this.sprites.source(`terrain/${k}`, winter) ?? undefined;
+    const sources: GroundSources = {};
+    for (const k of ["grass", "meadow", "sand", "rock", "forest"] as const) {
+      const s = src(k);
+      if (s) sources[k] = s;
+    }
+    const map = this.sprites.has("terrain/grass")
+      ? paintMap(state, sources, { winter, autumn: this.autumn })
+      : null;
+    this.painted = map;
+    if (map) {
+      const old = this.paintedGround.texture;
+      this.paintedGround.texture = Texture.from(map.canvas);
+      if (old !== Texture.EMPTY) old.destroy(true);
+      this.paintedGround.position.set(map.x, map.y);
+      this.paintedGround.scale.set(1 / map.scale);
+      blurredOverlay(this.patches, state, 1, () => null);
+      blurredOverlay(this.undergrowth, state, 1, () => null);
+      return;
+    }
+    this.paintedGround.scale.set(1);
     this.drawGroundPatches(state, winter);
     this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {

@@ -300,7 +300,7 @@ export function oceanCanvas(winter: boolean): HTMLCanvasElement {
       const big = noise(NOISE, x >> 1, y);
       let c = lerp(P.deep, [P.deep[0] * 0.9, P.deep[1] * 0.93, P.deep[2] * 0.97], big);
       const ripple = noise(NOISE2, x >> 1, y * 3);
-      if (ripple > 0.66) c = lerp(c, P.foam, (ripple - 0.66) * 0.9);
+      if (ripple > 0.74) c = lerp(c, P.foam, (ripple - 0.74) * 0.5);
       const i = (y * w + x) * 4;
       img.data[i] = c[0];
       img.data[i + 1] = c[1];

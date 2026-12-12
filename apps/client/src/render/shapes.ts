@@ -396,17 +396,42 @@ export function cliff(g: Graphics, x: number, y: number, dir: number, depth: num
   ];
   const [ax, ay] = c[dir]!;
   const [bx, by] = c[(dir + 1) % 4]!;
-  const color = shade(0x8a7a62, WALL_SHADE[screenDir(dir)]!);
-  face(g, color, pt(ax, ay, -depth), pt(bx, by, -depth), pt(bx, by, 0), pt(ax, ay, 0));
-  // Strates claires dans la roche.
+  // Falaise rocheuse irrégulière : hauteur variable, pied dentelé, écume.
+  const n = (i: number, j: number): number =>
+    ((((i * 73856093) ^ (j * 19349663)) >>> 0) % 1000) / 1000;
+  const da = depth * (0.75 + n(ax, ay) * 0.5);
+  const db = depth * (0.75 + n(bx, by) * 0.5);
+  const color = shade(0x7e7a70, WALL_SHADE[screenDir(dir)]!);
+  const mx = (ax + bx) / 2;
+  const my = (ay + by) / 2;
+  const dm = depth * (0.7 + n(ax + bx, ay + by + 7) * 0.6);
+  face(g, color, pt(ax, ay, -da), pt(mx, my, -dm), pt(mx, my, 0), pt(ax, ay, 0));
+  face(g, shade(color, 0.94), pt(mx, my, -dm), pt(bx, by, -db), pt(bx, by, 0), pt(mx, my, 0));
+  // Veines et rochers clairs.
   face(
     g,
-    shade(color, 1.12),
-    pt(ax, ay, -depth * 0.45),
-    pt(bx, by, -depth * 0.45),
-    pt(bx, by, -depth * 0.35),
-    pt(ax, ay, -depth * 0.35),
+    shade(color, 1.18),
+    pt(ax, ay, -da * 0.42),
+    pt(mx, my, -dm * 0.5),
+    pt(mx, my, -dm * 0.4),
+    pt(ax, ay, -da * 0.34),
   );
+  face(
+    g,
+    shade(color, 0.78),
+    pt(mx, my, -dm * 0.8),
+    pt(bx, by, -db * 0.75),
+    pt(bx, by, -db * 0.68),
+    pt(mx, my, -dm * 0.72),
+  );
+  // Écume au pied de la falaise.
+  const fa = pt(ax, ay, -da);
+  const fm = pt(mx, my, -dm);
+  const fb = pt(bx, by, -db);
+  g.moveTo(fa[0]!, fa[1]!)
+    .lineTo(fm[0]!, fm[1]!)
+    .lineTo(fb[0]!, fb[1]!)
+    .stroke({ width: 3, color: 0xf2f6f6, alpha: 0.75 });
 }
 
 /** Ruines d'un bâtiment : sol noirci ou poussiéreux, pierres et poutres renversées. */

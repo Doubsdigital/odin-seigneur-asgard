@@ -7,9 +7,28 @@ import { TERRAIN, dateFromTick, isHouse, isWinterMonth, tileIndex, isRoadType } 
 import type { GameState, Rules } from "@odin/core";
 import { fromView, toView, viewRotation } from "../render/iso";
 import type { Vec } from "../render/iso";
+import type { PaintedMap } from "../render/paintedMap";
 
-const SUMMER = ["#6f9a4e", "#2f6f9f", "#3f6a32", "#80876a", "#6f9a4e"];
-const WINTER = ["#dfe7ec", "#5f8fae", "#b9c6cc", "#aab3b7", "#dfe7ec"];
+const SUMMER = [
+  "#6f9a4e",
+  "#2f6f9f",
+  "#2f5226",
+  "#80876a",
+  "#6f9a4e",
+  "#7fa65a",
+  "#8a8a86",
+  "#5a4038",
+];
+const WINTER = [
+  "#dfe7ec",
+  "#5f8fae",
+  "#b9c6cc",
+  "#aab3b7",
+  "#dfe7ec",
+  "#e6edf0",
+  "#c8d0d4",
+  "#6a5a54",
+];
 
 export interface MinimapView {
   /** Tuiles aux quatre coins de l'écran. */
@@ -50,7 +69,14 @@ export class Minimap {
     return [(x - y) * this.scale + this.canvas.width / 2, ((x + y) * this.scale) / 2];
   }
 
-  update(state: GameState, rules: Rules): void {
+  /** Carte peinte (sol d'un seul tenant), reprise en réduction. */
+  private painted: PaintedMap | null = null;
+
+  update(state: GameState, rules: Rules, painted: PaintedMap | null = null): void {
+    if (painted !== this.painted) {
+      this.painted = painted;
+      this.baseKey = "";
+    }
     const w = this.canvas.clientWidth;
     if (w === 0) return;
     const dpr = Math.min(window.devicePixelRatio, 2);
@@ -117,6 +143,24 @@ export class Minimap {
         const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
         tile(x, y, colors[t] ?? colors[0]!);
       }
+    }
+    const p = this.painted;
+    if (p) {
+      // Le sol peint de la grande carte, en réduction (monde → mini-carte).
+      const k = s / 32;
+      ctx.save();
+      ctx.setTransform(k, 0, 0, k, this.base.width / 2, 0);
+      ctx.drawImage(p.canvas, p.x, p.y, p.canvas.width / p.scale, p.canvas.height / p.scale);
+      ctx.restore();
+      // Forêts et montagnes par-dessus, en touches légères.
+      ctx.globalAlpha = 0.55;
+      for (let y = 0; y < state.height; y++)
+        for (let x = 0; x < state.width; x++) {
+          const t = state.terrain[tileIndex(state, x, y)];
+          if (t === TERRAIN.Forest || t === TERRAIN.Mountain || t === TERRAIN.Volcano)
+            tile(x, y, colors[t] ?? colors[0]!);
+        }
+      ctx.globalAlpha = 1;
     }
     for (const b of state.buildings) {
       const color = isRoadType(rules, b.type)

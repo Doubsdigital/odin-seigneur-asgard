@@ -94,6 +94,12 @@ export class SpriteBank {
     return sprite;
   }
 
+  /** Image source (sol) pour peindre la carte d'un seul tenant. */
+  source(key: string, winter = false): CanvasImageSource | null {
+    const found = this.find(key, 0, winter);
+    return (found?.texture.source.resource as CanvasImageSource | undefined) ?? null;
+  }
+
   has(key: string): boolean {
     return this.groups.has(key);
   }
