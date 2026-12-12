@@ -11,6 +11,9 @@
   "building/fishing_hut": {
     "file": "building__fishing_hut.png"
   },
+  "building/garden": {
+    "file": "building__garden.png"
+  },
   "building/goat_farm": {
     "file": "building__goat_farm.png"
   },
@@ -32,8 +35,17 @@
   "building/market": {
     "file": "building__market.png"
   },
+  "building/mead_hall": {
+    "file": "building__mead_hall.png"
+  },
   "building/quarry": {
     "file": "building__quarry.png"
+  },
+  "building/royal_hall": {
+    "file": "building__royal_hall.png"
+  },
+  "building/runestone": {
+    "file": "building__runestone.png"
   },
   "building/stall_horses": {
     "file": "building__stall_horses.png"
@@ -56,11 +68,26 @@
   "building/temple_freyja": {
     "file": "building__temple_freyja.png"
   },
+  "building/temple_frigg": {
+    "file": "building__temple_frigg.png"
+  },
+  "building/temple_heimdall": {
+    "file": "building__temple_heimdall.png"
+  },
+  "building/temple_njord": {
+    "file": "building__temple_njord.png"
+  },
   "building/temple_odin": {
     "file": "building__temple_odin.png"
   },
+  "building/temple_skadi": {
+    "file": "building__temple_skadi.png"
+  },
   "building/temple_thor": {
     "file": "building__temple_thor.png"
+  },
+  "building/temple_tyr": {
+    "file": "building__temple_tyr.png"
   },
   "building/torg": {
     "file": "building__torg.png"
@@ -70,6 +97,9 @@
   },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
+  },
+  "building/watch_house": {
+    "file": "building__watch_house.png"
   },
   "building/watch_tower": {
     "file": "building__watch_tower.png"
