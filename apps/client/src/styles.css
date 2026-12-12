@@ -610,3 +610,9 @@ button.primary {
 .episode.locked {
   opacity: 0.55;
 }
+
+/* Son coupé : bouton barré. */
+#hud .speed-group button.muted {
+  opacity: 0.45;
+  text-decoration: line-through;
+}

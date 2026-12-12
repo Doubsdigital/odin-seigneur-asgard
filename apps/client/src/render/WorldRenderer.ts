@@ -31,6 +31,7 @@ import type { Building, GameState, Rules } from "@odin/core";
 import { drawBuilding, marketBaskets, roadblock, roofHeight } from "./buildings";
 import {
   TILE_H,
+  turn,
   depthAt,
   footprint,
   northCorner,
@@ -42,7 +43,7 @@ import {
 } from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
-import { birch, boulder, cliff, mountain, pine, stump, volcano } from "./shapes";
+import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./shapes";
 import { SpriteBank } from "./sprites";
 import { drawViewMode } from "./viewModes";
 import type { ViewMode } from "./viewModes";
@@ -431,6 +432,14 @@ export class WorldRenderer {
         }
       }
     }
+    // Ruines : tas de pierres et poutres (calcinées après un incendie).
+    for (const r of state.ruins ?? []) {
+      if (r.until <= state.tick) continue;
+      items.push({
+        depth: depthAt(r.x + r.size / 2, r.y + r.size / 2),
+        draw: (g) => ruins(g, r.x, r.y, r.size, r.burnt, winter),
+      });
+    }
     const env = { winter, houseId: rules.houseBuildingId, rules };
     const roads: Building[] = [];
     for (const b of state.buildings) {
@@ -560,7 +569,16 @@ export class WorldRenderer {
     // Fumées des maisons habitées.
     for (const b of state.buildings) {
       if (!isHouse(b, rules) || b.residents === 0) continue;
-      const base = tileToWorld(b.x + b.size * 0.75, b.y + b.size * 0.45);
+      // La cheminée suit l'orientation du bâtiment.
+      const half = b.size / 2;
+      const chimney = turn(
+        b.x + b.size * 0.75,
+        b.y + b.size * 0.45,
+        b.rotation ?? 0,
+        b.x + half,
+        b.y + half,
+      );
+      const base = tileToWorld(chimney.x, chimney.y);
       const h = roofHeight(b, rules);
       for (let k = 0; k < 3; k++) {
         const phase = (now / 2600 + k / 3 + hash2(b.id, 3)) % 1;

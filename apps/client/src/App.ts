@@ -19,6 +19,7 @@ import type { Tool } from "./input/tools";
 import { PointerController } from "./input/PointerController";
 import { DEFAULT_SPEED, FixedLoop } from "./loop/FixedLoop";
 import type { Vec } from "./render/iso";
+import { GameAudio } from "./audio/Audio";
 import { WorldRenderer, actionRadius } from "./render/WorldRenderer";
 import type { Preview } from "./render/WorldRenderer";
 import { GameSession } from "./session/GameSession";
@@ -52,6 +53,7 @@ export class App {
   private i18n: Translator;
   private session: GameSession;
   private readonly renderer = new WorldRenderer();
+  private readonly audio = new GameAudio();
   private readonly loop: FixedLoop;
   private readonly hud: Hud;
   private readonly side: SidePanel;
@@ -86,6 +88,7 @@ export class App {
       onMenu: () => this.showGameMenu(),
       onRotate: (step) => this.rotateMap(step),
       onRotateBuilding: () => this.rotateBuilding(),
+      onToggleSound: () => this.audio.toggle(),
       onAdvisor: (tab) => this.showPanel(tab as AdvisorId),
     });
     this.minimap = new Minimap({
@@ -201,6 +204,7 @@ export class App {
   }
 
   private onEvents(events: GameEvent[]): void {
+    this.audio.play(events);
     for (const e of events) {
       const message = describeEvent(
         e,
@@ -518,6 +522,7 @@ export class App {
           if (!silent) this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
           return;
         }
+        this.audio.build();
         this.session.issue({
           type: "build",
           building: this.tool.building,
@@ -557,6 +562,7 @@ export class App {
 
   private buildUi(): void {
     document.title = this.i18n.t("app.title");
+    this.hud.soundOn = this.audio.enabled;
     this.hud.build(this.i18n, this.rules, this.loop.speed);
     this.side.build(this.i18n, this.rules, this.tool, this.renderer.viewMode);
     this.lastHudRefresh = 0;

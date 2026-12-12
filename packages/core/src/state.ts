@@ -329,6 +329,11 @@ export interface GameState {
   outcome: Outcome;
   /** Incrémenté à chaque changement de bâtiments (utile au rendu). */
   revision: number;
+  /**
+   * Ruines laissées par un incendie ou un effondrement (décor) : elles
+   * disparaissent avec le temps, ou dès qu'on rebâtit dessus.
+   */
+  ruins?: Ruin[];
 }
 
 export function tileIndex(state: Pick<GameState, "width">, x: number, y: number): number {
@@ -402,4 +407,14 @@ export function completedSanctuary(
 
 export function hasSanctuary(state: GameState, rules: Rules, god: string): boolean {
   return completedSanctuary(state, rules, god) !== undefined;
+}
+
+/** Décombres d'un bâtiment détruit ; `burnt` : incendie (poutres calcinées). */
+export interface Ruin {
+  x: number;
+  y: number;
+  size: number;
+  burnt: boolean;
+  /** Tick de disparition. */
+  until: number;
 }

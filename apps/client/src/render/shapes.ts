@@ -408,3 +408,33 @@ export function cliff(g: Graphics, x: number, y: number, dir: number, depth: num
     pt(ax, ay, -depth * 0.35),
   );
 }
+
+/** Ruines d'un bâtiment : sol noirci ou poussiéreux, pierres et poutres renversées. */
+export function ruins(
+  g: Graphics,
+  x: number,
+  y: number,
+  size: number,
+  burnt: boolean,
+  winter: boolean,
+): void {
+  flat(g, x + 0.08, y + 0.08, size - 0.16, size - 0.16, burnt ? 0x3a322c : 0x8a7e6a);
+  const n = size * size * 3;
+  for (let i = 0; i < n; i++) {
+    const a = ((i * 7919 + x * 31 + y * 17) % 97) / 97;
+    const b = ((i * 104729 + x * 13 + y * 7) % 89) / 89;
+    if (i % 3 === 0) {
+      prism(
+        g,
+        x + 0.15 + a * (size - 0.5),
+        y + 0.15 + b * (size - 0.4),
+        0.35,
+        0.07,
+        3,
+        burnt ? 0x2a1e16 : 0x6a4a2c,
+      );
+    } else {
+      boulder(g, x + 0.2 + a * (size - 0.4), y + 0.25 + b * (size - 0.4), 0.35 + a * 0.3, winter);
+    }
+  }
+}

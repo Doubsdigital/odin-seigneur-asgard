@@ -371,6 +371,12 @@ export function placeBuilding(
     built: {},
   };
   if (isEliteHouse(building, rules)) building.level = Math.max(0, firstEliteLevel(rules));
+  // Rebâtir sur des ruines les déblaie.
+  if (state.ruins?.length) {
+    state.ruins = state.ruins.filter(
+      (r) => r.x >= x + rule.size || r.x + r.size <= x || r.y >= y + rule.size || r.y + r.size <= y,
+    );
+  }
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {
     for (let dx = 0; dx < rule.size; dx++) {

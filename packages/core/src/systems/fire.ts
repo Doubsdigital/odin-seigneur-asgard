@@ -7,7 +7,7 @@
 import { getBuildingRule, getDifficulty, isWinterMonth, scaled } from "../rules";
 import type { Rules } from "../rules";
 import { isHouse } from "../state";
-import type { GameState } from "../state";
+import type { Building, GameState } from "../state";
 import { removeBuilding } from "../commands";
 import { dateFromTick } from "../time";
 import type { DayContext } from "./context";
@@ -32,6 +32,7 @@ export function updateFire(state: GameState, rules: Rules, ctx: DayContext): voi
       ctx.events.push({ type: "fireRisk", buildingId: b.id });
     if (b.risk >= FIRE_LIMIT) {
       removeBuilding(state, b);
+      leaveRuin(state, rules, b, true);
       ctx.events.push({ type: "fire", buildingType: b.type, x: b.x, y: b.y });
     }
   }
@@ -54,7 +55,17 @@ export function updateCollapse(state: GameState, rules: Rules, ctx: DayContext):
       ctx.events.push({ type: "collapseRisk", buildingId: b.id });
     if (b.damage >= FIRE_LIMIT) {
       removeBuilding(state, b);
+      leaveRuin(state, rules, b, false);
       ctx.events.push({ type: "collapse", buildingType: b.type, x: b.x, y: b.y });
     }
   }
+}
+
+/** Durée de vie des ruines : deux mois. */
+function leaveRuin(state: GameState, rules: Rules, b: Building, burnt: boolean): void {
+  const until = state.tick + rules.time.ticksPerDay * rules.time.daysPerMonth * 2;
+  state.ruins = [
+    ...(state.ruins ?? []).filter((r) => r.until > state.tick),
+    { x: b.x, y: b.y, size: b.size, burnt, until },
+  ];
 }

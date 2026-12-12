@@ -10,7 +10,7 @@ Priorité : ★★★ indispensable pour « faire Zeus » · ★★ important ·
 | Bâtiments peints à la main, très détaillés, animés (fumée, eau, ouvriers) | 🟡 Formes dessinées par le code. Le circuit des images peintes est prêt (`art/PROMPTS.md`, `pnpm sprites`), mais aucune image n'est encore faite | ★★★  |
 | Sol texturé continu, rivages, falaises, relief                            | 🟡 Sol peint continu, rivages, pavés (12/12). Pas de falaises ni de relief en hauteur                                                            | ★★   |
 | Personnages animés, 8 directions, nombreux métiers                        | 🟡 Personnages dessinés par le code, 4 directions, peu animés                                                                                    | ★★   |
-| Musique d'ambiance, sons de bâtiments, voix des conseillers               | ❌                                                                                                                                               | ★★   |
+| Musique d'ambiance, sons de bâtiments, voix des conseillers               | 🟡 Musique et bruitages générés (bourdon, lyre, tambour, cor, éboulement) ; pas de voix                                                          | ★★   |
 | Rotation de la carte                                                      | ❌ Zeus ne l'a pas non plus. Prompts à 4 faces prêts (voir § 9)                                                                                  | ★    |
 
 ## 2. Habitat et population

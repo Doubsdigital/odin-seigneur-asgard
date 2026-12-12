@@ -92,3 +92,14 @@ describe("usure des maisons vides", () => {
     expect(house.damage ?? 0).toBeGreaterThan(0);
   });
 });
+
+describe("ruines", () => {
+  it("un bâtiment effondré laisse des ruines, qu'on déblaie en rebâtissant", () => {
+    const rules = wearRules();
+    const state = street(rules);
+    runDays(state, rules, 40);
+    expect(state.ruins?.some((r) => r.x === 0 && r.y === 0)).toBe(true);
+    applyCommand(state, rules, { type: "build", building: "house", x: 0, y: 0 });
+    expect(state.ruins?.some((r) => r.x === 0 && r.y === 0)).toBe(false);
+  });
+});

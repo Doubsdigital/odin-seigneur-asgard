@@ -17,6 +17,8 @@ export interface HudActions {
   onRotate(step: number): void;
   /** Tourne le prochain bâtiment à poser. */
   onRotateBuilding(): void;
+  /** Coupe ou remet la musique et les bruitages ; renvoie l'état. */
+  onToggleSound(): boolean;
   /** Ouvre un conseiller (clic sur un indicateur). */
   onAdvisor(tab: string): void;
 }
@@ -57,6 +59,9 @@ export class Hud {
   ) {}
 
   /** (Re)construit la barre, notamment après un changement de langue. */
+  /** État du son au démarrage (pour l'aspect du bouton). */
+  soundOn = true;
+
   build(i18n: Translator, _rules: Rules, speed: number): void {
     this.host.replaceChildren();
     this.stats.clear();
@@ -82,6 +87,16 @@ export class Hud {
       b.addEventListener("click", action);
       return b;
     };
+
+    const sound = button(
+      "🎵",
+      i18n.t("hud.sound"),
+      () => {
+        sound.classList.toggle("muted", !this.actions.onToggleSound());
+      },
+      "speed",
+    );
+    sound.classList.toggle("muted", !this.soundOn);
 
     this.pauseButton = button(
       "⏸",
@@ -125,6 +140,7 @@ export class Hud {
         button("⟲", i18n.t("hud.rotateLeft"), () => this.actions.onRotate(-1), "speed"),
         button("⟳", i18n.t("hud.rotateRight"), () => this.actions.onRotate(1), "speed"),
         button("🏠↻", i18n.t("hud.rotateBuilding"), () => this.actions.onRotateBuilding(), "speed"),
+        sound,
       ),
       speedGroup,
     );

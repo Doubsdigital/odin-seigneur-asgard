@@ -43,7 +43,7 @@ export function totalRotation(): number {
 }
 
 /** Quart de tour d'un point autour de (cx, cy), `k` fois. */
-function turn(x: number, y: number, k: number, cx: number, cy: number): Vec {
+export function turn(x: number, y: number, k: number, cx: number, cy: number): Vec {
   let dx = x - cx;
   let dy = y - cy;
   for (let i = 0; i < k; i++) {

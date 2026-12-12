@@ -238,3 +238,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Chaîne de montagnes enneigées au nord-est, parfois un volcan fumant ; rivière qui en descend jusqu'à la mer, cascades au pied des montagnes.
 - Prés fertiles le long de l'eau (constructibles, très fleuris), bosquets de bouleaux parmi les sapins.
 - Prompts d'images ajoutés : pré, montagne, volcan, bouleaux (`art/PROMPTS.md`).
+
+## Musique, ruines, finitions ✅
+
+- Musique générée par le navigateur (bourdon, lyre en ré dorien, tambour) et bruitages : cor d'alerte (pillards, monstres), éboulement, incendie, fanfare (sanctuaire, victoire), « toc » de construction. Bouton 🎵 pour couper (mémorisé).
+- Ruines après un incendie (poutres calcinées) ou un effondrement (pierres) : elles restent deux mois, ou jusqu'à ce qu'on rebâtisse dessus.
+- Fumée des cheminées et paniers du marché suivent l'orientation du bâtiment.

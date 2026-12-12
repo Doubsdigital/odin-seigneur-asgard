@@ -891,6 +891,8 @@ export function marketBaskets(g: Graphics, b: Building, env: DrawEnv): void {
   const supply = getBuildingRule(env.rules, b.type).supply;
   if (!supply) return;
   const n = Math.round(((b.goods.food ?? 0) / supply.capacity) * 8);
+  // Les étals suivent l'orientation du bâtiment.
+  setLocalRotation(b.rotation ?? 0, b.x + b.size / 2, b.y + b.size / 2);
   for (let i = 0; i < n; i++) {
     cylinder(
       g,
@@ -902,4 +904,5 @@ export function marketBaskets(g: Graphics, b: Building, env: DrawEnv): void {
       5,
     );
   }
+  setLocalRotation(0);
 }

@@ -66,7 +66,8 @@
     "rotateLeft": "Rotate the map left (Q)",
     "rotateRight": "Rotate the map right (E)",
     "rotateBuilding": "Rotate the building to place (R)",
-    "rotateBuildingHint": "Pick a building to construct: it will be placed rotated."
+    "rotateBuildingHint": "Pick a building to construct: it will be placed rotated.",
+    "sound": "Music and sound (mute / unmute)"
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
