@@ -22,5 +22,13 @@
     "ticksToDestroy": 40,
     "maxDestroyed": 4,
     "winterOnly": false
+  },
+  {
+    "id": "sea_serpent",
+    "hp": 60,
+    "moveEveryTicks": 12,
+    "ticksToDestroy": 50,
+    "maxDestroyed": 4,
+    "winterOnly": false
   }
 ]

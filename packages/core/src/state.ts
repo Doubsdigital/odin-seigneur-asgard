@@ -228,6 +228,20 @@ export interface WorldState {
   pendingFulfilled?: boolean;
   /** Cités alliées (relation au-dessus du seuil d'alliance). */
   allies: string[];
+  /** Cités conquises par nos expéditions : elles paient un tribut chaque mois. */
+  vassals?: string[];
+}
+
+/** Armée partie outre-mer : aller, bataille sur place, retour. */
+export interface Expedition {
+  city: string;
+  huscarls: number;
+  drakkars: number;
+  /** Tick d'arrivée devant la cité, puis tick de retour au port. */
+  arrives: number;
+  returns: number;
+  /** Issue de la bataille (connue à l'arrivée). */
+  won?: boolean;
 }
 
 export interface CityState {
@@ -336,6 +350,8 @@ export interface GameState {
   ruins?: Ruin[];
   /** Dernière bataille contre des pillards, gardée pour l'afficher (résultat déjà calculé). */
   battle?: Battle | null;
+  /** Armée envoyée à l'étranger (une à la fois). */
+  expedition?: Expedition | null;
 }
 
 export function tileIndex(state: Pick<GameState, "width">, x: number, y: number): number {

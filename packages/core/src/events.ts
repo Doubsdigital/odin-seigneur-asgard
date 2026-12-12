@@ -75,6 +75,10 @@ export type GameEvent =
   | { type: "cityRequest"; city: string; resource: Resource; amount: number; days: number }
   | { type: "requestFulfilled"; city: string; gold: number }
   | { type: "requestFailed"; city: string }
+  | { type: "expeditionWon"; city: string; lost: number }
+  | { type: "expeditionLost"; city: string; lost: number }
+  | { type: "expeditionReturned"; city: string; huscarls: number; drakkars: number }
+  | { type: "vassalTribute"; gold: number; cities: number }
   | { type: "becameAlly"; city: string }
   | { type: "victory" }
   | { type: "defeat" };

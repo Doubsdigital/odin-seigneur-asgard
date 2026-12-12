@@ -83,6 +83,9 @@ export function applyEffect(
     case "food":
       addStock(state, rules, "food", effect.amount);
       return effect.amount;
+    case "warriors":
+      state.huscarls += effect.amount;
+      return effect.amount;
     case "heal": {
       let healed = 0;
       for (const h of state.buildings) {

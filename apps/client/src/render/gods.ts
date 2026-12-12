@@ -13,6 +13,7 @@ const LOOKS: Record<string, GodLook> = {
   odin: { robe: 0x4a5160, trim: 0x2a2f3a, hair: 0xd8d8d8, glow: 0xa8c8ff },
   thor: { robe: 0x9a2f24, trim: 0x5a2a18, hair: 0xd0782a, glow: 0xfff08a },
   freyja: { robe: 0x3f8f5a, trim: 0xe8d8a0, hair: 0xf0d060, glow: 0xffd0f0 },
+  tyr: { robe: 0x6a6f78, trim: 0x3a2a1a, hair: 0x8a5a2a, glow: 0xffc080 },
   loki: { robe: 0x1f3a24, trim: 0x111a12, hair: 0x2a2a2a, glow: 0x60ff60 },
 };
 
@@ -43,6 +44,13 @@ export function drawGod(g: Graphics, god: string, x: number, y: number, now: num
       // Corbeaux.
       g.ellipse(x - 14, y - 52 + Math.sin(now / 200) * 2, 4, 2).fill({ color: 0x111111 });
       g.ellipse(x + 2, y - 58 + Math.cos(now / 220) * 2, 4, 2).fill({ color: 0x111111 });
+      break;
+    case "tyr":
+      // Épée levée de la main gauche (Tyr a perdu la droite) et bouclier rond.
+      g.rect(x - 15, y - 52, 2, 26).fill({ color: 0xd0d4da });
+      g.rect(x - 18, y - 28, 8, 2).fill({ color: 0x8a6a40 });
+      g.circle(x + 10, y - 20, 7).fill({ color: 0x8a2a20 });
+      g.circle(x + 10, y - 20, 2).fill({ color: 0xd9a441 });
       break;
     case "thor":
       // Mjöllnir et éclairs.

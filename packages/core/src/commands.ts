@@ -6,6 +6,7 @@
  * les applique au même tick et obtient le même résultat.
  */
 
+import { launchExpedition } from "./systems/expedition";
 import {
   RESOURCES,
   buildingCost,
@@ -45,6 +46,7 @@ export type Command =
   | { type: "openRoute"; city: string }
   | { type: "fulfillRequest" }
   | { type: "sendGift"; city: string }
+  | { type: "sendExpedition"; city: string; huscarls: number; drakkars: number }
   | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
@@ -62,6 +64,10 @@ export type CommandError =
   | "unknownGod"
   | "nothingToDemolish"
   | "ruinsInTheWay"
+  | "expeditionAway"
+  | "alreadyVassal"
+  | "notEnoughDrakkars"
+  | "notEnoughHuscarls"
   | "notARoad"
   | "invalidTaxSetting"
   | "invalidWageSetting"
@@ -219,6 +225,17 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       if (!req) return fail("noRequest");
       return state.city.stock[req.resource] >= req.amount ? OK : fail("notEnoughGoods");
     }
+    case "sendExpedition": {
+      if (!rules.army?.expedition) return fail("unknownCity");
+      if (!rules.world.cities.some((c) => c.id === command.city)) return fail("unknownCity");
+      if (state.expedition) return fail("expeditionAway");
+      if (state.world.vassals?.includes(command.city)) return fail("alreadyVassal");
+      const h = Math.floor(command.huscarls);
+      const d = Math.floor(command.drakkars);
+      if (d < 1 || d > state.drakkars) return fail("notEnoughDrakkars");
+      if (h < 1 || h > state.huscarls) return fail("notEnoughHuscarls");
+      return h <= d * rules.army.expedition.huscarlsPerDrakkar ? OK : fail("notEnoughDrakkars");
+    }
     case "sendGift": {
       const d = rules.world.diplomacy;
       if (!d || !rules.world.cities.some((c) => c.id === command.city)) return fail("unknownCity");
@@ -311,6 +328,9 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       state.world.pendingFulfilled = true;
       break;
     }
+    case "sendExpedition":
+      launchExpedition(state, rules, command.city, command.huscarls, command.drakkars);
+      break;
     case "sendGift": {
       const d = rules.world.diplomacy;
       if (!d) break;

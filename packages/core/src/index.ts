@@ -27,5 +27,6 @@ export { objectiveProgress } from "./systems/objectives";
 export { sanctuaryPercent } from "./systems/divine";
 export { requirementMet } from "./systems/heroes";
 export { alliedDefense, cityDefense, landingSite } from "./systems/army";
+export { cityGarrison, expeditionDays } from "./systems/expedition";
 export { entryNetwork, layRoad, linkedToEntry } from "./world/entry";
 export type { ObjectiveProgress } from "./systems/objectives";

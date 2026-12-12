@@ -775,6 +775,18 @@ export function actionRadius(rules: Rules, type: string): number | undefined {
 
 function drawMonster(g: Graphics, type: string, x: number, y: number): void {
   g.ellipse(x, y, 14, 6).fill({ color: 0x000000, alpha: 0.3 });
+  if (type === "sea_serpent") {
+    // Serpent de mer : anneaux écailleux et tête crêtée.
+    for (let i = 0; i < 4; i++) {
+      g.ellipse(x - 18 + i * 10, y - 6 - (i % 2) * 4, 7, 6).fill({
+        color: i % 2 ? 0x2f6a5a : 0x3f7f6a,
+      });
+    }
+    g.ellipse(x + 22, y - 18, 8, 6).fill({ color: 0x2f6a5a });
+    g.poly([x + 18, y - 23, x + 22, y - 32, x + 26, y - 23]).fill({ color: 0xb8322a });
+    g.circle(x + 25, y - 19, 1.8).fill({ color: 0xffe040 });
+    return;
+  }
   if (type === "fenrir_wolf") {
     g.ellipse(x, y - 12, 16, 8).fill({ color: 0x3a3a40 });
     g.poly([x + 10, y - 16, x + 24, y - 22, x + 22, y - 10]).fill({ color: 0x3a3a40 });

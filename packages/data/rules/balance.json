@@ -374,7 +374,19 @@
     "drakkarDays": 40,
     "drakkarWood": 80,
     "drakkarPower": 40,
-    "drakkarsPerYard": 3
+    "drakkarsPerYard": 3,
+    "expedition": {
+      "daysPerDistance": 0.6,
+      "minDays": 10,
+      "huscarlsPerDrakkar": 10,
+      "garrison": {
+        "friendly": 150,
+        "neutral": 200,
+        "rival": 300
+      },
+      "tributePerMonth": 60,
+      "relationLoss": 40
+    }
   },
   "invasions": {
     "firstYear": 3,

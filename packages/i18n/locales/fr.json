@@ -341,6 +341,26 @@
     "games_field": {
       "name": "Champ des jeux",
       "desc": "Lutte, jeu de balle, lancer de pierre : les joueurs formés à la cour d'entraînement animent le quartier."
+    },
+    "temple_tyr": {
+      "name": "Temple de Tyr",
+      "desc": "Nourrit la faveur de Tyr, dieu de la guerre : favorable, il envoie des guerriers à la garnison ; son prêtre apporte la foi."
+    },
+    "sanctuary_tyr": {
+      "name": "Sanctuaire de Tyr",
+      "desc": "Grand temple bâti par étapes. Achevé, on peut demander à Tyr dix guerriers pour la garnison."
+    },
+    "goat_farm": {
+      "name": "Chèvrerie",
+      "desc": "Chèvres pour le lait et le fromage : nourriture toute l'année (moitié moins en hiver). Ne demande pas de champ."
+    },
+    "apple_orchard": {
+      "name": "Verger d'Idunn",
+      "desc": "Les pommes d'Idunn : beaucoup de nourriture en été, rien en hiver. Embellit le quartier."
+    },
+    "torg": {
+      "name": "Torg (grande place du marché)",
+      "desc": "Le grand marché de la cité : plus de réserve, des marchandes qui portent davantage et vont plus loin. Embellit le quartier."
     }
   },
   "housing": {
@@ -401,12 +421,21 @@
       "wrath": "les récoltes pourrissent",
       "help": "500 de nourriture",
       "walk": "guérit les malades"
+    },
+    "tyr": {
+      "name": "Tyr",
+      "title": "Le dieu de la guerre et du serment",
+      "blessing": "des guerriers rejoignent la garnison",
+      "wrath": "le trésor perd une part de son or",
+      "help": "envoie 10 guerriers à la garnison",
+      "walk": "apporte un peu d'or aux maisons"
     }
   },
   "monster": {
     "frost_giant": "Un géant du givre",
     "draugr": "Un draugr",
-    "fenrir_wolf": "Un loup de Fenrir"
+    "fenrir_wolf": "Un loup de Fenrir",
+    "sea_serpent": "Un serpent de mer"
   },
   "month": {
     "0": "Harpa",
@@ -548,7 +577,11 @@
     "requestFailed": "Vous n'avez pas livré {cityName} : la cité est vexée.",
     "becameAlly": "{cityName} devient votre alliée : ses guerriers vous aideront contre les pillards !",
     "invasionWarningFrom": "Des voiles de {cityName} à l'horizon ! Des pillards (force {strength}) débarquent dans {days} jours. Tribut possible : {tribute} ⛁ (conseiller Armée).",
-    "invasionRepelledAllies": "Les pillards sont repoussés avec l'aide de vos alliés (force {strength} contre {defense}) ! {lost} huscarls sont tombés."
+    "invasionRepelledAllies": "Les pillards sont repoussés avec l'aide de vos alliés (force {strength} contre {defense}) ! {lost} huscarls sont tombés.",
+    "expeditionWon": "Victoire à {cityName} ! La cité devient votre vassale ({lost} huscarls sont tombés).",
+    "expeditionLost": "L'armée est repoussée à {cityName} ({lost} huscarls sont tombés). La cité vous en veut.",
+    "expeditionReturned": "L'armée revient de {cityName} : {huscarls} huscarls et {drakkars} drakkars rentrent au port.",
+    "vassalTribute": "Vos vassales paient leur tribut : {gold} ⛁."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -579,7 +612,11 @@
     "noRequest": "Aucune demande en cours.",
     "notEnoughGoods": "Pas assez de marchandises en stock.",
     "relationTooLow": "Relation trop froide avec cette cité.",
-    "ruinsInTheWay": "Des ruines gênent : déblayez-les avec l'outil Démolir (petite somme)."
+    "ruinsInTheWay": "Des ruines gênent : déblayez-les avec l'outil Démolir (petite somme).",
+    "expeditionAway": "Une armée est déjà partie à l'étranger.",
+    "alreadyVassal": "Cette cité est déjà votre vassale.",
+    "notEnoughDrakkars": "Pas assez de drakkars pour porter ces huscarls.",
+    "notEnoughHuscarls": "Pas assez de huscarls."
   },
   "walker": {
     "market": "La marchande",
@@ -803,7 +840,20 @@
     "giftSent": "Cadeau envoyé à {city} : la relation s'améliore.",
     "relationTooLow": "Relation trop froide pour ouvrir une route (il faut {min}).",
     "request": "{city} demande {amount} {resource} dans {days} jours (en stock : {have}).",
-    "fulfill": "Livrer {amount} {resource}"
+    "fulfill": "Livrer {amount} {resource}",
+    "expedition": {
+      "title": "Armée à l'étranger",
+      "hint": "Garnison de la cité : puissance {garrison}. Voyage : {days} jours aller, autant pour revenir. Un drakkar porte {perShip} huscarls. Victoire : la cité devient vassale et paie un tribut chaque mois (une rivale vassale cesse ses raids). Pendant l'expédition, votre cité est moins défendue.",
+      "noArmy": "Il faut au moins un drakkar et un huscarl (halle des guerriers, chantier naval).",
+      "huscarls": "Huscarls",
+      "drakkars": "Drakkars",
+      "power": "Puissance : {power} contre {garrison}",
+      "send": "Envoyer l'armée vers {city}",
+      "sent": "L'armée met les voiles vers {city} !",
+      "goingTo": "L'armée vogue vers {city} ({huscarls} huscarls, {drakkars} drakkars) : arrivée dans {days} jours.",
+      "returning": "L'armée revient de {city} ({huscarls} huscarls, {drakkars} drakkars) : retour dans {days} jours.",
+      "vassal": "{city} est votre vassale : elle paie un tribut chaque mois."
+    }
   },
   "city": {
     "kaupang": {

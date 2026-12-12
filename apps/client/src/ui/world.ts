@@ -4,7 +4,7 @@
  * commerce de chaque ressource.
  */
 
-import { RESOURCES, salePrice } from "@odin/core";
+import { RESOURCES, cityGarrison, expeditionDays, salePrice } from "@odin/core";
 import type { GameState, Resource, Rules, WorldCityRule } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -17,6 +17,7 @@ export interface WorldActions {
   onRefresh(): void;
   onFulfill(): void;
   onGift(city: string): void;
+  onExpedition(city: string, huscarls: number, drakkars: number): void;
 }
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -70,6 +71,21 @@ function map(state: GameState, rules: Rules, i18n: Translator, a: WorldActions):
       }),
     );
   }
+  const e = state.expedition;
+  const target = e && rules.world.cities.find((c) => c.id === e.city);
+  if (e && target) {
+    root.append(
+      svg("line", {
+        x1: home.x,
+        y1: home.y,
+        x2: target.x,
+        y2: target.y,
+        stroke: "#e04a2a",
+        "stroke-width": 0.9,
+        "stroke-dasharray": "1.5 1",
+      }),
+    );
+  }
   for (const c of rules.world.cities) {
     const g = svg("g", { class: "world-city", tabindex: 0 });
     const active = selected === c.id;
@@ -93,7 +109,8 @@ function map(state: GameState, rules: Rules, i18n: Translator, a: WorldActions):
       "stroke-width": 0.5,
       "paint-order": "stroke",
     });
-    label.textContent = i18n.t(`city.${c.id}.name`);
+    label.textContent =
+      (state.world.vassals?.includes(c.id) ? "👑 " : "") + i18n.t(`city.${c.id}.name`);
     g.append(label);
     const pick = (): void => {
       selected = c.id;
@@ -220,6 +237,96 @@ function requestNodes(state: GameState, rules: Rules, i18n: Translator, a: World
   ];
 }
 
+/** Armée envoyée à l'étranger : état en cours, ou formulaire d'envoi vers la cité choisie. */
+function expeditionNodes(
+  state: GameState,
+  rules: Rules,
+  c: WorldCityRule,
+  i18n: Translator,
+  a: WorldActions,
+): Node[] {
+  const army = rules.army;
+  const exp = army?.expedition;
+  if (!army || !exp) return [];
+  const name = i18n.t(`city.${c.id}.name`);
+  const nodes: Node[] = [el("h3", {}, `⚔️ ${i18n.t("world.expedition.title")}`)];
+  if (state.world.vassals?.includes(c.id)) {
+    nodes.push(
+      el("p", { class: "good" }, `👑 ${i18n.t("world.expedition.vassal", { city: name })}`),
+    );
+    return nodes;
+  }
+  const e = state.expedition;
+  if (e) {
+    const tpd = rules.time.ticksPerDay;
+    const key = e.won === undefined ? "goingTo" : "returning";
+    const days = Math.max(
+      0,
+      Math.ceil(((e.won === undefined ? e.arrives : e.returns) - state.tick) / tpd),
+    );
+    nodes.push(
+      el(
+        "p",
+        { class: "warn" },
+        i18n.t(`world.expedition.${key}`, {
+          city: i18n.t(`city.${e.city}.name`),
+          huscarls: e.huscarls,
+          drakkars: e.drakkars,
+          days,
+        }),
+      ),
+    );
+    return nodes;
+  }
+  const garrison = cityGarrison(rules, c.id);
+  const maxDrakkars = state.drakkars;
+  const maxHuscarls = Math.min(state.huscarls, maxDrakkars * exp.huscarlsPerDrakkar);
+  nodes.push(
+    el(
+      "p",
+      { class: "muted" },
+      i18n.t("world.expedition.hint", {
+        garrison,
+        days: expeditionDays(rules, c.id),
+        perShip: exp.huscarlsPerDrakkar,
+      }),
+    ),
+  );
+  if (maxHuscarls < 1) {
+    nodes.push(el("p", { class: "warn" }, i18n.t("world.expedition.noArmy")));
+    return nodes;
+  }
+  const h = el("input", { type: "number", min: 1, max: maxHuscarls, value: maxHuscarls });
+  const d = el("input", { type: "number", min: 1, max: maxDrakkars, value: maxDrakkars });
+  const power = el("span", { class: "muted" });
+  const update = (): void => {
+    const p = Number(h.value) * army.huscarlPower + Number(d.value) * army.drakkarPower;
+    power.textContent = ` ${i18n.t("world.expedition.power", { power: p, garrison })}`;
+  };
+  h.addEventListener("input", update);
+  d.addEventListener("input", update);
+  update();
+  const send = el(
+    "button",
+    { class: "primary" },
+    `⛵ ${i18n.t("world.expedition.send", { city: name })}`,
+  );
+  send.addEventListener("click", () => a.onExpedition(c.id, Number(h.value), Number(d.value)));
+  nodes.push(
+    el(
+      "p",
+      {},
+      `🛡️ ${i18n.t("world.expedition.huscarls")} `,
+      h,
+      ` ⛵ ${i18n.t("world.expedition.drakkars")} `,
+      d,
+      power,
+    ),
+    send,
+  );
+  return nodes;
+}
+
 function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node[] {
   const c = rules.world.cities.find((x) => x.id === selected);
   if (!c) return [el("p", { class: "muted" }, i18n.t("world.pick"))];
@@ -231,7 +338,7 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
   ];
   if (c.attitude === "rival" || c.routeCost <= 0) {
     nodes.push(el("p", { class: "warn" }, i18n.t("world.noTrade")));
-    return nodes;
+    return [...nodes, ...expeditionNodes(state, rules, c, i18n, a)];
   }
   nodes.push(
     el("p", {}, `📥 ${i18n.t("world.buys")} : ${offers(state, rules, c, "buys", i18n)}`),
@@ -253,6 +360,7 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
     b.addEventListener("click", () => a.onOpenRoute(c.id));
     nodes.push(b);
   }
+  nodes.push(...expeditionNodes(state, rules, c, i18n, a));
   return nodes;
 }
 

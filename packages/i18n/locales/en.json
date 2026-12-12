@@ -341,6 +341,26 @@
     "games_field": {
       "name": "Games field",
       "desc": "Wrestling, ball games, stone throwing: players trained at the training yard entertain the district."
+    },
+    "temple_tyr": {
+      "name": "Temple of Tyr",
+      "desc": "Raises the favour of Tyr, god of war: when pleased he sends warriors to the garrison; his priest brings faith."
+    },
+    "sanctuary_tyr": {
+      "name": "Sanctuary of Tyr",
+      "desc": "Great temple built in stages. Once complete, Tyr can be asked for ten warriors."
+    },
+    "goat_farm": {
+      "name": "Goat farm",
+      "desc": "Goats for milk and cheese: food all year (half in winter). Needs no field."
+    },
+    "apple_orchard": {
+      "name": "Idunn's orchard",
+      "desc": "Idunn's apples: plenty of food in summer, none in winter. Beautifies the district."
+    },
+    "torg": {
+      "name": "Torg (great market square)",
+      "desc": "The city's great market: bigger stock, sellers who carry more and go further. Beautifies the district."
     }
   },
   "housing": {
@@ -401,12 +421,21 @@
       "wrath": "the crops rot",
       "help": "500 food",
       "walk": "heals the sick"
+    },
+    "tyr": {
+      "name": "Tyr",
+      "title": "The god of war and oaths",
+      "blessing": "warriors join the garrison",
+      "wrath": "the treasury loses part of its gold",
+      "help": "sends 10 warriors to the garrison",
+      "walk": "brings a little gold to the houses"
     }
   },
   "monster": {
     "frost_giant": "A frost giant",
     "draugr": "A draugr",
-    "fenrir_wolf": "A wolf of Fenrir"
+    "fenrir_wolf": "A wolf of Fenrir",
+    "sea_serpent": "A sea serpent"
   },
   "month": {
     "0": "Harpa",
@@ -548,7 +577,11 @@
     "requestFailed": "You did not deliver to {cityName}: the city is offended.",
     "becameAlly": "{cityName} becomes your ally: its warriors will help you against raiders!",
     "invasionWarningFrom": "Sails from {cityName} on the horizon! Raiders (strength {strength}) land in {days} days. Tribute possible: {tribute} ⛁ (Army advisor).",
-    "invasionRepelledAllies": "The raiders are driven back with your allies' help (strength {strength} vs {defense})! {lost} huscarls fell."
+    "invasionRepelledAllies": "The raiders are driven back with your allies' help (strength {strength} vs {defense})! {lost} huscarls fell.",
+    "expeditionWon": "Victory at {cityName}! The city becomes your vassal ({lost} huscarls fell).",
+    "expeditionLost": "The army is driven back at {cityName} ({lost} huscarls fell). The city resents you.",
+    "expeditionReturned": "The army is back from {cityName}: {huscarls} huscarls and {drakkars} drakkars return to port.",
+    "vassalTribute": "Your vassals pay their tribute: {gold} ⛁."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -579,7 +612,11 @@
     "noRequest": "No request pending.",
     "notEnoughGoods": "Not enough goods in store.",
     "relationTooLow": "Relation too cold with this city.",
-    "ruinsInTheWay": "Ruins are in the way: clear them with the Demolish tool (small fee)."
+    "ruinsInTheWay": "Ruins are in the way: clear them with the Demolish tool (small fee).",
+    "expeditionAway": "An army is already abroad.",
+    "alreadyVassal": "This city is already your vassal.",
+    "notEnoughDrakkars": "Not enough drakkars to carry these huscarls.",
+    "notEnoughHuscarls": "Not enough huscarls."
   },
   "walker": {
     "market": "The market woman",
@@ -803,7 +840,20 @@
     "giftSent": "Gift sent to {city}: the relation improves.",
     "relationTooLow": "Relation too cold to open a route ({min} needed).",
     "request": "{city} asks for {amount} {resource} within {days} days (in store: {have}).",
-    "fulfill": "Deliver {amount} {resource}"
+    "fulfill": "Deliver {amount} {resource}",
+    "expedition": {
+      "title": "Army abroad",
+      "hint": "City garrison: power {garrison}. Voyage: {days} days out, as many back. A drakkar carries {perShip} huscarls. Victory: the city becomes a vassal and pays tribute every month (a vassal rival stops raiding). While the army is away, your city is less defended.",
+      "noArmy": "You need at least one drakkar and one huscarl (warrior hall, shipyard).",
+      "huscarls": "Huscarls",
+      "drakkars": "Drakkars",
+      "power": "Power: {power} against {garrison}",
+      "send": "Send the army to {city}",
+      "sent": "The army sets sail for {city}!",
+      "goingTo": "The army is sailing to {city} ({huscarls} huscarls, {drakkars} drakkars): arrives in {days} days.",
+      "returning": "The army is coming back from {city} ({huscarls} huscarls, {drakkars} drakkars): home in {days} days.",
+      "vassal": "{city} is your vassal: it pays tribute every month."
+    }
   },
   "city": {
     "kaupang": {

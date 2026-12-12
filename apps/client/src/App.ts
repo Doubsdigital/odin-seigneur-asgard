@@ -398,6 +398,21 @@ export class App {
         this.session.advance();
         this.refreshPanel();
       },
+      onExpedition: (city, huscarls, drakkars) => {
+        const command = { type: "sendExpedition" as const, city, huscarls, drakkars };
+        const check = validateCommand(this.session.state, this.rules, command);
+        if (!check.ok) {
+          this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+          return;
+        }
+        this.session.issue(command);
+        this.session.advance();
+        this.messages.push(
+          this.i18n.t("world.expedition.sent", { city: this.i18n.t(`city.${city}.name`) }),
+          "good",
+        );
+        this.refreshPanel();
+      },
       onGift: (city) => {
         this.session.issue({ type: "sendGift", city });
         this.session.advance();

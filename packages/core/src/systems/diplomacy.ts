@@ -87,6 +87,8 @@ export function diplomacyMonth(state: GameState, rules: Rules, ctx: DayContext):
 export function raidingCity(state: GameState, rules: Rules): string | null | undefined {
   const rival = rules.world.cities.find((c) => c.attitude === "rival");
   if (!rival) return null;
+  // Une rivale conquise par nos expéditions ne pille plus.
+  if (state.world.vassals?.includes(rival.id)) return undefined;
   const d = rules.world.diplomacy;
   if (d && relation(state, rival.id) >= d.peaceRelation) return undefined;
   return rival.id;

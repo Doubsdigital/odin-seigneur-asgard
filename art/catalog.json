@@ -236,6 +236,22 @@
       "variants": 1
     },
     {
+      "key": "building/goat_farm",
+      "size": 2,
+      "fr": "Chèvrerie",
+      "subject": "a small Norse goat farm: a turf-roofed shed, a wattle fence enclosure with white and brown goats",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/apple_orchard",
+      "size": 2,
+      "fr": "Verger d'Idunn",
+      "subject": "a small Norse apple orchard of four apple trees heavy with red apples, on lush grass, a wicker basket of apples",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/woodcutter",
       "size": 2,
       "fr": "Bûcheron (2×2)",
@@ -292,6 +308,14 @@
       "variants": 1
     },
     {
+      "key": "building/torg",
+      "size": 3,
+      "fr": "Torg (grande place du marché)",
+      "subject": "a large Norse market square: a paved yard surrounded by wooden stalls with red, blue, yellow and green awnings, goods on tables, a tall standing stone in the centre",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/well",
       "size": 1,
       "fr": "Puits (1×1)",
@@ -344,6 +368,14 @@
       "size": 3,
       "fr": "Temple de Freyja (3×3)",
       "subject": "a stave church temple to Freyja with steep roofs, flower garlands and a golden falcon symbol",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/temple_tyr",
+      "size": 3,
+      "fr": "Temple de Tyr",
+      "subject": "a Norse stave temple to Tyr, god of war: dark timber, iron-grey shingle roof, a sword and round shield carved above the door, red banners",
       "winterVariant": true,
       "variants": 1
     },
@@ -512,6 +544,14 @@
       "size": 4,
       "fr": "Sanctuaire de Freyja",
       "subject": "a grand Norse sanctuary of Freyja: a huge three-tiered stave church with green-tinted shingle roofs, flower garden and golden falcon emblem, a stone forecourt with a statue of the goddess with two cats and fire braziers",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/sanctuary_tyr",
+      "size": 4,
+      "fr": "Sanctuaire de Tyr",
+      "subject": "a grand Norse sanctuary of Tyr: a huge tiered stave church of dark timber with iron-grey roofs, a giant sword monument in a stone forecourt, red war banners and fire braziers",
       "winterVariant": true,
       "variants": 1
     },

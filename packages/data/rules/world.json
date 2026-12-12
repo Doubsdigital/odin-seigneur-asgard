@@ -197,7 +197,8 @@
           "price": 4,
           "perYear": 400
         }
-      }
+      },
+      "garrison": 400
     },
     {
       "id": "miklagard",
@@ -228,7 +229,8 @@
           "price": 5,
           "perYear": 300
         }
-      }
+      },
+      "garrison": 900
     },
     {
       "id": "jomsborg",

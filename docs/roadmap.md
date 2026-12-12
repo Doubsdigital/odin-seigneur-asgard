@@ -250,3 +250,15 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Pendant l'alerte, les drakkars des pillards approchent du rivage le plus proche de la cité.
 - Au débarquement, une vraie mêlée : un combattant par tranche de 15 de puissance, chacun avec ses points de vie ; à chaque échange (2 ticks), chacun frappe un ennemi au hasard. Les soldats tombent un par un selon les coups reçus, et c'est la mêlée qui décide de l'issue (huscarls perdus = défenseurs réellement tombés).
 - Développement : `?demo=60&raid=1` (flotte dans 3 jours) ou `&raid=battle` (débarquement immédiat, vue au milieu de la mêlée).
+
+## Nouveau contenu et armée à l'étranger (décembre 2026)
+
+- **Tyr**, dieu de la guerre et du serment : temple et sanctuaire ; favorable, il envoie des guerriers à la garnison ; l'aide du sanctuaire donne 10 huscarls.
+- **Serpent de mer** : nouveau monstre.
+- **Chèvrerie** (nourriture toute l'année, moitié en hiver, sans champ) et **verger d'Idunn** (beaucoup en été, rien en hiver, embellit).
+- **Torg**, la grande place du marché (l'agora nordique) : plus de réserve, des marchandes qui portent plus et vont plus loin.
+- **Armée à l'étranger** (conseiller Monde, fiche d'une cité) : on embarque des huscarls (10 par drakkar). Le voyage dépend de la distance. La bataille se joue sur place, soldat par soldat, contre la garnison de la cité.
+  - Victoire : la cité devient vassale (👑) et paie un tribut chaque mois. Une rivale vassale cesse ses raids.
+  - Défaite : la relation chute et des huscarls et drakkars sont perdus.
+  - Pendant l'expédition, la cité est moins défendue.
+- Reste : visuels peints de ces nouveautés (prompts ajoutés dans `art/PROMPTS.md`), plus de héros et de monstres.

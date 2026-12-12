@@ -120,6 +120,47 @@
     "collapseRisk": 1
   },
   {
+    "id": "goat_farm",
+    "category": "food",
+    "size": 2,
+    "cost": 30,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 5
+    },
+    "production": {
+      "resource": "food",
+      "perDay": 10,
+      "winterPercent": 50
+    },
+    "appeal": {
+      "value": -2,
+      "range": 2
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "apple_orchard",
+    "category": "food",
+    "size": 2,
+    "cost": 45,
+    "employees": 3,
+    "needsRoad": true,
+    "placement": "land",
+    "production": {
+      "resource": "food",
+      "perDay": 12,
+      "winterPercent": 0
+    },
+    "appeal": {
+      "value": 3,
+      "range": 2
+    }
+  },
+  {
     "id": "woodcutter",
     "category": "industry",
     "size": 2,
@@ -410,6 +451,36 @@
     "appeal": {
       "value": 2,
       "range": 2
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "torg",
+    "category": "service",
+    "size": 3,
+    "cost": 90,
+    "employees": 8,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 20
+    },
+    "roamer": {
+      "service": "market",
+      "range": 50
+    },
+    "supply": {
+      "capacity": 1600,
+      "buyLoad": 600,
+      "carry": 500,
+      "goods": ["food", "wool", "oil", "mead"],
+      "goodsLoad": 100
+    },
+    "appeal": {
+      "value": 5,
+      "range": 3
     },
     "fireRisk": 1,
     "collapseRisk": 1
@@ -720,6 +791,33 @@
     "collapseRisk": 1
   },
   {
+    "id": "temple_tyr",
+    "category": "religion",
+    "size": 3,
+    "cost": 120,
+    "employees": 4,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 20,
+      "stone": 40
+    },
+    "temple": {
+      "god": "tyr",
+      "favorPerDay": 3
+    },
+    "roamer": {
+      "service": "faith",
+      "range": 30
+    },
+    "appeal": {
+      "value": 10,
+      "range": 5
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
     "id": "sanctuary_odin",
     "category": "religion",
     "size": 4,
@@ -785,6 +883,32 @@
       "materials": {
         "wood": 400,
         "stone": 320
+      },
+      "buildPerDay": 4,
+      "buyLoad": 25,
+      "favorPerDay": 6
+    },
+    "appeal": {
+      "value": 14,
+      "range": 6
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "sanctuary_tyr",
+    "category": "religion",
+    "size": 4,
+    "cost": 600,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "unique": true,
+    "sanctuary": {
+      "god": "tyr",
+      "materials": {
+        "wood": 320,
+        "stone": 400
       },
       "buildPerDay": 4,
       "buyLoad": 25,

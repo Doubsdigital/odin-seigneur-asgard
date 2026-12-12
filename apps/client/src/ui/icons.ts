@@ -59,6 +59,11 @@ export const BUILDING_ICONS: Record<string, string> = {
   temple_odin: "🐦‍⬛",
   temple_thor: "⚡",
   temple_freyja: "🌸",
+  temple_tyr: "🗡️",
+  sanctuary_tyr: "🏛️",
+  goat_farm: "🐐",
+  apple_orchard: "🍎",
+  torg: "🏪",
   sanctuary_odin: "🏛️",
   sanctuary_thor: "🏛️",
   sanctuary_freyja: "🏛️",
@@ -80,6 +85,7 @@ export const GOD_ICONS: Record<string, string> = {
   odin: "🐦‍⬛",
   thor: "⚡",
   freyja: "🌸",
+  tyr: "🗡️",
   loki: "🐍",
 };
 

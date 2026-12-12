@@ -597,7 +597,60 @@ const PAINTERS: Record<string, Painter> = {
 
   temple_odin: (g, b, env) => staveChurch(g, b, 0x5a3a22, 0x3a2a1e, 0x8fb6d9, env),
   temple_thor: (g, b, env) => staveChurch(g, b, 0x6b3a22, 0x2e2a2a, 0xe0c040, env),
+  torg: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xdfe3e5 : 0xb0a488);
+    // Grande place : étals couverts tout autour, pierre levée au centre.
+    const colors = [0xb8322a, 0x2f5a8a, 0xd9a441, 0x3d5a2e];
+    for (let i = 0; i < 4; i++) {
+      prism(g, b.x + 0.2 + i * 0.68, b.y + 0.2, 0.5, 0.45, 7, WOOD);
+      gableRoof(
+        g,
+        b.x + 0.15 + i * 0.68,
+        b.y + 0.15,
+        0.6,
+        0.55,
+        7,
+        6,
+        roofColor(colors[i]!, env),
+        WOOD,
+        true,
+      );
+      prism(g, b.x + 0.2, b.y + 0.95 + i * 0.5, 0.45, 0.4, 7, WOOD);
+    }
+    prism(g, b.x + 1.6, b.y + 1.6, 0.3, 0.3, 22, STONE);
+  },
+
   temple_freyja: (g, b, env) => staveChurch(g, b, 0x7a5233, 0x3d5a2e, 0xd98aa8, env),
+  temple_tyr: (g, b, env) => staveChurch(g, b, 0x5e4a38, 0x3a3a40, 0xd04a2a, env),
+  sanctuary_tyr: (g, b, env) => sanctuary(g, b, 0x54402e, 0x34343a, 0xd04a2a, env),
+
+  goat_farm: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x9aa860);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.0, 0.8, 8, 12, WOOD, TURF, env);
+    // Chèvres dans l'enclos.
+    for (let i = 0; i < 4; i++) {
+      const p = pt(b.x + 0.4 + (i % 2) * 0.9, b.y + 1.3 + Math.floor(i / 2) * 0.35, 4);
+      g.ellipse(p[0]!, p[1]!, 5, 3).fill({ color: i % 2 ? 0xf0ece4 : 0x8a6a4a });
+      g.circle(p[0]! + 5, p[1]! - 3, 2).fill({ color: i % 2 ? 0xf0ece4 : 0x8a6a4a });
+    }
+    for (let i = 0; i < 4; i++) prism(g, b.x + 0.1 + i * 0.6, b.y + 1.85, 0.06, 0.06, 6, DARK_WOOD);
+  },
+
+  apple_orchard: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x86a850);
+    for (let i = 0; i < 4; i++) {
+      const tx = b.x + 0.5 + (i % 2) * 0.9;
+      const ty = b.y + 0.5 + Math.floor(i / 2) * 0.9;
+      prism(g, tx - 0.04, ty - 0.04, 0.08, 0.08, 8, 0x5a3d26);
+      const c = pt(tx, ty, 16);
+      g.circle(c[0]!, c[1]!, 9).fill({ color: env.winter ? 0xd8e0e4 : 0x4f8a3a });
+      if (!env.winter) {
+        for (let k = 0; k < 4; k++)
+          g.circle(c[0]! - 5 + k * 3.5, c[1]! - 2 + (k % 2) * 4, 1.6).fill({ color: 0xd03a2a });
+      }
+    }
+  },
+
   sanctuary_odin: (g, b, env) => sanctuary(g, b, 0x4a3020, 0x2e2a30, 0x8fb6d9, env),
   sanctuary_thor: (g, b, env) => sanctuary(g, b, 0x5e3020, 0x2a2626, 0xe0c040, env),
   sanctuary_freyja: (g, b, env) => sanctuary(g, b, 0x6e4a2c, 0x34522a, 0xd98aa8, env),
@@ -864,6 +917,11 @@ export function roofHeight(b: Building, rules: Rules): number {
       mead_hall: 38,
       temple_odin: 66,
       temple_thor: 66,
+      temple_tyr: 66,
+      sanctuary_tyr: 96,
+      goat_farm: 22,
+      apple_orchard: 24,
+      torg: 26,
       temple_freyja: 66,
       sanctuary_odin: 96,
       sanctuary_thor: 96,

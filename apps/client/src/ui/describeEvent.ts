@@ -64,6 +64,10 @@ const TONES: Record<GameEvent["type"], Tone> = {
   cityRequest: "info",
   requestFulfilled: "good",
   requestFailed: "bad",
+  expeditionWon: "good",
+  expeditionLost: "bad",
+  expeditionReturned: "info",
+  vassalTribute: "good",
   becameAlly: "good",
   victory: "good",
   defeat: "bad",
@@ -153,6 +157,9 @@ export function describeEvent(
     case "requestFulfilled":
     case "requestFailed":
     case "becameAlly":
+    case "expeditionWon":
+    case "expeditionLost":
+    case "expeditionReturned":
       params.cityName = i18n.t(`city.${event.city}.name`);
       break;
     case "invasionWarning":

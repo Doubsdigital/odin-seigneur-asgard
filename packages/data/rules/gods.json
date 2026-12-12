@@ -85,5 +85,35 @@
       },
       "cooldownDays": 120
     }
+  },
+  {
+    "id": "tyr",
+    "decayPerDay": 1,
+    "blessingAbove": 75,
+    "wrathBelow": 15,
+    "blessing": {
+      "kind": "warriors",
+      "amount": 4
+    },
+    "wrath": {
+      "kind": "loseGold",
+      "percent": 15
+    },
+    "visit": {
+      "everyDays": 20,
+      "days": 4,
+      "radius": 3,
+      "aura": {
+        "kind": "gold",
+        "perBuilding": 1
+      }
+    },
+    "help": {
+      "effect": {
+        "kind": "warriors",
+        "amount": 10
+      },
+      "cooldownDays": 120
+    }
   }
 ]

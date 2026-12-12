@@ -234,6 +234,8 @@ export type GodAura =
 export type DivineEffect =
   | { kind: "gold"; amount: number }
   | { kind: "food"; amount: number }
+  /** Tyr : des guerriers rejoignent la garnison (huscarls). */
+  | { kind: "warriors"; amount: number }
   | { kind: "heal" }
   | { kind: "slayMonsters" }
   | { kind: "loseGold"; percent: number }
@@ -298,6 +300,8 @@ export interface WorldCityRule {
   buys: Partial<Record<Resource, TradeOffer>>;
   /** Ce que cette cité NOUS vend. */
   sells: Partial<Record<Resource, TradeOffer>>;
+  /** Puissance de sa garnison face à une expédition (défaut : selon l'attitude). */
+  garrison?: number;
 }
 
 /** Diplomatie (d'après Zeus) : relations, demandes des cités, cadeaux, alliés. */
@@ -356,6 +360,22 @@ export interface ArmyRule {
   drakkarWood: number;
   drakkarPower: number;
   drakkarsPerYard: number;
+  /** Expéditions outre-mer (d'après les conquêtes de Zeus). */
+  expedition?: ExpeditionRule;
+}
+
+export interface ExpeditionRule {
+  /** Jours de mer par unité de distance sur la carte du monde (au moins `minDays`). */
+  daysPerDistance: number;
+  minDays: number;
+  /** Chaque drakkar embarque au plus ce nombre de huscarls. */
+  huscarlsPerDrakkar: number;
+  /** Garnison par défaut selon l'attitude de la cité visée. */
+  garrison: Record<CityAttitude, number>;
+  /** Tribut mensuel d'une cité vassale (avant la difficulté). */
+  tributePerMonth: number;
+  /** Relation perdue avec la cité attaquée en cas d'échec. */
+  relationLoss: number;
 }
 
 /** Invasions de pillards venus par la mer (d'après les armées rivales de Zeus). */
