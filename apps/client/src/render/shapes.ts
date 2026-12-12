@@ -7,6 +7,7 @@
  */
 
 import type { Graphics } from "pixi.js";
+import { grainTexture } from "./ground";
 import { tileToWorld } from "./iso";
 import { shade } from "./palette";
 
@@ -20,7 +21,11 @@ export function pt(tx: number, ty: number, lift = 0): number[] {
 }
 
 function poly(g: Graphics, color: number, ...points: number[][]): void {
-  g.poly(points.flat()).fill({ color });
+  const flatPoints = points.flat();
+  // Aplat, grain peint par-dessus (repère du monde), contour sombre fin.
+  g.poly(flatPoints).fill({ color });
+  g.poly(flatPoints).fill({ texture: grainTexture(), textureSpace: "global", alpha: 0.5 });
+  g.poly(flatPoints).stroke({ width: 0.6, color: shade(color, 0.55), alpha: 0.7 });
 }
 
 /** Losange au sol. */

@@ -4,7 +4,9 @@
  * ajouter un bâtiment dans @odin/data ne casse jamais l'affichage.
  */
 
+import { Texture } from "pixi.js";
 import type { Graphics } from "pixi.js";
+import { cobbleCanvas } from "./ground";
 import {
   firstEliteLevel,
   getBuildingRule,
@@ -13,7 +15,7 @@ import {
   sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, Resource, Rules } from "@odin/core";
-import { tileToWorld } from "./iso";
+import { footprint, tileToWorld } from "./iso";
 import { RESOURCE_COLORS, mix, shade } from "./palette";
 import { cylinder, flat, gableRoof, prism, pt, pyramidRoof } from "./shapes";
 
@@ -135,10 +137,32 @@ const HOUSES: Painter[] = [
   },
 ];
 
+/** Ombre portée douce vers le bas à droite (soleil en haut à gauche). */
+function castShadow(g: Graphics, b: Building): void {
+  const s = b.size;
+  const pts = [
+    ...pt(b.x + s * 0.15, b.y + s * 0.1),
+    ...pt(b.x + s * 1.15, b.y + s * 0.1),
+    ...pt(b.x + s * 1.15, b.y + s * 0.95),
+    ...pt(b.x + s * 0.15, b.y + s * 0.95),
+  ];
+  g.poly(pts).fill({ color: 0x1a2410, alpha: 0.22 });
+}
+
+const COBBLES = new Map<boolean, Texture>();
+function cobbles(winter: boolean): Texture {
+  let t = COBBLES.get(winter);
+  if (!t) {
+    t = Texture.from(cobbleCanvas(winter));
+    t.source.addressMode = "repeat";
+    COBBLES.set(winter, t);
+  }
+  return t;
+}
+
 const PAINTERS: Record<string, Painter> = {
   road: (g, b, env) => {
-    flat(g, b.x, b.y, 1, 1, env.winter ? 0xc9c4b8 : 0xa88b62);
-    flat(g, b.x + 0.15, b.y + 0.15, 0.7, 0.7, env.winter ? 0xd8d4cb : 0xb59a70);
+    g.poly(footprint(b.x, b.y, 1)).fill({ texture: cobbles(env.winter), textureSpace: "global" });
   },
 
   barley_farm: (g, b, env) => {
@@ -672,6 +696,7 @@ function sanctuary(
 }
 
 export function drawBuilding(g: Graphics, b: Building, env: DrawEnv): void {
+  if (b.type !== env.rules.roadBuildingId) castShadow(g, b);
   if (isEliteHouse(b, env.rules)) {
     const tier = Math.max(0, b.level - firstEliteLevel(env.rules));
     MANORS[Math.min(tier, MANORS.length - 1)]!(g, b, env);

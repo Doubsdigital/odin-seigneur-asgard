@@ -12,7 +12,8 @@
  * son dessin vectoriel.
  */
 
-import { Application, Container, Graphics } from "pixi.js";
+import { Application, Container, Graphics, Sprite, Texture } from "pixi.js";
+import { paintGround } from "./ground";
 import {
   FIRE_WARNING,
   TERRAIN,
@@ -82,6 +83,7 @@ export class WorldRenderer {
   viewMode: ViewMode = "normal";
   private readonly terrainLayer = new Graphics();
   private readonly terrainSprites = new Container();
+  private readonly paintedGround = new Sprite();
   /**
    * Scène triée en profondeur : une bande par diagonale (x + y). Bande k :
    * décor et bâtiments (zIndex k), puis les personnages (zIndex k + 0,5), qui
@@ -111,6 +113,7 @@ export class WorldRenderer {
     this.ground.zIndex = -1e6;
     this.scene.addChild(this.ground);
     this.world.addChild(
+      this.paintedGround,
       this.terrainLayer,
       this.terrainSprites,
       this.scene,
@@ -177,6 +180,15 @@ export class WorldRenderer {
     const g = this.terrainLayer.clear();
     for (const child of this.terrainSprites.removeChildren()) child.destroy();
     const palette = winter ? WINTER : SUMMER;
+    if (!this.sprites.has("terrain/grass")) {
+      // Pas d'images de sol : sol peint d'un seul tenant.
+      const painted = paintGround(state, winter);
+      const old = this.paintedGround.texture;
+      this.paintedGround.texture = Texture.from(painted.canvas);
+      if (old !== Texture.EMPTY) old.destroy(true);
+      this.paintedGround.position.set(painted.x, painted.y);
+      return;
+    }
     for (let y = 0; y < state.height; y++) {
       for (let x = 0; x < state.width; x++) {
         const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
