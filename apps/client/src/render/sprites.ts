@@ -49,7 +49,9 @@ export class SpriteBank {
         try {
           const texture = await Assets.load<Texture>(`${base}sprites/${entry.file}`);
           this.loaded.set(key, {
-            texture: key.startsWith("terrain/") ? trimGround(texture) : texture,
+            texture: key.startsWith("terrain/")
+              ? trimGround(texture)
+              : processObject(texture, /^decor\/(tree|birch|stump|rock)\b/.test(key)),
             entry,
           });
         } catch {
@@ -160,6 +162,61 @@ function trimGround(texture: Texture): Texture {
   const sw = w * GROUND_KEEP;
   const sh = h * GROUND_KEEP;
   ctx.drawImage(source, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, w, h);
+  return PixiTexture.from(canvas);
+}
+
+/**
+ * Arbres, souches, rochers : l'image porte sa propre dalle de sol en losange.
+ * On l'estompe vers les bords pour que l'objet se fonde dans le terrain
+ * (plus d'effet « carreau » sous chaque arbre).
+ */
+function processObject(texture: Texture, soften: boolean): Texture {
+  const source = texture.source.resource as CanvasImageSource | undefined;
+  const w = texture.width;
+  const h = texture.height;
+  if (!source || typeof document === "undefined") return texture;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return texture;
+  ctx.drawImage(source, 0, 0, w, h);
+  // Liseré blanc laissé par le détourage (fond blanc) : il fait « neige » de
+  // loin. Les pixels semi-transparents très clairs disparaissent.
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3]!;
+    if (a === 0 || a > 235) continue;
+    if (Math.min(d[i]!, d[i + 1]!, d[i + 2]!) > 165) d[i + 3] = 0;
+  }
+  ctx.putImageData(img, 0, 0);
+  if (!soften) return PixiTexture.from(canvas);
+  const mask = document.createElement("canvas");
+  mask.width = w;
+  mask.height = h;
+  const m = mask.getContext("2d");
+  if (!m) return texture;
+  const top = h - w / 2; // haut du losange de sol
+  // Tout ce qui est au-dessus de la dalle reste plein, puis s'efface en descendant.
+  const fade = m.createLinearGradient(0, top, 0, top + w / 5);
+  fade.addColorStop(0, "rgba(0,0,0,1)");
+  fade.addColorStop(1, "rgba(0,0,0,0)");
+  m.fillStyle = "#000";
+  m.fillRect(0, 0, w, Math.max(0, top));
+  m.fillStyle = fade;
+  m.fillRect(0, top, w, w / 5);
+  // Le pied (tronc, racines) reste visible au centre de la dalle.
+  m.globalCompositeOperation = "lighter";
+  m.setTransform(1, 0, 0, 0.5, 0, h - w / 2);
+  const foot = m.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+  foot.addColorStop(0, "rgba(0,0,0,1)");
+  foot.addColorStop(0.25, "rgba(0,0,0,0.95)");
+  foot.addColorStop(0.6, "rgba(0,0,0,0)");
+  m.fillStyle = foot;
+  m.fillRect(0, 0, w, w);
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.drawImage(mask, 0, 0);
   return PixiTexture.from(canvas);
 }
 

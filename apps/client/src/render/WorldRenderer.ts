@@ -70,6 +70,76 @@ function slopeTint(state: GameState, x: number, y: number): number {
   return (c << 16) | (c << 8) | c;
 }
 
+/**
+ * Calque flou (basse résolution) : chaque case pour laquelle `color` rend une
+ * couleur est peinte, puis le tout est flouté : un dégradé sans quadrillage.
+ */
+function blurredOverlay(
+  sprite: Sprite,
+  state: GameState,
+  blur: number,
+  color: (x: number, y: number) => string | null,
+): void {
+  const old = sprite.texture;
+  sprite.texture = Texture.EMPTY;
+  if (old !== Texture.EMPTY) old.destroy(true);
+  if (typeof document === "undefined") return;
+  const W = state.width;
+  const H = state.height;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const [x, y] of [
+    [0, 0],
+    [W, 0],
+    [0, H],
+    [W, H],
+  ] as const) {
+    const p = tileToWorld(x, y);
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+  }
+  const S = 0.25; // basse résolution : le flou cache tout
+  const pad = 40;
+  const cw = Math.ceil((maxX - minX) * S) + pad * 2;
+  const ch = Math.ceil((maxY - minY) * S) + pad * 2;
+  const shapes = document.createElement("canvas");
+  shapes.width = cw;
+  shapes.height = ch;
+  const ctx = shapes.getContext("2d");
+  if (!ctx) return;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const c = color(x, y);
+      if (!c) continue;
+      const f = footprint(x, y, 1);
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      for (let i = 0; i < f.length; i += 2) {
+        const px = (f[i]! - minX) * S + pad;
+        const py = (f[i + 1]! - minY) * S + pad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+  const out = document.createElement("canvas");
+  out.width = cw;
+  out.height = ch;
+  const octx = out.getContext("2d");
+  if (!octx) return;
+  octx.filter = `blur(${blur}px)`;
+  octx.drawImage(shapes, 0, 0);
+  sprite.texture = Texture.from(out);
+  sprite.position.set(minX - pad / S, minY - pad / S);
+  sprite.scale.set(1 / S);
+}
+
 /** Ordre des sols pour les fondus : un sol plus « fort » déborde sur les plus faibles. */
 const GROUND_RANK: Record<string, number> = {
   "terrain/water": 0,
@@ -83,7 +153,8 @@ const GROUND_RANK: Record<string, number> = {
 const TERRAIN_KEYS: Record<number, string> = {
   [TERRAIN.Grass]: "terrain/grass",
   [TERRAIN.Water]: "terrain/water",
-  [TERRAIN.Forest]: "terrain/forest",
+  // Forêt : herbe, assombrie par le calque de sous-bois (pas de carreaux bruns).
+  [TERRAIN.Forest]: "terrain/grass",
   [TERRAIN.Rock]: "terrain/rock",
   [TERRAIN.Stump]: "terrain/grass",
   [TERRAIN.Meadow]: "terrain/meadow",
@@ -136,6 +207,10 @@ export class WorldRenderer {
     width: 60000,
     height: 30000,
   });
+  /** Hauts-fonds turquoise le long des rives (flou, sans quadrillage). */
+  private readonly shallows = new Sprite();
+  /** Sous-bois assombri sous les forêts (flou). */
+  private readonly undergrowth = new Sprite();
   /** Falaises du bord de la carte, côté terre. */
   private readonly cliffLayer = new Graphics();
   /** Cascades (eau au pied d'une montagne) et volcans, animés. */
@@ -172,10 +247,12 @@ export class WorldRenderer {
     this.ocean.position.set(-30000, -15000);
     this.world.addChild(
       this.ocean,
+      this.shallows,
       this.paintedGround,
       this.cliffLayer,
       this.terrainLayer,
       this.terrainSprites,
+      this.undergrowth,
       this.scene,
       this.fxLayer,
       this.overlayLayer,
@@ -259,6 +336,8 @@ export class WorldRenderer {
     for (const child of this.terrainSprites.removeChildren()) child.destroy();
     const palette = winter ? WINTER : SUMMER;
     this.drawCoast(state, winter);
+    this.drawShallows(state, winter);
+    this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {
       // Pas d'images de sol : sol peint d'un seul tenant.
       const painted = paintGround(state, winter);
@@ -280,6 +359,8 @@ export class WorldRenderer {
         const sand = t === TERRAIN.Grass && this.nearWater(state, x, y);
         const n = hash2(x, y);
         const key = keyAt(x, y);
+        // Eau : rien à dessiner, l'océan continu (sans quadrillage) se voit au travers.
+        if (t === TERRAIN.Water && this.sprites.has("terrain/grass")) continue;
         // Sol fondu : ce terrain déborde en douceur sur les voisins moins « forts ».
         if (key && this.sprites.has(key)) {
           const rank = GROUND_RANK[key] ?? 0;
@@ -349,6 +430,31 @@ export class WorldRenderer {
     // Les sols les plus « forts » en dernier, par-dessus les autres fondus.
     blends.sort((a, b) => a.rank - b.rank);
     for (const b of blends) this.terrainSprites.addChild(b.sprite);
+  }
+
+  /** Hauts-fonds : l'eau s'éclaircit près des rives, en dégradé flou. */
+  private drawShallows(state: GameState, winter: boolean): void {
+    const W = state.width;
+    const H = state.height;
+    const water = (x: number, y: number): boolean =>
+      x < 0 || y < 0 || x >= W || y >= H || state.terrain[y * W + x] === TERRAIN.Water;
+    const tint = winter ? "180,205,215" : "92,190,182";
+    blurredOverlay(this.shallows, state, 5, (x, y) => {
+      if (!water(x, y)) return null;
+      let near = 3;
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++)
+          if (!water(x + dx, y + dy)) near = Math.min(near, Math.max(Math.abs(dx), Math.abs(dy)));
+      return near > 2 ? null : `rgba(${tint},${near === 1 ? 0.62 : 0.28})`;
+    });
+  }
+
+  /** Sous-bois : l'herbe s'assombrit sous les forêts, sans bords nets. */
+  private drawUndergrowth(state: GameState, winter: boolean): void {
+    const color = winter ? "rgba(70,80,70,0.25)" : "rgba(34,52,18,0.72)";
+    blurredOverlay(this.undergrowth, state, 4, (x, y) =>
+      state.terrain[y * state.width + x] === TERRAIN.Forest ? color : null,
+    );
   }
 
   /** Océan, falaises au bord de la carte, cascades et volcans. */
@@ -471,6 +577,22 @@ export class WorldRenderer {
               },
             });
             continue;
+          }
+          // Sous-bois plus dense : un second sapin, plus petit, en arrière.
+          if (b > 0.3) {
+            const px = x + 0.2 + a * 0.25;
+            const py = y + 0.2 + b * 0.2;
+            const p = tileToWorld(px, py);
+            items.push({
+              depth: depthAt(px, py),
+              sprite: {
+                key: "decor/tree",
+                size: 0.7,
+                south: { x: p.x, y: p.y + 0.7 * (TILE_H / 2) },
+                pick: b,
+              },
+              draw: () => {},
+            });
           }
           items.push({
             depth: depthAt(x + 0.5, y + 0.5),
