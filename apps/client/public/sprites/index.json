@@ -14,6 +14,9 @@
   "building/fishing_hut": {
     "file": "building__fishing_hut.png"
   },
+  "building/games_field": {
+    "file": "building__games_field.png"
+  },
   "building/garden": {
     "file": "building__garden.png"
   },
@@ -25,6 +28,18 @@
   },
   "building/guard_post": {
     "file": "building__guard_post.png"
+  },
+  "building/hall_beowulf": {
+    "file": "building__hall_beowulf.png"
+  },
+  "building/hall_brynhild": {
+    "file": "building__hall_brynhild.png"
+  },
+  "building/hall_ragnar": {
+    "file": "building__hall_ragnar.png"
+  },
+  "building/hall_sigurd": {
+    "file": "building__hall_sigurd.png"
   },
   "building/healer_hut": {
     "file": "building__healer_hut.png"
@@ -47,6 +62,9 @@
   "building/mead_hall": {
     "file": "building__mead_hall.png"
   },
+  "building/palisade": {
+    "file": "building__palisade.png"
+  },
   "building/quarry": {
     "file": "building__quarry.png"
   },
@@ -65,8 +83,14 @@
   "building/sheepfold": {
     "file": "building__sheepfold.png"
   },
+  "building/shipyard": {
+    "file": "building__shipyard.png"
+  },
   "building/skald_hall": {
     "file": "building__skald_hall.png"
+  },
+  "building/skald_school": {
+    "file": "building__skald_school.png"
   },
   "building/smithy": {
     "file": "building__smithy.png"
@@ -85,6 +109,9 @@
   },
   "building/stall_wool": {
     "file": "building__stall_wool.png"
+  },
+  "building/stone_wall": {
+    "file": "building__stone_wall.png"
   },
   "building/storehouse": {
     "file": "building__storehouse.png"
@@ -116,11 +143,17 @@
   "building/temple_tyr": {
     "file": "building__temple_tyr.png"
   },
+  "building/thing_stone": {
+    "file": "building__thing_stone.png"
+  },
   "building/torg": {
     "file": "building__torg.png"
   },
   "building/trading_post": {
     "file": "building__trading_post.png"
+  },
+  "building/training_yard": {
+    "file": "building__training_yard.png"
   },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
