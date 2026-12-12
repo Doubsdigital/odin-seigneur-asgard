@@ -179,6 +179,7 @@ export class SidePanel {
       toolButton({ kind: "inspect" }, "🔍", i18n.t("tool.inspect")),
       toolButton({ kind: "demolish" }, "⛏️", i18n.t("tool.demolish")),
       toolButton({ kind: "roadblock" }, "🚧", i18n.t("tool.roadblock")),
+      toolButton({ kind: "squad" }, "🛡️", i18n.t("tool.squad")),
     );
     for (const category of CATEGORY_ORDER) {
       if (!rules.buildings.some((b) => b.category === category)) continue;

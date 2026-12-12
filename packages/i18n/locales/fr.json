@@ -132,7 +132,8 @@
   "tool": {
     "inspect": "Observer",
     "demolish": "Démolir",
-    "roadblock": "Barrage routier (poser / retirer)"
+    "roadblock": "Barrage routier (poser / retirer)",
+    "squad": "Troupe de huscarls : cliquez sur la carte pour l'y envoyer (monstres, débarquement) ; cliquez sur elle pour la renvoyer à la halle"
   },
   "category": {
     "road": "Routes",
@@ -581,7 +582,8 @@
     "expeditionWon": "Victoire à {cityName} ! La cité devient votre vassale ({lost} huscarls sont tombés).",
     "expeditionLost": "L'armée est repoussée à {cityName} ({lost} huscarls sont tombés). La cité vous en veut.",
     "expeditionReturned": "L'armée revient de {cityName} : {huscarls} huscarls et {drakkars} drakkars rentrent au port.",
-    "vassalTribute": "Vos vassales paient leur tribut : {gold} ⛁."
+    "vassalTribute": "Vos vassales paient leur tribut : {gold} ⛁.",
+    "squadJoined": "La troupe arrive au débarquement : {huscarls} huscarls entrent dans la mêlée !"
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",
@@ -616,7 +618,8 @@
     "expeditionAway": "Une armée est déjà partie à l'étranger.",
     "alreadyVassal": "Cette cité est déjà votre vassale.",
     "notEnoughDrakkars": "Pas assez de drakkars pour porter ces huscarls.",
-    "notEnoughHuscarls": "Pas assez de huscarls."
+    "notEnoughHuscarls": "Pas assez de huscarls.",
+    "unreachable": "La troupe ne peut pas aller là."
   },
   "walker": {
     "market": "La marchande",
@@ -919,5 +922,8 @@
       "name": "Le trône du jarl",
       "desc": "Toutes les menaces à la fois : bâtissez une grande cité de 600 âmes, avec des demeures de jarl, cinq routes et un trésor royal."
     }
+  },
+  "squad": {
+    "recalled": "La troupe rentre à la halle des guerriers."
   }
 }

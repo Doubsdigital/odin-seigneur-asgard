@@ -165,3 +165,50 @@ describe("invasions", () => {
     expect(strength(150)).toBe(Math.round(normal * 1.5));
   });
 });
+
+describe("troupe dirigée", () => {
+  it("la troupe marche où on l'envoie et frappe le monstre au contact", () => {
+    // Sans pillards : sinon la troupe courrait au débarquement.
+    const rules = armyRules();
+    delete rules.invasions;
+    const state = withHall(rules);
+    state.invasion = null;
+    state.huscarls = 10;
+    expect(applyCommand(state, rules, { type: "moveSquad", x: 20, y: 20 }).ok).toBe(true);
+    runDays(state, rules, 120);
+    const sq = state.squad!;
+    expect(Math.max(Math.abs(sq.x - 20), Math.abs(sq.y - 20))).toBeLessThanOrEqual(1);
+    state.monsters.push({
+      id: 99,
+      type: "draugr",
+      x: sq.x + 1,
+      y: sq.y,
+      hp: 8,
+      progress: 0,
+      destroyed: 0,
+    });
+    const events: GameEvent[] = [];
+    runDays(state, rules, 20, (e) => events.push(e));
+    expect(events.some((e) => e.type === "monsterSlain")).toBe(true);
+    applyCommand(state, rules, { type: "recallSquad" });
+    expect(state.squad).toBeNull();
+  });
+
+  it("loin du débarquement, les huscarls accourent et entrent dans la mêlée en renfort", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.terrain[4 * state.width + 14] = TERRAIN.Water;
+    state.huscarls = 10;
+    state.invasion = null;
+    expect(applyCommand(state, rules, { type: "moveSquad", x: 20, y: 20 }).ok).toBe(true);
+    runDays(state, rules, 2);
+    state.invasion = { strength: 50, arrives: state.tick + 1, tribute: 100 };
+    const events: GameEvent[] = [];
+    runDays(state, rules, 2, (e) => events.push(e));
+    const battle = state.battle!;
+    expect(battle.fighters.filter((f) => f.side === 1).length).toBeGreaterThan(0);
+    expect(battle.awaitingSquad).toBe(true);
+    runDays(state, rules, 200, (e) => events.push(e));
+    expect(events.some((e) => e.type === "squadJoined")).toBe(true);
+  });
+});

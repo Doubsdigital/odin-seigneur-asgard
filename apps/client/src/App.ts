@@ -532,6 +532,21 @@ export class App {
           else this.session.issue({ type: "demolish", x: tile.x, y: tile.y });
         }
         break;
+      case "squad": {
+        if (painting) break;
+        const sq = state.squad;
+        // Un clic sur la troupe la renvoie à la halle des guerriers.
+        if (sq && Math.abs(sq.x - tile.x) <= 0 && Math.abs(sq.y - tile.y) <= 0) {
+          this.session.issue({ type: "recallSquad" });
+          this.messages.push(this.i18n.t("squad.recalled"), "info");
+          break;
+        }
+        const command = { type: "moveSquad" as const, x: tile.x, y: tile.y };
+        const check = validateCommand(state, this.rules, command);
+        if (!check.ok) this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+        else this.session.issue(command);
+        break;
+      }
       case "roadblock": {
         // Un clic pose ou retire le barrage (pas de tracé continu : on basculerait sans arrêt).
         if (painting) break;
@@ -657,6 +672,9 @@ export class App {
         rotation: this.buildRotation,
         ...(radius ? { radius } : {}),
       };
+    }
+    if (this.tool.kind === "squad") {
+      return { x: this.hover.x, y: this.hover.y, size: 1, valid: this.session.state.huscarls > 0 };
     }
     if (this.tool.kind === "roadblock") {
       const road = buildingAt(this.session.state, this.hover.x, this.hover.y);

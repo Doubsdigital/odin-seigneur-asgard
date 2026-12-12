@@ -132,7 +132,8 @@
   "tool": {
     "inspect": "Inspect",
     "demolish": "Demolish",
-    "roadblock": "Roadblock (place / remove)"
+    "roadblock": "Roadblock (place / remove)",
+    "squad": "Huscarl squad: click the map to send it there (monsters, landings); click it to send it back to the hall"
   },
   "category": {
     "road": "Roads",
@@ -581,7 +582,8 @@
     "expeditionWon": "Victory at {cityName}! The city becomes your vassal ({lost} huscarls fell).",
     "expeditionLost": "The army is driven back at {cityName} ({lost} huscarls fell). The city resents you.",
     "expeditionReturned": "The army is back from {cityName}: {huscarls} huscarls and {drakkars} drakkars return to port.",
-    "vassalTribute": "Your vassals pay their tribute: {gold} ⛁."
+    "vassalTribute": "Your vassals pay their tribute: {gold} ⛁.",
+    "squadJoined": "The squad reaches the landing: {huscarls} huscarls join the fray!"
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -616,7 +618,8 @@
     "expeditionAway": "An army is already abroad.",
     "alreadyVassal": "This city is already your vassal.",
     "notEnoughDrakkars": "Not enough drakkars to carry these huscarls.",
-    "notEnoughHuscarls": "Not enough huscarls."
+    "notEnoughHuscarls": "Not enough huscarls.",
+    "unreachable": "The squad cannot get there."
   },
   "walker": {
     "market": "The market woman",
@@ -919,5 +922,8 @@
       "name": "The jarl's throne",
       "desc": "Every threat at once: build a great city of 600 souls, with jarl houses, five routes and a royal treasury."
     }
+  },
+  "squad": {
+    "recalled": "The squad returns to the warrior hall."
   }
 }

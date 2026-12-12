@@ -6,6 +6,7 @@
  * les applique au même tick et obtient le même résultat.
  */
 
+import { squadHome, squadPath } from "./systems/squad";
 import { launchExpedition } from "./systems/expedition";
 import {
   RESOURCES,
@@ -47,6 +48,8 @@ export type Command =
   | { type: "fulfillRequest" }
   | { type: "sendGift"; city: string }
   | { type: "sendExpedition"; city: string; huscarls: number; drakkars: number }
+  | { type: "moveSquad"; x: number; y: number }
+  | { type: "recallSquad" }
   | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
@@ -65,6 +68,7 @@ export type CommandError =
   | "nothingToDemolish"
   | "ruinsInTheWay"
   | "expeditionAway"
+  | "unreachable"
   | "alreadyVassal"
   | "notEnoughDrakkars"
   | "notEnoughHuscarls"
@@ -225,6 +229,11 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       if (!req) return fail("noRequest");
       return state.city.stock[req.resource] >= req.amount ? OK : fail("notEnoughGoods");
     }
+    case "moveSquad":
+      if (state.huscarls < 1) return fail("notEnoughHuscarls");
+      return squadPath(state, rules, command.x, command.y) ? OK : fail("unreachable");
+    case "recallSquad":
+      return OK;
     case "sendExpedition": {
       if (!rules.army?.expedition) return fail("unknownCity");
       if (!rules.world.cities.some((c) => c.id === command.city)) return fail("unknownCity");
@@ -328,6 +337,16 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       state.world.pendingFulfilled = true;
       break;
     }
+    case "moveSquad": {
+      const path = squadPath(state, rules, command.x, command.y);
+      if (!path) break;
+      const from = state.squad ?? squadHome(state, rules);
+      state.squad = { x: from.x, y: from.y, path: path.slice(2) };
+      break;
+    }
+    case "recallSquad":
+      state.squad = null;
+      break;
     case "sendExpedition":
       launchExpedition(state, rules, command.city, command.huscarls, command.drakkars);
       break;

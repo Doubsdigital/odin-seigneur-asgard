@@ -68,6 +68,7 @@ const TONES: Record<GameEvent["type"], Tone> = {
   expeditionLost: "bad",
   expeditionReturned: "info",
   vassalTribute: "good",
+  squadJoined: "good",
   becameAlly: "good",
   victory: "good",
   defeat: "bad",

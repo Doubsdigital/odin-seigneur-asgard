@@ -147,3 +147,45 @@ export function drawBattle(g: Graphics, state: GameState, rules: Rules, now: num
   list.sort((a, z) => a.y - z.y);
   for (const f of list) f.draw();
 }
+
+/** Troupe de huscarls dirigée par le joueur : petite colonne avec son étendard. */
+export function drawSquad(g: Graphics, state: GameState, now: number): void {
+  const sq = state.squad;
+  if (!sq || state.huscarls <= 0) return;
+  const b = state.battle;
+  // Entrée dans la mêlée : ses guerriers sont dessinés avec la bataille.
+  if (
+    b &&
+    b.end === undefined &&
+    !b.awaitingSquad &&
+    Math.max(Math.abs(sq.x - b.x), Math.abs(sq.y - b.y)) <= 4
+  )
+    return;
+  const marching = sq.path.length > 0;
+  const face = marching && sq.path[0]! < sq.x ? -1 : 1;
+  const n = Math.min(9, state.huscarls);
+  const items: Array<{ x: number; y: number; i: number }> = [];
+  for (let i = 0; i < n; i++) {
+    const row = Math.floor(i / 3);
+    const col = (i % 3) - 1;
+    const p = tileToWorld(sq.x + 0.5 + col * 0.28, sq.y + 0.5 + (row - 1) * 0.28);
+    items.push({ x: p.x, y: p.y + (marching ? Math.abs(Math.sin(now / 120 + i)) * -1.5 : 0), i });
+  }
+  items.sort((a, z) => a.y - z.y);
+  for (const it of items) warrior(g, it.x, it.y, 0x2f5a8a, face, marching ? 0.2 : 0.5, 0);
+  // Étendard au corbeau et nombre de huscarls.
+  const c = tileToWorld(sq.x + 0.5, sq.y + 0.5);
+  g.rect(c.x - 12 * S, c.y - 34 * S, 1.2 * S, 30 * S).fill({ color: 0x5a3d26 });
+  const wave = Math.sin(now / 300) * 1.5 * S;
+  g.poly([
+    c.x - 11 * S,
+    c.y - 34 * S,
+    c.x + 1 * S,
+    c.y - 31 * S + wave,
+    c.x - 11 * S,
+    c.y - 26 * S,
+  ]).fill({
+    color: 0x2f5a8a,
+  });
+  g.circle(c.x - 7 * S, c.y - 30 * S, 1.6 * S).fill({ color: 0x111111 });
+}

@@ -23,6 +23,7 @@ import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
 import { takeStock } from "./stock";
 import { changeRelation, raidingCity } from "./diplomacy";
+import { squadAt } from "./squad";
 
 function working(b: Building, rules: Rules): boolean {
   return b.hasRoad && !b.onStrike && efficiencyPercent(b, rules) > 0;
@@ -113,8 +114,11 @@ function startBattle(
     const attack = n > 0 ? Math.max(1, Math.round((power * 2) / (3 * n))) : 0;
     for (let i = 0; i < n; i++) fighters.push({ side, slot: i, hp: FIGHTER_HP, attack, hitAt: -1 });
   };
+  // Huscarls partis loin avec la troupe : ils arriveront en renfort.
+  const away = !squadAt(state, site.x, site.y);
+  const huscarlPower = away ? state.huscarls * (rules.army?.huscarlPower ?? 0) : 0;
   add(0, inv.strength, 3);
-  add(1, defense, 0);
+  add(1, defense - huscarlPower, 0);
   state.battle = {
     ...site,
     fighters,
@@ -123,6 +127,7 @@ function startBattle(
     defense,
     start: state.tick,
     rounds: 0,
+    ...(away && state.huscarls > 0 ? { awaitingSquad: true } : {}),
   };
 }
 
@@ -144,7 +149,9 @@ export function fightBattle(state: GameState, rules: Rules, ctx: DayContext): vo
   }
   const raiders = alive(0);
   const defenders = alive(1);
-  if (raiders.length > 0 && defenders.length > 0 && b.rounds < MAX_ROUNDS) return;
+  // On se bat tant que les deux camps tiennent (ou que la troupe accourt encore).
+  if (raiders.length > 0 && (defenders.length > 0 || b.awaitingSquad) && b.rounds < MAX_ROUNDS)
+    return;
   // Fin : un camp est tombé (ou, à bout de temps, celui qui garde le plus de vie gagne).
   const hp = (list: Fighter[]): number => list.reduce((s, f) => s + f.hp, 0);
   const won = raiders.length === 0 || (defenders.length > 0 && hp(defenders) >= hp(raiders));

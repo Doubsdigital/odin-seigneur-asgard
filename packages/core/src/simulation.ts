@@ -41,6 +41,7 @@ import {
 import { armyDay, armyMonth, fightBattle } from "./systems/army";
 import { diplomacyDay, diplomacyMonth } from "./systems/diplomacy";
 import { expeditionDay, vassalTribute } from "./systems/expedition";
+import { updateSquad } from "./systems/squad";
 import { heroesDay, maybeOfferQuest, moveHeroes } from "./systems/heroes";
 import { defendCity, maybeSpawnMonster, moveMonsters } from "./systems/monsters";
 import { updateMood } from "./systems/mood";
@@ -76,6 +77,7 @@ export function step(
   if (state.heroes.length > 0 || state.pendingQuestStart)
     moveHeroes(state, rules, createDayContext(events));
   if (state.pendingHelp.length > 0) applyPendingHelp(state, rules, createDayContext(events));
+  if (state.squad) updateSquad(state, rules, createDayContext(events));
   if (state.battle && state.battle.end === undefined)
     fightBattle(state, rules, createDayContext(events));
   if (state.tick % rules.time.ticksPerDay === 0) {

@@ -4,6 +4,7 @@ export type Tool =
   | { kind: "inspect" }
   | { kind: "demolish" }
   | { kind: "roadblock" }
+  | { kind: "squad" }
   | { kind: "build"; building: string };
 
 export const INSPECT: Tool = { kind: "inspect" };

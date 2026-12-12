@@ -232,6 +232,13 @@ export interface WorldState {
   vassals?: string[];
 }
 
+/** Troupe en campagne sur la carte : position et chemin restant [x, y, …]. */
+export interface Squad {
+  x: number;
+  y: number;
+  path: number[];
+}
+
 /** Armée partie outre-mer : aller, bataille sur place, retour. */
 export interface Expedition {
   city: string;
@@ -350,6 +357,8 @@ export interface GameState {
   ruins?: Ruin[];
   /** Dernière bataille contre des pillards, gardée pour l'afficher (résultat déjà calculé). */
   battle?: Battle | null;
+  /** Troupe de huscarls que le joueur dirige sur la carte (absente = au casernement). */
+  squad?: Squad | null;
   /** Armée envoyée à l'étranger (une à la fois). */
   expedition?: Expedition | null;
 }
@@ -467,6 +476,8 @@ export interface Battle {
   end?: number;
   /** La cité a repoussé les pillards (connu à la fin). */
   won?: boolean;
+  /** Les huscarls étaient trop loin au débarquement : ils arrivent en renfort. */
+  awaitingSquad?: boolean;
 }
 
 /** Ruines qui couvrent cette case. */
