@@ -125,6 +125,9 @@
   "decor/volcano@winter": {
     "file": "decor__volcano@winter.png"
   },
+  "house/empty": {
+    "file": "house__empty.png"
+  },
   "terrain/forest": {
     "file": "terrain__forest.png"
   },
