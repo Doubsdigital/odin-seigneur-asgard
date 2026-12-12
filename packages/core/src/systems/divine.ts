@@ -12,7 +12,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule } from "../rules";
+import { getBuildingRule, isRoadType } from "../rules";
 import type { GodRule, Resource, Rules } from "../rules";
 import { completedSanctuary, isHouse, sanctuaryRemaining } from "../state";
 import type { Avatar, Building, GameState } from "../state";
@@ -122,7 +122,7 @@ function applyAura(
       Math.abs(clamp(avatar.y, b.y, b.y + b.size - 1) - avatar.y),
     ) <= visit.radius;
   for (const b of state.buildings) {
-    if (b.type === rules.roadBuildingId || !near(b)) continue;
+    if (isRoadType(rules, b.type) || !near(b)) continue;
     switch (visit.aura.kind) {
       case "gold":
         if (isHouse(b, rules) && b.residents > 0) state.city.treasury += visit.aura.perBuilding;

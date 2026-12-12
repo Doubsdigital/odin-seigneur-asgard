@@ -624,6 +624,72 @@ const PAINTERS: Record<string, Painter> = {
   temple_tyr: (g, b, env) => staveChurch(g, b, 0x5e4a38, 0x3a3a40, 0xd04a2a, env),
   sanctuary_tyr: (g, b, env) => sanctuary(g, b, 0x54402e, 0x34343a, 0xd04a2a, env),
 
+  avenue: (g, b, env) => {
+    // Dalles de pierre bordées de deux petits bouleaux.
+    flat(g, b.x, b.y, 1, 1, env.winter ? 0xd8dcde : 0xb8ae98);
+    flat(g, b.x + 0.12, b.y + 0.12, 0.76, 0.76, env.winter ? 0xe2e6e8 : 0xc8bea6, 0.5);
+    for (const [dx, dy] of [
+      [0.12, 0.12],
+      [0.88, 0.88],
+    ] as const) {
+      prism(g, b.x + dx - 0.03, b.y + dy - 0.03, 0.06, 0.06, 10, 0xe8e4dc);
+      const c = pt(b.x + dx, b.y + dy, 15);
+      g.circle(c[0]!, c[1]!, 5).fill({ color: env.winter ? 0xdfe6ea : 0x6a9a48 });
+    }
+  },
+
+  bridge: (g, b) => {
+    // Tablier de planches sur pilotis, garde-corps.
+    for (const [dx, dy] of [
+      [0.1, 0.1],
+      [0.8, 0.1],
+      [0.1, 0.8],
+      [0.8, 0.8],
+    ] as const)
+      prism(g, b.x + dx, b.y + dy, 0.1, 0.1, 6, DARK_WOOD, -4);
+    prism(g, b.x, b.y, 1, 1, 2, WOOD, 2);
+    prism(g, b.x, b.y, 1, 0.06, 6, DARK_WOOD, 4);
+    prism(g, b.x, b.y + 0.94, 1, 0.06, 6, DARK_WOOD, 4);
+  },
+
+  palisade: (g, b) => {
+    // Pieux taillés en pointe.
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        if ((i + j) % 2) continue;
+        const x = b.x + 0.12 + i * 0.32;
+        const y = b.y + 0.12 + j * 0.32;
+        prism(g, x, y, 0.14, 0.14, 18, WOOD);
+        pyramidRoof(g, x, y, 0.14, 0.14, 18, 6, DARK_WOOD);
+      }
+    }
+  },
+
+  stone_wall: (g, b, env) => {
+    prism(g, b.x + 0.05, b.y + 0.05, 0.9, 0.9, 20, STONE);
+    // Créneaux.
+    for (const [dx, dy] of [
+      [0.05, 0.05],
+      [0.65, 0.05],
+      [0.05, 0.65],
+      [0.65, 0.65],
+    ] as const)
+      prism(g, b.x + dx, b.y + dy, 0.3, 0.3, 6, env.winter ? 0xe8ecee : 0x8a8880, 20);
+  },
+
+  wall_gate: (g, b) => {
+    prism(g, b.x, b.y, 0.25, 0.25, 30, STONE);
+    prism(g, b.x + 0.75, b.y + 0.75, 0.25, 0.25, 30, STONE);
+    prism(g, b.x, b.y, 1, 1, 6, DARK_WOOD, 30);
+    flat(g, b.x + 0.25, b.y + 0.25, 0.5, 0.5, 0x8a7a5a);
+  },
+
+  watch_tower: (g, b, env) => {
+    prism(g, b.x + 0.4, b.y + 0.4, 1.2, 1.2, 46, STONE);
+    prism(g, b.x + 0.3, b.y + 0.3, 1.4, 1.4, 8, WOOD, 46);
+    pyramidRoof(g, b.x + 0.25, b.y + 0.25, 1.5, 1.5, 54, 18, roofColor(0x5a3a2a, env));
+  },
+
   goat_farm: (g, b, env) => {
     flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x9aa860);
     longhouse(g, b.x + 0.2, b.y + 0.2, 1.0, 0.8, 8, 12, WOOD, TURF, env);
@@ -920,6 +986,12 @@ export function roofHeight(b: Building, rules: Rules): number {
       temple_tyr: 66,
       sanctuary_tyr: 96,
       goat_farm: 22,
+      palisade: 24,
+      stone_wall: 26,
+      wall_gate: 36,
+      watch_tower: 72,
+      avenue: 16,
+      bridge: 8,
       apple_orchard: 24,
       torg: 26,
       temple_freyja: 66,

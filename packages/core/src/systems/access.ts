@@ -1,12 +1,13 @@
 /** Accès routier : un bâtiment fonctionne s'il touche une route (côté, pas diagonale). */
 
+import { isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import { buildingAt } from "../state";
 import type { Building, GameState } from "../state";
 
 export function refreshRoadAccess(state: GameState, rules: Rules): void {
   for (const b of state.buildings) {
-    b.hasRoad = b.type === rules.roadBuildingId || touchesRoad(state, rules, b);
+    b.hasRoad = isRoadType(rules, b.type) || touchesRoad(state, rules, b);
   }
 }
 
@@ -19,7 +20,7 @@ function touchesRoad(state: GameState, rules: Rules, b: Building): boolean {
       [b.x + b.size, b.y + i],
     ];
     for (const [x, y] of neighbours) {
-      if (buildingAt(state, x, y)?.type === rules.roadBuildingId) return true;
+      if (isRoadType(rules, buildingAt(state, x, y)?.type ?? "")) return true;
     }
   }
   return false;

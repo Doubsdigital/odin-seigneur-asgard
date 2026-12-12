@@ -10,7 +10,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule } from "../rules";
+import { getBuildingRule, isRoadType } from "../rules";
 import type { DivineEffect, GodRule, Rules } from "../rules";
 import { isHouse, sanctuaryRemaining } from "../state";
 import type { GameState } from "../state";
@@ -125,7 +125,7 @@ export function applyEffect(
       // La foudre épargne les maisons, les chemins et les temples.
       const targets = state.buildings.filter(
         (b) =>
-          b.type !== rules.roadBuildingId &&
+          !isRoadType(rules, b.type) &&
           !isHouse(b, rules) &&
           !getBuildingRule(rules, b.type).temple,
       );

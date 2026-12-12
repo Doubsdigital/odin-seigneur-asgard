@@ -196,6 +196,22 @@
       "variants": 1
     },
     {
+      "key": "building/avenue",
+      "size": 1,
+      "fr": "Avenue",
+      "subject": "one tile of a Norse paved avenue: flat grey flagstones with two small birch trees at opposite corners",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/bridge",
+      "size": 1,
+      "fr": "Pont",
+      "subject": "one tile of a Norse wooden bridge deck over water: thick planks on wooden piles, low log railings on two sides, water visible beneath",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/manor",
       "size": 3,
       "fr": "Domaine de notable vide (parcelle)",
@@ -592,6 +608,38 @@
       "size": 3,
       "fr": "Chantier naval",
       "subject": "a Viking shipyard on the shore: a wooden slipway with a longship under construction (dragon prow, striped red sail), a small turf-roofed shed, stacked logs",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/palisade",
+      "size": 1,
+      "fr": "Palissade",
+      "subject": "one segment of a Norse wooden palisade: a row of sharpened vertical log stakes bound with rope, on a small earth bank",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stone_wall",
+      "size": 1,
+      "fr": "Mur de pierre",
+      "subject": "one segment of a dry-stone Norse rampart wall with simple crenellations, grey fieldstones and moss",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/wall_gate",
+      "size": 1,
+      "fr": "Porte fortifiée",
+      "subject": "a small fortified Norse gate: two stone pillars, a heavy timber lintel carved with knotwork, open oak doors, a dirt path through",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/watch_tower",
+      "size": 2,
+      "fr": "Tour de guet",
+      "subject": "a Norse watch tower: square stone base, timber lookout platform with railings, steep shingled pyramid roof, a horn hanging, an archer on watch",
       "winterVariant": true,
       "variants": 1
     }

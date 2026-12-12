@@ -16,6 +16,7 @@ import {
   firstEliteLevel,
   getBuildingRule,
   getDifficulty,
+  isRoadType,
 } from "./rules";
 import type { BuildingRule, Resource, Rules } from "./rules";
 import {
@@ -111,7 +112,8 @@ export function canPlace(
       const ty = y + dy;
       if (!inBounds(state, tx, ty)) return fail("outOfBounds");
       const t = terrainAt(state, tx, ty);
-      if (!isOpenGround(t)) return fail("blockedTerrain");
+      if (rule.placement === "water" ? t !== TERRAIN.Water : !isOpenGround(t))
+        return fail("blockedTerrain");
       if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
       if (ruinAt(state, tx, ty)) return fail("ruinsInTheWay");
     }
@@ -177,7 +179,7 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       return state.city.treasury >= clearRuinsCost(rules, state) ? OK : fail("notEnoughMoney");
     case "toggleRoadblock": {
       const road = buildingAt(state, command.x, command.y);
-      if (road?.type !== rules.roadBuildingId) return fail("notARoad");
+      if (!road || !isRoadType(rules, road.type)) return fail("notARoad");
       if (road.roadblock) return OK;
       return state.city.treasury >= roadblockCost(rules, state) ? OK : fail("notEnoughMoney");
     }

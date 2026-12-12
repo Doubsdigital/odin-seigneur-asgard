@@ -5,6 +5,7 @@
  * voisins fixe : le résultat est identique sur toutes les machines.
  */
 
+import { isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import { buildingAt, inBounds, tileIndex } from "../state";
 import type { Building, GameState } from "../state";
@@ -18,7 +19,7 @@ export const DIRECTIONS: ReadonlyArray<readonly [number, number]> = [
 ];
 
 export function isRoad(state: GameState, rules: Rules, x: number, y: number): boolean {
-  return buildingAt(state, x, y)?.type === rules.roadBuildingId;
+  return isRoadType(rules, buildingAt(state, x, y)?.type ?? "");
 }
 
 /** Cases de chemin voisines d'une case. */

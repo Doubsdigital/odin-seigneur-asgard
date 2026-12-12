@@ -16,6 +16,7 @@ export const RESOURCE_ICONS: Record<Resource, string> = {
 
 export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
   road: "🛤️",
+  defense: "🏰",
   housing: "🏠",
   food: "🌾",
   industry: "🪓",
@@ -64,6 +65,12 @@ export const BUILDING_ICONS: Record<string, string> = {
   goat_farm: "🐐",
   apple_orchard: "🍎",
   torg: "🏪",
+  avenue: "🌳",
+  bridge: "🌉",
+  palisade: "🪵",
+  stone_wall: "🧱",
+  wall_gate: "🚪",
+  watch_tower: "🗼",
   sanctuary_odin: "🏛️",
   sanctuary_thor: "🏛️",
   sanctuary_freyja: "🏛️",

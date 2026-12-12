@@ -145,7 +145,8 @@
     "religion": "Temples",
     "civic": "Defence",
     "decor": "Beautification",
-    "culture": "Culture"
+    "culture": "Culture",
+    "defense": "Defence"
   },
   "resource": {
     "food": "food",
@@ -362,6 +363,30 @@
     "torg": {
       "name": "Torg (great market square)",
       "desc": "The city's great market: bigger stock, sellers who carry more and go further. Beautifies the district."
+    },
+    "avenue": {
+      "name": "Avenue",
+      "desc": "Tree-lined paved path: people walk it like a road, and it beautifies the district. Drag to lay."
+    },
+    "bridge": {
+      "name": "Bridge",
+      "desc": "Wooden crossing over water to link the banks. Laid on water, by dragging."
+    },
+    "palisade": {
+      "name": "Palisade",
+      "desc": "Stake rampart: monsters take four times longer to break it, and it adds a little defence. Drag to lay."
+    },
+    "stone_wall": {
+      "name": "Stone wall",
+      "desc": "Sturdy rampart: eight times longer to break than a house. Drag to lay."
+    },
+    "wall_gate": {
+      "name": "Fortified gate",
+      "desc": "A way through the rampart: people pass it like a road, monsters must break it down."
+    },
+    "watch_tower": {
+      "name": "Watch tower",
+      "desc": "Its archers strike monsters up to 8 tiles away and strengthen the city against raiders; it also keeps order nearby."
     }
   },
   "housing": {

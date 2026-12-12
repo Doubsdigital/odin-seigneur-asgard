@@ -145,7 +145,8 @@
     "religion": "Temples",
     "civic": "Défense",
     "decor": "Embellissement",
-    "culture": "Culture"
+    "culture": "Culture",
+    "defense": "Défense"
   },
   "resource": {
     "food": "nourriture",
@@ -362,6 +363,30 @@
     "torg": {
       "name": "Torg (grande place du marché)",
       "desc": "Le grand marché de la cité : plus de réserve, des marchandes qui portent davantage et vont plus loin. Embellit le quartier."
+    },
+    "avenue": {
+      "name": "Avenue",
+      "desc": "Chemin dallé bordé d'arbres : les habitants y passent comme sur un chemin, et il embellit le quartier. Se trace en glissant."
+    },
+    "bridge": {
+      "name": "Pont",
+      "desc": "Passage de bois au-dessus de l'eau, pour relier les rives. Se pose sur l'eau, en glissant."
+    },
+    "palisade": {
+      "name": "Palissade",
+      "desc": "Rempart de pieux : les monstres mettent quatre fois plus de temps à l'abattre, et il renforce un peu la défense. Se trace en glissant."
+    },
+    "stone_wall": {
+      "name": "Mur de pierre",
+      "desc": "Rempart solide : huit fois plus long à abattre qu'une maison. Se trace en glissant."
+    },
+    "wall_gate": {
+      "name": "Porte fortifiée",
+      "desc": "Passage dans le rempart : les habitants le franchissent comme un chemin, les monstres doivent l'enfoncer."
+    },
+    "watch_tower": {
+      "name": "Tour de guet",
+      "desc": "Ses archers frappent les monstres jusqu'à 8 cases et renforcent la cité contre les pillards ; elle assure aussi l'ordre alentour."
     }
   },
   "housing": {

@@ -27,6 +27,7 @@ import {
   getBuildingRule,
   getHousingLevel,
   isWinterMonth,
+  isRoadType,
 } from "../rules";
 import type { BuildingRule, GatherRule, Resource, Rules } from "../rules";
 import { TERRAIN, buildingAt, isHouse, terrainAt, tileIndex } from "../state";
@@ -90,7 +91,7 @@ function spawnWalkers(state: GameState, rules: Rules, ctx: Tick): void {
   const W = rules.walkers;
 
   for (const b of state.buildings) {
-    if (b.type === rules.roadBuildingId || isHouse(b, rules) || b.onStrike) continue;
+    if (isRoadType(rules, b.type) || isHouse(b, rules) || b.onStrike) continue;
     if (!b.hasRoad) continue;
     const rule = getBuildingRule(rules, b.type);
     const busy = out.get(b.id);

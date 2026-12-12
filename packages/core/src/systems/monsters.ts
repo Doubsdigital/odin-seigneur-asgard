@@ -9,7 +9,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule, isWinterMonth } from "../rules";
+import { getBuildingRule, isWinterMonth, isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import type { Building, GameState } from "../state";
 import { removeBuilding } from "../commands";
@@ -77,7 +77,8 @@ export function moveMonsters(state: GameState, rules: Rules, ctx: DayContext): v
     const ty = clamp(monster.y, target.y, target.y + target.size - 1);
     if (Math.abs(tx - monster.x) <= 1 && Math.abs(ty - monster.y) <= 1) {
       monster.progress++;
-      if (monster.progress < rule.ticksToDestroy) continue;
+      const toughness = getBuildingRule(rules, target.type).wall ?? 1;
+      if (monster.progress < rule.ticksToDestroy * toughness) continue;
       monster.progress = 0;
       monster.destroyed++;
       removeBuilding(state, target);
@@ -134,7 +135,9 @@ export function nearestTarget(
   let bestDistance = Infinity;
   for (const b of state.buildings) {
     // Les sanctuaires résistent aux monstres et aux dieux (Zeus).
-    if (b.type === rules.roadBuildingId || getBuildingRule(rules, b.type).sanctuary) continue;
+    const rule = getBuildingRule(rules, b.type);
+    // Les portes (route + rempart) se défendent comme les murs : on les attaque.
+    if ((isRoadType(rules, b.type) && !rule.wall) || rule.sanctuary) continue;
     const dx = Math.abs(clamp(m.x, b.x, b.x + b.size - 1) - m.x);
     const dy = Math.abs(clamp(m.y, b.y, b.y + b.size - 1) - m.y);
     const distance = Math.max(dx, dy);

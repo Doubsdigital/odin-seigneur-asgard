@@ -29,6 +29,7 @@ const CATEGORY_ORDER: BuildingCategory[] = [
   "religion",
   "decor",
   "civic",
+  "defense",
 ];
 
 export const VIEW_ICONS: Record<ViewMode, string> = {

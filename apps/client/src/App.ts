@@ -128,8 +128,14 @@ export class App {
       onHover: (tile) => (this.hover = tile),
       onTap: (tile) => this.useTool(tile, false),
       onPaint: (tile) => this.useTool(tile, true),
-      isPaintTool: () =>
-        this.tool.kind === "build" && this.tool.building === this.rules.roadBuildingId,
+      isPaintTool: () => {
+        const t = this.tool;
+        if (t.kind !== "build") return false;
+        return (
+          t.building === this.rules.roadBuildingId ||
+          getBuildingRule(this.rules, t.building).drag === true
+        );
+      },
     });
     this.buildUi();
     this.centerOnCity();

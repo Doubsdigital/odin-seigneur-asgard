@@ -8,7 +8,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule, getDifficulty, scaled } from "../rules";
+import { getBuildingRule, getDifficulty, scaled, isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import type { GameState } from "../state";
 import { removeBuilding } from "../commands";
@@ -51,7 +51,7 @@ export function updateRiots(state: GameState, rules: Rules, ctx: DayContext): vo
   const unrest = getDifficulty(rules, state.city.difficulty).unrestPercent;
   if (!chancePerMille(state, scaled(u.riotPerMille, unrest))) return;
 
-  const targets = state.buildings.filter((b) => b.type !== rules.roadBuildingId);
+  const targets = state.buildings.filter((b) => !isRoadType(rules, b.type));
   if (targets.length === 0) return;
   const target = targets[nextInt(state, targets.length)];
   if (!target) return;

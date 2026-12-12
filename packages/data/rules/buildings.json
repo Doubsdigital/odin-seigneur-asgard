@@ -9,6 +9,38 @@
     "placement": "land"
   },
   {
+    "id": "avenue",
+    "category": "road",
+    "size": 1,
+    "cost": 8,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "road": true,
+    "drag": true,
+    "materials": {
+      "stone": 1
+    },
+    "appeal": {
+      "value": 3,
+      "range": 2
+    }
+  },
+  {
+    "id": "bridge",
+    "category": "road",
+    "size": 1,
+    "cost": 25,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "water",
+    "road": true,
+    "drag": true,
+    "materials": {
+      "wood": 4
+    }
+  },
+  {
     "id": "house",
     "category": "housing",
     "size": 2,
@@ -1138,6 +1170,93 @@
       "range": 3
     },
     "fireRisk": 2,
+    "collapseRisk": 1
+  },
+  {
+    "id": "palisade",
+    "category": "defense",
+    "size": 1,
+    "cost": 4,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "drag": true,
+    "wall": 4,
+    "materials": {
+      "wood": 2
+    },
+    "defense": {
+      "power": 1,
+      "radius": 0
+    },
+    "appeal": {
+      "value": -1,
+      "range": 1
+    }
+  },
+  {
+    "id": "stone_wall",
+    "category": "defense",
+    "size": 1,
+    "cost": 10,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "drag": true,
+    "wall": 8,
+    "materials": {
+      "stone": 3
+    },
+    "defense": {
+      "power": 2,
+      "radius": 0
+    },
+    "appeal": {
+      "value": -1,
+      "range": 1
+    }
+  },
+  {
+    "id": "wall_gate",
+    "category": "defense",
+    "size": 1,
+    "cost": 30,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "road": true,
+    "wall": 6,
+    "materials": {
+      "wood": 4,
+      "stone": 4
+    },
+    "defense": {
+      "power": 2,
+      "radius": 0
+    }
+  },
+  {
+    "id": "watch_tower",
+    "category": "defense",
+    "size": 2,
+    "cost": 60,
+    "employees": 2,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10,
+      "stone": 10
+    },
+    "wall": 5,
+    "defense": {
+      "power": 8,
+      "radius": 8
+    },
+    "service": {
+      "kind": "security",
+      "radius": 6
+    },
+    "fireRisk": 1,
     "collapseRisk": 1
   }
 ]

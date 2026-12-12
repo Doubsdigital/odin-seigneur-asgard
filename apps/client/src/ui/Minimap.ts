@@ -3,7 +3,7 @@
  * et cadre de la vue. Toucher ou glisser recentre la caméra.
  */
 
-import { TERRAIN, dateFromTick, isHouse, isWinterMonth, tileIndex } from "@odin/core";
+import { TERRAIN, dateFromTick, isHouse, isWinterMonth, tileIndex, isRoadType } from "@odin/core";
 import type { GameState, Rules } from "@odin/core";
 import { fromView, toView, viewRotation } from "../render/iso";
 import type { Vec } from "../render/iso";
@@ -119,8 +119,11 @@ export class Minimap {
       }
     }
     for (const b of state.buildings) {
-      const color =
-        b.type === rules.roadBuildingId ? "#c8b48a" : isHouse(b, rules) ? "#e0a040" : "#b0402a";
+      const color = isRoadType(rules, b.type)
+        ? "#c8b48a"
+        : isHouse(b, rules)
+          ? "#e0a040"
+          : "#b0402a";
       for (let dy = 0; dy < b.size; dy++)
         for (let dx = 0; dx < b.size; dx++) tile(b.x + dx, b.y + dy, color);
     }

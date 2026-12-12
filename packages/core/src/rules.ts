@@ -85,6 +85,7 @@ export type ServiceKind =
 
 export type BuildingCategory =
   | "road"
+  | "defense"
   | "housing"
   | "food"
   | "industry"
@@ -100,7 +101,8 @@ export type BuildingCategory =
  * - "shore" : doit toucher l'eau (pêcherie, comptoir…) ;
  * - "nearForest" / "nearRock" : une forêt / un rocher à 2 cases au plus (bûcheron, carrière…).
  */
-export type Placement = "land" | "shore" | "nearForest" | "nearRock";
+/** `water` : sur l'eau (ponts). */
+export type Placement = "land" | "shore" | "nearForest" | "nearRock" | "water";
 
 /** Ce que les ouvriers d'un atelier vont exploiter. */
 export type GatherSource = "forest" | "rock" | "water" | "game" | "field";
@@ -123,6 +125,12 @@ export interface GatherRule {
 }
 
 export interface BuildingRule {
+  /** Passage comme une route (ponts, avenues, portes) : les habitants y marchent. */
+  road?: true;
+  /** Rempart : les monstres mettent `wall` fois plus longtemps à l'abattre. */
+  wall?: number;
+  /** Se pose en glissant le doigt, case par case (comme les routes). */
+  drag?: true;
   /** Identifiant stable, utilisé dans les sauvegardes et les clés de traduction. */
   id: string;
   category: BuildingCategory;
@@ -776,3 +784,10 @@ export const CULTURE_SERVICES: readonly ServiceKind[] = ["wisdom", "sagas", "gam
 export const CULTURE_PILLARS_NEEDED = 2;
 /** Élèves formés qu'un lieu de spectacle peut garder en réserve. */
 export const MAX_PERFORMERS = 3;
+
+/** Les habitants marchent-ils sur ce type de bâtiment (routes, ponts, avenues, portes) ? */
+export function isRoadType(rules: Rules, type: string): boolean {
+  return (
+    type === rules.roadBuildingId || rules.buildings.some((b) => b.id === type && b.road === true)
+  );
+}

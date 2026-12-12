@@ -6,6 +6,7 @@
  * BFS 4-connexe à ordre fixe : déterministe.
  */
 
+import { isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import { inBounds, isOpenGround, tileIndex } from "../state";
 import type { Building, GameState } from "../state";
@@ -13,7 +14,7 @@ import { DIRECTIONS } from "./roads";
 
 /** Ids des cases de chemin (à calculer une fois par recherche). */
 export function roadIds(state: GameState, rules: Rules): Set<number> {
-  return new Set(state.buildings.filter((b) => b.type === rules.roadBuildingId).map((b) => b.id));
+  return new Set(state.buildings.filter((b) => isRoadType(rules, b.type)).map((b) => b.id));
 }
 
 export function isWalkable(

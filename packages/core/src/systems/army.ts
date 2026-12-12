@@ -12,7 +12,7 @@
  */
 
 import { chancePerMille, nextInt } from "../rng";
-import { getBuildingRule, getDifficulty, scaled } from "../rules";
+import { getBuildingRule, getDifficulty, scaled, isRoadType } from "../rules";
 import type { Rules } from "../rules";
 import { TERRAIN, terrainAt } from "../state";
 import type { Building, Fighter, GameState } from "../state";
@@ -231,7 +231,7 @@ export function landingSite(state: GameState, rules: Rules): { x: number; y: num
   let sy = 0;
   let n = 0;
   for (const b of state.buildings) {
-    if (b.type === rules.roadBuildingId) continue;
+    if (isRoadType(rules, b.type)) continue;
     sx += b.x;
     sy += b.y;
     n++;
