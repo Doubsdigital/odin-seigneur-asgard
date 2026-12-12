@@ -193,6 +193,55 @@
     }
   },
   {
+    "id": "vegetable_farm",
+    "category": "food",
+    "size": 3,
+    "cost": 35,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "production": {
+      "resource": "food",
+      "perDay": 18,
+      "winterPercent": 0,
+      "gather": {
+        "source": "field",
+        "gatherers": 3,
+        "workTicks": 40,
+        "load": 200,
+        "range": 0,
+        "sessions": 10
+      }
+    },
+    "appeal": {
+      "value": -2,
+      "range": 2
+    }
+  },
+  {
+    "id": "horse_farm",
+    "category": "industry",
+    "size": 3,
+    "cost": 80,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15
+    },
+    "production": {
+      "resource": "horses",
+      "perDay": 2,
+      "winterPercent": 50
+    },
+    "appeal": {
+      "value": -3,
+      "range": 2
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
     "id": "woodcutter",
     "category": "industry",
     "size": 2,
@@ -427,7 +476,7 @@
       "wood": 10
     },
     "storage": {
-      "resources": ["wood", "stone", "iron", "wool", "honey", "mead", "oil", "weapons"],
+      "resources": ["wood", "stone", "iron", "wool", "honey", "mead", "oil", "weapons", "horses"],
       "capacity": 800
     },
     "appeal": {
@@ -450,6 +499,28 @@
     },
     "trade": {
       "unitsPerMonth": 120
+    },
+    "appeal": {
+      "value": -4,
+      "range": 3
+    },
+    "fireRisk": 1,
+    "collapseRisk": 1
+  },
+  {
+    "id": "caravan_post",
+    "category": "storage",
+    "size": 2,
+    "cost": 60,
+    "employees": 5,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 15
+    },
+    "trade": {
+      "unitsPerMonth": 80,
+      "land": true
     },
     "appeal": {
       "value": -4,
@@ -507,8 +578,9 @@
       "capacity": 1600,
       "buyLoad": 600,
       "carry": 500,
-      "goods": ["food", "wool", "oil", "mead"],
-      "goodsLoad": 100
+      "goods": ["food", "wool", "oil", "mead", "weapons", "horses"],
+      "goodsLoad": 100,
+      "stalls": true
     },
     "appeal": {
       "value": 5,
@@ -516,6 +588,91 @@
     },
     "fireRisk": 1,
     "collapseRisk": 1
+  },
+  {
+    "id": "stall_wool",
+    "category": "service",
+    "size": 1,
+    "cost": 15,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "stall": "wool",
+    "materials": {
+      "wood": 3
+    },
+    "appeal": {
+      "value": 1,
+      "range": 1
+    }
+  },
+  {
+    "id": "stall_oil",
+    "category": "service",
+    "size": 1,
+    "cost": 15,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "stall": "oil",
+    "materials": {
+      "wood": 3
+    },
+    "appeal": {
+      "value": 1,
+      "range": 1
+    }
+  },
+  {
+    "id": "stall_mead",
+    "category": "service",
+    "size": 1,
+    "cost": 15,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "stall": "mead",
+    "materials": {
+      "wood": 3
+    },
+    "appeal": {
+      "value": 1,
+      "range": 1
+    }
+  },
+  {
+    "id": "stall_weapons",
+    "category": "service",
+    "size": 1,
+    "cost": 15,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "stall": "weapons",
+    "materials": {
+      "wood": 3
+    },
+    "appeal": {
+      "value": 1,
+      "range": 1
+    }
+  },
+  {
+    "id": "stall_horses",
+    "category": "service",
+    "size": 1,
+    "cost": 15,
+    "employees": 0,
+    "needsRoad": false,
+    "placement": "land",
+    "stall": "horses",
+    "materials": {
+      "wood": 3
+    },
+    "appeal": {
+      "value": 1,
+      "range": 1
+    }
   },
   {
     "id": "well",

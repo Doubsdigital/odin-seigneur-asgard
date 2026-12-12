@@ -102,5 +102,77 @@
     "minAppeal": 20,
     "diseaseBase": 2,
     "elite": true
+  },
+  {
+    "id": "hersir_estate",
+    "capacity": 26,
+    "taxPerResident": 16,
+    "needs": [
+      "water",
+      "food",
+      "wool",
+      "health",
+      "faith",
+      "leisure",
+      "oil",
+      "mead",
+      "bath",
+      "culture",
+      "security",
+      "weapons"
+    ],
+    "minMood": 58,
+    "minAppeal": 24,
+    "diseaseBase": 2,
+    "elite": true
+  },
+  {
+    "id": "chieftain_estate",
+    "capacity": 32,
+    "taxPerResident": 18,
+    "needs": [
+      "water",
+      "food",
+      "wool",
+      "health",
+      "faith",
+      "leisure",
+      "oil",
+      "mead",
+      "bath",
+      "culture",
+      "security",
+      "weapons",
+      "horses"
+    ],
+    "minMood": 62,
+    "minAppeal": 28,
+    "diseaseBase": 2,
+    "elite": true
+  },
+  {
+    "id": "king_estate",
+    "capacity": 40,
+    "taxPerResident": 20,
+    "needs": [
+      "water",
+      "food",
+      "wool",
+      "health",
+      "faith",
+      "leisure",
+      "oil",
+      "mead",
+      "bath",
+      "culture",
+      "security",
+      "weapons",
+      "horses",
+      "feast"
+    ],
+    "minMood": 66,
+    "minAppeal": 32,
+    "diseaseBase": 1,
+    "elite": true
   }
 ]

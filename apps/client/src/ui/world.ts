@@ -4,7 +4,7 @@
  * commerce de chaque ressource.
  */
 
-import { RESOURCES, cityGarrison, expeditionDays, salePrice } from "@odin/core";
+import { RESOURCES, cityGarrison, expeditionDays, salePrice, tradePrice } from "@odin/core";
 import type { GameState, Resource, Rules, WorldCityRule } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -65,9 +65,10 @@ function map(state: GameState, rules: Rules, i18n: Translator, a: WorldActions):
         y1: home.y,
         x2: c.x,
         y2: c.y,
-        stroke: "#f0d890",
+        // Route de terre (caravanes) en ocre plein, route de mer en pointillés clairs.
+        stroke: c.land ? "#c89a5a" : "#f0d890",
         "stroke-width": 0.8,
-        "stroke-dasharray": "2 1.2",
+        "stroke-dasharray": c.land ? "0" : "2 1.2",
       }),
     );
   }
@@ -158,10 +159,13 @@ function offers(
     const o = c[side][r];
     if (!o) return [];
     const left = Math.max(0, o.perYear - (state.world.traded[`${c.id}:${r}`] ?? 0));
-    // Prix réellement payé (le niveau de difficulté est déjà compris).
-    const price = side === "buys" ? salePrice(rules, state.city.difficulty, o.price) : o.price;
+    // Prix réellement payé (cours du moment ; le niveau de difficulté est déjà compris).
+    const now = tradePrice(state, c.id, r, o.price);
+    const price = side === "buys" ? salePrice(rules, state.city.difficulty, now) : now;
+    const shift = state.world.prices?.[`${c.id}:${r}`] ?? 0;
+    const trend = shift >= 5 ? " ↗" : shift <= -5 ? " ↘" : "";
     return [
-      `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)} ${price} ${GOLD} (${i18n.t("world.left", { left, max: o.perYear })})`,
+      `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)} ${price} ${GOLD}${trend} (${i18n.t("world.left", { left, max: o.perYear })})`,
     ];
   });
   return parts.length > 0 ? parts.join(" · ") : "—";
@@ -210,8 +214,22 @@ function relationNodes(
 
 /** Demande en cours d'une cité, avec le bouton de livraison. */
 function requestNodes(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node[] {
+  const call = state.world.callForHelp;
+  const banner = call
+    ? [
+        el(
+          "p",
+          { class: "warn" },
+          `🆘 ${i18n.t("world.help.banner", {
+            city: i18n.t(`city.${call.city}.name`),
+            strength: call.strength,
+            days: Math.max(0, Math.ceil((call.deadline - state.tick) / rules.time.ticksPerDay)),
+          })}`,
+        ),
+      ]
+    : [];
   const req = state.world.request;
-  if (!req) return [];
+  if (!req) return banner;
   const days = Math.max(0, Math.ceil((req.deadline - state.tick) / rules.time.ticksPerDay));
   const have = state.city.stock[req.resource];
   const send = el(
@@ -222,6 +240,7 @@ function requestNodes(state: GameState, rules: Rules, i18n: Translator, a: World
   send.disabled = have < req.amount;
   send.addEventListener("click", () => a.onFulfill());
   return [
+    ...banner,
     el(
       "p",
       { class: "warn" },
@@ -278,7 +297,18 @@ function expeditionNodes(
     );
     return nodes;
   }
-  const garrison = cityGarrison(rules, c.id);
+  const call = state.world.callForHelp?.city === c.id ? state.world.callForHelp : null;
+  if (call) {
+    const days = Math.max(0, Math.ceil((call.deadline - state.tick) / rules.time.ticksPerDay));
+    nodes.push(
+      el(
+        "p",
+        { class: "warn" },
+        `🆘 ${i18n.t("world.help.hint", { city: name, strength: call.strength, days })}`,
+      ),
+    );
+  }
+  const garrison = call ? call.strength : cityGarrison(rules, c.id);
   const maxDrakkars = state.drakkars;
   const maxHuscarls = Math.min(state.huscarls, maxDrakkars * exp.huscarlsPerDrakkar);
   nodes.push(
@@ -309,7 +339,7 @@ function expeditionNodes(
   const send = el(
     "button",
     { class: "primary" },
-    `⛵ ${i18n.t("world.expedition.send", { city: name })}`,
+    `⛵ ${i18n.t(call ? "world.help.send" : "world.expedition.send", { city: name })}`,
   );
   send.addEventListener("click", () => a.onExpedition(c.id, Number(h.value), Number(d.value)));
   nodes.push(
@@ -341,6 +371,11 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
     return [...nodes, ...expeditionNodes(state, rules, c, i18n, a)];
   }
   nodes.push(
+    el(
+      "p",
+      { class: "muted" },
+      c.land ? `🐴 ${i18n.t("world.byLand")}` : `⛵ ${i18n.t("world.bySea")}`,
+    ),
     el("p", {}, `📥 ${i18n.t("world.buys")} : ${offers(state, rules, c, "buys", i18n)}`),
     el("p", {}, `📤 ${i18n.t("world.sells")} : ${offers(state, rules, c, "sells", i18n)}`),
   );
@@ -371,7 +406,8 @@ function bestPrice(state: GameState, rules: Rules, r: Resource, side: "buys" | "
     .flatMap((c) => {
       const o = c[side][r];
       if (!o) return [];
-      return [side === "buys" ? salePrice(rules, state.city.difficulty, o.price) : o.price];
+      const now = tradePrice(state, c.id, r, o.price);
+      return [side === "buys" ? salePrice(rules, state.city.difficulty, now) : now];
     });
   if (prices.length === 0) return "—";
   return `${side === "buys" ? Math.max(...prices) : Math.min(...prices)} ${GOLD}`;

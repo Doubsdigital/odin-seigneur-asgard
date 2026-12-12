@@ -55,6 +55,7 @@ export function averageFavor(state: GameState, rules: Rules): number {
 export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayContext): void {
   const r = rules.religion;
   for (const god of rules.gods) {
+    if (god.optional && !worships(state, rules, god.id)) continue;
     const favor = state.gods[god.id] ?? 0;
     if (favor >= god.blessingAbove && chancePerMille(state, r.eventPerMille)) {
       const amount = applyEffect(state, rules, god.blessing, ctx);
@@ -66,11 +67,28 @@ export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayCont
     ) {
       const amount = applyEffect(state, rules, god.wrath, ctx);
       ctx.events.push({ type: "wrath", god: god.id, effect: god.wrath.kind, amount });
-      // Comme dans Zeus : le dieu envoie son monstre, et s'il est furieux, il vient lui-même.
-      if (god.monster) spawnMonster(state, rules, god.monster, ctx, god.id);
-      if (favor <= Math.floor(god.wrathBelow / 2)) godAttacks(state, rules, god.id, ctx);
+      // Comme dans Zeus : le dieu qu'on honorait puis délaisse envoie son monstre,
+      // et s'il est furieux, il vient lui-même.
+      const betrayed = worships(state, rules, god.id);
+      if (betrayed && god.monster && chancePerMille(state, r.wrathMonsterPerMille ?? 0))
+        spawnMonster(state, rules, god.monster, ctx, god.id);
+      if (
+        betrayed &&
+        favor <= Math.floor(god.wrathBelow / 2) &&
+        state.city.population >= (r.godAttackMinPopulation ?? Number.MAX_SAFE_INTEGER) &&
+        chancePerMille(state, r.wrathMonsterPerMille ?? 0)
+      )
+        godAttacks(state, rules, god.id, ctx);
     }
   }
+}
+
+/** La cité honore-t-elle ce dieu (un temple ou un sanctuaire à son nom) ? */
+export function worships(state: GameState, rules: Rules, god: string): boolean {
+  return state.buildings.some((b) => {
+    const rule = getBuildingRule(rules, b.type);
+    return rule.temple?.god === god || rule.sanctuary?.god === god;
+  });
 }
 
 /** Applique un effet divin ; renvoie la quantité concernée (or, nourriture, monstres…). */

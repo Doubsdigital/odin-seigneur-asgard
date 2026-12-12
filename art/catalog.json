@@ -196,6 +196,30 @@
       "variants": 1
     },
     {
+      "key": "house/level-10",
+      "size": 3,
+      "fr": "Domaine de hersir (niveau 4)",
+      "subject": "a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-11",
+      "size": 3,
+      "fr": "Domaine du chef (niveau 5)",
+      "subject": "a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "house/level-12",
+      "size": 3,
+      "fr": "Domaine royal (niveau 6)",
+      "subject": "a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/avenue",
       "size": 1,
       "fr": "Avenue",
@@ -268,6 +292,22 @@
       "variants": 1
     },
     {
+      "key": "building/vegetable_farm",
+      "size": 3,
+      "fr": "Potager",
+      "subject": "a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/horse_farm",
+      "size": 3,
+      "fr": "Haras",
+      "subject": "a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun)",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/woodcutter",
       "size": 2,
       "fr": "Bûcheron (2×2)",
@@ -316,6 +356,14 @@
       "variants": 1
     },
     {
+      "key": "building/caravan_post",
+      "size": 2,
+      "fr": "Comptoir des caravanes",
+      "subject": "a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/market",
       "size": 2,
       "fr": "Marché (2×2)",
@@ -328,6 +376,46 @@
       "size": 3,
       "fr": "Torg (grande place du marché)",
       "subject": "a large Norse market square: a paved yard surrounded by wooden stalls with red, blue, yellow and green awnings, goods on tables, a tall standing stone in the centre",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stall_wool",
+      "size": 1,
+      "fr": "Étal de laine",
+      "subject": "a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stall_oil",
+      "size": 1,
+      "fr": "Étal d'huile",
+      "subject": "a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stall_mead",
+      "size": 1,
+      "fr": "Étal d'hydromel",
+      "subject": "a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stall_weapons",
+      "size": 1,
+      "fr": "Étal d'armes",
+      "subject": "a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "building/stall_horses",
+      "size": 1,
+      "fr": "Étal de chevaux",
+      "subject": "a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning",
       "winterVariant": true,
       "variants": 1
     },

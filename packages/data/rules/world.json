@@ -34,7 +34,8 @@
           "price": 3,
           "perYear": 200
         }
-      }
+      },
+      "land": true
     },
     {
       "id": "hedeby",
@@ -104,7 +105,8 @@
           "price": 2,
           "perYear": 400
         }
-      }
+      },
+      "land": true
     },
     {
       "id": "jorvik",
@@ -198,7 +200,8 @@
           "perYear": 400
         }
       },
-      "garrison": 400
+      "garrison": 400,
+      "land": true
     },
     {
       "id": "miklagard",
@@ -263,6 +266,14 @@
     "allyDefense": 50,
     "peaceRelation": 50,
     "tributeGain": 10,
-    "repelledLoss": 5
+    "repelledLoss": 5,
+    "help": {
+      "perMille": 120,
+      "minStrength": 60,
+      "maxStrength": 160,
+      "days": 100,
+      "gain": 20,
+      "goldPerStrength": 3
+    }
   }
 }

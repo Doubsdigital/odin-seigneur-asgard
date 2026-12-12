@@ -11,7 +11,7 @@
  * la maison en consomme régulièrement. Un bien en réserve = besoin couvert.
  */
 
-import { HOUSE_GOODS } from "../rules";
+import { FEAST_SOURCES, HOUSE_GOODS, getBuildingRule } from "../rules";
 import { CULTURE_PILLARS_NEEDED, CULTURE_SERVICES } from "../rules";
 import type { HouseGood, Need, Rules, ServiceKind } from "../rules";
 import { isHouse } from "../state";
@@ -35,6 +35,14 @@ export function distributeFoodAndNeeds(state: GameState, rules: Rules, ctx: DayC
   const totalDays = Math.floor(state.tick / rules.time.ticksPerDay);
   const consumeToday = g !== undefined && totalDays % g.everyDays === 0;
 
+  // Sources de nourriture en activité (orge, poisson, gibier, chèvres, pommes, légumes…).
+  const sources = new Set(
+    state.buildings
+      .filter(
+        (b) => getBuildingRule(rules, b.type).production?.resource === "food" && b.workers > 0,
+      )
+      .map((b) => b.type),
+  );
   for (const house of state.buildings) {
     if (!isHouse(house, rules)) continue;
     const services = ctx.coverage.get(house.id) ?? new Set();
@@ -47,6 +55,7 @@ export function distributeFoodAndNeeds(state: GameState, rules: Rules, ctx: DayC
       if (house.pantry >= need) {
         house.pantry -= need;
         met.push("food");
+        if (sources.size >= FEAST_SOURCES) met.push("feast");
       } else if (services.has("market")) {
         house.pantry = 0;
         hungry = true;

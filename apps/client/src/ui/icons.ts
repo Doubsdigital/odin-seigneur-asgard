@@ -12,6 +12,7 @@ export const RESOURCE_ICONS: Record<Resource, string> = {
   mead: "🍶",
   oil: "🪔",
   weapons: "⚔️",
+  horses: "🐎",
 };
 
 export const CATEGORY_ICONS: Record<BuildingCategory, string> = {
@@ -53,6 +54,7 @@ export const BUILDING_ICONS: Record<string, string> = {
   granary: "🛖",
   storehouse: "📦",
   trading_post: "⛵",
+  caravan_post: "🐴",
   market: "🧺",
   well: "💧",
   healer_hut: "🌿",
@@ -73,6 +75,13 @@ export const BUILDING_ICONS: Record<string, string> = {
   goat_farm: "🐐",
   apple_orchard: "🍎",
   torg: "🏪",
+  stall_wool: "🧶",
+  stall_oil: "🪔",
+  stall_mead: "🍯",
+  stall_weapons: "🗡️",
+  stall_horses: "🐎",
+  vegetable_farm: "🥕",
+  horse_farm: "🐎",
   avenue: "🌳",
   bridge: "🌉",
   palisade: "🪵",

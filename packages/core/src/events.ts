@@ -81,6 +81,9 @@ export type GameEvent =
   | { type: "vassalTribute"; gold: number; cities: number }
   | { type: "squadJoined"; huscarls: number }
   | { type: "godAttacks"; god: string }
+  | { type: "callForHelp"; city: string; strength: number; days: number }
+  | { type: "helpGiven"; city: string; gold: number; lost: number }
+  | { type: "helpRefused"; city: string }
   | { type: "godDuel"; god: string; foe: string; won: boolean }
   | { type: "becameAlly"; city: string }
   | { type: "victory" }

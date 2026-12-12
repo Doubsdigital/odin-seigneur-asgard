@@ -160,5 +160,139 @@
         "target": 15000
       }
     ]
+  },
+  {
+    "id": "frontier",
+    "startingTreasury": 3500,
+    "defeatAfterPopulation": 60,
+    "threats": {
+      "monsters": 2,
+      "loki": 99,
+      "invasions": 2
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 450
+      },
+      {
+        "id": "caravans",
+        "kind": "building",
+        "building": "caravan_post",
+        "count": 1
+      },
+      {
+        "id": "tyrFavor",
+        "kind": "favor",
+        "god": "tyr",
+        "target": 70
+      },
+      {
+        "id": "repelled",
+        "kind": "invasionsRepelled",
+        "target": 1
+      }
+    ]
+  },
+  {
+    "id": "torg",
+    "startingTreasury": 3500,
+    "defeatAfterPopulation": 60,
+    "threats": {
+      "monsters": 2,
+      "loki": 2,
+      "invasions": 3
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 500
+      },
+      {
+        "id": "torg",
+        "kind": "building",
+        "building": "torg",
+        "count": 1
+      },
+      {
+        "id": "manors",
+        "kind": "housingLevel",
+        "level": 7,
+        "count": 2
+      },
+      {
+        "id": "treasury",
+        "kind": "treasury",
+        "target": 8000
+      }
+    ]
+  },
+  {
+    "id": "conquest",
+    "startingTreasury": 4000,
+    "defeatAfterPopulation": 80,
+    "threats": {
+      "monsters": 2,
+      "loki": 3,
+      "invasions": 2
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 550
+      },
+      {
+        "id": "vassal",
+        "kind": "vassals",
+        "target": 1
+      },
+      {
+        "id": "routes",
+        "kind": "routes",
+        "target": 3
+      },
+      {
+        "id": "monster",
+        "kind": "monstersSlain",
+        "target": 1
+      }
+    ]
+  },
+  {
+    "id": "ragnarok",
+    "startingTreasury": 4000,
+    "defeatAfterPopulation": 100,
+    "threats": {
+      "monsters": 1,
+      "loki": 1,
+      "invasions": 2
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 800
+      },
+      {
+        "id": "vassals",
+        "kind": "vassals",
+        "target": 2
+      },
+      {
+        "id": "odinFavor",
+        "kind": "favor",
+        "god": "odin",
+        "target": 80
+      },
+      {
+        "id": "estates",
+        "kind": "housingLevel",
+        "level": 9,
+        "count": 2
+      }
+    ]
   }
 ]

@@ -70,6 +70,9 @@ const TONES: Record<GameEvent["type"], Tone> = {
   vassalTribute: "good",
   squadJoined: "good",
   godAttacks: "bad",
+  callForHelp: "bad",
+  helpGiven: "good",
+  helpRefused: "bad",
   godDuel: "info",
   becameAlly: "good",
   victory: "good",
@@ -174,6 +177,9 @@ export function describeEvent(
     case "requestFulfilled":
     case "requestFailed":
     case "becameAlly":
+    case "callForHelp":
+    case "helpGiven":
+    case "helpRefused":
     case "expeditionWon":
     case "expeditionLost":
     case "expeditionReturned":

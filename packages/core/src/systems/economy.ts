@@ -14,7 +14,7 @@ import {
   getWageSetting,
   salePrice,
 } from "../rules";
-import type { Rules } from "../rules";
+import type { Resource, Rules } from "../rules";
 import { isEliteHouse, isHouse } from "../state";
 import type { GameState } from "../state";
 import type { GameDate } from "../time";
@@ -78,50 +78,109 @@ export function runMonthlyEconomy(
  * celles qui la vendent (moins cher d'abord). Chaque cité limite ses
  * quantités par an. Renvoie le solde (ventes − achats).
  */
+/** Prix actuel d'une offre : le cours de base, déplacé par l'offre et la demande. */
+export function tradePrice(
+  state: GameState,
+  city: string,
+  resource: Resource,
+  base: number,
+): number {
+  const shift = state.world.prices?.[`${city}:${resource}`] ?? 0;
+  return Math.max(1, Math.round((base * (100 + shift)) / 100));
+}
+
+/** Nombre de 0 à 4 tiré d'un hachage de la clé et du tick (déterministe). */
+function drift(key: string, tick: number): number {
+  let h = tick | 0;
+  for (let i = 0; i < key.length; i++) h = (Math.imul(h, 31) + key.charCodeAt(i)) | 0;
+  h ^= h >>> 15;
+  return Math.abs(h) % 5;
+}
+
+/** Écart de prix maximal (%). */
+const MAX_SHIFT = 40;
+
+/**
+ * Chaque mois : les cours bougent. Vendre beaucoup fait baisser le prix chez
+ * l'acheteur, acheter beaucoup le fait monter ; le reste dérive au hasard et
+ * revient doucement vers le cours de base.
+ */
+function movePrices(state: GameState, rules: Rules, sold: Record<string, number>): void {
+  const prices = (state.world.prices ??= {});
+  for (const c of rules.world.cities) {
+    for (const side of ["buys", "sells"] as const) {
+      for (const r of Object.keys(c[side]) as Resource[]) {
+        const key = `${c.id}:${r}`;
+        let shift = prices[key] ?? 0;
+        shift += shift > 0 ? -1 : shift < 0 ? 1 : 0;
+        // Dérive pseudo-aléatoire sans toucher au générateur de la partie.
+        shift += drift(key, state.tick) - 2;
+        const moved = sold[key] ?? 0;
+        shift += side === "buys" ? -Math.floor(moved / 40) : Math.floor(moved / 40);
+        prices[key] = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, shift));
+      }
+    }
+  }
+}
+
 export function worldTrade(state: GameState, rules: Rules, date: GameDate): number {
   const world = state.world;
   if (date.month === 0) world.traded = {};
-  let capacity = 0;
+  // Comptoir du port (mer) et comptoir des caravanes (terre).
+  let sea = 0;
+  let land = 0;
   for (const b of state.buildings) {
     const trade = getBuildingRule(rules, b.type).trade;
     if (!trade || b.onStrike || !b.hasRoad) continue;
-    capacity += Math.floor((trade.unitsPerMonth * efficiencyPercent(b, rules)) / 100);
+    const units = Math.floor((trade.unitsPerMonth * efficiencyPercent(b, rules)) / 100);
+    if (trade.land) land += units;
+    else sea += units;
   }
+  const moved: Record<string, number> = {};
   const partners = rules.world.cities.filter((c) => world.routes.includes(c.id));
   let net = 0;
   for (const resource of RESOURCES) {
     const order = world.orders[resource];
-    if (!order || capacity <= 0) continue;
+    if (!order || sea + land <= 0) continue;
     const side = order.mode === "sell" ? "buys" : "sells";
     const offers = partners
-      .map((c) => ({ city: c.id, offer: c[side][resource] }))
-      .filter((o): o is { city: string; offer: { price: number; perYear: number } } => !!o.offer)
-      .sort((a, b) =>
-        // Le pourcentage de difficulté ne change pas l'ordre des prix.
-        order.mode === "sell" ? b.offer.price - a.offer.price : a.offer.price - b.offer.price,
-      );
-    for (const { city, offer } of offers) {
+      .map((c) => ({ city: c.id, byLand: c.land === true, offer: c[side][resource] }))
+      .filter(
+        (o): o is { city: string; byLand: boolean; offer: { price: number; perYear: number } } =>
+          !!o.offer,
+      )
+      .map((o) => ({ ...o, price: tradePrice(state, o.city, resource, o.offer.price) }))
+      // Le pourcentage de difficulté ne change pas l'ordre des prix.
+      .sort((a, b) => (order.mode === "sell" ? b.price - a.price : a.price - b.price));
+    for (const { city, byLand, offer, price } of offers) {
       const key = `${city}:${resource}`;
+      // Une cité de la route peut aussi être servie par le port ; une cité d'outre-mer, non.
+      const capacity = byLand ? land + sea : sea;
       const left = Math.max(0, offer.perYear - (world.traded[key] ?? 0));
       let units: number;
       if (order.mode === "sell") {
         units = Math.min(capacity, left, Math.max(0, state.city.stock[resource] - order.keep));
         if (units <= 0) continue;
         takeStock(state, rules, resource, units);
-        net += units * salePrice(rules, state.city.difficulty, offer.price);
+        net += units * salePrice(rules, state.city.difficulty, price);
       } else {
         const want = Math.max(0, order.keep - state.city.stock[resource]);
-        const affordable = Math.floor(Math.max(0, state.city.treasury + net) / offer.price);
+        const affordable = Math.floor(Math.max(0, state.city.treasury + net) / price);
         units = Math.min(capacity, left, want, affordable);
         if (units <= 0) continue;
         units -= addStock(state, rules, resource, units);
         if (units <= 0) continue;
-        net -= units * offer.price;
+        net -= units * price;
       }
       world.traded[key] = (world.traded[key] ?? 0) + units;
-      capacity -= units;
+      moved[key] = (moved[key] ?? 0) + units;
+      // On use d'abord les caravanes pour les cités de la route, puis le port.
+      const fromLand = byLand ? Math.min(land, units) : 0;
+      land -= fromLand;
+      sea -= units - fromLand;
     }
   }
+  movePrices(state, rules, moved);
   // Un marchand par mois de commerce, pour le voir passer sur la route d'entrée.
   if (Object.keys(world.orders).length > 0 && partners.length > 0) {
     const post = state.buildings.find((b) => getBuildingRule(rules, b.type).trade && b.hasRoad);

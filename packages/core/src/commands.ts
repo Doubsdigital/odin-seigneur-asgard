@@ -53,7 +53,8 @@ export type Command =
   | { type: "recallSquad" }
   | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
-  | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
+  /** `empty` : refuser et faire sortir le stock vers les autres entrepôts (« vider »). */
+  | { type: "setStorage"; building: number; resource: Resource; accept: boolean; empty?: boolean };
 
 export type CommandError =
   | "unknownBuilding"
@@ -305,7 +306,11 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       const b = state.buildings.find((x) => x.id === command.building);
       if (!b) break;
       b.refused = b.refused.filter((r) => r !== command.resource);
-      if (!command.accept) b.refused.push(command.resource);
+      const emptying = (b.emptying ?? []).filter((r) => r !== command.resource);
+      if (!command.accept || command.empty) b.refused.push(command.resource);
+      if (command.empty) emptying.push(command.resource);
+      if (emptying.length > 0) b.emptying = emptying;
+      else delete b.emptying;
       break;
     }
     case "requestHelp": {

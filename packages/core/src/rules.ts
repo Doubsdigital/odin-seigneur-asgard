@@ -22,8 +22,10 @@ export type Resource =
   | "mead"
   /** Huile de phoque : lampes des maisons. */
   | "oil"
-  /** Armes de la forge : armement des guerriers, commerce. */
-  | "weapons";
+  /** Armes de la forge : armement des guerriers, commerce, armes d'apparat des notables. */
+  | "weapons"
+  /** Chevaux du haras : montures des grands notables. */
+  | "horses";
 export const RESOURCES: readonly Resource[] = [
   "food",
   "wood",
@@ -34,11 +36,15 @@ export const RESOURCES: readonly Resource[] = [
   "mead",
   "oil",
   "weapons",
+  "horses",
 ];
 
 /** Biens que la marchande dépose dans les maisons, en plus de la nourriture. */
-export type HouseGood = "wool" | "oil" | "mead";
-export const HOUSE_GOODS: readonly HouseGood[] = ["wool", "oil", "mead"];
+export type HouseGood = "wool" | "oil" | "mead" | "weapons" | "horses";
+export const HOUSE_GOODS: readonly HouseGood[] = ["wool", "oil", "mead", "weapons", "horses"];
+
+/** Festin des grands domaines : nourriture venue d'au moins ce nombre de sources. */
+export const FEAST_SOURCES = 3;
 
 /** Quantités de ressources (coût en matériaux, stock de départ…). */
 export type ResourceAmounts = Partial<Record<Resource, number>>;
@@ -60,7 +66,12 @@ export type Need =
   | "oil"
   | "mead"
   | "bath"
-  | "culture";
+  | "culture"
+  /** Armes d'apparat et chevaux, livrés par la marchande (domaines de notables). */
+  | "weapons"
+  | "horses"
+  /** Festin : nourriture d'au moins trois sources différentes (orge, poisson, gibier…). */
+  | "feast";
 
 /** Services diffusés par un bâtiment dans un rayon. */
 export type ServiceKind =
@@ -125,6 +136,8 @@ export interface GatherRule {
 }
 
 export interface BuildingRule {
+  /** Étal d'un bien, à bâtir contre un Torg (grande place du marché). */
+  stall?: Resource;
   /** Passage comme une route (ponts, avenues, portes) : les habitants y marchent. */
   road?: true;
   /** Rempart : les monstres mettent `wall` fois plus longtemps à l'abattre. */
@@ -212,13 +225,16 @@ export interface BuildingRule {
     goods?: Resource[];
     /** Charge de l'acheteur pour les biens autres que la nourriture (défaut : `buyLoad`). */
     goodsLoad?: number;
+    /** Comme l'agora de Zeus : seuls les biens dont un étal est bâti contre lui sont vendus. */
+    stalls?: true;
   };
   /** Temple : faveur gagnée chaque jour par le dieu, à pleine efficacité. */
   temple?: { god: string; favorPerDay: number };
   /** Défense contre les monstres : dégâts infligés chaque jour dans le rayon. */
   defense?: { power: number; radius: number };
   /** Comptoir : unités vendues au maximum chaque mois. */
-  trade?: { unitsPerMonth: number };
+  /** Commerce : `land` = comptoir des caravanes (routes terrestres seulement). */
+  trade?: { unitsPerMonth: number; land?: true };
   /**
    * Sanctuaire (Zeus) : grand temple bâti par étapes. Ses ouvriers incorporent
    * chaque jour jusqu'à `buildPerDay` unités des matériaux (`materials`) que son
@@ -262,6 +278,8 @@ export interface GodRule {
   wrathBelow: number;
   blessing: DivineEffect;
   wrath: DivineEffect;
+  /** Dieu secondaire : il n'agit (bienfaits, colère) que si la cité lui a bâti un temple. */
+  optional?: true;
   /** Colère : ce monstre est envoyé sur la cité (d'après Zeus). */
   monster?: string;
   /** Un dieu très favorable intervient contre les monstres dès leur arrivée. */
@@ -310,6 +328,8 @@ export interface WorldCityRule {
   buys: Partial<Record<Resource, TradeOffer>>;
   /** Ce que cette cité NOUS vend. */
   sells: Partial<Record<Resource, TradeOffer>>;
+  /** Joignable par la route : un comptoir des caravanes suffit (sinon, par la mer seulement). */
+  land?: true;
   /** Puissance de sa garnison face à une expédition (défaut : selon l'attitude). */
   garrison?: number;
 }
@@ -342,6 +362,15 @@ export interface DiplomacyRule {
   /** Tribut payé : la rivale est un peu apaisée ; invasion repoussée : elle enrage. */
   tributeGain: number;
   repelledLoss: number;
+  /** Appels à l'aide militaire : chance mensuelle (pour mille), force des pillards, délai, récompense. */
+  help?: {
+    perMille: number;
+    minStrength: number;
+    maxStrength: number;
+    days: number;
+    gain: number;
+    goldPerStrength: number;
+  };
 }
 
 export interface WorldRule {
@@ -453,7 +482,8 @@ export type Objective =
   | { id: string; kind: "routes"; target: number }
   | { id: string; kind: "allies"; target: number }
   | { id: string; kind: "invasionsRepelled"; target: number }
-  | { id: string; kind: "questsDone"; target: number };
+  | { id: string; kind: "questsDone"; target: number }
+  | { id: string; kind: "vassals"; target: number };
 
 /** Années d'apparition des menaces (99 = jamais dans cet épisode). */
 export interface Threats {
@@ -687,6 +717,10 @@ export interface Rules {
     minPopulationForWrath: number;
     /** Bonus de moral max quand la faveur moyenne est au maximum. */
     favorMoodBonus: number;
+    /** Colère : chance (pour mille) que le dieu envoie aussi son monstre. */
+    wrathMonsterPerMille?: number;
+    /** Population à partir de laquelle un dieu furieux vient ravager la cité en personne. */
+    godAttackMinPopulation?: number;
   };
   monsterSettings: {
     /** Pas de monstre avant cette année. */

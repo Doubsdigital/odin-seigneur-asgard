@@ -63,4 +63,5 @@ export const RESOURCE_COLORS: Record<string, number> = {
   mead: 0xc98a2a,
   oil: 0x5a4a2a,
   weapons: 0x8a9aa8,
+  horses: 0x8a5a3a,
 };

@@ -9,29 +9,29 @@ Priorité : ★★★ indispensable pour « faire Zeus » · ★★ important ·
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
 | Bâtiments peints à la main, très détaillés, animés (fumée, eau, ouvriers) | 🟡 Formes dessinées par le code. Le circuit des images peintes est prêt (`art/PROMPTS.md`, `pnpm sprites`), mais aucune image n'est encore faite | ★★★  |
 | Sol texturé continu, rivages, falaises, relief                            | 🟡 Sol peint, océan, côtes découpées, falaises, cascades, montagnes, volcan (12/12). Pas de relief jouable                                       | ★★   |
-| Personnages animés, 8 directions, nombreux métiers                        | 🟡 Personnages dessinés par le code, 4 directions, peu animés                                                                                    | ★★   |
-| Musique d'ambiance, sons de bâtiments, voix des conseillers               | 🟡 Musique et bruitages générés (bourdon, lyre, tambour, cor, éboulement) ; pas de voix                                                          | ★★   |
+| Personnages animés, 8 directions, nombreux métiers                        | 🟡 Personnages dessinés par le code : marche (jambes et bras), de face, de dos ou de profil selon le sens, respiration à l'arrêt (12/12)         | ★★   |
+| Musique d'ambiance, sons de bâtiments, voix des conseillers               | ✅ Musique et bruitages générés ; voix des conseillers (synthèse vocale de l'appareil, bouton 🗣️) pour les alertes importantes (12/12)           | ★★   |
 | Rotation de la carte                                                      | ❌ Zeus ne l'a pas non plus. Prompts à 4 faces prêts (voir § 9)                                                                                  | ★    |
 
 ## 2. Habitat et population
 
-| Zeus                                                                     | Odin                    | Prio |
-| ------------------------------------------------------------------------ | ----------------------- | ---- |
-| Maisons communes à 7 niveaux, attrait du quartier                        | ✅                      |      |
-| Logements d'élite à 6 niveaux (chevaux, armures, vin…)                   | 🟡 Domaines à 3 niveaux | ★★   |
-| Habitants qui partent si les besoins manquent, émigration et immigration | ✅                      |      |
-| Chômage et manque de main-d'œuvre, priorités d'embauche                  | ✅                      |      |
+| Zeus                                                                     | Odin                                                             | Prio |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------- | ---- |
+| Maisons communes à 7 niveaux, attrait du quartier                        | ✅                                                               |      |
+| Logements d'élite à 6 niveaux (chevaux, armures, vin…)                   | ✅ Domaines à 6 niveaux (armes, chevaux, festin : 3 nourritures) | ★★   |
+| Habitants qui partent si les besoins manquent, émigration et immigration | ✅                                                               |      |
+| Chômage et manque de main-d'œuvre, priorités d'embauche                  | ✅                                                               |      |
 
 ## 3. Économie et production
 
-| Zeus                                                                               | Odin                                                                                 | Prio |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---- |
-| Nombreuses nourritures (blé, carottes, oignons, poisson, oursins, fromage, gibier) | 🟡 Orge, poisson, gibier                                                             | ★★   |
-| Vergers et vignes plantés à la main, bergers et chèvres qui paissent               | 🟡 Bergerie, rucher, chèvrerie, verger d'Idunn ; pas de troupeaux qui se déplacent   | ★★   |
-| Marbre, bronze, armures, vin, huile, sculptures, bois                              | 🟡 Pierre, fer, armes, hydromel, huile de phoque, bois, laine, miel                  | ★    |
-| Agora avec étals construits à part (nourriture, laine, huile, vin, armes, chevaux) | 🟡 Marché et Torg (grande place) avec étals intégrés ; pas d'étals construits à part | ★★   |
-| Greniers et entrepôts réglables (accepter, refuser, vider)                         | 🟡 Accepter / refuser seulement                                                      | ★★   |
-| Porteurs à charrette, quais de pêche avec bateaux                                  | 🟡 Porteurs à pied, cabane de pêche                                                  | ★    |
+| Zeus                                                                               | Odin                                                                               | Prio |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---- |
+| Nombreuses nourritures (blé, carottes, oignons, poisson, oursins, fromage, gibier) | 🟡 Orge, légumes, poisson, gibier, chèvres, pommes, miel                           | ★★   |
+| Vergers et vignes plantés à la main, bergers et chèvres qui paissent               | 🟡 Bergerie, rucher, chèvrerie, verger d'Idunn ; pas de troupeaux qui se déplacent | ★★   |
+| Marbre, bronze, armures, vin, huile, sculptures, bois                              | 🟡 Pierre, fer, armes, hydromel, huile de phoque, bois, laine, miel                | ★    |
+| Agora avec étals construits à part (nourriture, laine, huile, vin, armes, chevaux) | ✅ Torg + étals construits à part (laine, huile, hydromel, armes, chevaux) (12/12) | ★★   |
+| Greniers et entrepôts réglables (accepter, refuser, vider)                         | ✅ Accepter / refuser / vider (12/12)                                              | ★★   |
+| Porteurs à charrette, quais de pêche avec bateaux                                  | 🟡 Porteurs à pied, cabane de pêche                                                | ★    |
 
 ## 4. Services et culture
 
@@ -50,40 +50,40 @@ Priorité : ★★★ indispensable pour « faire Zeus » · ★★ important ·
 | Incendies                                                    | ✅ Maison du guet                                                        |      |
 | Bâtiments qui s'abîment et s'effondrent (bureau d'entretien) | ✅ Usure quotidienne, le veilleur du guet entretient ; vue « Usure »     | —    |
 | Barrages routiers pour guider les marcheurs                  | ✅ Outil 🚧 : les marcheurs errants font demi-tour, les porteurs passent | —    |
-| Murs, tours, portes fortifiées                               | ❌                                                                       | ★★   |
-| Ponts, avenues                                               | ❌                                                                       | ★★   |
-| Vues : risques d'incendie et d'effondrement, eau, attrait…   | 🟡 Vues incendie, usure/effondrement, culture… ; pas de vue de l'eau     | ★★   |
+| Murs, tours, portes fortifiées                               | ✅ Palissade, mur de pierre, porte, tour de guet (12/12)                 | —    |
+| Ponts, avenues                                               | ✅ Pont, avenue dallée (12/12)                                           | —    |
+| Vues : risques d'incendie et d'effondrement, eau, attrait…   | ✅ Vues incendie, usure/effondrement, culture, eau…                      | —    |
 
 ## 6. Dieux, héros, monstres
 
-| Zeus                                                                    | Odin                                                                | Prio |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------- | ---- |
-| 12 dieux de l'Olympe, sanctuaires à étapes avec livraisons de matériaux | 🟡 4 dieux (Odin, Thor, Freyja, Tyr) + Loki. Sanctuaires par étapes | ★★   |
-| Dieux qui attaquent la cité, combats de dieux contre dieux              | 🟡 Loki attaque ; pas de combat entre dieux                         | ★★   |
-| 6 héros avec leurs exigences                                            | 🟡 4 héros                                                          | ★    |
-| Une quinzaine de monstres liés aux dieux                                | 🟡 4 monstres (dont le serpent de mer)                              | ★★   |
-| Quêtes des dieux                                                        | ✅                                                                  |      |
+| Zeus                                                                    | Odin                                                        | Prio |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- | ---- |
+| 12 dieux de l'Olympe, sanctuaires à étapes avec livraisons de matériaux | 🟡 8 dieux (+ Njord, Frigg, Heimdall, Skadi) + Loki (12/12) | ★★   |
+| Dieux qui attaquent la cité, combats de dieux contre dieux              | ✅ Dieux furieux qui attaquent, duels entre dieux (12/12)   | ★★   |
+| 6 héros avec leurs exigences                                            | 🟡 4 héros                                                  | ★    |
+| Une quinzaine de monstres liés aux dieux                                | 🟡 8 monstres, chacun envoyé par un dieu en colère          | ★★   |
+| Quêtes des dieux                                                        | ✅                                                          |      |
 
 ## 7. Armée et monde
 
-| Zeus                                                                       | Odin                                                                                                 | Prio |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---- |
-| Soldats visibles qui combattent sur la carte (hoplites, cavaliers, milice) | 🟡 Drakkars, mêlée au débarquement soldat par soldat (PV, chutes réelles) ; pas de soldats à diriger | ★★★  |
-| Envoyer l'armée et la flotte chez une autre cité (conquête, aide, vassal)  | 🟡 Conquête → vassale ; pas d'aide à un allié                                                        | ★★   |
-| Carte du monde, routes terrestres et maritimes, prix qui évoluent          | 🟡 Routes et ordres de commerce ; prix fixes ; pas de distinction terre / mer                        | ★★   |
-| Relations, demandes, cadeaux, alliés, rivaux, vassaux qui paient tribut    | ✅ Vassales qui paient tribut (12/12)                                                                | ★★   |
-| Colonies (Poséidon)                                                        | ❌                                                                                                   | ★    |
+| Zeus                                                                       | Odin                                                                                    | Prio |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---- |
+| Soldats visibles qui combattent sur la carte (hoplites, cavaliers, milice) | ✅ Mêlée soldat par soldat ; troupe de huscarls dirigée sur la carte (outil 🛡️) (12/12) | ★★★  |
+| Envoyer l'armée et la flotte chez une autre cité (conquête, aide, vassal)  | ✅ Conquête → vassale ; appels à l'aide des cités amies (12/12)                         | ★★   |
+| Carte du monde, routes terrestres et maritimes, prix qui évoluent          | ✅ Cours qui bougent (offre et demande), routes de terre (caravanes) et de mer (12/12)  | ★★   |
+| Relations, demandes, cadeaux, alliés, rivaux, vassaux qui paient tribut    | ✅ Vassales qui paient tribut (12/12)                                                   | ★★   |
+| Colonies (Poséidon)                                                        | ❌                                                                                      | ★    |
 
 ## 8. Scénarios et outils
 
-| Zeus                                                               | Odin                                                     | Prio |
-| ------------------------------------------------------------------ | -------------------------------------------------------- | ---- |
-| Plusieurs aventures de 5 à 8 épisodes, avec cinématiques et textes | 🟡 Une campagne de 5 épisodes, avec de courts textes     | ★★   |
-| Partie libre sur cartes variées                                    | 🟡 Une carte générée par graine, un seul type de paysage | ★★   |
-| Éditeur de cartes et de scénarios                                  | ❌                                                       | ★    |
-| Plusieurs emplacements de sauvegarde                               | 🟡 Un emplacement + sauvegarde automatique               | ★★   |
-| Niveaux de difficulté                                              | ✅                                                       |      |
-| Multijoueur                                                        | ❌ (Zeus n'en a pas ; prévu chez nous)                   | ★    |
+| Zeus                                                               | Odin                                                   | Prio |
+| ------------------------------------------------------------------ | ------------------------------------------------------ | ---- |
+| Plusieurs aventures de 5 à 8 épisodes, avec cinématiques et textes | 🟡 Une campagne de 9 épisodes, avec de courts textes   | ★★   |
+| Partie libre sur cartes variées                                    | ✅ 4 types : fjord, intérieur, archipel, hautes terres | ★★   |
+| Éditeur de cartes et de scénarios                                  | ❌                                                     | ★    |
+| Plusieurs emplacements de sauvegarde                               | ✅ 3 emplacements + sauvegarde automatique             | ★★   |
+| Niveaux de difficulté                                              | ✅                                                     |      |
+| Multijoueur                                                        | ❌ (Zeus n'en a pas ; prévu chez nous)                 | ★    |
 
 ## 9. Rotation de la carte et faces des bâtiments
 

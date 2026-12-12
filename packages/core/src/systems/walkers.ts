@@ -214,7 +214,7 @@ function launchService(state: GameState, rules: Rules, b: Building): void {
   const requires = rule.roamer.requires;
   if (requires && !state.buildings.some((x) => x.type === requires)) return;
   // La marchande d'un marché approvisionné ne sort qu'avec un panier garni.
-  const stalls = rule.supply ? marketGoods(rule) : [];
+  const stalls = rule.supply ? marketGoods(state, rules, b, rule) : [];
   if (rule.supply && stalls.every((g) => (b.goods[g] ?? 0) <= 0)) return;
   // Lieu de spectacle : il faut un artiste formé par une école.
   if (rule.roamer.performers && (b.performers ?? 0) <= 0) return;
@@ -234,16 +234,41 @@ function launchService(state: GameState, rules: Rules, b: Building): void {
   }
 }
 
-/** Étals d'un marché : les biens qu'il vend (nourriture par défaut). */
-export function marketGoods(rule: BuildingRule): Resource[] {
-  return rule.supply?.goods ?? ["food"];
+/**
+ * Étals d'un marché : les biens qu'il vend (nourriture par défaut). Le Torg,
+ * comme l'agora de Zeus, ne vend que les biens dont un étal est bâti contre lui.
+ */
+export function marketGoods(
+  state: GameState,
+  rules: Rules,
+  b: Building,
+  rule: BuildingRule,
+): Resource[] {
+  const goods = rule.supply?.goods ?? ["food"];
+  if (!rule.supply?.stalls) return goods;
+  const built = new Set<Resource>(["food"]);
+  for (const o of state.buildings) {
+    const stall = getBuildingRule(rules, o.type).stall;
+    if (!stall) continue;
+    const touches =
+      o.x <= b.x + b.size && o.x + o.size >= b.x && o.y <= b.y + b.size && o.y + o.size >= b.y;
+    if (touches) built.add(stall);
+  }
+  return goods.filter((g) => built.has(g));
 }
 
 /** Place prévue pour un bien dans un marché ou un atelier de transformation. */
-function buyerCapacity(rule: BuildingRule, resource: Resource, b: Building): number {
+function buyerCapacity(
+  state: GameState,
+  rules: Rules,
+  rule: BuildingRule,
+  resource: Resource,
+  b: Building,
+): number {
   const sanctuary = rule.sanctuary?.materials[resource];
   if (sanctuary) return sanctuary - (b.built[resource] ?? 0);
-  if (rule.supply && marketGoods(rule).includes(resource)) return rule.supply.capacity;
+  if (rule.supply && marketGoods(state, rules, b, rule).includes(resource))
+    return rule.supply.capacity;
   if (rule.production?.input?.resource === resource) return rule.production.input.capacity;
   return 0;
 }
@@ -261,7 +286,7 @@ function launchBuyerIfNeeded(
   const wanted: Array<[Resource, number]> = [];
   if (rule.supply) {
     const supply = rule.supply;
-    for (const g of marketGoods(rule)) {
+    for (const g of marketGoods(state, rules, b, rule)) {
       wanted.push([g, g === "food" ? supply.buyLoad : (supply.goodsLoad ?? supply.buyLoad)]);
     }
   }
@@ -275,7 +300,7 @@ function launchBuyerIfNeeded(
   }
   wanted.sort((x, y) => (b.goods[x[0]] ?? 0) - (b.goods[y[0]] ?? 0));
   for (const [resource, load] of wanted) {
-    const room = buyerCapacity(rule, resource, b) - (b.goods[resource] ?? 0);
+    const room = buyerCapacity(state, rules, rule, resource, b) - (b.goods[resource] ?? 0);
     if (room <= 0 || (load > room && !rule.sanctuary)) continue;
     if (state.city.stock[resource] - state.city.reserve[resource] <= 0) continue;
     if (launchBuyer(state, rules, b, resource, Math.min(load, room))) return;
@@ -669,7 +694,7 @@ function stepBuyer(state: GameState, rules: Rules, w: Walker, byId: ById): boole
     );
     if (store) {
       const room =
-        buyerCapacity(getBuildingRule(rules, home.type), resource, home) -
+        buyerCapacity(state, rules, getBuildingRule(rules, home.type), resource, home) -
         (home.goods[resource] ?? 0);
       const taken = Math.max(0, Math.min(w.target, store.goods[resource] ?? 0, room));
       store.goods[resource] = (store.goods[resource] ?? 0) - taken;

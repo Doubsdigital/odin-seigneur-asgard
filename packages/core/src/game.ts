@@ -7,6 +7,7 @@ import type { Resource, Rules } from "./rules";
 import { SCHEMA_VERSION } from "./state";
 import type { GameState } from "./state";
 import { generateTerrain } from "./world/mapgen";
+import type { MapKind } from "./world/mapgen";
 
 export interface NewGameOptions {
   seed: number;
@@ -14,6 +15,8 @@ export interface NewGameOptions {
   difficulty?: string;
   /** Épisode de campagne ; sinon partie libre avec les objectifs des règles. */
   episode?: string;
+  /** Type de carte (partie libre) ; fjord par défaut. */
+  map?: MapKind;
 }
 
 export function createGame(rules: Rules, options: NewGameOptions): GameState {
@@ -23,7 +26,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
   if (options.episode && !episode) throw new Error(`Épisode inconnu : ${options.episode}`);
   const { width, height } = rules.map;
   const rng = { rngState: seedToRngState(options.seed) };
-  const terrain = generateTerrain(width, height, rng);
+  const terrain = generateTerrain(width, height, rng, options.map ?? "fjord");
   const stock = Object.fromEntries(
     RESOURCES.map((r) => [r, rules.startingStock[r] ?? 0]),
   ) as Record<Resource, number>;

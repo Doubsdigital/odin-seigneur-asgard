@@ -58,6 +58,7 @@ export function diplomacyDay(state: GameState, rules: Rules, ctx: DayContext): v
 export function diplomacyMonth(state: GameState, rules: Rules, ctx: DayContext): void {
   const d = rules.world.diplomacy;
   if (!d) return;
+  callsForHelp(state, rules, ctx);
   for (const c of rules.world.cities) {
     const start = d.startRelation[c.attitude];
     const now = relation(state, c.id);
@@ -96,4 +97,38 @@ export function raidingCity(state: GameState, rules: Rules): string | null | und
 
 export function changeRelation(state: GameState, city: string, delta: number): void {
   shift(state, city, delta);
+}
+
+/**
+ * Appels à l'aide (Zeus) : une cité amie assiégée demande nos guerriers. Y
+ * envoyer une expédition à temps rapporte or et amitié ; l'ignorer la vexe.
+ */
+function callsForHelp(state: GameState, rules: Rules, ctx: DayContext): void {
+  const d = rules.world.diplomacy;
+  const h = d?.help;
+  if (!d || !h) return;
+  const call = state.world.callForHelp;
+  if (call) {
+    const helping = state.expedition?.help && state.expedition.city === call.city;
+    if (state.tick >= call.deadline && !helping) {
+      shift(state, call.city, -d.requestLoss);
+      state.world.callForHelp = null;
+      ctx.events.push({ type: "helpRefused", city: call.city });
+    }
+    return;
+  }
+  if (!chancePerMille(state, h.perMille)) return;
+  const friends = rules.world.cities.filter(
+    (c) => c.attitude !== "rival" && relation(state, c.id) >= d.minRouteRelation,
+  );
+  if (friends.length === 0) return;
+  const city = friends[nextInt(state, friends.length)]!;
+  const steps = Math.floor((h.maxStrength - h.minStrength) / 10) + 1;
+  const strength = h.minStrength + nextInt(state, steps) * 10;
+  state.world.callForHelp = {
+    city: city.id,
+    strength,
+    deadline: state.tick + h.days * rules.time.ticksPerDay,
+  };
+  ctx.events.push({ type: "callForHelp", city: city.id, strength, days: h.days });
 }

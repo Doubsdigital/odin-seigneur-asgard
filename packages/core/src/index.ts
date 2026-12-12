@@ -29,5 +29,8 @@ export { requirementMet } from "./systems/heroes";
 export { alliedDefense, cityDefense, landingSite } from "./systems/army";
 export { cityGarrison, expeditionDays } from "./systems/expedition";
 export { squadHome } from "./systems/squad";
+export { tradePrice } from "./systems/economy";
 export { entryNetwork, layRoad, linkedToEntry } from "./world/entry";
 export type { ObjectiveProgress } from "./systems/objectives";
+export { MAP_KINDS } from "./world/mapgen";
+export type { MapKind } from "./world/mapgen";

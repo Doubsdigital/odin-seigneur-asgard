@@ -92,7 +92,9 @@
     "residentsPerUnit": {
       "wool": 20,
       "oil": 20,
-      "mead": 8
+      "mead": 8,
+      "weapons": 10,
+      "horses": 10
     }
   },
   "population": {
@@ -172,7 +174,9 @@
     "eventPerMille": 250,
     "minPopulationForWrath": 150,
     "favorMoodBonus": 6,
-    "residentsPerExtraDecay": 300
+    "residentsPerExtraDecay": 300,
+    "wrathMonsterPerMille": 250,
+    "godAttackMinPopulation": 500
   },
   "monsterSettings": {
     "firstYear": 2,

@@ -149,7 +149,8 @@
         "amount": 600
       },
       "cooldownDays": 120
-    }
+    },
+    "optional": true
   },
   {
     "id": "frigg",
@@ -178,7 +179,8 @@
         "amount": 400
       },
       "cooldownDays": 120
-    }
+    },
+    "optional": true
   },
   {
     "id": "heimdall",
@@ -207,7 +209,8 @@
         "kind": "banish"
       },
       "cooldownDays": 90
-    }
+    },
+    "optional": true
   },
   {
     "id": "skadi",
@@ -237,6 +240,7 @@
         "amount": 6
       },
       "cooldownDays": 120
-    }
+    },
+    "optional": true
   }
 ]

@@ -17,7 +17,12 @@
     "quitToMenu": "Main menu",
     "confirmNew": "Start a new game? The current game will be lost if it is not saved.",
     "difficulty": "Difficulty",
-    "campaign": "Campaign"
+    "campaign": "Campaign",
+    "slot": "Slot {n}",
+    "slotEmpty": "empty",
+    "slotInfo": "{month} year {year}, {population} pop.",
+    "confirmOverwrite": "Overwrite the game saved in this slot?",
+    "map": "Map (free play)"
   },
   "hud": {
     "treasury": "Treasury",
@@ -67,7 +72,8 @@
     "rotateRight": "Rotate the map right (E)",
     "rotateBuilding": "Rotate the building to place (R)",
     "rotateBuildingHint": "Pick a building to construct: it will be placed rotated.",
-    "sound": "Music and sound (mute / unmute)"
+    "sound": "Music and sound (mute / unmute)",
+    "voice": "Advisor voices (alerts read aloud)"
   },
   "panel": {
     "godsTitle": "The gods of Asgard",
@@ -110,7 +116,14 @@
     "quests": "Complete {target} quest for the gods",
     "repelled": "Drive back {target} invasions",
     "allies": "Have {target} allied city",
-    "jarlHouses": "Have {target} jarl houses"
+    "jarlHouses": "Have {target} jarl houses",
+    "caravans": "Build a caravan post",
+    "tyrFavor": "Reach {target} favour with Tyr",
+    "torg": "Build the torg",
+    "manors": "Have {target} manors",
+    "vassal": "Subdue {target} city",
+    "vassals": "Subdue {target} cities",
+    "estates": "Have {target} jarl estates"
   },
   "tutorial": {
     "title": "The völva's advice",
@@ -157,7 +170,8 @@
     "honey": "honey",
     "mead": "mead",
     "oil": "seal oil",
-    "weapons": "weapons"
+    "weapons": "weapons",
+    "horses": "horses"
   },
   "building": {
     "road": {
@@ -362,7 +376,7 @@
     },
     "torg": {
       "name": "Torg (great market square)",
-      "desc": "The city's great market: bigger stock, sellers who carry more and go further. Beautifies the district."
+      "desc": "The city's great market, like Zeus's agora: it sells food, and each stall built against it (wool, oil, mead, weapons, horses) adds that good. Bigger stock, sellers who carry more and go further."
     },
     "avenue": {
       "name": "Avenue",
@@ -390,7 +404,7 @@
     },
     "temple_njord": {
       "name": "Temple of Njord",
-      "desc": "Raises the favour of Njord; the priest brings faith. When angry, Njord sends a monster against the city."
+      "desc": "Raises the favour of Njord; the priest brings faith. When angry, Njord sends a monster against the city. Minor god: only notices you (blessings and wrath alike) once their temple is built."
     },
     "sanctuary_njord": {
       "name": "Sanctuary of Njord",
@@ -398,7 +412,7 @@
     },
     "temple_frigg": {
       "name": "Temple of Frigg",
-      "desc": "Raises the favour of Frigg; the priest brings faith. When angry, Frigg sends a monster against the city."
+      "desc": "Raises the favour of Frigg; the priest brings faith. When angry, Frigg sends a monster against the city. Minor god: only notices you (blessings and wrath alike) once their temple is built."
     },
     "sanctuary_frigg": {
       "name": "Sanctuary of Frigg",
@@ -406,7 +420,7 @@
     },
     "temple_heimdall": {
       "name": "Temple of Heimdall",
-      "desc": "Raises the favour of Heimdall; the priest brings faith. When angry, Heimdall sends a monster against the city."
+      "desc": "Raises the favour of Heimdall; the priest brings faith. When angry, Heimdall sends a monster against the city. Minor god: only notices you (blessings and wrath alike) once their temple is built."
     },
     "sanctuary_heimdall": {
       "name": "Sanctuary of Heimdall",
@@ -414,11 +428,43 @@
     },
     "temple_skadi": {
       "name": "Temple of Skadi",
-      "desc": "Raises the favour of Skadi; the priest brings faith. When angry, Skadi sends a monster against the city."
+      "desc": "Raises the favour of Skadi; the priest brings faith. When angry, Skadi sends a monster against the city. Minor god: only notices you (blessings and wrath alike) once their temple is built."
     },
     "sanctuary_skadi": {
       "name": "Sanctuary of Skadi",
       "desc": "Great temple built in stages. Once complete, Skadi walks the city and can be asked for help."
+    },
+    "vegetable_farm": {
+      "name": "Vegetable farm",
+      "desc": "Carrots, onions and cabbages: one more food source (nothing in winter). With three sources, the great estates get their feast."
+    },
+    "horse_farm": {
+      "name": "Horse farm",
+      "desc": "Breeds horses, delivered by the market woman to noble estates (level 5 and up)."
+    },
+    "stall_wool": {
+      "name": "Wool stall",
+      "desc": "Build against a Torg: its seller will also bring wool to houses."
+    },
+    "stall_oil": {
+      "name": "Oil stall",
+      "desc": "Build against a Torg: its seller will also bring oil to houses."
+    },
+    "stall_mead": {
+      "name": "Mead stall",
+      "desc": "Build against a Torg: its seller will also bring mead to houses."
+    },
+    "stall_weapons": {
+      "name": "Weapons stall",
+      "desc": "Build against a Torg: its seller will also bring weapons to houses."
+    },
+    "stall_horses": {
+      "name": "Horses stall",
+      "desc": "Build against a Torg: its seller will also bring horses to houses."
+    },
+    "caravan_post": {
+      "name": "Caravan post",
+      "desc": "Trade by road with nearby cities (Kaupang, Birka, Holmgard): no need to be by the water. Overseas cities require the harbour trading post."
     }
   },
   "housing": {
@@ -431,7 +477,10 @@
     "jarl_house": "Jarl's manor",
     "manor": "Manor",
     "estate": "Estate",
-    "jarl_estate": "Jarl's hof"
+    "jarl_estate": "Jarl's hof",
+    "hersir_estate": "Hersir estate",
+    "chieftain_estate": "Chieftain's estate",
+    "king_estate": "Royal estate"
   },
   "need": {
     "water": "water",
@@ -445,7 +494,10 @@
     "oil": "oil",
     "mead": "mead",
     "bath": "sauna",
-    "culture": "culture (2 of 3 pillars)"
+    "culture": "culture (2 of 3 pillars)",
+    "weapons": "ceremonial weapons",
+    "horses": "horses",
+    "feast": "feast (3 food sources)"
   },
   "tax": {
     "none": "None",
@@ -608,7 +660,9 @@
     "reqFavor": "{god}'s favor at {min}",
     "notLinked": "Not linked to the entry road (green-banner post at the map edge): no settlers can come and live here.",
     "performers": "Trained performers waiting: {count} (needs a school)",
-    "school": "Sends its trainees to: {venues}"
+    "school": "Sends its trainees to: {venues}",
+    "emptying": "emptying",
+    "empty": "Click to empty: carts take this stock to the other storehouses"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
@@ -679,7 +733,10 @@
     "monsterSentBy": "{godName} is angry and sends {monsterName} against the city!",
     "godAttacks": "{godName}, furious, comes in person to ravage the city!",
     "godDuelWon": "{godName} defeated {foeName} in a duel and drives them out of the city!",
-    "godDuelLost": "{foeName} defeated {godName} in a duel: {godName} goes home."
+    "godDuelLost": "{foeName} defeated {godName} in a duel: {godName} goes home.",
+    "callForHelp": "{cityName} is besieged (strength {strength}) and calls for help! Send the army within {days} days (World advisor).",
+    "helpGiven": "Your warriors saved {cityName}! The city thanks you: {gold} ⛁ and stronger friendship ({lost} huscarls fell).",
+    "helpRefused": "Nobody came to help {cityName}: the city resents you."
   },
   "error": {
     "unknownBuilding": "Unknown building.",
@@ -952,6 +1009,13 @@
       "goingTo": "The army is sailing to {city} ({huscarls} huscarls, {drakkars} drakkars): arrives in {days} days.",
       "returning": "The army is coming back from {city} ({huscarls} huscarls, {drakkars} drakkars): home in {days} days.",
       "vassal": "{city} is your vassal: it pays tribute every month."
+    },
+    "byLand": "Reachable by road: a caravan post or the harbour will do.",
+    "bySea": "Reachable by sea only: you need the harbour trading post.",
+    "help": {
+      "hint": "{city} is besieged by raiders (strength {strength}) and calls for help! {days} days left. Victory: gold and friendship.",
+      "send": "Send help to {city}",
+      "banner": "{city} calls for help against raiders (strength {strength}): send the army within {days} days (city card)."
     }
   },
   "city": {
@@ -1017,9 +1081,43 @@
     "jarl": {
       "name": "The jarl's throne",
       "desc": "Every threat at once: build a great city of 600 souls, with jarl houses, five routes and a royal treasury."
+    },
+    "frontier": {
+      "name": "Tyr's marches",
+      "desc": "Far from the sea, at the edge of the realm: trade by road with caravans, honour Tyr and hold the border against raiders."
+    },
+    "torg": {
+      "name": "The great torg",
+      "desc": "Make your city the fair of the North: a torg full of stalls, manors for wealthy merchants and an overflowing treasury."
+    },
+    "conquest": {
+      "name": "The hammer of the North",
+      "desc": "Raise a fleet and huscarls, then subdue a rival city by force: it will pay you tribute every month."
+    },
+    "ragnarok": {
+      "name": "Twilight of the gods",
+      "desc": "Monsters, Loki and raiders from the first year: survive Ragnarök, subdue two cities and win Odin's favour."
     }
   },
   "squad": {
     "recalled": "The squad returns to the warrior hall."
+  },
+  "map": {
+    "fjord": {
+      "name": "Fjord",
+      "desc": "Sea to the west, mountains to the north-east and a river: the classic map."
+    },
+    "inland": {
+      "name": "Inland",
+      "desc": "No sea: a large lake and the river. Trade by road with the caravan post."
+    },
+    "islands": {
+      "name": "Archipelago",
+      "desc": "Deep sea and sea arms carving the land into peninsulas: great for drakkars, harder to build on."
+    },
+    "highlands": {
+      "name": "Highlands",
+      "desc": "Mountain ranges everywhere and plenty of rock: stone abounds, space is short."
+    }
   }
 }

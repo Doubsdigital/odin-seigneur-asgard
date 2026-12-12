@@ -1,6 +1,7 @@
 /** Dieux en colère, monstres envoyés par les dieux, duels entre dieux. */
 
 import { describe, expect, it } from "vitest";
+import { applyCommand } from "../src";
 import type { GameEvent } from "../src";
 import { createDayContext } from "../src/systems/context";
 import { DUEL_TICKS } from "../src/systems/divine";
@@ -12,10 +13,25 @@ describe("colère et combats des dieux", () => {
     const base = testRules();
     const rules = {
       ...base,
-      religion: { ...base.religion, eventPerMille: 1000 },
+      religion: { ...base.religion, eventPerMille: 1000, wrathMonsterPerMille: 1000 },
       gods: base.gods.map((g) => ({ ...g, monster: "troll" })),
+      buildings: [
+        ...base.buildings,
+        {
+          id: "temple_thor",
+          category: "religion" as const,
+          size: 1,
+          cost: 1,
+          employees: 0,
+          needsRoad: false,
+          placement: "land" as const,
+          temple: { god: "thor", favorPerDay: 0 },
+        },
+      ],
     };
     const state = flatGame(rules);
+    // Un dieu qu'on honorait (temple) puis qu'on délaisse.
+    applyCommand(state, rules, { type: "build", building: "temple_thor", x: 3, y: 3 });
     state.gods.thor = 0;
     const events: GameEvent[] = [];
     monthlyDivineEvents(state, rules, createDayContext(events));

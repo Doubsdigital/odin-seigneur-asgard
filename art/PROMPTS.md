@@ -741,6 +741,162 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Domaine de hersir (niveau 4) — Face principale** → `house__level-10.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face est** → `house__level-10@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face nord** → `house__level-10@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face ouest** → `house__level-10@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face principale** → `house__level-11.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face est** → `house__level-11@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face nord** → `house__level-11@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face ouest** → `house__level-11@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face principale** → `house__level-12.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face est** → `house__level-12@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face nord** → `house__level-12@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face ouest** → `house__level-12@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 ### Bâtiments
 
 **Avenue — Face principale** → `building__avenue.png`
@@ -1171,6 +1327,110 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Potager — Face principale** → `building__vegetable_farm.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face est** → `building__vegetable_farm@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face nord** → `building__vegetable_farm@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face ouest** → `building__vegetable_farm@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face principale** → `building__horse_farm.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face est** → `building__horse_farm@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face nord** → `building__horse_farm@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face ouest** → `building__horse_farm@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Bûcheron (2×2) — Face principale** → `building__woodcutter.png`
 
 ```text
@@ -1483,6 +1743,58 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Comptoir des caravanes — Face principale** → `building__caravan_post.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face est** → `building__caravan_post@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face nord** → `building__caravan_post@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face ouest** → `building__caravan_post@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Marché (2×2) — Face principale** → `building__market.png`
 
 ```text
@@ -1579,6 +1891,266 @@ Square image, 1024×1024.
 ```text
 Hand-painted isometric game art for a Viking city-building game: a large Norse market square: a paved yard surrounded by wooden stalls with red, blue, yellow and green awnings, goods on tables, a tall standing stone in the centre.
 True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face principale** → `building__stall_wool.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face est** → `building__stall_wool@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face nord** → `building__stall_wool@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face ouest** → `building__stall_wool@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face principale** → `building__stall_oil.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face est** → `building__stall_oil@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face nord** → `building__stall_oil@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face ouest** → `building__stall_oil@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face principale** → `building__stall_mead.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face est** → `building__stall_mead@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face nord** → `building__stall_mead@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face ouest** → `building__stall_mead@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face principale** → `building__stall_weapons.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face est** → `building__stall_weapons@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face nord** → `building__stall_weapons@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face ouest** → `building__stall_weapons@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face principale** → `building__stall_horses.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face est** → `building__stall_horses@east.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face nord** → `building__stall_horses@north.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face ouest** → `building__stall_horses@west.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
 Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
 Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
 Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
@@ -4763,6 +5335,162 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Domaine de hersir (niveau 4) — Face principale** → `house__level-10@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face est** → `house__level-10@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face nord** → `house__level-10@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine de hersir (niveau 4) — Face ouest** → `house__level-10@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a rich Norse hersir estate on a 3x3 plot: a large carved hall with red shingle roof and dragon gables, weapon racks with painted round shields and spears by the door, palisade.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face principale** → `house__level-11@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face est** → `house__level-11@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face nord** → `house__level-11@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine du chef (niveau 5) — Face ouest** → `house__level-11@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse chieftain estate on a 3x3 plot: a grand carved hall, a stable with a fine bay horse, banners, carved posts, a walled yard.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face principale** → `house__level-12@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face est** → `house__level-12@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face nord** → `house__level-12@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Domaine royal (niveau 6) — Face ouest** → `house__level-12@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a magnificent Norse royal estate on a 3x3 plot: a gilded great hall with tiered roofs and golden dragon heads, an outdoor feasting table with food, a horse, banners and gardens.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 ### Bâtiments
 
 **Avenue — Face principale** → `building__avenue@winter.png`
@@ -5193,6 +5921,110 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Potager — Face principale** → `building__vegetable_farm@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face est** → `building__vegetable_farm@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face nord** → `building__vegetable_farm@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Potager — Face ouest** → `building__vegetable_farm@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse vegetable farm: neat rows of carrots, onions and cabbages in dark soil, a small turf-roofed tool shed, a wattle fence.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face principale** → `building__horse_farm@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face est** → `building__horse_farm@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face nord** → `building__horse_farm@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Haras — Face ouest** → `building__horse_farm@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse horse farm: a long timber stable with turf roof, a fenced paddock with three sturdy Nordic horses (bay, black, dun).
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Bûcheron (2×2) — Face principale** → `building__woodcutter@winter.png`
 
 ```text
@@ -5505,6 +6337,58 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+**Comptoir des caravanes — Face principale** → `building__caravan_post@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face est** → `building__caravan_post@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face nord** → `building__caravan_post@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Comptoir des caravanes — Face ouest** → `building__caravan_post@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a Norse inland caravan post: a turf-roofed trading house, a covered wagon loaded with bales, a pack horse, barrels and a hitching rail by a dirt road.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 **Marché (2×2) — Face principale** → `building__market@winter.png`
 
 ```text
@@ -5601,6 +6485,266 @@ Square image, 1024×1024.
 ```text
 Hand-painted isometric game art for a Viking city-building game: a large Norse market square: a paved yard surrounded by wooden stalls with red, blue, yellow and green awnings, goods on tables, a tall standing stone in the centre.
 True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 3×3 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face principale** → `building__stall_wool@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face est** → `building__stall_wool@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face nord** → `building__stall_wool@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de laine — Face ouest** → `building__stall_wool@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, bundles of dyed wool and folded woollen cloaks, blue awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face principale** → `building__stall_oil@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face est** → `building__stall_oil@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face nord** → `building__stall_oil@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'huile — Face ouest** → `building__stall_oil@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, clay jars and lamps of seal oil, green awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face principale** → `building__stall_mead@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face est** → `building__stall_mead@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face nord** → `building__stall_mead@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'hydromel — Face ouest** → `building__stall_mead@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, barrels and drinking horns of mead, red awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face principale** → `building__stall_weapons@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face est** → `building__stall_weapons@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face nord** → `building__stall_weapons@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal d'armes — Face ouest** → `building__stall_weapons@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, axes, swords and round shields on racks, dark grey awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face principale** → `building__stall_horses@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Its main entrance faces the lower-right of the image.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face est** → `building__stall_horses@east@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the building from its other side: the camera has orbited 90° to the east, so the side that would face the lower-right now faces the lower-left and we see what was its right side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face nord** → `building__stall_horses@north@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Show the back of the building: the camera has orbited 180° around it, the main entrance is hidden on the far side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from behind.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Étal de chevaux — Face ouest** → `building__stall_horses@west@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a small Norse market stall on one tile: a wooden table under a cloth awning, a tethered Nordic horse with saddle and bridles hung on a post, ochre awning.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
 Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
 Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
 Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.

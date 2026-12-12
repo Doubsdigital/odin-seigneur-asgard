@@ -46,6 +46,8 @@ export function objectiveProgress(state: GameState, rules: Rules, o: Objective):
       return { value: state.invasionsRepelled, target: o.target };
     case "questsDone":
       return { value: state.questsDone, target: o.target };
+    case "vassals":
+      return { value: state.world.vassals?.length ?? 0, target: o.target };
   }
 }
 

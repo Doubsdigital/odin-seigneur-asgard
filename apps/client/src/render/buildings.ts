@@ -267,6 +267,16 @@ const PAINTERS: Record<string, Painter> = {
     pile(g, b.x + 1.4, b.y + 1.45, "iron", fill(b, env, "iron"));
   },
 
+  caravan_post: (g, b, env) => {
+    flat(g, b.x, b.y, 2, 2, 0x9a7a50);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.4, 1.0, 10, 14, WOOD, TURF, env);
+    // Chariot bâché et cheval de bât.
+    prism(g, b.x + 0.4, b.y + 1.4, 0.8, 0.4, 6, WOOD, 3);
+    gableRoof(g, b.x + 0.4, b.y + 1.4, 0.8, 0.4, 9, 5, 0xe8e0d0, 0xe8e0d0, true);
+    const p = pt(b.x + 1.6, b.y + 1.6, 5);
+    g.ellipse(p[0]!, p[1]!, 6, 3.5).fill({ color: 0x6a3a1a });
+  },
+
   trading_post: (g, b, env) => {
     flat(g, b.x, b.y, 2, 2, 0x8a6a44);
     longhouse(g, b.x + 0.2, b.y + 0.2, 1.4, 1.1, 10, 14, WOOD, TURF, env);
@@ -698,6 +708,48 @@ const PAINTERS: Record<string, Painter> = {
     pyramidRoof(g, b.x + 0.25, b.y + 0.25, 1.5, 1.5, 54, 18, roofColor(0x5a3a2a, env));
   },
 
+  vegetable_farm: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x6a4a2e);
+    // Rangs de carottes, oignons et choux.
+    const rows = [0x5aa040, 0x8ac050, 0x3f7f3a];
+    for (let i = 0; i < 6; i++) {
+      for (let j = 0; j < 5; j++) {
+        const p = pt(b.x + 0.4 + j * 0.45, b.y + 0.3 + i * 0.42, 1);
+        g.circle(p[0]!, p[1]!, 3).fill({ color: env.winter ? 0xdfe6ea : rows[i % 3]! });
+      }
+    }
+    longhouse(g, b.x + 2.2, b.y + 2.2, 0.7, 0.7, 6, 8, WOOD, TURF, env);
+  },
+
+  horse_farm: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 2.9, 2.9, env.winter ? 0xe5ebee : 0x8aa858);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.4, 1.0, 10, 14, WOOD, TURF, env);
+    // Chevaux dans le pré.
+    for (let i = 0; i < 3; i++) {
+      const p = pt(b.x + 0.8 + i * 0.7, b.y + 1.9 + (i % 2) * 0.4, 6);
+      const c = [0x6a3a1a, 0x2a2a2a, 0xc8a878][i]!;
+      g.ellipse(p[0]!, p[1]!, 7, 4).fill({ color: c });
+      g.poly([
+        p[0]! + 5,
+        p[1]! - 2,
+        p[0]! + 11,
+        p[1]! - 9,
+        p[0]! + 13,
+        p[1]! - 6,
+        p[0]! + 7,
+        p[1]!,
+      ]).fill({ color: c });
+      for (const dx of [-5, -2, 2, 5]) g.rect(p[0]! + dx, p[1]! + 2, 1.4, 5).fill({ color: c });
+    }
+    for (let i = 0; i < 6; i++)
+      prism(g, b.x + 0.1 + i * 0.55, b.y + 2.85, 0.05, 0.05, 7, DARK_WOOD);
+  },
+
+  stall_wool: (g, b, env) => stall(g, b, env, 0x2f5a8a, 0xe8e0d0),
+  stall_oil: (g, b, env) => stall(g, b, env, 0x3d5a2e, 0x6a5a3a),
+  stall_mead: (g, b, env) => stall(g, b, env, 0xb8322a, 0xd9a441),
+  stall_weapons: (g, b, env) => stall(g, b, env, 0x4a4a52, 0x8a9aa8),
+  stall_horses: (g, b, env) => stall(g, b, env, 0x9a6a2a, 0x8a5a3a),
   goat_farm: (g, b, env) => {
     flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe5ebee : 0x9aa860);
     longhouse(g, b.x + 0.2, b.y + 0.2, 1.0, 0.8, 8, 12, WOOD, TURF, env);
@@ -970,7 +1022,59 @@ const MANORS: Painter[] = [
     );
     fence(g, b, env);
   },
+  // Niveau 4 : râteliers d'armes et boucliers devant la halle.
+  (g, b, env) => {
+    MANORS[2]!(g, b, env);
+    for (let i = 0; i < 3; i++) {
+      const p = pt(b.x + 0.5 + i * 0.35, b.y + 2.3, 8);
+      g.circle(p[0]!, p[1]!, 4).fill({ color: [0xb8322a, 0x2f5a8a, 0xd9a441][i]! });
+      g.circle(p[0]!, p[1]!, 1.2).fill({ color: 0xc0c8d0 });
+    }
+  },
+  // Niveau 5 : écurie et cheval.
+  (g, b, env) => {
+    MANORS[3]!(g, b, env);
+    const p = pt(b.x + 1.4, b.y + 2.5, 5);
+    g.ellipse(p[0]!, p[1]!, 7, 4).fill({ color: 0x6a3a1a });
+    g.poly([
+      p[0]! + 5,
+      p[1]! - 2,
+      p[0]! + 11,
+      p[1]! - 9,
+      p[0]! + 13,
+      p[1]! - 6,
+      p[0]! + 7,
+      p[1]!,
+    ]).fill({ color: 0x6a3a1a });
+  },
+  // Niveau 6 : domaine royal, toits dorés et table de festin.
+  (g, b, env) => {
+    MANORS[4]!(g, b, env);
+    prism(g, b.x + 2.0, b.y + 0.4, 0.8, 0.3, 4, DARK_WOOD);
+    for (let i = 0; i < 3; i++) {
+      const p = pt(b.x + 2.15 + i * 0.25, b.y + 0.55, 5);
+      g.circle(p[0]!, p[1]!, 2).fill({ color: [0xd03a2a, 0xe0c040, 0x8a5a3a][i]! });
+    }
+    const crown = pt(b.x + 1.5, b.y + 1.0, 50);
+    g.circle(crown[0]!, crown[1]!, 4).fill({ color: GOLD });
+  },
 ];
+
+/** Étal du Torg : table chargée de marchandises sous un auvent coloré. */
+function stall(g: Graphics, b: Building, env: DrawEnv, awning: number, goods: number): void {
+  flat(g, b.x + 0.05, b.y + 0.05, 0.9, 0.9, env.winter ? 0xdfe3e5 : 0xb0a488);
+  prism(g, b.x + 0.2, b.y + 0.3, 0.6, 0.4, 6, WOOD);
+  for (let i = 0; i < 3; i++) {
+    const p = pt(b.x + 0.32 + i * 0.18, b.y + 0.5, 7);
+    g.circle(p[0]!, p[1]!, 2.4).fill({ color: goods });
+  }
+  for (const [dx, dy] of [
+    [0.15, 0.2],
+    [0.8, 0.75],
+  ] as const)
+    prism(g, b.x + dx, b.y + dy, 0.05, 0.05, 14, DARK_WOOD);
+  gableRoof(g, b.x + 0.1, b.y + 0.15, 0.8, 0.7, 14, 5, roofColor(awning, env), awning, true);
+}
 
 /** Palissade basse autour d'un domaine. */
 function fence(g: Graphics, b: Building, env: DrawEnv): void {
@@ -1002,6 +1106,9 @@ export function roofHeight(b: Building, rules: Rules): number {
       temple_skadi: 66,
       sanctuary_skadi: 96,
       goat_farm: 22,
+      caravan_post: 24,
+      vegetable_farm: 14,
+      horse_farm: 26,
       palisade: 24,
       stone_wall: 26,
       wall_gate: 36,

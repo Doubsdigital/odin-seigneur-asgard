@@ -262,3 +262,17 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   - Défaite : la relation chute et des huscarls et drakkars sont perdus.
   - Pendant l'expédition, la cité est moins défendue.
 - Reste : visuels peints de ces nouveautés (prompts ajoutés dans `art/PROMPTS.md`), plus de héros et de monstres.
+
+## Liste de décembre (points 2 à 18) ✅
+
+- **Troupe dirigée** (🛡️) : les huscarls vont où on clique, chassent les monstres et rejoignent la mêlée.
+- **Remparts** : palissade, mur de pierre, porte, tour de guet ; **pont** et **avenue** (pose en glissant).
+- **Dieux** : Njord, Frigg, Heimdall, Skadi (dieux secondaires : ils n'agissent qu'une fois leur temple bâti). Chaque dieu délaissé peut envoyer son monstre ; très fâché, il vient en personne ; les dieux amis le combattent en duel.
+- **Monstres** : troll, géant de feu, Nidhogg (8 en tout).
+- **Élite** : domaines à 6 niveaux (armes, chevaux, festin de 3 nourritures) ; **légumes**, **haras**.
+- **Torg à étals** construits à part ; entrepôts qu'on peut **vider**.
+- **Appels à l'aide** des cités amies (envoyer l'armée : or et amitié ; ignorer : rancune).
+- **Cours qui bougent** (vendre fait baisser, acheter fait monter) ; **routes de terre** (comptoir des caravanes) et de mer.
+- **Personnages** plus animés (bras, sens de la marche, de dos) ; **voix des conseillers** (🗣️).
+- **3 emplacements de sauvegarde** ; **4 nouveaux épisodes** (9 en tout) et l'objectif « soumettre des cités » ; **4 types de carte** en partie libre.
+- Reste : images peintes (point 1, via Chrome), plus de héros, éditeur de cartes.

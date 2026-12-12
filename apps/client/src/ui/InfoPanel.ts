@@ -21,7 +21,12 @@ export class InfoPanel {
   constructor(
     private readonly host: HTMLElement,
     private readonly onClose: () => void,
-    private readonly onStorage: (building: number, resource: Resource, accept: boolean) => void,
+    private readonly onStorage: (
+      building: number,
+      resource: Resource,
+      accept: boolean,
+      empty: boolean,
+    ) => void,
   ) {}
 
   hide(): void {
@@ -190,16 +195,26 @@ export class InfoPanel {
       const resources = rule.storage.resources.map((r) => i18n.t(`resource.${r}`)).join(", ");
       line(i18n.t("inspect.storage", { resources }));
       for (const r of rule.storage.resources) {
+        // Accepter → refuser → vider → accepter (réglages de Zeus).
+        const emptying = building.emptying?.includes(r) ?? false;
         const accepted = !building.refused.includes(r);
         const toggle = el(
           "button",
           {
             class: accepted ? "toggle on" : "toggle",
-            title: i18n.t(accepted ? "inspect.refuse" : "inspect.accept"),
+            title: i18n.t(
+              accepted ? "inspect.refuse" : emptying ? "inspect.accept" : "inspect.empty",
+            ),
           },
-          accepted ? `✓ ${i18n.t("inspect.accepted")}` : `✗ ${i18n.t("inspect.refused")}`,
+          accepted
+            ? `✓ ${i18n.t("inspect.accepted")}`
+            : emptying
+              ? `⇪ ${i18n.t("inspect.emptying")}`
+              : `✗ ${i18n.t("inspect.refused")}`,
         );
-        toggle.addEventListener("click", () => this.onStorage(building.id, r, !accepted));
+        toggle.addEventListener("click", () =>
+          this.onStorage(building.id, r, !accepted && emptying, !accepted && !emptying),
+        );
         lines.push(
           el(
             "p",

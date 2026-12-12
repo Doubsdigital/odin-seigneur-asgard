@@ -11,8 +11,9 @@ import {
   getBuildingRule,
   ruinAt,
   validateCommand,
+  MAP_KINDS,
 } from "@odin/core";
-import type { Building, GameEvent, GameState, Rules } from "@odin/core";
+import type { Building, GameEvent, GameState, Rules, MapKind } from "@odin/core";
 import { createTranslator, detectLocale } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
 import { INSPECT } from "./input/tools";
@@ -21,6 +22,7 @@ import { PointerController } from "./input/PointerController";
 import { DEFAULT_SPEED, FixedLoop } from "./loop/FixedLoop";
 import type { Vec } from "./render/iso";
 import { GameAudio } from "./audio/Audio";
+import { AdvisorVoice } from "./audio/Voice";
 import { WorldRenderer, actionRadius } from "./render/WorldRenderer";
 import type { Preview } from "./render/WorldRenderer";
 import { GameSession } from "./session/GameSession";
@@ -55,6 +57,7 @@ export class App {
   private session: GameSession;
   private readonly renderer = new WorldRenderer();
   private readonly audio = new GameAudio();
+  private readonly voice = new AdvisorVoice();
   private readonly loop: FixedLoop;
   private readonly hud: Hud;
   private readonly side: SidePanel;
@@ -90,6 +93,7 @@ export class App {
       onRotate: (step) => this.rotateMap(step),
       onRotateBuilding: () => this.rotateBuilding(),
       onToggleSound: () => this.audio.toggle(),
+      onToggleVoice: () => this.voice.toggle(),
       onAdvisor: (tab) => this.showPanel(tab as AdvisorId),
     });
     this.minimap = new Minimap({
@@ -115,8 +119,8 @@ export class App {
     this.info = new InfoPanel(
       byId("info"),
       () => this.select(null),
-      (building, resource, accept) => {
-        this.session.issue({ type: "setStorage", building, resource, accept });
+      (building, resource, accept, empty) => {
+        this.session.issue({ type: "setStorage", building, resource, accept, empty });
       },
     );
     this.tutorial = new Tutorial(byId("tutorial"), () => SaveStore.setTutorial(false));
@@ -202,11 +206,12 @@ export class App {
 
   // --- Session -------------------------------------------------------------
 
-  private newState(episode?: string): GameState {
+  private newState(episode?: string, map?: MapKind): GameState {
     return createGame(this.rules, {
       seed: Math.floor(Math.random() * 2 ** 31),
       difficulty: this.preferredDifficulty(),
       ...(episode ? { episode } : {}),
+      ...(map && !episode ? { map } : {}),
     });
   }
 
@@ -234,16 +239,19 @@ export class App {
         this.i18n,
         this.session.state.scenario.objectives,
       );
-      if (message) this.messages.push(message.text, message.tone);
+      if (message) {
+        this.messages.push(message.text, message.tone);
+        this.voice.say(e, message.text);
+      }
       if (e.type === "newMonth") this.autosave();
       if (e.type === "victory" || e.type === "defeat") this.showEnd(e.type === "victory");
     }
   }
 
-  private startNewGame(tutorial: boolean, episode?: string): void {
+  private startNewGame(tutorial: boolean, episode?: string, map?: MapKind): void {
     SaveStore.setTutorial(tutorial);
     this.tutorial.setEnabled(tutorial);
-    this.session.replaceState(this.newState(episode));
+    this.session.replaceState(this.newState(episode, map));
     SaveStore.clearAutosave();
     this.playing = true;
     this.select(null);
@@ -257,13 +265,13 @@ export class App {
     if (this.playing) SaveStore.autosave(this.session.state);
   }
 
-  private save(): void {
-    SaveStore.save(this.session.state);
+  private save(slot: number): void {
+    SaveStore.save(this.session.state, slot);
     this.messages.push(this.i18n.t("hud.saved"), "good");
   }
 
-  private load(): void {
-    const state = SaveStore.load();
+  private load(slot: number): void {
+    const state = SaveStore.load(slot);
     if (!state) return this.messages.push(this.i18n.t("hud.noSave"), "bad");
     this.session.replaceState(state);
     this.playing = true;
@@ -315,9 +323,10 @@ export class App {
           this.tutorial.setEnabled(SaveStore.tutorialEnabled());
           this.modal.close();
         },
-        onNewGame: (tutorial, difficulty) => {
+        maps: [...MAP_KINDS],
+        onNewGame: (tutorial, difficulty, map) => {
           SaveStore.setDifficulty(difficulty);
-          this.startNewGame(tutorial);
+          this.startNewGame(tutorial, undefined, map);
         },
         onCampaign: () => this.showCampaign(),
         onLocale: (l) => {
@@ -331,14 +340,14 @@ export class App {
 
   private showGameMenu(): void {
     this.openModal(
-      gameMenu(this.i18n, {
+      gameMenu(this.i18n, this.rules, SaveStore.slots(), {
         onResume: () => this.modal.close(),
-        onSave: () => {
-          this.save();
+        onSave: (slot) => {
+          this.save(slot);
           this.modal.close();
         },
-        onLoad: () => {
-          this.load();
+        onLoad: (slot) => {
+          this.load(slot);
           this.modal.close();
         },
         onNewGame: () => {
@@ -618,6 +627,8 @@ export class App {
   private buildUi(): void {
     document.title = this.i18n.t("app.title");
     this.hud.soundOn = this.audio.enabled;
+    this.hud.voiceOn = this.voice.enabled;
+    this.voice.setLanguage(this.i18n.locale);
     this.hud.build(this.i18n, this.rules, this.loop.speed);
     this.side.build(this.i18n, this.rules, this.tool, this.renderer.viewMode);
     this.lastHudRefresh = 0;

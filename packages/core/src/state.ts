@@ -76,6 +76,8 @@ export interface Building {
   appeal: number;
   /** Entrepôts : ressources refusées par le joueur (les porteurs vont ailleurs). */
   refused: Resource[];
+  /** Entrepôt : ressources à vider vers les autres entrepôts (réglage « vider » de Zeus). */
+  emptying?: Resource[];
   /** Risque d'incendie (0–100), remis à zéro par le veilleur du guet. */
   risk: number;
   /** Usure (0–100), remise à zéro par le veilleur du guet ; à 100, le bâtiment s'effondre. */
@@ -231,6 +233,10 @@ export interface WorldState {
   pendingFulfilled?: boolean;
   /** Cités alliées (relation au-dessus du seuil d'alliance). */
   allies: string[];
+  /** Écart des prix (en %, −40 à +40) par « cité:ressource » : les cours évoluent. */
+  prices?: Record<string, number>;
+  /** Appel à l'aide militaire d'une cité amie : pillards de force `strength` à repousser. */
+  callForHelp?: { city: string; strength: number; deadline: number } | null;
   /** Cités conquises par nos expéditions : elles paient un tribut chaque mois. */
   vassals?: string[];
 }
@@ -251,6 +257,8 @@ export interface Expedition {
   arrives: number;
   returns: number;
   /** Issue de la bataille (connue à l'arrivée). */
+  /** Expédition de secours (appel à l'aide d'une cité amie) : pas de conquête. */
+  help?: boolean;
   won?: boolean;
 }
 

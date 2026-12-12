@@ -45,12 +45,14 @@ export function launchExpedition(
   state.huscarls -= h;
   state.drakkars -= d;
   const go = travelTicks(rules, city);
+  const help = state.world.callForHelp?.city === city;
   state.expedition = {
     city,
     huscarls: h,
     drakkars: d,
     arrives: state.tick + go,
     returns: state.tick + go * 2,
+    ...(help ? { help: true } : {}),
   };
 }
 
@@ -88,13 +90,24 @@ export function expeditionDay(state: GameState, rules: Rules, ctx: DayContext): 
   if (!e || !army || !exp) return;
   if (e.won === undefined && state.tick >= e.arrives) {
     const power = e.huscarls * army.huscarlPower + e.drakkars * army.drakkarPower;
-    const garrison = cityGarrison(rules, e.city);
+    // Secours : on combat les pillards qui assiègent la cité amie, pas sa garnison.
+    const call = e.help ? state.world.callForHelp : undefined;
+    const garrison = call && call.city === e.city ? call.strength : cityGarrison(rules, e.city);
     const result = fightAbroad(state, power, garrison);
     e.won = result > 0;
     const survivors = Math.floor((e.huscarls * Math.abs(result)) / 1000);
     const lost = e.huscarls - survivors;
     e.huscarls = survivors;
-    if (e.won) {
+    if (e.help) {
+      const d = rules.world.diplomacy?.help;
+      if (call && call.city === e.city) state.world.callForHelp = null;
+      if (e.won && d) {
+        changeRelation(state, e.city, d.gain);
+        const gold = garrison * d.goldPerStrength;
+        state.city.treasury += gold;
+        ctx.events.push({ type: "helpGiven", city: e.city, gold, lost });
+      } else ctx.events.push({ type: "expeditionLost", city: e.city, lost });
+    } else if (e.won) {
       state.world.vassals = [...(state.world.vassals ?? []), e.city];
       ctx.events.push({ type: "expeditionWon", city: e.city, lost });
     } else {

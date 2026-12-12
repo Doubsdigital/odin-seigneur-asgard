@@ -27,7 +27,20 @@ function profile(rng: RngHolder, length: number, step: number): number[] {
   return out;
 }
 
-export function generateTerrain(width: number, height: number, rng: RngHolder): Terrain[] {
+/**
+ * Types de carte de la partie libre : fjord (côte à l'ouest), intérieur
+ * (pas de mer, un lac), archipel (mer profonde et bras de mer), hautes terres
+ * (montagnes et rochers partout).
+ */
+export const MAP_KINDS = ["fjord", "inland", "islands", "highlands"] as const;
+export type MapKind = (typeof MAP_KINDS)[number];
+
+export function generateTerrain(
+  width: number,
+  height: number,
+  rng: RngHolder,
+  kind: MapKind = "fjord",
+): Terrain[] {
   const terrain: Terrain[] = new Array<Terrain>(width * height).fill(TERRAIN.Grass);
   const inside = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < width && y < height;
   const get = (x: number, y: number): Terrain | undefined =>
@@ -38,8 +51,13 @@ export function generateTerrain(width: number, height: number, rng: RngHolder): 
   const midY = Math.floor(height / 2);
 
   // --- Côte : profondeur de mer le long de chaque bord. ---------------------
-  const west = profile(rng, height, 6).map((n) => 3 + Math.floor((n * 8) / 1000));
-  const north = profile(rng, width, 6).map((n) => 2 + Math.floor((n * 6) / 1000));
+  const sea = kind === "inland" ? 0 : kind === "islands" ? 2 : 1;
+  const west = profile(rng, height, 6).map((n) =>
+    sea === 0 ? 0 : sea * 3 + Math.floor((n * 8 * sea) / 1000),
+  );
+  const north = profile(rng, width, 6).map((n) =>
+    sea === 0 ? 0 : sea * 2 + Math.floor((n * 6) / 1000),
+  );
   const east = profile(rng, height, 5).map((n, y) =>
     Math.abs(y - midY) <= 4 ? 0 : Math.floor((n * 4) / 1000),
   );
@@ -55,10 +73,14 @@ export function generateTerrain(width: number, height: number, rng: RngHolder): 
 
   // --- Montagnes au nord-est, roche à leur pied, parfois un volcan. ---------
   const peaks: Array<[number, number, number]> = [];
-  const ranges = 3 + nextInt(rng, 3);
+  const ranges = 3 + nextInt(rng, 3) + (kind === "highlands" ? 5 : 0);
   for (let i = 0; i < ranges; i++) {
     const cx = Math.floor(width / 2) + nextInt(rng, Math.max(1, Math.floor(width / 2) - 5));
-    const cy = 4 + nextInt(rng, Math.max(1, Math.floor(height / 4)));
+    // Hautes terres : des chaînes sur toute la moitié nord, pas seulement au nord-est.
+    const cy =
+      kind === "highlands" && i >= 3
+        ? 3 + nextInt(rng, Math.max(1, midY - 8))
+        : 4 + nextInt(rng, Math.max(1, Math.floor(height / 4)));
     const r = 2 + nextInt(rng, 3);
     peaks.push([cx, cy, r]);
     for (let dy = -r; dy <= r; dy++) {
@@ -81,7 +103,8 @@ export function generateTerrain(width: number, height: number, rng: RngHolder): 
         get(x - 1, y) === TERRAIN.Mountain ||
         get(x, y + 1) === TERRAIN.Mountain ||
         get(x, y - 1) === TERRAIN.Mountain;
-      if (nearMountain && nextInt(rng, 100) < 55) set(x, y, TERRAIN.Rock);
+      if (nearMountain && nextInt(rng, 100) < (kind === "highlands" ? 75 : 55))
+        set(x, y, TERRAIN.Rock);
     }
   }
 
@@ -108,6 +131,32 @@ export function generateTerrain(width: number, height: number, rng: RngHolder): 
     else if (roll < 8) y += y < targetY ? 1 : y > targetY ? -1 : 0;
     else y += nextInt(rng, 3) - 1;
     y = Math.max(1, Math.min(height - 2, y));
+  }
+
+  // --- Intérieur : un grand lac ; archipel : des bras de mer. ---------------
+  if (kind === "inland") {
+    const lx = Math.floor(width / 5) + nextInt(rng, Math.max(1, Math.floor(width / 5)));
+    const ly = midY + 3 + nextInt(rng, Math.max(1, Math.floor(height / 4)));
+    const r = 4 + nextInt(rng, 3);
+    for (let dy = -r; dy <= r; dy++)
+      for (let dx = -r - 2; dx <= r + 2; dx++)
+        if (dx * dx * 2 + dy * dy * 3 <= r * r * 3 + nextInt(rng, 4))
+          set(lx + dx, ly + dy, TERRAIN.Water);
+  }
+  if (kind === "islands") {
+    // Bras de mer partant de la côte ouest vers l'intérieur (jamais jusqu'à l'entrée à l'est).
+    const arms = 3 + nextInt(rng, 3);
+    for (let a = 0; a < arms; a++) {
+      let ax = 0;
+      let ay = 3 + nextInt(rng, Math.max(1, height - 6));
+      const length = Math.floor(width / 3) + nextInt(rng, Math.max(1, Math.floor(width / 4)));
+      for (let i = 0; i < length && ax < Math.floor((width * 2) / 3); i++) {
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) set(ax + dx, ay + dy, TERRAIN.Water);
+        ax++;
+        ay = Math.max(2, Math.min(height - 3, ay + nextInt(rng, 3) - 1));
+      }
+    }
   }
 
   // --- Forêts et rochers épars. ---------------------------------------------

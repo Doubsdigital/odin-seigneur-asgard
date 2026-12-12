@@ -2,8 +2,8 @@
  * Persistance locale (navigateur / appli mobile). Une future version pourra
  * ajouter une sauvegarde dans le cloud derrière la même interface.
  *
- * Deux emplacements : la sauvegarde manuelle et la sauvegarde automatique
- * (chaque mois de jeu). « Continuer » reprend la plus récente des deux.
+ * Trois emplacements manuels et la sauvegarde automatique (chaque mois de
+ * jeu). « Continuer » reprend la plus avancée.
  */
 
 import { deserializeState, serializeState } from "@odin/core";
@@ -11,7 +11,9 @@ import type { GameState } from "@odin/core";
 import { isLocale } from "@odin/i18n";
 import type { Locale } from "@odin/i18n";
 
-const SAVE_KEY = "odin.save.slot1";
+/** Nombre d'emplacements de sauvegarde manuelle. */
+export const SAVE_SLOTS = 3;
+const slotKey = (slot: number): string => `odin.save.slot${slot}`;
 const AUTO_KEY = "odin.save.auto";
 const LOCALE_KEY = "odin.locale";
 const TUTORIAL_KEY = "odin.tutorial";
@@ -38,23 +40,28 @@ function write(key: string, state: GameState): void {
 }
 
 export const SaveStore = {
-  save(state: GameState): void {
-    write(SAVE_KEY, state);
+  save(state: GameState, slot = 1): void {
+    write(slotKey(slot), state);
   },
 
-  load(): GameState | null {
-    return read(SAVE_KEY);
+  load(slot = 1): GameState | null {
+    return read(slotKey(slot));
+  },
+
+  /** Contenu de chaque emplacement (null s'il est vide), pour le menu. */
+  slots(): (GameState | null)[] {
+    return Array.from({ length: SAVE_SLOTS }, (_, i) => read(slotKey(i + 1)));
   },
 
   autosave(state: GameState): void {
     write(AUTO_KEY, state);
   },
 
-  /** La partie la plus avancée entre la sauvegarde manuelle et l'automatique. */
+  /** La sauvegarde automatique, sinon le premier emplacement manuel rempli. */
   latest(): GameState | null {
-    const manual = read(SAVE_KEY);
     const auto = read(AUTO_KEY);
-    if (!manual) return auto;
+    const manual = read(slotKey(1));
+    if (!manual) return auto ?? SaveStore.slots().find((s) => s !== null) ?? null;
     if (!auto) return manual;
     return auto.seed === manual.seed && auto.tick < manual.tick ? manual : auto;
   },

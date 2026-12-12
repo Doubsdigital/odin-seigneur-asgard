@@ -3,8 +3,8 @@
  * partie. Fonctions pures de construction DOM : les actions sont injectées.
  */
 
-import { hasSanctuary, objectiveProgress } from "@odin/core";
-import type { GameState, Objective, Rules, EpisodeRule } from "@odin/core";
+import { dateFromTick, hasSanctuary, objectiveProgress } from "@odin/core";
+import type { GameState, MapKind, Objective, Rules, EpisodeRule } from "@odin/core";
 import { AVAILABLE_LOCALES, LOCALES } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -35,7 +35,9 @@ export interface MainMenuActions {
   /** Ids des niveaux de difficulté, du plus facile au plus dur. */
   difficulties: string[];
   difficulty: string;
-  onNewGame(tutorial: boolean, difficulty: string): void;
+  /** Types de carte proposés en partie libre. */
+  maps: string[];
+  onNewGame(tutorial: boolean, difficulty: string, map: MapKind): void;
   onLocale(locale: Locale): void;
 }
 
@@ -48,6 +50,12 @@ export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
     );
   }
   const difficultyDesc = el("p", { class: "hint" }, i18n.t(`difficulty.${a.difficulty}.desc`));
+  const map = el("select", { "aria-label": i18n.t("menu.map") });
+  for (const id of a.maps) map.append(el("option", { value: id }, i18n.t(`map.${id}.name`)));
+  const mapDesc = el("p", { class: "hint" }, i18n.t(`map.${a.maps[0] ?? "fjord"}.desc`));
+  map.addEventListener("change", () => {
+    mapDesc.textContent = i18n.t(`map.${map.value}.desc`);
+  });
   difficulty.addEventListener("change", () => {
     difficultyDesc.textContent = i18n.t(`difficulty.${difficulty.value}.desc`);
   });
@@ -64,12 +72,14 @@ export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
     ...(a.hasSave ? [button(`▶ ${i18n.t("menu.continue")}`, a.onContinue, "primary big")] : []),
     button(
       `✦ ${i18n.t("menu.newGame")}`,
-      () => a.onNewGame(tutorial.checked, difficulty.value),
+      () => a.onNewGame(tutorial.checked, difficulty.value, map.value as MapKind),
       a.hasSave ? "big" : "primary big",
     ),
     button(`📖 ${i18n.t("menu.campaign")}`, a.onCampaign, "big"),
     el("label", { class: "row" }, `⚔ ${i18n.t("menu.difficulty")} `, difficulty),
     difficultyDesc,
+    el("label", { class: "row" }, `🗺️ ${i18n.t("menu.map")} `, map),
+    mapDesc,
     el("label", { class: "row" }, tutorial, ` ${i18n.t("menu.tutorial")}`),
     localeSelect(i18n, a.onLocale),
     el("p", { class: "credits" }, i18n.t("menu.credits")),
@@ -78,19 +88,52 @@ export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
 
 export interface GameMenuActions {
   onResume(): void;
-  onSave(): void;
-  onLoad(): void;
+  onSave(slot: number): void;
+  onLoad(slot: number): void;
   onNewGame(): void;
   onMainMenu(): void;
   onLocale(locale: Locale): void;
 }
 
-export function gameMenu(i18n: Translator, a: GameMenuActions): Node[] {
+export function gameMenu(
+  i18n: Translator,
+  rules: Rules,
+  slots: readonly (GameState | null)[],
+  a: GameMenuActions,
+): Node[] {
+  // Un emplacement par ligne : ce qu'il contient, Sauver, Charger.
+  const rows = slots.map((s, i) => {
+    const slot = i + 1;
+    let label = i18n.t("menu.slotEmpty");
+    if (s) {
+      const date = dateFromTick(s.tick, rules);
+      label = i18n.t("menu.slotInfo", {
+        year: date.year,
+        month: i18n.t(`month.${date.month}`),
+        population: s.city.population,
+      });
+    }
+    const load = button(`📂 ${i18n.t("hud.load")}`, () => a.onLoad(slot));
+    if (!s) load.setAttribute("disabled", "");
+    return el(
+      "div",
+      { class: "save-slot" },
+      el(
+        "div",
+        {},
+        el("strong", {}, i18n.t("menu.slot", { n: slot })),
+        el("div", { class: "muted" }, label),
+      ),
+      button(`💾 ${i18n.t("hud.save")}`, () => {
+        if (!s || window.confirm(i18n.t("menu.confirmOverwrite"))) a.onSave(slot);
+      }),
+      load,
+    );
+  });
   return [
     el("h2", {}, i18n.t("menu.menu")),
     button(`▶ ${i18n.t("menu.resume")}`, a.onResume, "primary big"),
-    button(`💾 ${i18n.t("hud.save")}`, a.onSave, "big"),
-    button(`📂 ${i18n.t("hud.load")}`, a.onLoad, "big"),
+    ...rows,
     button(`✦ ${i18n.t("hud.newGame")}`, a.onNewGame, "big"),
     button(`🏠 ${i18n.t("menu.quitToMenu")}`, a.onMainMenu, "big"),
     localeSelect(i18n, a.onLocale),

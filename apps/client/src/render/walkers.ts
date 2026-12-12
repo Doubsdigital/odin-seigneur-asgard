@@ -114,10 +114,14 @@ export function drawWalker(
   const look = lookFor(w, job);
   const phase = now / 110 + w.id;
   const stride = moving ? Math.sin(phase) * 2 : 0;
-  const bob = moving ? Math.abs(Math.sin(phase)) : 0;
+  // En marche : léger rebond ; à l'arrêt : respiration.
+  const bob = moving ? Math.abs(Math.sin(phase)) : Math.sin(now / 600 + w.id) * 0.25;
   const working = w.work > 0;
+  // Direction à l'écran (8 directions : gauche/droite × de face/de dos, ou de profil).
+  const dir = screenHeading(w);
   // Au travail, il fait face à sa cible (arbre, rocher, eau).
-  const face = working ? facing(w, state, job) : 1;
+  const face = working ? facing(w, state, job) : moving ? dir.face : 1;
+  const back = moving && dir.back;
   const X = (dx: number): number => x + dx * S * face;
   const Y = (dy: number): number => y + (dy - bob) * S;
 
@@ -126,9 +130,22 @@ export function drawWalker(
   g.rect(x + (-2 + stride * 0.5) * S, y - 5 * S, 1.6 * S, 5 * S).fill({ color: 0x3a2a1e });
   g.rect(x + (0.6 - stride * 0.5) * S, y - 5 * S, 1.6 * S, 5 * S).fill({ color: 0x3a2a1e });
   // Corps et tête.
+  // Bras qui se balancent à contretemps des jambes.
+  const swing = moving ? Math.sin(phase) * 1.6 : 0;
+  g.rect(x - 4 * S, Y(-11 + swing * 0.4), 1.3 * S, 5 * S).fill({ color: shade(look.body, 0.85) });
+  g.rect(x + 2.7 * S, Y(-11 - swing * 0.4), 1.3 * S, 5 * S).fill({ color: shade(look.body, 0.85) });
   g.roundRect(x - 3 * S, Y(-12), 6 * S, 8 * S, 2 * S).fill({ color: look.body });
   g.rect(x - 3 * S, Y(-7), 6 * S, 1 * S).fill({ color: shade(look.body, 0.7) });
   g.circle(x, Y(-14.5), 2.4 * S).fill({ color: look.head ?? SKIN });
+  if (back) {
+    // De dos : chevelure.
+    g.ellipse(x, Y(-14.8), 2.3 * S, 2 * S).fill({ color: 0x6a4a2a });
+  } else if (!look.head) {
+    // De face ou de profil : yeux tournés vers la marche.
+    const ex = moving ? dir.face * 0.6 : 0;
+    g.circle(x + (ex - 0.8) * S, Y(-14.8), 0.35 * S).fill({ color: 0x1a1a1a });
+    g.circle(x + (ex + 0.8) * S, Y(-14.8), 0.35 * S).fill({ color: 0x1a1a1a });
+  }
   if (look.hat) {
     if (job === "field") g.ellipse(x, Y(-16.5), 4 * S, 1.2 * S).fill({ color: look.hat });
     else g.rect(x - 2.6 * S, Y(-17.5), 5.2 * S, 1.8 * S).fill({ color: look.hat });
@@ -163,6 +180,15 @@ export function drawWalker(
   } else if (look.item) {
     g.circle(X(3.5), Y(-8), 2 * S).fill({ color: look.item });
   }
+}
+
+/** Sens de la marche à l'écran : vers la gauche ou la droite, de dos ou de face. */
+function screenHeading(w: Walker): { face: number; back: boolean } {
+  const a = tileToWorld(w.x, w.y);
+  const b = tileToWorld(w.nx, w.ny);
+  const sx = b.x - a.x;
+  const sy = b.y - a.y;
+  return { face: sx < 0 ? -1 : 1, back: sy < 0 };
 }
 
 /** Côté vers lequel l'ouvrier travaille (+1 droite, −1 gauche à l'écran). */

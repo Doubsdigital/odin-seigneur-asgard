@@ -616,3 +616,16 @@ button.primary {
   opacity: 0.45;
   text-decoration: line-through;
 }
+
+/* Emplacements de sauvegarde : nom, contenu, Sauver, Charger sur une ligne. */
+.save-slot {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  white-space: nowrap;
+}
+.save-slot .muted {
+  font-size: 0.8em;
+}
