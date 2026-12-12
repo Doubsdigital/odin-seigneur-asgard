@@ -17,8 +17,19 @@ export const TERRAIN = {
   Rock: 3,
   /** Souche : arbre abattu par un bûcheron, repousse avec le temps. */
   Stump: 4,
+  /** Pré fertile, le long de l'eau : constructible comme l'herbe. */
+  Meadow: 5,
+  /** Montagne : ni constructible ni franchissable. */
+  Mountain: 6,
+  /** Volcan (au cœur d'une chaîne de montagnes) : décor. */
+  Volcano: 7,
 } as const;
 export type Terrain = (typeof TERRAIN)[keyof typeof TERRAIN];
+
+/** Terrain où l'on peut bâtir et marcher (herbe, souche, pré). */
+export function isOpenGround(t: Terrain | undefined): boolean {
+  return t === TERRAIN.Grass || t === TERRAIN.Stump || t === TERRAIN.Meadow;
+}
 
 export interface Building {
   id: number;

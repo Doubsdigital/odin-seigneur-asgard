@@ -1,13 +1,13 @@
 /** Orientation des bâtiments choisie à la pose (affichage seulement). */
 
 import { describe, expect, it } from "vitest";
-import { applyCommand, buildingAt, createGame } from "../src";
-import { testRules } from "./fixtures";
+import { applyCommand, buildingAt } from "../src";
+import { flatGame, testRules } from "./fixtures";
 
 describe("orientation des bâtiments", () => {
   it("garde l'orientation demandée, ramenée entre 0 et 3", () => {
     const rules = testRules();
-    const state = createGame(rules, { seed: 1 });
+    const state = flatGame(rules);
     state.city.treasury = 10_000;
     const r = applyCommand(state, rules, {
       type: "build",
@@ -22,7 +22,7 @@ describe("orientation des bâtiments", () => {
 
   it("n'ajoute rien sans orientation", () => {
     const rules = testRules();
-    const state = createGame(rules, { seed: 1 });
+    const state = flatGame(rules);
     state.city.treasury = 10_000;
     applyCommand(state, rules, { type: "build", building: rules.houseBuildingId, x: 10, y: 10 });
     expect(buildingAt(state, 10, 10)?.rotation).toBeUndefined();

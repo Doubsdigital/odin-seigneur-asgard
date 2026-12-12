@@ -12,8 +12,8 @@
  * son dessin vectoriel.
  */
 
-import { Application, Container, Graphics, Sprite, Texture } from "pixi.js";
-import { paintGround } from "./ground";
+import { Application, Container, Graphics, Sprite, Texture, TilingSprite } from "pixi.js";
+import { oceanCanvas, paintGround } from "./ground";
 import {
   FIRE_WARNING,
   TERRAIN,
@@ -42,7 +42,7 @@ import {
 } from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
-import { boulder, pine, stump } from "./shapes";
+import { birch, boulder, cliff, mountain, pine, stump, volcano } from "./shapes";
 import { SpriteBank } from "./sprites";
 import { drawViewMode } from "./viewModes";
 import type { ViewMode } from "./viewModes";
@@ -56,6 +56,9 @@ const TERRAIN_KEYS: Record<number, string> = {
   [TERRAIN.Forest]: "terrain/forest",
   [TERRAIN.Rock]: "terrain/rock",
   [TERRAIN.Stump]: "terrain/grass",
+  [TERRAIN.Meadow]: "terrain/meadow",
+  [TERRAIN.Mountain]: "terrain/rock",
+  [TERRAIN.Volcano]: "terrain/rock",
 };
 
 /**
@@ -97,6 +100,17 @@ export class WorldRenderer {
   private readonly terrainLayer = new Graphics();
   private readonly terrainSprites = new Container();
   private readonly paintedGround = new Sprite();
+  /** Océan tout autour de la carte (au lieu du noir). */
+  private readonly ocean = new TilingSprite({
+    texture: Texture.EMPTY,
+    width: 60000,
+    height: 30000,
+  });
+  /** Falaises du bord de la carte, côté terre. */
+  private readonly cliffLayer = new Graphics();
+  /** Cascades (eau au pied d'une montagne) et volcans, animés. */
+  private waterfalls: Array<[number, number]> = [];
+  private volcanoes: Array<[number, number]> = [];
   /**
    * Scène triée en profondeur : une bande par diagonale (x + y). Bande k :
    * décor et bâtiments (zIndex k), puis les personnages (zIndex k + 0,5), qui
@@ -116,7 +130,7 @@ export class WorldRenderer {
   async init(host: HTMLElement): Promise<void> {
     await this.app.init({
       resizeTo: host,
-      background: 0x14202b,
+      background: 0x22557f,
       antialias: true,
       autoDensity: true,
       resolution: Math.min(window.devicePixelRatio, 2),
@@ -125,8 +139,11 @@ export class WorldRenderer {
     await this.sprites.load();
     this.ground.zIndex = -1e6;
     this.scene.addChild(this.ground);
+    this.ocean.position.set(-30000, -15000);
     this.world.addChild(
+      this.ocean,
       this.paintedGround,
+      this.cliffLayer,
       this.terrainLayer,
       this.terrainSprites,
       this.scene,
@@ -210,6 +227,7 @@ export class WorldRenderer {
     const g = this.terrainLayer.clear();
     for (const child of this.terrainSprites.removeChildren()) child.destroy();
     const palette = winter ? WINTER : SUMMER;
+    this.drawCoast(state, winter);
     if (!this.sprites.has("terrain/grass")) {
       // Pas d'images de sol : sol peint d'un seul tenant.
       const painted = paintGround(state, winter);
@@ -245,6 +263,49 @@ export class WorldRenderer {
             .lineTo(c.x + 8, c.y)
             .stroke({ width: 1, color: mix(color, 0xffffff, 0.35) });
         }
+      }
+    }
+  }
+
+  /** Océan, falaises au bord de la carte, cascades et volcans. */
+  private drawCoast(state: GameState, winter: boolean): void {
+    const old = this.ocean.texture;
+    this.ocean.texture = Texture.from(oceanCanvas(winter));
+    if (old !== Texture.EMPTY) old.destroy(true);
+    const g = this.cliffLayer.clear();
+    const W = state.width;
+    const H = state.height;
+    const land = (x: number, y: number): boolean => {
+      const t = terrainAt(state, x, y);
+      return t !== undefined && t !== TERRAIN.Water;
+    };
+    for (let i = 0; i < W; i++) {
+      if (land(i, 0)) cliff(g, i, 0, 0, 34);
+      if (land(i, H - 1)) cliff(g, i, H - 1, 2, 34);
+    }
+    for (let i = 0; i < H; i++) {
+      if (land(0, i)) cliff(g, 0, i, 3, 34);
+      if (land(W - 1, i)) cliff(g, W - 1, i, 1, 34);
+    }
+    this.waterfalls = [];
+    this.volcanoes = [];
+    const high = (t: number | undefined): boolean =>
+      t === TERRAIN.Mountain || t === TERRAIN.Volcano;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const t = terrainAt(state, x, y);
+        if (t === TERRAIN.Volcano) this.volcanoes.push([x, y]);
+        // Cascade : rivière au pied d'une montagne (pas la mer du bord de carte).
+        const edge = Math.min(x, y, W - 1 - x, H - 1 - y);
+        if (
+          t === TERRAIN.Water &&
+          edge > 6 &&
+          (high(terrainAt(state, x + 1, y)) ||
+            high(terrainAt(state, x - 1, y)) ||
+            high(terrainAt(state, x, y - 1)) ||
+            high(terrainAt(state, x, y + 1)))
+        )
+          this.waterfalls.push([x, y]);
       }
     }
   }
@@ -314,6 +375,18 @@ export class WorldRenderer {
         if (t === TERRAIN.Forest) {
           const a = hash2(x, y);
           const b = hash2(y, x);
+          // Bosquets de bouleaux par endroits, sapins ailleurs.
+          if (hash2(x >> 2, (y >> 2) + 101) > 0.62) {
+            items.push({
+              depth: depthAt(x + 0.5, y + 0.5),
+              sprite: decor(x, y, "decor/birch", a),
+              draw: (g) => {
+                birch(g, x + 0.3 + a * 0.2, y + 0.4, 0.8 + b * 0.3, winter);
+                if (b > 0.35) birch(g, x + 0.72, y + 0.7, 0.7 + a * 0.3, winter);
+              },
+            });
+            continue;
+          }
           items.push({
             depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/tree", a),
@@ -334,6 +407,19 @@ export class WorldRenderer {
             depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/stump", hash2(x, y)),
             draw: (g) => stump(g, x + 0.5, y + 0.55, winter),
+          });
+        } else if (t === TERRAIN.Mountain) {
+          const a = hash2(x, y);
+          items.push({
+            depth: depthAt(x + 0.5, y + 0.5),
+            sprite: decor(x, y, "decor/mountain", a),
+            draw: (g) => mountain(g, x, y, 42 + a * 34, winter, a),
+          });
+        } else if (t === TERRAIN.Volcano) {
+          items.push({
+            depth: depthAt(x + 0.5, y + 0.5),
+            sprite: decor(x, y, "decor/volcano", 0),
+            draw: (g) => volcano(g, x, y),
           });
         } else if (t === TERRAIN.Rock) {
           const a = hash2(x, y);
@@ -410,6 +496,31 @@ export class WorldRenderer {
 
   private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();
+
+    // Cascades : rideaux d'eau blanche qui tombent des montagnes.
+    for (const [x, y] of this.waterfalls) {
+      const c = tileToWorld(x + 0.5, y + 0.5);
+      for (let k = 0; k < 4; k++) {
+        const phase = (now / 700 + k / 4 + hash2(x, y + k)) % 1;
+        const sx = c.x + (k - 1.5) * 4;
+        g.moveTo(sx, c.y - 36 + phase * 30)
+          .lineTo(sx, c.y - 30 + phase * 30)
+          .stroke({ width: 2, color: 0xf2f8fa, alpha: 0.85 });
+      }
+      g.rect(c.x - 8, c.y - 36, 16, 36).fill({ color: 0xd8ecf2, alpha: 0.35 });
+      g.ellipse(c.x, c.y, 11, 4).fill({ color: 0xffffff, alpha: 0.5 });
+    }
+    // Volcans : panache de fumée et lueur du cratère.
+    for (const [x, y] of this.volcanoes) {
+      const top = tileToWorld(x + 0.5, y + 0.5);
+      for (let k = 0; k < 5; k++) {
+        const phase = (now / 3000 + k / 5) % 1;
+        g.circle(top.x + phase * 14, top.y - 66 - phase * 50, 5 + phase * 10).fill({
+          color: 0x5a5450,
+          alpha: 0.55 * (1 - phase),
+        });
+      }
+    }
 
     // Gibier et personnages : rangés dans la scène selon leur profondeur
     // (y du monde / demi-hauteur de tuile = x + y en tuiles).

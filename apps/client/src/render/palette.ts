@@ -9,6 +9,9 @@ export const SUMMER: Record<Terrain, number> = {
   [TERRAIN.Forest]: 0x4f7a3c,
   [TERRAIN.Rock]: 0x80876a,
   [TERRAIN.Stump]: 0x6f9a4e,
+  [TERRAIN.Meadow]: 0x8bb050,
+  [TERRAIN.Mountain]: 0x7a7468,
+  [TERRAIN.Volcano]: 0x4a3e38,
 };
 
 export const WINTER: Record<Terrain, number> = {
@@ -17,6 +20,9 @@ export const WINTER: Record<Terrain, number> = {
   [TERRAIN.Forest]: 0xd6dfe3,
   [TERRAIN.Rock]: 0xc9cfd2,
   [TERRAIN.Stump]: 0xe4ebef,
+  [TERRAIN.Meadow]: 0xe8eff2,
+  [TERRAIN.Mountain]: 0xb7bec3,
+  [TERRAIN.Volcano]: 0x5a4e48,
 };
 
 export const SAND = 0xcbb98a;

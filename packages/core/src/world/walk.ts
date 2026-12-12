@@ -7,7 +7,7 @@
  */
 
 import type { Rules } from "../rules";
-import { TERRAIN, inBounds, tileIndex } from "../state";
+import { inBounds, isOpenGround, tileIndex } from "../state";
 import type { Building, GameState } from "../state";
 import { DIRECTIONS } from "./roads";
 
@@ -28,7 +28,7 @@ export function isWalkable(
   const id = state.occupancy[i] ?? 0;
   if (id !== 0) return (home !== undefined && id === home.id) || roads.has(id);
   const t = state.terrain[i];
-  return t === TERRAIN.Grass || t === TERRAIN.Stump;
+  return isOpenGround(t);
 }
 
 /** Cases de l'emprise d'un bâtiment, à plat [x, y, …]. */

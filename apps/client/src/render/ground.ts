@@ -73,6 +73,7 @@ const SUMMER = {
   grassDark: rgb(0x5f7f34),
   grass: rgb(0x7f9b43),
   grassDry: rgb(0xa9a957),
+  meadow: rgb(0x8cb84a),
   forest: rgb(0x4a6230),
   rock: rgb(0x8d8b7a),
   rockDark: rgb(0x66675c),
@@ -87,6 +88,7 @@ const WINTER = {
   grassDark: rgb(0xc9d5de),
   grass: rgb(0xe6edf1),
   grassDry: rgb(0xf6f8fa),
+  meadow: rgb(0xeef3f5),
   forest: rgb(0xcdd6dc),
   rock: rgb(0xb7bec3),
   rockDark: rgb(0x8f989f),
@@ -145,7 +147,11 @@ export function paintGround(state: GameState, winter: boolean): PaintedGround {
 
   const water = field(state, (t) => t === TERRAIN.Water);
   const forest = field(state, (t) => t === TERRAIN.Forest);
-  const rock = field(state, (t) => t === TERRAIN.Rock);
+  const rock = field(
+    state,
+    (t) => t === TERRAIN.Rock || t === TERRAIN.Mountain || t === TERRAIN.Volcano,
+  );
+  const meadow = field(state, (t) => t === TERRAIN.Meadow);
 
   for (let py = 0; py < height; py++) {
     for (let px = 0; px < width; px++) {
@@ -184,6 +190,9 @@ export function paintGround(state: GameState, winter: boolean): PaintedGround {
           big < 0.5
             ? lerp(P.grassDark, P.grass, smooth(big * 2))
             : lerp(P.grass, P.grassDry, smooth((big - 0.5) * 2) * 0.8);
+        // Pré fertile : herbe grasse et fleurie.
+        const m = sample(state, meadow, u, v);
+        if (m > 0) c = lerp(c, P.meadow, Math.min(1, m * (0.8 + mid * 0.4)));
         const f = sample(state, forest, u, v) * (0.75 + mid * 0.5);
         if (f > 0) c = lerp(c, P.forest, Math.min(1, f));
         const r = sample(state, rock, u, v) + (mid - 0.5) * 0.5;
@@ -198,7 +207,7 @@ export function paintGround(state: GameState, winter: boolean): PaintedGround {
         if (w > 0.28) c = lerp(c, P.sand, (w - 0.28) / 0.08);
         if (!winter && r < 0.3 && f < 0.3) {
           const h = (Math.imul((px * 73856093) ^ (py * 19349663), 83492791) >>> 0) % 4000;
-          if (h < 3) c = FLOWERS[h % FLOWERS.length]!;
+          if (h < 3 + m * 40) c = FLOWERS[h % FLOWERS.length]!;
         }
       }
       // Relief doux : pente du grand bruit → ombré (soleil en haut à gauche).
@@ -273,4 +282,32 @@ export function grainTexture(): Texture {
   grain = Texture.from(canvas);
   grain.source.addressMode = "repeat";
   return grain;
+}
+
+/** Océan autour de la carte : eau profonde et vaguelettes, répétée à l'infini. */
+export function oceanCanvas(winter: boolean): HTMLCanvasElement {
+  // 512 × 256 : le bruit (256²) se répète pile au bord, sans couture.
+  const w = 512;
+  const h = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d")!;
+  const img = ctx.createImageData(w, h);
+  const P = winter ? WINTER : SUMMER;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const big = noise(NOISE, x >> 1, y);
+      let c = lerp(P.deep, [P.deep[0] * 0.9, P.deep[1] * 0.93, P.deep[2] * 0.97], big);
+      const ripple = noise(NOISE2, x >> 1, y * 3);
+      if (ripple > 0.66) c = lerp(c, P.foam, (ripple - 0.66) * 0.9);
+      const i = (y * w + x) * 4;
+      img.data[i] = c[0];
+      img.data[i + 1] = c[1];
+      img.data[i + 2] = c[2];
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas;
 }

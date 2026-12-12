@@ -1,6 +1,12 @@
 /**
- * Génération de carte déterministe à partir d'une graine :
- * un fjord qui serpente, des forêts et des affleurements rocheux.
+ * Génération de carte déterministe à partir d'une graine (calculs entiers) :
+ * une côte découpée (mer à l'ouest et au nord, falaises ailleurs), une chaîne
+ * de montagnes au nord-est (parfois un volcan), une rivière qui en descend
+ * jusqu'à la mer (cascade au pied des montagnes), des prés le long de l'eau,
+ * des forêts et des affleurements rocheux.
+ *
+ * Le bord est reste en terre ferme autour de la route d'entrée, et une partie
+ * du bord sud aussi, pour la route de sortie.
  */
 
 import { nextInt } from "../rng";
@@ -8,20 +14,103 @@ import type { RngHolder } from "../rng";
 import { TERRAIN } from "../state";
 import type { Terrain } from "../state";
 
+/** Profil lissé (0–1000) le long d'un bord : valeurs aléatoires tous les `step`, interpolées. */
+function profile(rng: RngHolder, length: number, step: number): number[] {
+  const knots: number[] = [];
+  for (let i = 0; i <= Math.ceil(length / step) + 1; i++) knots.push(nextInt(rng, 1001));
+  const out: number[] = [];
+  for (let i = 0; i < length; i++) {
+    const k = Math.floor(i / step);
+    const t = i - k * step;
+    out.push(Math.floor((knots[k]! * (step - t) + knots[k + 1]! * t) / step));
+  }
+  return out;
+}
+
 export function generateTerrain(width: number, height: number, rng: RngHolder): Terrain[] {
   const terrain: Terrain[] = new Array<Terrain>(width * height).fill(TERRAIN.Grass);
+  const inside = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < width && y < height;
+  const get = (x: number, y: number): Terrain | undefined =>
+    inside(x, y) ? terrain[y * width + x] : undefined;
   const set = (x: number, y: number, t: Terrain): void => {
-    if (x >= 0 && y >= 0 && x < width && y < height) terrain[y * width + x] = t;
+    if (inside(x, y)) terrain[y * width + x] = t;
   };
+  const midY = Math.floor(height / 2);
 
-  // Fjord : une bande d'eau qui serpente du nord au sud.
-  let riverX = Math.floor(width / 4) + nextInt(rng, Math.max(1, Math.floor(width / 4)));
+  // --- Côte : profondeur de mer le long de chaque bord. ---------------------
+  const west = profile(rng, height, 6).map((n) => 3 + Math.floor((n * 8) / 1000));
+  const north = profile(rng, width, 6).map((n) => 2 + Math.floor((n * 6) / 1000));
+  const east = profile(rng, height, 5).map((n, y) =>
+    Math.abs(y - midY) <= 4 ? 0 : Math.floor((n * 4) / 1000),
+  );
+  const south = profile(rng, width, 5).map((n, x) =>
+    x >= Math.floor((width * 2) / 3) ? 0 : Math.floor((n * 4) / 1000),
+  );
   for (let y = 0; y < height; y++) {
-    const riverWidth = 2 + nextInt(rng, 2);
-    for (let i = 0; i < riverWidth; i++) set(riverX + i, y, TERRAIN.Water);
-    riverX = Math.max(1, Math.min(width - 4, riverX + nextInt(rng, 3) - 1));
+    for (let x = 0; x < width; x++) {
+      if (x < west[y]! || y < north[x]! || x >= width - east[y]! || y >= height - south[x]!)
+        set(x, y, TERRAIN.Water);
+    }
   }
 
+  // --- Montagnes au nord-est, roche à leur pied, parfois un volcan. ---------
+  const peaks: Array<[number, number, number]> = [];
+  const ranges = 3 + nextInt(rng, 3);
+  for (let i = 0; i < ranges; i++) {
+    const cx = Math.floor(width / 2) + nextInt(rng, Math.max(1, Math.floor(width / 2) - 5));
+    const cy = 4 + nextInt(rng, Math.max(1, Math.floor(height / 4)));
+    const r = 2 + nextInt(rng, 3);
+    peaks.push([cx, cy, r]);
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (dx * dx + dy * dy > r * r + nextInt(rng, 3)) continue;
+        if (get(cx + dx, cy + dy) === TERRAIN.Grass && cy + dy < midY - 5)
+          set(cx + dx, cy + dy, TERRAIN.Mountain);
+      }
+    }
+  }
+  if (nextInt(rng, 100) < 60) {
+    const [vx, vy] = peaks.reduce((a, b) => (b[2] > a[2] ? b : a));
+    if (get(vx, vy) === TERRAIN.Mountain) set(vx, vy, TERRAIN.Volcano);
+  }
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (get(x, y) !== TERRAIN.Grass) continue;
+      const nearMountain =
+        get(x + 1, y) === TERRAIN.Mountain ||
+        get(x - 1, y) === TERRAIN.Mountain ||
+        get(x, y + 1) === TERRAIN.Mountain ||
+        get(x, y - 1) === TERRAIN.Mountain;
+      if (nearMountain && nextInt(rng, 100) < 55) set(x, y, TERRAIN.Rock);
+    }
+  }
+
+  // --- Rivière : des montagnes jusqu'à la mer de l'ouest. -------------------
+  const [sx, sy, sr] = peaks[0]!;
+  let x = sx;
+  let y = sy + sr + 1;
+  const targetY = Math.floor(height / 3) + nextInt(rng, Math.max(1, Math.floor(height / 3)));
+  for (let guard = 0; guard < width * 3; guard++) {
+    if (!inside(x, y)) break;
+    let reachedSea = false;
+    for (const [dx, dy] of [
+      [0, 0],
+      [0, 1],
+    ] as const) {
+      const t = get(x + dx, y + dy);
+      if (t === TERRAIN.Water && x < west[y]! + 1) reachedSea = true;
+      if (t !== TERRAIN.Mountain && t !== TERRAIN.Volcano) set(x + dx, y + dy, TERRAIN.Water);
+    }
+    if (reachedSea || x <= 0) break;
+    // Vers l'ouest, en descendant vers la hauteur visée, avec des méandres.
+    const roll = nextInt(rng, 10);
+    if (roll < 5) x--;
+    else if (roll < 8) y += y < targetY ? 1 : y > targetY ? -1 : 0;
+    else y += nextInt(rng, 3) - 1;
+    y = Math.max(1, Math.min(height - 2, y));
+  }
+
+  // --- Forêts et rochers épars. ---------------------------------------------
   scatterClusters(
     rng,
     width,
@@ -42,6 +131,28 @@ export function generateTerrain(width: number, height: number, rng: RngHolder): 
     terrain,
     set,
   );
+
+  // --- Prés fertiles le long de l'eau douce et de la côte. -------------------
+  const nearWater = (px: number, py: number, d: number): boolean => {
+    for (let dy = -d; dy <= d; dy++)
+      for (let dx = -d; dx <= d; dx++) if (get(px + dx, py + dy) === TERRAIN.Water) return true;
+    return false;
+  };
+  const meadows = Math.floor((width * height) / 450);
+  for (let m = 0, tries = 0; m < meadows && tries < meadows * 40; tries++) {
+    const cx = nextInt(rng, width);
+    const cy = nextInt(rng, height);
+    if (get(cx, cy) !== TERRAIN.Grass || !nearWater(cx, cy, 4)) continue;
+    m++;
+    const r = 2 + nextInt(rng, 3);
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (dx * dx + dy * dy > r * r) continue;
+        if (get(cx + dx, cy + dy) === TERRAIN.Grass && nextInt(rng, 100) < 85)
+          set(cx + dx, cy + dy, TERRAIN.Meadow);
+      }
+    }
+  }
   return terrain;
 }
 
@@ -64,6 +175,7 @@ function scatterClusters(
         if (dx * dx + dy * dy > radius * radius) continue;
         const x = cx + dx;
         const y = cy + dy;
+        if (x < 0 || y < 0 || x >= width || y >= height) continue;
         if (terrain[y * width + x] !== TERRAIN.Grass) continue;
         if (nextInt(rng, 100) < 70) set(x, y, type);
       }

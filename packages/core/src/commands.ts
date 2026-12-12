@@ -19,6 +19,7 @@ import type { BuildingRule, Resource, Rules } from "./rules";
 import {
   TERRAIN,
   buildingAt,
+  isOpenGround,
   hasSanctuary,
   inBounds,
   isEliteHouse,
@@ -98,7 +99,7 @@ export function canPlace(
       const ty = y + dy;
       if (!inBounds(state, tx, ty)) return fail("outOfBounds");
       const t = terrainAt(state, tx, ty);
-      if (t !== TERRAIN.Grass && t !== TERRAIN.Stump) return fail("blockedTerrain");
+      if (!isOpenGround(t)) return fail("blockedTerrain");
       if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
     }
   }

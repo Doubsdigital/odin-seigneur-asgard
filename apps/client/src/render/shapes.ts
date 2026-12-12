@@ -333,3 +333,78 @@ export function stump(g: Graphics, tx: number, ty: number, snowy: boolean): void
   const top = tileToWorld(tx, ty);
   g.ellipse(top.x, top.y - 4, 3.6, 1.8).fill({ color: snowy ? 0xeef3f6 : 0xc49a62 });
 }
+
+/** Montagne : pic rocheux à quatre faces, coiffé de neige. */
+export function mountain(
+  g: Graphics,
+  x: number,
+  y: number,
+  height: number,
+  winter: boolean,
+  a: number,
+): void {
+  const rock = shade(0x7a7468, 0.9 + a * 0.2);
+  pyramidRoof(g, x - 0.15, y - 0.15, 1.3, 1.3, 0, height, rock);
+  const cap = height * 0.38;
+  const k = 0.15 + (1.3 * cap) / height / 2;
+  pyramidRoof(
+    g,
+    x - 0.15 + k,
+    y - 0.15 + k,
+    1.3 - 2 * k,
+    1.3 - 2 * k,
+    height - cap,
+    cap,
+    winter ? 0xf6f9fb : 0xe8eef2,
+  );
+}
+
+/** Volcan : cône de basalte et cratère rougeoyant. */
+export function volcano(g: Graphics, x: number, y: number): void {
+  const h = 70;
+  pyramidRoof(g, x - 0.6, y - 0.6, 2.2, 2.2, 0, h, 0x4a3e38);
+  const top = pt(x + 0.5, y + 0.5, h * 0.92);
+  g.ellipse(top[0]!, top[1]!, 9, 4).fill({ color: 0xe8602a });
+  g.ellipse(top[0]!, top[1]!, 5, 2).fill({ color: 0xffd040 });
+}
+
+/** Bouleau : tronc blanc tacheté et feuillage clair arrondi. */
+export function birch(g: Graphics, tx: number, ty: number, scale: number, snowy: boolean): void {
+  const c = tileToWorld(tx, ty);
+  const h = 22 * scale;
+  g.rect(c.x - 1.3 * scale, c.y - h, 2.6 * scale, h).fill({ color: 0xeeeae0 });
+  g.rect(c.x - 1.3 * scale, c.y - h * 0.6, 2.6 * scale, 1).fill({ color: 0x3a3a3a });
+  g.rect(c.x - 1.3 * scale, c.y - h * 0.3, 2.6 * scale, 1).fill({ color: 0x3a3a3a });
+  if (snowy) return;
+  const leaf = 0x8fb04a;
+  g.circle(c.x - 3 * scale, c.y - h + 2, 6 * scale).fill({ color: shade(leaf, 0.85) });
+  g.circle(c.x + 3 * scale, c.y - h + 1, 6 * scale).fill({ color: leaf });
+  g.circle(c.x, c.y - h - 4 * scale, 6 * scale).fill({ color: shade(leaf, 1.1) });
+}
+
+/**
+ * Falaise au bord de la carte : face verticale qui plonge dans la mer depuis
+ * le bord `dir` de la tuile (0 = −y, 1 = +x, 2 = +y, 3 = −x). Seules les faces
+ * tournées vers l'écran sont dessinées.
+ */
+export function cliff(g: Graphics, x: number, y: number, dir: number, depth: number): void {
+  const c: Array<[number, number]> = [
+    [x, y],
+    [x + 1, y],
+    [x + 1, y + 1],
+    [x, y + 1],
+  ];
+  const [ax, ay] = c[dir]!;
+  const [bx, by] = c[(dir + 1) % 4]!;
+  const color = shade(0x8a7a62, WALL_SHADE[screenDir(dir)]!);
+  face(g, color, pt(ax, ay, -depth), pt(bx, by, -depth), pt(bx, by, 0), pt(ax, ay, 0));
+  // Strates claires dans la roche.
+  face(
+    g,
+    shade(color, 1.12),
+    pt(ax, ay, -depth * 0.45),
+    pt(bx, by, -depth * 0.45),
+    pt(bx, by, -depth * 0.35),
+    pt(ax, ay, -depth * 0.35),
+  );
+}

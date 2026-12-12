@@ -1,7 +1,15 @@
 /** Route d'entrée et de sortie : les colons arrivent par l'entrée, les maisons isolées restent vides. */
 
 import { describe, expect, it } from "vitest";
-import { applyCommand, buildingAt, createGame, entryNetwork, step, tileIndex } from "../src";
+import {
+  TERRAIN,
+  applyCommand,
+  buildingAt,
+  createGame,
+  entryNetwork,
+  step,
+  tileIndex,
+} from "../src";
 import type { GameState, Rules } from "../src";
 import { runDays, testRules } from "./fixtures";
 
@@ -42,6 +50,9 @@ describe("route d'entrée", () => {
     // Une maison au bord de la route d'entrée, une autre sur un chemin isolé.
     build(state, rules, "house", entry.x - 2, entry.y - 2);
     const lonelyY = entry.y > 6 ? 0 : state.height - 4;
+    // Le coin de la carte peut être en mer : on y fait un bout de terre ferme.
+    for (let y = lonelyY; y < lonelyY + 3; y++)
+      for (let x = 0; x < 4; x++) state.terrain[y * state.width + x] = TERRAIN.Grass;
     for (let x = 0; x < 4; x++) build(state, rules, "road", x, lonelyY + 2);
     build(state, rules, "house", 0, lonelyY);
     step(state, rules);

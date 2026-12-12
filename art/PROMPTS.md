@@ -71,6 +71,16 @@ Isometric game asset (follow the series rules). a single flat isometric ground t
 
 Hiver (facultatif) → `terrain__rock@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
+**Pré fertile (tuile)** → `terrain__meadow.png`
+
+```text
+Isometric game asset (follow the series rules). a single flat isometric ground tile of lush fertile green meadow with clover and many small wildflowers, seamless edges. A perfectly flat 2:1 diamond tile that fills the full image width, transparent outside the diamond, no height, no objects. Square image, 1024x1024.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `terrain__meadow.2.png`, `terrain__meadow.3.png`…
+
+Hiver (facultatif) → `terrain__meadow@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
 ### Décor
 
 **Sapin (une ou deux par tuile)** → `decor__tree.png`
@@ -100,6 +110,34 @@ Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a 
 Variantes (facultatif) : même prompt avec « another variation », enregistrées `decor__rock.2.png`, `decor__rock.3.png`…
 
 Hiver (facultatif) → `decor__rock@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Montagne (pic)** → `decor__mountain.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a steep rocky Nordic mountain peak with grey granite cliffs, scree at its foot and a snow cap, standing on one tile. Square image, 1024x1024, transparent background.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `decor__mountain.2.png`, `decor__mountain.3.png`…
+
+Hiver (facultatif) → `decor__mountain@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Volcan** → `decor__volcano.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 2x2 tiles. Subject: an Icelandic volcano: a dark basalt cone with a glowing orange crater, lava streaks and a column of grey smoke. Square image, 1024x1024, transparent background.
+```
+
+Hiver (facultatif) → `decor__volcano@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
+
+**Bosquet de bouleaux** → `decor__birch.png`
+
+```text
+Isometric game asset (follow the series rules). Footprint: 1x1 tile. Subject: a small grove of two Nordic birch trees with white spotted trunks and light green leaves. Square image, 1024x1024, transparent background.
+```
+
+Variantes (facultatif) : même prompt avec « another variation », enregistrées `decor__birch.2.png`, `decor__birch.3.png`…
+
+Hiver (facultatif) → `decor__birch@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
 
 ### Maisons
 
@@ -882,4 +920,3 @@ Les 3 autres faces (pour tourner la carte), dans la même conversation :
 - Face ouest → `building__shipyard@west.png` : « Exactly the same building, same size, style, footprint and framing, but the camera has orbited 90° to the WEST: the building is turned a quarter turn the other way, so we see its former left side. Light still comes from the upper-left of the image. »
 
 Hiver (facultatif) → `building__shipyard@winter.png` (et `@east@winter`, `@north@winter`, `@west@winter` pour les autres faces) : « Same asset, same angle and framing, in deep winter: snow on roofs and ground, frosty colours. »
-

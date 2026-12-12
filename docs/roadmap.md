@@ -231,3 +231,10 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Comme dans Zeus : une école forme des élèves qui marchent jusqu'au lieu de spectacle (sans servir en chemin, en passant les barrages) ; le lieu envoie ensuite ses artistes dans le quartier.
 - Sagesse et lois : école des runes → pierre du Thing. Sagas et musique : école des skaldes → halle des sagas. Jeux : cour d'entraînement → champ des jeux.
 - Une maison a « la culture » avec au moins 2 piliers sur 3. Nouvelle catégorie de construction « Culture » 🎭.
+
+## Cartes plus réalistes (2D peinte) ✅
+
+- Océan tout autour (plus de noir), côte découpée à l'ouest et au nord, falaises sur les bords en terre ferme.
+- Chaîne de montagnes enneigées au nord-est, parfois un volcan fumant ; rivière qui en descend jusqu'à la mer, cascades au pied des montagnes.
+- Prés fertiles le long de l'eau (constructibles, très fleuris), bosquets de bouleaux parmi les sapins.
+- Prompts d'images ajoutés : pré, montagne, volcan, bouleaux (`art/PROMPTS.md`).

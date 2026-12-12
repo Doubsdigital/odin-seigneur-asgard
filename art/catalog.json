@@ -44,6 +44,14 @@
       "variants": 1
     },
     {
+      "key": "terrain/meadow",
+      "size": 1,
+      "fr": "Pré fertile (tuile)",
+      "subject": "a single flat isometric ground tile of lush fertile green meadow with clover and many small wildflowers, seamless edges",
+      "winterVariant": true,
+      "variants": 2
+    },
+    {
       "key": "decor/tree",
       "size": 1,
       "fr": "Sapin (une ou deux par tuile)",
@@ -64,6 +72,30 @@
       "size": 1,
       "fr": "Gros rocher",
       "subject": "a large grey granite boulder with moss and lichen, minable",
+      "winterVariant": true,
+      "variants": 2
+    },
+    {
+      "key": "decor/mountain",
+      "size": 1,
+      "fr": "Montagne (pic)",
+      "subject": "a steep rocky Nordic mountain peak with grey granite cliffs, scree at its foot and a snow cap, standing on one tile",
+      "winterVariant": true,
+      "variants": 3
+    },
+    {
+      "key": "decor/volcano",
+      "size": 2,
+      "fr": "Volcan",
+      "subject": "an Icelandic volcano: a dark basalt cone with a glowing orange crater, lava streaks and a column of grey smoke",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "decor/birch",
+      "size": 1,
+      "fr": "Bosquet de bouleaux",
+      "subject": "a small grove of two Nordic birch trees with white spotted trunks and light green leaves",
       "winterVariant": true,
       "variants": 2
     },
