@@ -128,6 +128,36 @@
   "house/empty": {
     "file": "house__empty.png"
   },
+  "house/level-0": {
+    "file": "house__level-0.png"
+  },
+  "house/level-1": {
+    "file": "house__level-1.png"
+  },
+  "house/level-2": {
+    "file": "house__level-2.png"
+  },
+  "house/level-3": {
+    "file": "house__level-3.png"
+  },
+  "house/level-4": {
+    "file": "house__level-4.png"
+  },
+  "house/level-5": {
+    "file": "house__level-5.png"
+  },
+  "house/level-6": {
+    "file": "house__level-6.png"
+  },
+  "house/level-7": {
+    "file": "house__level-7.png"
+  },
+  "house/level-8": {
+    "file": "house__level-8.png"
+  },
+  "house/level-9": {
+    "file": "house__level-9.png"
+  },
   "terrain/forest": {
     "file": "terrain__forest.png"
   },
