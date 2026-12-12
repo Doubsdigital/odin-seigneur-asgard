@@ -25,6 +25,7 @@ export const VIEW_MODES = [
   "workers",
   "tax",
   "fire",
+  "collapse",
 ] as const;
 export type ViewMode = (typeof VIEW_MODES)[number];
 
@@ -83,6 +84,12 @@ export function viewValue(
       // Risque d'incendie : vert = sans risque, rouge = va brûler.
       if (b.type === rules.roadBuildingId || !getBuildingRule(rules, b.type).fireRisk) return null;
       return 1 - b.risk / 100;
+    }
+    case "collapse": {
+      // Usure : vert = entretenu, rouge = va s'effondrer.
+      if (b.type === rules.roadBuildingId || !getBuildingRule(rules, b.type).collapseRisk)
+        return null;
+      return 1 - (b.damage ?? 0) / 100;
     }
     case "workers": {
       if (house || b.type === rules.roadBuildingId) return null;

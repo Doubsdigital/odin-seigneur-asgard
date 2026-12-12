@@ -130,7 +130,8 @@
   },
   "tool": {
     "inspect": "Observer",
-    "demolish": "Démolir"
+    "demolish": "Démolir",
+    "roadblock": "Barrage routier (poser / retirer)"
   },
   "category": {
     "road": "Routes",
@@ -285,7 +286,7 @@
     },
     "watch_house": {
       "name": "Maison du guet",
-      "desc": "Son veilleur inspecte les bâtiments sur son passage et éteint les foyers mal surveillés : sans lui, les bâtiments finissent par brûler."
+      "desc": "Son veilleur inspecte les bâtiments sur son passage : il éteint les foyers mal surveillés et répare ce qui s'abîme. Sans lui, les bâtiments finissent par brûler ou s'effondrer."
     },
     "manor": {
       "name": "Domaine de notable",
@@ -445,6 +446,8 @@
     "accepted": "accepté",
     "refused": "refusé",
     "fireRisk": "Risque d'incendie : {risk} %",
+    "collapseRisk": "Usure : {risk} %",
+    "roadblock": "Barrage routier : les marcheurs errants font demi-tour ici (pas les porteurs).",
     "input": "Matière : {amount} {resource} en réserve",
     "noInput": "Plus de {resource} : l'atelier attend son acheteur.",
     "elite": "Notables : ils ne travaillent pas.",
@@ -493,6 +496,8 @@
     "defeat": "La cité est tombée…",
     "fire": "Incendie ! Un bâtiment ({buildingName}) a brûlé. Construisez des maisons du guet.",
     "fireRisk": "Un bâtiment risque de prendre feu : aucun veilleur du guet n'est passé.",
+    "collapse": "Effondrement ! Un bâtiment ({buildingName}) s'est écroulé faute d'entretien. Construisez des maisons du guet.",
+    "collapseRisk": "Un bâtiment menace de s'effondrer : aucun veilleur du guet n'est passé l'entretenir.",
     "sanctuaryCompleted": "Le sanctuaire de {godName} est achevé : le dieu vient vivre parmi vous !",
     "godVisit": "{godName} se promène dans la cité.",
     "godHelp": "{godName} répond à votre appel : {effectName} !",
@@ -532,6 +537,7 @@
     "notEnoughMoney": "Trésor insuffisant.",
     "notEnoughMaterials": "Matériaux insuffisants.",
     "nothingToDemolish": "Rien à démolir ici.",
+    "notARoad": "Un barrage se pose sur un chemin.",
     "invalidTaxSetting": "Taux d'impôt invalide.",
     "unknownGod": "Dieu inconnu.",
     "notAStorage": "Ce bâtiment ne stocke pas cette ressource.",
@@ -580,6 +586,7 @@
     "appeal": "Attrait du quartier",
     "tax": "Passage du percepteur",
     "fire": "Risque d'incendie",
+    "collapse": "Usure (effondrement)",
     "goods": "Biens des maisons",
     "bath": "Sauna",
     "culture": "Sagas"
@@ -643,6 +650,7 @@
     "appealBlocked": "{count} maison(s) ne peuvent pas évoluer : quartier pas assez attrayant",
     "untaxed": "{count} maison(s) ne paient pas l'impôt : le percepteur n'y passe pas",
     "fireDanger": "{count} bâtiment(s) en danger d'incendie : construisez des maisons du guet",
+    "collapseDanger": "{count} bâtiment(s) menacent de s'effondrer : construisez des maisons du guet",
     "noHall": "Construisez la halle du roi : sans percepteur, personne ne paie l'impôt",
     "source": {
       "wool": "bergerie → entrepôt → marché",

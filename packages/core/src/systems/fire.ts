@@ -36,3 +36,25 @@ export function updateFire(state: GameState, rules: Rules, ctx: DayContext): voi
     }
   }
 }
+
+/**
+ * Effondrement (comme dans Zeus) : les bâtiments s'usent chaque jour. Le
+ * veilleur du guet les entretient en passant ; sans lui, ils s'écroulent.
+ * Même réglage de difficulté que les incendies.
+ */
+export function updateCollapse(state: GameState, rules: Rules, ctx: DayContext): void {
+  const percent = getDifficulty(rules, state.city.difficulty).firePercent;
+  for (const b of [...state.buildings]) {
+    const base = getBuildingRule(rules, b.type).collapseRisk;
+    if (!base) continue;
+    if (isHouse(b, rules) && b.residents === 0) continue;
+    const before = b.damage ?? 0;
+    b.damage = Math.min(FIRE_LIMIT, before + scaled(base, percent));
+    if (before < FIRE_WARNING && b.damage >= FIRE_WARNING)
+      ctx.events.push({ type: "collapseRisk", buildingId: b.id });
+    if (b.damage >= FIRE_LIMIT) {
+      removeBuilding(state, b);
+      ctx.events.push({ type: "collapse", buildingType: b.type, x: b.x, y: b.y });
+    }
+  }
+}

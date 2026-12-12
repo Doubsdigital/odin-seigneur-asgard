@@ -17,6 +17,7 @@ import { paintGround } from "./ground";
 import {
   FIRE_WARNING,
   TERRAIN,
+  buildingAt,
   dateFromTick,
   getBuildingRule,
   isEliteHouse,
@@ -27,7 +28,7 @@ import {
   tileIndex,
 } from "@odin/core";
 import type { Building, GameState, Rules } from "@odin/core";
-import { drawBuilding, marketBaskets, roofHeight } from "./buildings";
+import { drawBuilding, marketBaskets, roadblock, roofHeight } from "./buildings";
 import {
   TILE_H,
   depthAt,
@@ -377,6 +378,18 @@ export class WorldRenderer {
       );
       if (sprite) this.ground.addChild(sprite);
       else drawBuilding(roadG, b, env);
+      if (b.roadblock) {
+        items.push({
+          depth: depthAt(b.x + 0.5, b.y + 0.5),
+          draw: (g) =>
+            roadblock(
+              g,
+              b.x,
+              b.y,
+              isRoadAt(state, rules, b.x + 1, b.y) || isRoadAt(state, rules, b.x - 1, b.y),
+            ),
+        });
+      }
     }
 
     items.sort((a, b) => a.depth - b.depth);
@@ -649,4 +662,8 @@ function drawMonster(g: Graphics, type: string, x: number, y: number): void {
   g.circle(x - 2 * s, y - 34 * s, 1.3 * s).fill({ color: giant ? 0x2050ff : 0x90ff60 });
   g.circle(x + 2 * s, y - 34 * s, 1.3 * s).fill({ color: giant ? 0x2050ff : 0x90ff60 });
   g.rect(x + 9 * s, y - 26 * s, 3 * s, 20 * s).fill({ color: giant ? 0xcfe6f2 : 0x6a5a40 });
+}
+
+function isRoadAt(state: GameState, rules: Rules, x: number, y: number): boolean {
+  return buildingAt(state, x, y)?.type === rules.roadBuildingId;
 }

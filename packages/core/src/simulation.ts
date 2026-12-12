@@ -27,7 +27,7 @@ import { computeAppeal } from "./systems/appeal";
 import { computeCoverage } from "./systems/coverage";
 import { runMonthlyEconomy } from "./systems/economy";
 import { distributeFoodAndNeeds } from "./systems/food";
-import { updateFire } from "./systems/fire";
+import { updateCollapse, updateFire } from "./systems/fire";
 import { updateHealth } from "./systems/health";
 import { updateHousing } from "./systems/housing";
 import { allocateLabour } from "./systems/labour";
@@ -100,6 +100,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   heatHouses(state, rules, winter, ctx);
   updateHealth(state, rules, ctx);
   updateFire(state, rules, ctx);
+  updateCollapse(state, rules, ctx);
   updateHousing(state, rules, ctx);
   updatePopulation(state, rules, ctx);
   refreshCityStats(state, rules);

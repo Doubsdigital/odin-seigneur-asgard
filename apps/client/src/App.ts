@@ -3,7 +3,14 @@
  * Aucune règle de jeu ici — elles sont toutes dans @odin/core et @odin/data.
  */
 
-import { buildingAt, canPlace, createGame, findDifficulty, getBuildingRule } from "@odin/core";
+import {
+  buildingAt,
+  canPlace,
+  createGame,
+  findDifficulty,
+  getBuildingRule,
+  validateCommand,
+} from "@odin/core";
 import type { Building, GameEvent, GameState, Rules } from "@odin/core";
 import { createTranslator, detectLocale } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
@@ -487,6 +494,21 @@ export class App {
         if (buildingAt(state, tile.x, tile.y))
           this.session.issue({ type: "demolish", x: tile.x, y: tile.y });
         break;
+      case "roadblock": {
+        // Un clic pose ou retire le barrage (pas de tracé continu : on basculerait sans arrêt).
+        if (painting) break;
+        const check = validateCommand(state, this.rules, {
+          type: "toggleRoadblock",
+          x: tile.x,
+          y: tile.y,
+        });
+        if (!check.ok) {
+          this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+          break;
+        }
+        this.session.issue({ type: "toggleRoadblock", x: tile.x, y: tile.y });
+        break;
+      }
       case "build": {
         const origin = this.buildOrigin(tile, this.tool.building);
         const check = canPlace(state, this.rules, this.tool.building, origin.x, origin.y);
@@ -595,6 +617,11 @@ export class App {
         rotation: this.buildRotation,
         ...(radius ? { radius } : {}),
       };
+    }
+    if (this.tool.kind === "roadblock") {
+      const road = buildingAt(this.session.state, this.hover.x, this.hover.y);
+      const ok = road?.type === this.rules.roadBuildingId;
+      return { x: this.hover.x, y: this.hover.y, size: 1, valid: ok };
     }
     if (this.tool.kind === "demolish") {
       const target = buildingAt(this.session.state, this.hover.x, this.hover.y);

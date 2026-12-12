@@ -13,6 +13,7 @@ import {
   findGodRule,
   firstEliteLevel,
   getBuildingRule,
+  getDifficulty,
 } from "./rules";
 import type { BuildingRule, Resource, Rules } from "./rules";
 import {
@@ -31,6 +32,8 @@ import { takeStock } from "./systems/stock";
 export type Command =
   | { type: "build"; building: string; x: number; y: number; rotation?: number }
   | { type: "demolish"; x: number; y: number }
+  /** Barrage routier : pose ou retire un barrage sur une case de chemin (les marcheurs errants font demi-tour). */
+  | { type: "toggleRoadblock"; x: number; y: number }
   | { type: "setTax"; setting: number }
   | { type: "setWage"; setting: number }
   | { type: "festival"; god: string }
@@ -56,6 +59,7 @@ export type CommandError =
   | "notEnoughMaterials"
   | "unknownGod"
   | "nothingToDemolish"
+  | "notARoad"
   | "invalidTaxSetting"
   | "invalidWageSetting"
   | "noSanctuary"
@@ -132,12 +136,27 @@ function terrainNear(
   return false;
 }
 
+/** Prix d'un barrage routier (comme une petite construction, selon la difficulté). */
+export function roadblockCost(rules: Rules, state: GameState): number {
+  return Math.max(
+    1,
+    Math.round((ROADBLOCK_COST * getDifficulty(rules, state.city.difficulty).costPercent) / 100),
+  );
+}
+const ROADBLOCK_COST = 8;
+
 export function validateCommand(state: GameState, rules: Rules, command: Command): CommandResult {
   switch (command.type) {
     case "build":
       return canPlace(state, rules, command.building, command.x, command.y);
     case "demolish":
       return buildingAt(state, command.x, command.y) ? OK : fail("nothingToDemolish");
+    case "toggleRoadblock": {
+      const road = buildingAt(state, command.x, command.y);
+      if (road?.type !== rules.roadBuildingId) return fail("notARoad");
+      if (road.roadblock) return OK;
+      return state.city.treasury >= roadblockCost(rules, state) ? OK : fail("notEnoughMoney");
+    }
     case "setTax":
       return Number.isInteger(command.setting) &&
         command.setting >= 0 &&
@@ -214,6 +233,17 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       const target = buildingAt(state, command.x, command.y);
       if (target) removeBuilding(state, target);
       refreshRoadAccess(state, rules);
+      break;
+    }
+    case "toggleRoadblock": {
+      const road = buildingAt(state, command.x, command.y)!;
+      if (road.roadblock) {
+        delete road.roadblock;
+      } else {
+        state.city.treasury -= roadblockCost(rules, state);
+        road.roadblock = true;
+      }
+      state.revision++;
       break;
     }
     case "setTax":

@@ -153,6 +153,11 @@ export interface BuildingRule {
    * sauf si un veilleur du guet est passé devant entre-temps.
    */
   fireRisk?: number;
+  /**
+   * Usure gagnée chaque jour (sur 100). À 100, le bâtiment s'effondre, sauf si
+   * le veilleur du guet est passé l'entretenir entre-temps.
+   */
+  collapseRisk?: number;
   /** Service diffusé sans marcheur, dans un rayon fixe (puits, sécurité de la garde). */
   service?: { kind: ServiceKind; radius: number };
   /**

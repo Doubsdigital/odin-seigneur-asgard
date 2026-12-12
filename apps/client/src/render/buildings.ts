@@ -148,6 +148,21 @@ function castShadow(g: Graphics, b: Building): void {
 }
 
 const COBBLES = new Map<boolean, Texture>();
+/**
+ * Barrage routier : deux poteaux et une barrière rayée rouge et blanc, posée
+ * en travers du chemin (`alongY` : la barrière suit l'axe y, pour un chemin est-ouest).
+ */
+export function roadblock(g: Graphics, x: number, y: number, alongY: boolean): void {
+  const post = 0x5a3a20;
+  const box = (u: number, v: number, w: number, d: number, h: number, c: number, lift = 0): void =>
+    alongY ? prism(g, x + v, y + u, d, w, h, c, lift) : prism(g, x + u, y + v, w, d, h, c, lift);
+  box(0.04, 0.42, 0.14, 0.14, 22, post);
+  box(0.82, 0.42, 0.14, 0.14, 22, post);
+  for (let i = 0; i < 6; i++) {
+    box(0.08 + i * 0.14, 0.44, 0.14, 0.1, 7, i % 2 ? 0xf2efe6 : 0xc0302a, 12);
+  }
+}
+
 function cobbles(winter: boolean): Texture {
   let t = COBBLES.get(winter);
   if (!t) {

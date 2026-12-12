@@ -47,6 +47,7 @@ export const VIEW_ICONS: Record<ViewMode, string> = {
   workers: "🛠️",
   tax: "💰",
   fire: "🔥",
+  collapse: "🏚️",
 };
 
 export const ADVISORS = [
@@ -176,6 +177,7 @@ export class SidePanel {
     rail.append(
       toolButton({ kind: "inspect" }, "🔍", i18n.t("tool.inspect")),
       toolButton({ kind: "demolish" }, "⛏️", i18n.t("tool.demolish")),
+      toolButton({ kind: "roadblock" }, "🚧", i18n.t("tool.roadblock")),
     );
     for (const category of CATEGORY_ORDER) {
       if (!rules.buildings.some((b) => b.category === category)) continue;

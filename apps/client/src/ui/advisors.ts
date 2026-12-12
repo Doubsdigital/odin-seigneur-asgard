@@ -115,6 +115,8 @@ function overview(state: GameState, rules: Rules, i18n: Translator): Node[] {
   }
   const burning = state.buildings.filter((b) => b.risk >= 75).length;
   if (burning > 0) advice.push(i18n.t("advisor.fireDanger", { count: burning }));
+  const crumbling = state.buildings.filter((b) => (b.damage ?? 0) >= 75).length;
+  if (crumbling > 0) advice.push(i18n.t("advisor.collapseDanger", { count: crumbling }));
   const vacant = Math.max(0, c.jobs - c.employed);
   if (vacant > 0) advice.push(i18n.t("advisor.vacant", { count: vacant }));
   if (c.unemployed * 5 > c.workforce && c.workforce > 20)

@@ -51,6 +51,8 @@ export type GameEvent =
   | { type: "objectiveCompleted"; objective: string }
   | { type: "fire"; buildingType: string; x: number; y: number }
   | { type: "fireRisk"; buildingId: number }
+  | { type: "collapse"; buildingType: string; x: number; y: number }
+  | { type: "collapseRisk"; buildingId: number }
   | { type: "sanctuaryCompleted"; god: string }
   | { type: "godVisit"; god: string }
   | { type: "godHelp"; god: string; effect: DivineEffect["kind"]; amount: number }

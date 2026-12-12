@@ -40,6 +40,8 @@ const TONES: Record<GameEvent["type"], Tone> = {
   objectiveCompleted: "good",
   fire: "bad",
   fireRisk: "bad",
+  collapse: "bad",
+  collapseRisk: "bad",
   sanctuaryCompleted: "good",
   godVisit: "info",
   godHelp: "good",
@@ -166,6 +168,7 @@ export function describeEvent(
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);
       break;
     case "fire":
+    case "collapse":
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);
       break;
     case "monsterDestroyed":

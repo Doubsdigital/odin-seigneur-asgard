@@ -200,10 +200,10 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   du précédent (progression gardée dans le navigateur), « Épisode suivant »
   proposé à la victoire. La partie libre « Le Fjord des Origines » reste.
 - 1. Les premiers foyers (sans menace) · 2. Les routes de la mer (3 routes,
-  monstres dès l'an 2) · 3. La faveur d'Asgard (sanctuaire d'Odin, quête,
-  Loki dès l'an 2) · 4. Les voiles de Jomsborg (2 raids repoussés, une cité
-  alliée) · 5. Le trône du jarl (600 habitants, demeures de jarl, 5 routes,
-  15 000 ⛁, toutes les menaces).
+     monstres dès l'an 2) · 3. La faveur d'Asgard (sanctuaire d'Odin, quête,
+     Loki dès l'an 2) · 4. Les voiles de Jomsborg (2 raids repoussés, une cité
+     alliée) · 5. Le trône du jarl (600 habitants, demeures de jarl, 5 routes,
+     15 000 ⛁, toutes les menaces).
 - Nouveaux objectifs : routes ouvertes, cités alliées, invasions repoussées,
   quêtes réussies ; un sanctuaire ne compte qu'achevé.
 - Cité de référence : épisodes 1 à 3 gagnés ; 4 et 5 à éprouver en vraie partie.
@@ -219,3 +219,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   tracés sur une face qui tourne le dos sont retirés, les morceaux retriés.
 - Images : faces `@east`, `@north`, `@west` utilisées si elles existent,
   sinon la face de base.
+
+## Effondrement et barrages routiers ✅
+
+- Les bâtiments s'usent chaque jour (`collapseRisk`, même réglage de difficulté que le feu) ; à 100 %, ils s'effondrent. Le veilleur du guet entretient en passant, comme le bureau d'entretien de Zeus.
+- Alerte à 75 %, conseiller, ligne « Usure » dans la fiche, vue « Usure (effondrement) ».
+- Barrage routier (outil 🚧, 8 pièces selon la difficulté) : posé sur un chemin, il renvoie les marcheurs errants ; porteurs et trajets fixés passent. Un second clic le retire.

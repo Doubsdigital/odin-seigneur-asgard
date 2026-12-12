@@ -252,6 +252,11 @@ export class InfoPanel {
         building.risk >= 75 ? "warn" : undefined,
       );
     }
+    if (rule.collapseRisk && !(isHouse(building, rules) && building.residents === 0)) {
+      const damage = building.damage ?? 0;
+      line(i18n.t("inspect.collapseRisk", { risk: damage }), damage >= 75 ? "warn" : undefined);
+    }
+    if (building.roadblock) line(i18n.t("inspect.roadblock"));
     if (rule.appeal) {
       const v = rule.appeal.value;
       line(

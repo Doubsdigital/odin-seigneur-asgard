@@ -643,7 +643,12 @@ function stepRoamer(state: GameState, rules: Rules, w: Walker, byId: ById): bool
   if (w.steps <= 0) return startReturn(state, rules, w, byId);
   w.steps--;
 
-  const options = roadNeighbours(state, rules, w.x, w.y);
+  // Les barrages routiers renvoient les marcheurs errants (pas les porteurs).
+  const all = roadNeighbours(state, rules, w.x, w.y);
+  const options: number[] = [];
+  for (let i = 0; i < all.length; i += 2) {
+    if (!buildingAt(state, all[i]!, all[i + 1]!)?.roadblock) options.push(all[i]!, all[i + 1]!);
+  }
   const forward: number[] = [];
   for (let i = 0; i < options.length; i += 2) {
     if (options[i] !== w.px || options[i + 1] !== w.py) forward.push(options[i]!, options[i + 1]!);
@@ -705,6 +710,7 @@ function serve(state: GameState, rules: Rules, w: Walker, home: Building, byId: 
       // Le veilleur du guet inspecte tous les bâtiments, pas seulement les maisons.
       if (w.kind === "service" && w.service === "fire") {
         b.risk = 0;
+        if (b.damage) b.damage = 0;
         continue;
       }
       if (!isHouse(b, rules)) continue;

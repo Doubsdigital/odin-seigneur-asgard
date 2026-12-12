@@ -16,7 +16,8 @@
     "employees": 0,
     "needsRoad": true,
     "placement": "land",
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "manor",
@@ -30,7 +31,8 @@
       "wood": 20,
       "stone": 10
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "barley_farm",
@@ -85,7 +87,8 @@
       "value": -4,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "hunting_lodge",
@@ -113,7 +116,8 @@
       "value": -4,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "woodcutter",
@@ -138,7 +142,8 @@
       "value": -4,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "quarry",
@@ -166,7 +171,8 @@
       "value": -10,
       "range": 4
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "iron_mine",
@@ -194,7 +200,8 @@
       "value": -12,
       "range": 5
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "sheepfold",
@@ -254,7 +261,8 @@
       "value": -6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "mead_brewery",
@@ -281,7 +289,8 @@
       "value": -3,
       "range": 2
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "smithy",
@@ -308,7 +317,8 @@
       "value": -8,
       "range": 3
     },
-    "fireRisk": 2
+    "fireRisk": 2,
+    "collapseRisk": 1
   },
   {
     "id": "granary",
@@ -329,7 +339,8 @@
       "value": -4,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "storehouse",
@@ -350,7 +361,8 @@
       "value": -6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "trading_post",
@@ -370,7 +382,8 @@
       "value": -4,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "market",
@@ -398,7 +411,8 @@
       "value": 2,
       "range": 2
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "well",
@@ -439,7 +453,8 @@
       "value": 3,
       "range": 2
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "watch_house",
@@ -476,7 +491,8 @@
       "value": 6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "sauna",
@@ -498,7 +514,8 @@
       "value": 4,
       "range": 2
     },
-    "fireRisk": 2
+    "fireRisk": 2,
+    "collapseRisk": 1
   },
   {
     "id": "skald_hall",
@@ -520,7 +537,8 @@
       "value": 8,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "temple_odin",
@@ -546,7 +564,8 @@
       "value": 10,
       "range": 5
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "temple_thor",
@@ -572,7 +591,8 @@
       "value": 10,
       "range": 5
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "temple_freyja",
@@ -598,7 +618,8 @@
       "value": 10,
       "range": 5
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "sanctuary_odin",
@@ -623,7 +644,8 @@
       "value": 14,
       "range": 6
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "sanctuary_thor",
@@ -648,7 +670,8 @@
       "value": 14,
       "range": 6
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "sanctuary_freyja",
@@ -673,7 +696,8 @@
       "value": 14,
       "range": 6
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "hall_sigurd",
@@ -692,7 +716,8 @@
       "value": 6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "hall_brynhild",
@@ -711,7 +736,8 @@
       "value": 6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "hall_beowulf",
@@ -730,7 +756,8 @@
       "value": 6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "hall_ragnar",
@@ -749,7 +776,8 @@
       "value": 6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "garden",
@@ -801,7 +829,8 @@
       "value": 8,
       "range": 4
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "tax_office",
@@ -819,7 +848,8 @@
       "range": 30,
       "requires": "royal_hall"
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "guard_post",
@@ -840,7 +870,8 @@
       "power": 4,
       "radius": 7
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "warrior_hall",
@@ -866,7 +897,8 @@
       "value": -6,
       "range": 3
     },
-    "fireRisk": 1
+    "fireRisk": 1,
+    "collapseRisk": 1
   },
   {
     "id": "shipyard",
@@ -883,6 +915,7 @@
       "value": -6,
       "range": 3
     },
-    "fireRisk": 2
+    "fireRisk": 2,
+    "collapseRisk": 1
   }
 ]

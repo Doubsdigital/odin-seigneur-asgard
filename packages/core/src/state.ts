@@ -67,6 +67,10 @@ export interface Building {
   refused: Resource[];
   /** Risque d'incendie (0–100), remis à zéro par le veilleur du guet. */
   risk: number;
+  /** Usure (0–100), remise à zéro par le veilleur du guet ; à 100, le bâtiment s'effondre. */
+  damage?: number;
+  /** Chemins : barrage routier (les marcheurs errants ne le franchissent pas). */
+  roadblock?: true;
   /** Sanctuaires : matériaux déjà incorporés à l'édifice. */
   built: Partial<Record<Resource, number>>;
 }

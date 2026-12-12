@@ -1,6 +1,10 @@
 /** Outil actif du joueur. */
 
-export type Tool = { kind: "inspect" } | { kind: "demolish" } | { kind: "build"; building: string };
+export type Tool =
+  | { kind: "inspect" }
+  | { kind: "demolish" }
+  | { kind: "roadblock" }
+  | { kind: "build"; building: string };
 
 export const INSPECT: Tool = { kind: "inspect" };
 

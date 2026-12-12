@@ -130,7 +130,8 @@
   },
   "tool": {
     "inspect": "Inspect",
-    "demolish": "Demolish"
+    "demolish": "Demolish",
+    "roadblock": "Roadblock (place / remove)"
   },
   "category": {
     "road": "Roads",
@@ -285,7 +286,7 @@
     },
     "watch_house": {
       "name": "Watch house",
-      "desc": "Its watchman inspects the buildings he passes and puts out neglected hearths: without him, buildings eventually burn."
+      "desc": "Its watchman inspects the buildings he passes: he puts out neglected hearths and repairs wear. Without him, buildings eventually burn or collapse."
     },
     "manor": {
       "name": "Noble manor",
@@ -445,6 +446,8 @@
     "accepted": "accepted",
     "refused": "refused",
     "fireRisk": "Fire risk: {risk}%",
+    "collapseRisk": "Wear: {risk}%",
+    "roadblock": "Roadblock: roaming walkers turn back here (carriers pass).",
     "input": "Material: {amount} {resource} in stock",
     "noInput": "Out of {resource}: the workshop waits for its buyer.",
     "elite": "Nobles: they do not work.",
@@ -493,6 +496,8 @@
     "defeat": "The city has fallen…",
     "fire": "Fire! A building ({buildingName}) burned down. Build watch houses.",
     "fireRisk": "A building is about to catch fire: no watchman has passed by.",
+    "collapse": "Collapse! A building ({buildingName}) fell down for lack of upkeep. Build watch houses.",
+    "collapseRisk": "A building is about to collapse: no watchman has come by to maintain it.",
     "sanctuaryCompleted": "The sanctuary of {godName} is complete: the god comes to live among you!",
     "godVisit": "{godName} walks through the city.",
     "godHelp": "{godName} answers your call: {effectName}!",
@@ -532,6 +537,7 @@
     "notEnoughMoney": "Not enough gold.",
     "notEnoughMaterials": "Not enough materials.",
     "nothingToDemolish": "Nothing to demolish here.",
+    "notARoad": "A roadblock must be placed on a road.",
     "invalidTaxSetting": "Invalid tax rate.",
     "unknownGod": "Unknown god.",
     "notAStorage": "This building does not store that resource.",
@@ -580,6 +586,7 @@
     "appeal": "Neighbourhood appeal",
     "tax": "Tax collector's rounds",
     "fire": "Fire risk",
+    "collapse": "Wear (collapse)",
     "goods": "House goods",
     "bath": "Sauna",
     "culture": "Sagas"
@@ -643,6 +650,7 @@
     "appealBlocked": "{count} house(s) cannot evolve: neighbourhood not appealing enough",
     "untaxed": "{count} house(s) pay no taxes: the tax collector does not pass by",
     "fireDanger": "{count} building(s) in danger of fire: build watch houses",
+    "collapseDanger": "{count} building(s) about to collapse: build watch houses",
     "noHall": "Build the king's hall: without a tax collector, nobody pays taxes",
     "source": {
       "wool": "sheepfold → storehouse → market",
