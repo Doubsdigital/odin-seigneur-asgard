@@ -11,6 +11,9 @@
   "building/barley_farm": {
     "file": "building__barley_farm.png"
   },
+  "building/bridge": {
+    "file": "building__bridge.png"
+  },
   "building/caravan_post": {
     "file": "building__caravan_post.png"
   },
@@ -56,6 +59,9 @@
   "building/iron_mine": {
     "file": "building__iron_mine.png"
   },
+  "building/manor": {
+    "file": "building__manor.png"
+  },
   "building/market": {
     "file": "building__market.png"
   },
@@ -70,6 +76,9 @@
   },
   "building/quarry": {
     "file": "building__quarry.png"
+  },
+  "building/road": {
+    "file": "building__road.png"
   },
   "building/royal_hall": {
     "file": "building__royal_hall.png"
@@ -230,6 +239,45 @@
   "decor/birch@winter": {
     "file": "decor__birch@winter.png"
   },
+  "decor/bush": {
+    "file": "decor__bush.png"
+  },
+  "decor/bush.2": {
+    "file": "decor__bush.2.png"
+  },
+  "decor/bush.3": {
+    "file": "decor__bush.3.png"
+  },
+  "decor/bush.4": {
+    "file": "decor__bush.4.png"
+  },
+  "decor/crag": {
+    "file": "decor__crag.png"
+  },
+  "decor/crag.2": {
+    "file": "decor__crag.2.png"
+  },
+  "decor/crag.3": {
+    "file": "decor__crag.3.png"
+  },
+  "decor/crag.4": {
+    "file": "decor__crag.4.png"
+  },
+  "decor/flowers": {
+    "file": "decor__flowers.png"
+  },
+  "decor/flowers.2": {
+    "file": "decor__flowers.2.png"
+  },
+  "decor/flowers.3": {
+    "file": "decor__flowers.3.png"
+  },
+  "decor/flowers.4": {
+    "file": "decor__flowers.4.png"
+  },
+  "decor/log": {
+    "file": "decor__log.png"
+  },
   "decor/mountain": {
     "file": "decor__mountain.png"
   },
@@ -253,6 +301,18 @@
   },
   "decor/mountain@winter": {
     "file": "decor__mountain@winter.png"
+  },
+  "decor/pebbles": {
+    "file": "decor__pebbles.png"
+  },
+  "decor/pebbles.2": {
+    "file": "decor__pebbles.2.png"
+  },
+  "decor/pebbles.3": {
+    "file": "decor__pebbles.3.png"
+  },
+  "decor/pebbles.4": {
+    "file": "decor__pebbles.4.png"
   },
   "decor/rock": {
     "file": "decor__rock.png"
@@ -374,6 +434,15 @@
   "house/level-9": {
     "file": "house__level-9.png"
   },
+  "terrain/cliff": {
+    "file": "terrain__cliff.png"
+  },
+  "terrain/dirt": {
+    "file": "terrain__dirt.png"
+  },
+  "terrain/dry": {
+    "file": "terrain__dry.png"
+  },
   "terrain/forest": {
     "file": "terrain__forest.png"
   },
@@ -403,6 +472,9 @@
   },
   "terrain/grass@winter": {
     "file": "terrain__grass@winter.png"
+  },
+  "terrain/lush": {
+    "file": "terrain__lush.png"
   },
   "terrain/meadow": {
     "file": "terrain__meadow.png"
