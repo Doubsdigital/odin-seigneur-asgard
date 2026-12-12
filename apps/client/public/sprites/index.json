@@ -17,6 +17,9 @@
   "building/granary": {
     "file": "building__granary.png"
   },
+  "building/healer_hut": {
+    "file": "building__healer_hut.png"
+  },
   "building/horse_farm": {
     "file": "building__horse_farm.png"
   },
@@ -32,11 +35,32 @@
   "building/quarry": {
     "file": "building__quarry.png"
   },
+  "building/stall_horses": {
+    "file": "building__stall_horses.png"
+  },
+  "building/stall_mead": {
+    "file": "building__stall_mead.png"
+  },
+  "building/stall_oil": {
+    "file": "building__stall_oil.png"
+  },
+  "building/stall_weapons": {
+    "file": "building__stall_weapons.png"
+  },
   "building/stall_wool": {
     "file": "building__stall_wool.png"
   },
   "building/storehouse": {
     "file": "building__storehouse.png"
+  },
+  "building/temple_freyja": {
+    "file": "building__temple_freyja.png"
+  },
+  "building/temple_odin": {
+    "file": "building__temple_odin.png"
+  },
+  "building/temple_thor": {
+    "file": "building__temple_thor.png"
   },
   "building/torg": {
     "file": "building__torg.png"
@@ -46,6 +70,12 @@
   },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
+  },
+  "building/watch_tower": {
+    "file": "building__watch_tower.png"
+  },
+  "building/well": {
+    "file": "building__well.png"
   },
   "building/woodcutter": {
     "file": "building__woodcutter.png"
