@@ -81,3 +81,14 @@ describe("effondrement et barrages routiers", () => {
     expect(buildingAt(state, 3, 2)?.roadblock).toBeUndefined();
   });
 });
+
+describe("usure des maisons vides", () => {
+  it("une maison vide s'abîme aussi", () => {
+    const rules = wearRules();
+    const state = street(rules);
+    const house = buildingAt(state, 0, 0)!;
+    house.residents = 0;
+    runDays(state, rules, 1);
+    expect(house.damage ?? 0).toBeGreaterThan(0);
+  });
+});

@@ -47,7 +47,7 @@ export function updateCollapse(state: GameState, rules: Rules, ctx: DayContext):
   for (const b of [...state.buildings]) {
     const base = getBuildingRule(rules, b.type).collapseRisk;
     if (!base) continue;
-    if (isHouse(b, rules) && b.residents === 0) continue;
+    // Même vide, une maison s'abîme.
     const before = b.damage ?? 0;
     b.damage = Math.min(FIRE_LIMIT, before + scaled(base, percent));
     if (before < FIRE_WARNING && b.damage >= FIRE_WARNING)

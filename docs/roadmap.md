@@ -222,6 +222,6 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 
 ## Effondrement et barrages routiers ✅
 
-- Les bâtiments s'usent chaque jour (`collapseRisk`, même réglage de difficulté que le feu) ; à 100 %, ils s'effondrent. Le veilleur du guet entretient en passant, comme le bureau d'entretien de Zeus.
+- Les bâtiments s'usent chaque jour (`collapseRisk`, même réglage de difficulté que le feu) ; à 100 %, ils s'effondrent (maisons vides comprises). Le veilleur du guet entretient en passant, comme le bureau d'entretien de Zeus.
 - Alerte à 75 %, conseiller, ligne « Usure » dans la fiche, vue « Usure (effondrement) ».
 - Barrage routier (outil 🚧, 8 pièces selon la difficulté) : posé sur un chemin, il renvoie les marcheurs errants ; porteurs et trajets fixés passent. Un second clic le retire.
