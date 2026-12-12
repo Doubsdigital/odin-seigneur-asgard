@@ -40,3 +40,44 @@ describe("types de carte", () => {
     }
   });
 });
+
+describe("chaînes de montagnes et cols", () => {
+  it("une chaîne coupe la carte, mais des cols laissent passer d'une plaine à l'autre", () => {
+    for (const kind of ["fjord", "inland", "highlands"] as const) {
+      for (const seed of [1, 7, 42]) {
+        const t = generateTerrain(64, 64, { rngState: seedToRngState(seed) }, kind);
+        const open = (x: number, y: number): boolean => {
+          const v = t[y * 64 + x];
+          return v === TERRAIN.Grass || v === TERRAIN.Meadow;
+        };
+        // Parcours en largeur depuis l'entrée (bord est, milieu).
+        const seen = new Set<number>([32 * 64 + 63]);
+        const queue = [32 * 64 + 63];
+        while (queue.length > 0) {
+          const i = queue.pop()!;
+          const x = i % 64;
+          const y = Math.floor(i / 64);
+          for (const [dx, dy] of [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ] as const) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= 64 || ny >= 64 || !open(nx, ny)) continue;
+            const j = ny * 64 + nx;
+            if (!seen.has(j)) {
+              seen.add(j);
+              queue.push(j);
+            }
+          }
+        }
+        // On atteint l'ouest de la chaîne (x < 20) par un col.
+        const west = [...seen].filter((i) => i % 64 < 20).length;
+        expect(west, `${kind} ${seed}`).toBeGreaterThan(20);
+        expect(count(t, TERRAIN.Mountain), `${kind} ${seed}`).toBeGreaterThan(80);
+      }
+    }
+  });
+});

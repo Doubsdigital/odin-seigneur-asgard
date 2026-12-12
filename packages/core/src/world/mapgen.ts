@@ -49,6 +49,28 @@ export function generateTerrain(
     if (inside(x, y)) terrain[y * width + x] = t;
   };
   const midY = Math.floor(height / 2);
+  /** Montagne (la rivière garde son lit : gorge), roche au pied. */
+  /** Cases des cols : gardées en herbe (rien ne doit les boucher). */
+  const passes: Array<[number, number]> = [];
+  const raise = (x: number, y: number, alongX: boolean): void => {
+    const t = get(x, y);
+    if (t === undefined || t === TERRAIN.Water || t === TERRAIN.Volcano) return;
+    set(x, y, TERRAIN.Mountain);
+    // Éboulis de part et d'autre de la chaîne seulement (pas dans les cols).
+    const sides: ReadonlyArray<readonly [number, number]> = alongX
+      ? [
+          [0, 1],
+          [0, -1],
+        ]
+      : [
+          [1, 0],
+          [-1, 0],
+        ];
+    for (const [dx, dy] of sides) {
+      if (get(x + dx, y + dy) === TERRAIN.Grass && nextInt(rng, 100) < 30)
+        set(x + dx, y + dy, TERRAIN.Rock);
+    }
+  };
 
   // --- Côte : profondeur de mer le long de chaque bord. ---------------------
   const sea = kind === "inland" ? 0 : kind === "islands" ? 2 : 1;
@@ -133,6 +155,42 @@ export function generateTerrain(
     y = Math.max(1, Math.min(height - 2, y));
   }
 
+  // --- Chaînes de montagnes (Zeus) : des murs qui ferment des plaines, --------
+  // percés de cols étroits où passe une route. ------------------------------
+  if (kind !== "islands") {
+    const passWidth = (): number => 2 + nextInt(rng, 2);
+    // Chaîne nord-sud ; un col sur la ligne de la route d'entrée, un autre au hasard.
+    const cx = Math.floor((width * 2) / 5) + nextInt(rng, Math.max(1, Math.floor(width / 6)));
+    const wave = profile(rng, height, 7).map((n) => Math.floor((n * 6) / 1000) - 3);
+    const otherPass = 4 + nextInt(rng, Math.max(1, height - 8));
+    const w1 = passWidth();
+    const w2 = passWidth();
+    const inPassNS = (y: number): boolean =>
+      Math.abs(y - midY) <= Math.floor(w1 / 2) || Math.abs(y - otherPass) <= Math.floor(w2 / 2);
+    for (let y = 0; y < height; y++) {
+      if (inPassNS(y)) {
+        for (let t = -2; t < 5; t++) passes.push([cx + wave[y]! + t, y]);
+        continue;
+      }
+      const thick = 2 + (nextInt(rng, 3) === 0 ? 1 : 0);
+      for (let t = 0; t < thick; t++) raise(cx + wave[y]! + t, y, false);
+    }
+    // Hautes terres : une seconde chaîne est-ouest dans le sud, avec un col.
+    if (kind === "highlands") {
+      const cy = midY + 6 + nextInt(rng, Math.max(1, Math.floor(height / 5)));
+      const waveX = profile(rng, width, 7).map((n) => Math.floor((n * 6) / 1000) - 3);
+      const pass = cx + 6 + nextInt(rng, Math.max(1, width - cx - 12));
+      const w3 = passWidth();
+      for (let x = 0; x < width; x++) {
+        if (Math.abs(x - pass) <= Math.floor(w3 / 2)) {
+          for (let t = -2; t < 4; t++) passes.push([x, cy + waveX[x]! + t]);
+          continue;
+        }
+        for (let t = 0; t < 2; t++) raise(x, cy + waveX[x]! + t, true);
+      }
+    }
+  }
+
   // --- Intérieur : un grand lac ; archipel : des bras de mer. ---------------
   if (kind === "inland") {
     const lx = Math.floor(width / 5) + nextInt(rng, Math.max(1, Math.floor(width / 5)));
@@ -201,6 +259,11 @@ export function generateTerrain(
           set(cx + dx, cy + dy, TERRAIN.Meadow);
       }
     }
+  }
+  // Les cols restent dégagés.
+  for (const [px, py] of passes) {
+    const t = get(px, py);
+    if (t !== undefined && t !== TERRAIN.Water) set(px, py, TERRAIN.Grass);
   }
   return terrain;
 }

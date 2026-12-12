@@ -282,3 +282,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - **Caprices** : même honoré, un dieu se fâche parfois (environ 1 mois sur 7) et jette son propre sortilège : Odin pille le trésor, Thor foudroie un bâtiment, Freyja et Skadi gâtent les récoltes, Tyr fait périr des huscarls, Njord coule un drakkar, Frigg rend des foyers malades, Heimdall fait couver le feu. Parfois il lâche aussi son monstre.
 - **Dieux des cités ennemies** : chaque cité vénère un dieu. Rivale ou fâchée contre nous, elle peut nous l'envoyer en personne, ou son monstre.
 - **Soldats** : impuissants contre un dieu (seuls nos dieux amis l'affrontent en duel) ; contre un monstre ils ne font qu'un quart des dégâts et y perdent des hommes. Les héros restent la vraie parade.
+
+## Carte plus belle et montagnes à cols ✅
+
+- **Sol fondu** : les images de sol peintes se fondent entre elles (herbe dans le sable, prés dans l'herbe, roche dans l'herbe) au lieu de bords de cases nets ; le liseré des images est rogné.
+- **Massifs** : un bloc de 2 × 2 cases de montagne devient un seul grand pic.
+- **Chaînes de montagnes à cols** (comme dans Zeus) : une chaîne nord-sud coupe chaque carte (sauf l'archipel), percée de deux cols étroits de 2 à 3 cases, dont un sur la route d'entrée ; les hautes terres ont en plus une chaîne est-ouest avec son col. Les cols restent dégagés pour y poser une route, une porte ou une tour.

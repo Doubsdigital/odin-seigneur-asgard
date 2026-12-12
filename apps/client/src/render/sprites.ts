@@ -65,6 +65,33 @@ export class SpriteBank {
     }
   }
 
+  private readonly feathered = new Map<Texture, Texture>();
+
+  /**
+   * Image de sol aux bords fondus (opaque au centre, transparente au bord),
+   * agrandie : posée par-dessus les cases voisines d'un autre terrain, elle
+   * adoucit la limite (herbe qui gagne sur le sable, roche sur l'herbe…).
+   */
+  makeFeathered(
+    key: string,
+    center: { x: number; y: number },
+    pick = 0,
+    winter = false,
+  ): Sprite | null {
+    const found = this.find(key, pick, winter);
+    if (!found) return null;
+    let texture = this.feathered.get(found.texture);
+    if (!texture) {
+      texture = featherGround(found.texture);
+      this.feathered.set(found.texture, texture);
+    }
+    const sprite = new Sprite(texture);
+    sprite.anchor.set(0.5, 0.5);
+    sprite.scale.set((TILE_W * FEATHER_SPREAD) / texture.width);
+    sprite.position.set(center.x, center.y);
+    return sprite;
+  }
+
   has(key: string): boolean {
     return this.groups.has(key);
   }
@@ -133,5 +160,31 @@ function trimGround(texture: Texture): Texture {
   const sw = w * GROUND_KEEP;
   const sh = h * GROUND_KEEP;
   ctx.drawImage(source, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, w, h);
+  return PixiTexture.from(canvas);
+}
+
+/** Agrandissement des tuiles fondues : jusqu'où elles débordent sur les voisines. */
+const FEATHER_SPREAD = 1.9;
+
+function featherGround(texture: Texture): Texture {
+  const source = texture.source.resource as CanvasImageSource | undefined;
+  const w = texture.width;
+  const h = texture.height;
+  if (!source || typeof document === "undefined") return texture;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return texture;
+  ctx.drawImage(source, 0, 0, w, h);
+  // Masque elliptique : plein au centre, nul avant les bords du losange.
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.setTransform(1, 0, 0, h / w, 0, 0);
+  const g = ctx.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.3, "rgba(0,0,0,0.9)");
+  g.addColorStop(0.68, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, w);
   return PixiTexture.from(canvas);
 }

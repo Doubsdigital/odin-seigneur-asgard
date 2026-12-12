@@ -92,18 +92,24 @@ describe("biens et industrie", () => {
   it("la marchande dépose la laine dans les maisons, qui la consomment", () => {
     const rules = industryRules();
     const state = flatGame(rules);
-    village(state, rules, 2);
+    // Des maisons des deux côtés du marché : la marchande en croise quel que soit son chemin.
+    village(state, rules, 6);
     build(state, rules, "granary", 10, 3);
     build(state, rules, "market", 6, 3);
     const granary = buildingAt(state, 10, 3)!;
     granary.goods.food = 25;
     granary.goods.wool = 25;
-    runDays(state, rules, 30);
+    // Une maison au moins est vêtue de laine à un moment (elle la consomme ensuite).
+    let dressed = 0;
+    for (let d = 0; d < 30; d++) {
+      runDays(state, rules, 1);
+      dressed = Math.max(
+        dressed,
+        state.buildings.filter((b) => b.type === "house" && b.needsMet.includes("wool")).length,
+      );
+    }
     expect(granary.goods.wool).toBeLessThan(25);
-    const dressed = state.buildings.filter(
-      (b) => b.type === "house" && b.needsMet.includes("wool"),
-    );
-    expect(dressed.length).toBeGreaterThan(0);
+    expect(dressed).toBeGreaterThan(0);
   });
 
   it("la brasserie va chercher le miel et le transforme en hydromel", () => {

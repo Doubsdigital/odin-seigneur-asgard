@@ -54,6 +54,16 @@ import { drawGod, drawHero } from "./gods";
 /** Agrandissement des images de sol pour que les tuiles se recouvrent (pas de jointures). */
 const GROUND_OVERLAP = 1.04;
 
+/** Ordre des sols pour les fondus : un sol plus « fort » déborde sur les plus faibles. */
+const GROUND_RANK: Record<string, number> = {
+  "terrain/water": 0,
+  "terrain/sand": 1,
+  "terrain/grass": 2,
+  "terrain/meadow": 3,
+  "terrain/forest": 4,
+  "terrain/rock": 5,
+};
+
 const TERRAIN_KEYS: Record<number, string> = {
   [TERRAIN.Grass]: "terrain/grass",
   [TERRAIN.Water]: "terrain/water",
@@ -241,12 +251,38 @@ export class WorldRenderer {
       this.paintedGround.position.set(painted.x, painted.y);
       return;
     }
+    const keyAt = (x: number, y: number): string | undefined => {
+      const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
+      const sand = t === TERRAIN.Grass && this.nearWater(state, x, y);
+      return sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
+    };
+    const blends: Array<{ sprite: Sprite; rank: number }> = [];
     for (let y = 0; y < state.height; y++) {
       for (let x = 0; x < state.width; x++) {
         const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
         const sand = t === TERRAIN.Grass && this.nearWater(state, x, y);
         const n = hash2(x, y);
-        const key = sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
+        const key = keyAt(x, y);
+        // Sol fondu : ce terrain déborde en douceur sur les voisins moins « forts ».
+        if (key && this.sprites.has(key)) {
+          const rank = GROUND_RANK[key] ?? 0;
+          const spills = [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ].some(([dx, dy]) => {
+            const nx = x + dx!;
+            const ny = y + dy!;
+            if (nx < 0 || ny < 0 || nx >= state.width || ny >= state.height) return false;
+            const other = keyAt(nx, ny);
+            return other !== undefined && other !== key && (GROUND_RANK[other] ?? 0) < rank;
+          });
+          if (spills) {
+            const blend = this.sprites.makeFeathered(key, tileToWorld(x + 0.5, y + 0.5), n, winter);
+            if (blend) blends.push({ sprite: blend, rank });
+          }
+        }
         if (key && this.sprites.has(key)) {
           // Image du sol, centrée sur la tuile et un peu plus grande qu'elle :
           // les tuiles voisines se chevauchent et cachent leurs bords estompés.
@@ -271,6 +307,10 @@ export class WorldRenderer {
         }
       }
     }
+    // Fondus par-dessus toutes les tuiles de base.
+    // Les sols les plus « forts » en dernier, par-dessus les autres fondus.
+    blends.sort((a, b) => a.rank - b.rank);
+    for (const b of blends) this.terrainSprites.addChild(b.sprite);
   }
 
   /** Océan, falaises au bord de la carte, cascades et volcans. */
@@ -375,6 +415,7 @@ export class WorldRenderer {
       pick,
     });
 
+    const massif = new Set<number>();
     for (let y = 0; y < state.height; y++) {
       for (let x = 0; x < state.width; x++) {
         const t = state.terrain[tileIndex(state, x, y)];
@@ -415,7 +456,35 @@ export class WorldRenderer {
             draw: (g) => stump(g, x + 0.5, y + 0.55, winter),
           });
         } else if (t === TERRAIN.Mountain) {
+          if (massif.has(tileIndex(state, x, y))) continue;
           const a = hash2(x, y);
+          // Massif : un bloc de 2 × 2 cases de montagne devient un seul grand pic.
+          const block = [
+            [x + 1, y],
+            [x, y + 1],
+            [x + 1, y + 1],
+          ].every(
+            ([bx, by]) =>
+              bx! < state.width &&
+              by! < state.height &&
+              state.terrain[tileIndex(state, bx!, by!)] === TERRAIN.Mountain &&
+              !massif.has(tileIndex(state, bx!, by!)),
+          );
+          if (block && this.sprites.has("decor/mountain")) {
+            for (const [bx, by] of [
+              [x, y],
+              [x + 1, y],
+              [x, y + 1],
+              [x + 1, y + 1],
+            ])
+              massif.add(tileIndex(state, bx!, by!));
+            items.push({
+              depth: depthAt(x + 1, y + 1),
+              sprite: { key: "decor/mountain", size: 2, south: southCorner(x, y, 2), pick: a },
+              draw: (g) => mountain(g, x, y, 42 + a * 34, winter, a),
+            });
+            continue;
+          }
           items.push({
             depth: depthAt(x + 0.5, y + 0.5),
             sprite: decor(x, y, "decor/mountain", a),
