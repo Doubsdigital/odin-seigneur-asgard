@@ -6,7 +6,9 @@ import {
   getBuildingRule,
   hasLabourAccess,
   isEliteHouse,
+  entryNetwork,
   isHouse,
+  linkedToEntry,
   requirementMet,
   sanctuaryRemaining,
 } from "@odin/core";
@@ -37,6 +39,13 @@ export class InfoPanel {
 
     if (!building.hasRoad && rule.needsRoad) line(i18n.t("inspect.noRoad"), "warn");
     if (building.onStrike) line(i18n.t("inspect.onStrike"), "warn");
+    if (
+      isHouse(building, rules) &&
+      building.hasRoad &&
+      state.entry &&
+      !linkedToEntry(state, rules, entryNetwork(state, rules), building)
+    )
+      line(i18n.t("inspect.notLinked"), "warn");
 
     // Halle de héros : conditions d'arrivée, cochées une à une.
     const hero = rules.heroes?.find((h) => h.hallId === building.type);

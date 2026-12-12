@@ -429,7 +429,8 @@ export interface DifficultyRule {
 export interface Rules {
   version: number;
   time: { ticksPerDay: number; daysPerMonth: number; monthsPerYear: number };
-  map: { width: number; height: number };
+  /** `entryRoad: false` : pas de route d'entrée (cartes de test). */
+  map: { width: number; height: number; entryRoad?: boolean };
   startingTreasury: number;
   startingStock: ResourceAmounts;
   startingMood: number;
@@ -649,6 +650,12 @@ export function getDifficulty(rules: Rules, id: string): DifficultyRule {
 }
 
 /** Coût en pièces d'un bâtiment selon la difficulté. */
+/** Prix réellement payé par une cité du monde quand nous lui vendons (difficulté comprise). */
+export function salePrice(rules: Rules, difficulty: string, basePrice: number): number {
+  const percent = getDifficulty(rules, difficulty).tradePercent ?? 100;
+  return Math.max(1, Math.round((basePrice * percent) / 100));
+}
+
 export function buildingCost(rules: Rules, rule: BuildingRule, difficulty: string): number {
   return Math.round((rule.cost * getDifficulty(rules, difficulty).costPercent) / 100);
 }

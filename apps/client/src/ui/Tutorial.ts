@@ -9,14 +9,15 @@ import { el } from "./dom";
 
 interface Step {
   id: string;
-  done(state: GameState, rules: Rules): boolean;
+  /** `baseRoads` : chemins déjà posés au début (la route d'entrée). */
+  done(state: GameState, rules: Rules, baseRoads: number): boolean;
 }
 
 const count = (state: GameState, type: string): number =>
   state.buildings.filter((b) => b.type === type).length;
 
 const STEPS: Step[] = [
-  { id: "road", done: (s, r) => count(s, r.roadBuildingId) >= 5 },
+  { id: "road", done: (s, r, base) => count(s, r.roadBuildingId) >= base + 5 },
   { id: "houses", done: (s, r) => count(s, r.houseBuildingId) >= 4 },
   { id: "well", done: (s) => count(s, "well") >= 1 },
   { id: "royalHall", done: (s) => count(s, "royal_hall") >= 1 },
@@ -38,6 +39,8 @@ export class Tutorial {
   private finishedShown = false;
   /** Au moins une étape a été montrée pendant cette partie. */
   private sawStep = false;
+  /** Chemins présents quand le tutoriel commence (route d'entrée offerte). */
+  private baseRoads: number | null = null;
 
   constructor(
     private readonly host: HTMLElement,
@@ -48,12 +51,15 @@ export class Tutorial {
     this.enabled = enabled;
     this.finishedShown = false;
     this.sawStep = false;
+    this.baseRoads = null;
     if (!enabled) this.host.hidden = true;
   }
 
   update(state: GameState, rules: Rules, i18n: Translator): void {
     if (!this.enabled) return;
-    const step = STEPS.find((s) => !s.done(state, rules));
+    this.baseRoads ??= count(state, rules.roadBuildingId);
+    const base = this.baseRoads;
+    const step = STEPS.find((s) => !s.done(state, rules, base));
     // Partie déjà avancée : inutile d'annoncer la fin d'un tutoriel jamais suivi.
     if (!step && !this.sawStep) {
       this.setEnabled(false);

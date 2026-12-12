@@ -26,7 +26,7 @@ const seed = Number(process.argv[3] ?? 1);
 const difficulty = process.argv[4];
 
 const state = createGame(rules, difficulty ? { seed, difficulty } : { seed });
-prepareReferenceMap(state);
+prepareReferenceMap(state, rules);
 const builder = new ReferenceBuilder();
 
 const { ticksPerDay, daysPerMonth, monthsPerYear } = rules.time;

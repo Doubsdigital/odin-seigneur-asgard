@@ -102,7 +102,7 @@
     "title": "The völva's advice",
     "skip": "Hide advice",
     "done": "The advice is over. May the gods keep you!",
-    "road": "Draw a road: open “Roads” in the right panel and drag across the map. Every building must touch a road.",
+    "road": "A road comes in from outside (green-banner post): settlers and traders arrive by it, and emigrants leave by the red banner. Draw a road branching off it: open “Roads” in the right panel and drag across the map.",
     "houses": "Place 4 houses along the road. Settlers will move in.",
     "well": "Build a well near the houses: with water they become cottages.",
     "woodcutter": "Wood is used to build and to keep warm in winter. Build a woodcutter near a forest, on a road that passes near houses (its recruiter must find workers there).",
@@ -445,7 +445,8 @@
     "reqStock": "{min} {resource} in store",
     "reqBuilding": "a building: {building}",
     "reqElite": "{min} nobles",
-    "reqFavor": "{god}'s favor at {min}"
+    "reqFavor": "{god}'s favor at {min}",
+    "notLinked": "Not linked to the entry road (green-banner post at the map edge): no settlers can come and live here."
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",

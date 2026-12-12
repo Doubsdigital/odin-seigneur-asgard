@@ -170,3 +170,14 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Difficulté : prix de vente × 110 % (Novice) … 70 % (Ase).
 - Équilibrage (cité de référence, 5 ans, graines 1, 7 et 42) : Novice, Mortel,
   Héros et Géant gagnent ; Ase n'est jamais gagné (test automatique).
+
+## Route d'entrée, prix affichés, vitesse ✅
+
+- Chaque carte commence avec une route qui vient du bord est (poteau à
+  bannière verte) et repart par un autre bord (bannière rouge). Les colons et
+  les marchands arrivent par l'entrée en suivant les chemins ; les émigrants
+  partent par la sortie. Une maison non reliée à cette route ne reçoit pas de colons.
+- L'écran « Monde » affiche le prix réellement payé (difficulté comprise).
+- Vitesse : 50 % par défaut = l'ancienne vitesse 10 % (personnages bien plus lents).
+- Équilibrage laissé aux vraies parties : la cité de référence ne gagne pas
+  forcément au Géant ; seul le Mortel doit prospérer et Ase ne doit pas être gagné.

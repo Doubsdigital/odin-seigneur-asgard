@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 export const TERRAIN = {
   Grass: 0,
@@ -117,6 +117,8 @@ export type WalkerKind =
   | "recruiter"
   | "settler"
   | "emigrant"
+  /** Marchand étranger : entre par la route d'entrée, passe au comptoir, repart. */
+  | "trader"
   /** Bûcheron, chasseur, pêcheur, carrier, mineur, fermier : sort travailler. */
   | "gatherer"
   /** Acheteur du marché : va chercher la nourriture au grenier. */
@@ -275,6 +277,10 @@ export interface GameState {
   /** Tribut payé (événement émis au tick suivant). */
   pendingTribute: boolean;
   world: WorldState;
+  /** Bord de carte par où arrivent colons et marchands (null : pas de route d'entrée). */
+  entry: { x: number; y: number } | null;
+  /** Bord de carte par où partent émigrants et marchands. */
+  exit: { x: number; y: number } | null;
   nextMonsterId: number;
   animals: Animal[];
   nextAnimalId: number;

@@ -262,7 +262,15 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
   return OK;
 }
 
-function placeBuilding(state: GameState, rules: Rules, type: string, x: number, y: number): void {
+/** Pose un bâtiment (déjà validé). `free` : sans payer (route d'entrée du début de partie). */
+export function placeBuilding(
+  state: GameState,
+  rules: Rules,
+  type: string,
+  x: number,
+  y: number,
+  free = false,
+): void {
   const rule = getBuildingRule(rules, type);
   const building: Building = {
     id: state.nextBuildingId++,
@@ -300,10 +308,12 @@ function placeBuilding(state: GameState, rules: Rules, type: string, x: number, 
       state.occupancy[tileIndex(state, x + dx, y + dy)] = building.id;
     }
   }
-  state.city.treasury -= buildingCost(rules, rule, state.city.difficulty);
-  for (const r of RESOURCES) {
-    const amount = rule.materials?.[r] ?? 0;
-    if (amount > 0) takeStock(state, rules, r, amount);
+  if (!free) {
+    state.city.treasury -= buildingCost(rules, rule, state.city.difficulty);
+    for (const r of RESOURCES) {
+      const amount = rule.materials?.[r] ?? 0;
+      if (amount > 0) takeStock(state, rules, r, amount);
+    }
   }
   // Une souche sous le bâtiment ne repoussera pas.
   for (let dy = 0; dy < rule.size; dy++) {

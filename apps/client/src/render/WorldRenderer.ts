@@ -457,6 +457,17 @@ export class WorldRenderer {
       drawGod(g, a.god, c.x, c.y + Math.sin(now / 250 + a.id) * 1.5, now);
     }
 
+    // Poteaux de la route d'entrée (bannière verte) et de sortie (bannière rouge).
+    for (const [spot, color] of [
+      [state.entry, 0x3f8f4f],
+      [state.exit, 0xb5402e],
+    ] as const) {
+      if (!spot) continue;
+      const c = tileToWorld(spot.x + 0.5, spot.y + 0.5);
+      g.rect(c.x + 10, c.y - 34, 2.5, 34).fill({ color: 0x553820 });
+      g.poly([c.x + 12.5, c.y - 34, c.x + 28, c.y - 29, c.x + 12.5, c.y - 23]).fill({ color });
+    }
+
     // Héros présents (ceux en quête ne sont pas sur la carte).
     for (const h of state.heroes) {
       if (h.awayUntil > 0) continue;

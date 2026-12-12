@@ -3,13 +3,18 @@
  * indépendamment des images par seconde de l'écran.
  */
 
-/** Ticks par seconde à la vitesse 100 % (un jour de jeu ≈ 1,25 s, un personnage ≈ 4 cases/s). */
-export const BASE_TICKS_PER_SECOND = 16;
+/**
+ * Ticks par seconde à la vitesse affichée 100 %. Calibrage demandé : la vitesse
+ * par défaut (50 %) est l'ancienne vitesse 10 % (1,6 tick/s), donc 100 % = 3,2.
+ */
+export const BASE_TICKS_PER_SECOND = 3.2;
+/** Vitesse au lancement d'une partie. */
+export const DEFAULT_SPEED = 0.5;
 const MAX_TICKS_PER_FRAME = 60;
 
 export class FixedLoop {
   /** 0 = pause, 0,1 à 1 = 10 % à 100 %, au-delà = accéléré. */
-  speed = 1;
+  speed = DEFAULT_SPEED;
   private accumulator = 0;
   private last = 0;
   private running = false;

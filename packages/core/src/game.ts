@@ -2,6 +2,7 @@
 
 import { seedToRngState } from "./rng";
 import { RESOURCES } from "./rules";
+import { layEntryRoad } from "./world/entry";
 import type { Resource, Rules } from "./rules";
 import { SCHEMA_VERSION } from "./state";
 import type { GameState } from "./state";
@@ -21,7 +22,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     RESOURCES.map((r) => [r, rules.startingStock[r] ?? 0]),
   ) as Record<Resource, number>;
 
-  return {
+  const state: GameState = {
     schemaVersion: SCHEMA_VERSION,
     seed: options.seed,
     rngState: rng.rngState,
@@ -53,6 +54,8 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     invasion: null,
     invasionsRepelled: 0,
     pendingTribute: false,
+    entry: null,
+    exit: null,
     world: { routes: [...(rules.world.startRoutes ?? [])], traded: {}, orders: {} },
     nextMonsterId: 1,
     animals: [],
@@ -84,4 +87,6 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
       lastMonth: { taxes: 0, wages: 0, trade: 0, balance: 0 },
     },
   };
+  layEntryRoad(state, rules);
+  return state;
 }

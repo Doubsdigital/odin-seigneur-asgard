@@ -19,7 +19,7 @@ describe("règles par défaut", () => {
     for (const seed of [1, 7, 42]) {
       const rules = defaultRules;
       const state = createGame(rules, { seed });
-      prepareReferenceMap(state);
+      prepareReferenceMap(state, rules);
       const builder = new ReferenceBuilder();
       const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
       // Meilleur nombre de maisons de niveau 3+ sur les deux derniers mois : une
@@ -47,7 +47,7 @@ describe("règles par défaut", () => {
     (seed) => {
       const rules = defaultRules;
       const state = createGame(rules, { seed, difficulty: "olympian" });
-      prepareReferenceMap(state);
+      prepareReferenceMap(state, rules);
       const builder = new ReferenceBuilder();
       const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
       for (let d = 0; d < days && state.outcome === "playing"; d++) {

@@ -12,6 +12,7 @@ import {
   getHousingLevel,
   getTaxSetting,
   getWageSetting,
+  salePrice,
 } from "../rules";
 import type { Rules } from "../rules";
 import { isEliteHouse, isHouse } from "../state";
@@ -20,6 +21,7 @@ import type { GameDate } from "../time";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
 import { addStock, takeStock } from "./stock";
+import { sendTrader } from "./walkers";
 
 export function runMonthlyEconomy(
   state: GameState,
@@ -85,7 +87,6 @@ export function worldTrade(state: GameState, rules: Rules, date: GameDate): numb
     if (!trade || b.onStrike || !b.hasRoad) continue;
     capacity += Math.floor((trade.unitsPerMonth * efficiencyPercent(b, rules)) / 100);
   }
-  const sellPercent = getDifficulty(rules, state.city.difficulty).tradePercent ?? 100;
   const partners = rules.world.cities.filter((c) => world.routes.includes(c.id));
   let net = 0;
   for (const resource of RESOURCES) {
@@ -96,6 +97,7 @@ export function worldTrade(state: GameState, rules: Rules, date: GameDate): numb
       .map((c) => ({ city: c.id, offer: c[side][resource] }))
       .filter((o): o is { city: string; offer: { price: number; perYear: number } } => !!o.offer)
       .sort((a, b) =>
+        // Le pourcentage de difficulté ne change pas l'ordre des prix.
         order.mode === "sell" ? b.offer.price - a.offer.price : a.offer.price - b.offer.price,
       );
     for (const { city, offer } of offers) {
@@ -106,7 +108,7 @@ export function worldTrade(state: GameState, rules: Rules, date: GameDate): numb
         units = Math.min(capacity, left, Math.max(0, state.city.stock[resource] - order.keep));
         if (units <= 0) continue;
         takeStock(state, rules, resource, units);
-        net += Math.floor((units * offer.price * sellPercent) / 100);
+        net += units * salePrice(rules, state.city.difficulty, offer.price);
       } else {
         const want = Math.max(0, order.keep - state.city.stock[resource]);
         const affordable = Math.floor(Math.max(0, state.city.treasury + net) / offer.price);
@@ -119,6 +121,11 @@ export function worldTrade(state: GameState, rules: Rules, date: GameDate): numb
       world.traded[key] = (world.traded[key] ?? 0) + units;
       capacity -= units;
     }
+  }
+  // Un marchand par mois de commerce, pour le voir passer sur la route d'entrée.
+  if (Object.keys(world.orders).length > 0 && partners.length > 0) {
+    const post = state.buildings.find((b) => getBuildingRule(rules, b.type).trade && b.hasRoad);
+    if (post) sendTrader(state, rules, post);
   }
   return net;
 }

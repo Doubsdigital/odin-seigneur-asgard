@@ -2,8 +2,9 @@
  * Migrations : les colons arrivent si la cité est attirante et repartent si le
  * moral s'effondre (ce qui vide les ateliers → pénurie d'ouvriers → spirale).
  *
- * Les colons marchent depuis le bord de la carte et ne s'installent qu'en
- * arrivant ; les émigrants repartent à pied (voir walkers.ts).
+ * Les colons arrivent par la route d'entrée de la carte et ne s'installent
+ * qu'en arrivant : une maison non reliée à cette route n'en reçoit pas. Les
+ * émigrants repartent à pied par la sortie (voir walkers.ts).
  */
 
 import { getDifficulty, getHousingLevel, getWageSetting } from "../rules";
@@ -11,6 +12,7 @@ import type { Rules } from "../rules";
 import { isEliteHouse, isHouse } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
+import { entryNetwork, linkedToEntry } from "../world/entry";
 import { sendEmigrants, sendSettlers } from "./walkers";
 
 export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext): void {
@@ -27,9 +29,11 @@ export function updatePopulation(state: GameState, rules: Rules, ctx: DayContext
     unemployed * 100 > workforce * p.unemploymentBlockPercent;
   if (state.city.mood >= p.immigrationMinMood && !lowWages && !tooManyJobless) {
     let arrivals = p.immigrationPerDay;
+    const network = state.entry ? entryNetwork(state, rules) : null;
     for (const house of houses) {
       if (arrivals === 0) break;
       if (!house.hasRoad) continue;
+      if (network && !linkedToEntry(state, rules, network, house)) continue;
       // Les notables ne s'installent que dans un quartier assez beau.
       const level = getHousingLevel(rules, house.level);
       if (isEliteHouse(house, rules) && house.appeal < (level.minAppeal ?? 0)) continue;

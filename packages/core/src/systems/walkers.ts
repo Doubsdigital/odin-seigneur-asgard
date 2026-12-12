@@ -455,11 +455,34 @@ function nearestEdge(state: GameState, b: Building): [number, number] {
 
 /** Un groupe de colons part du bord de la carte vers cette maison. */
 export function sendSettlers(state: GameState, rules: Rules, house: Building, count: number): void {
-  const [ex, ey] = nearestEdge(state, house);
+  const [ex, ey] = state.entry ? [state.entry.x, state.entry.y] : nearestEdge(state, house);
   const w = newWalker(state, rules, "settler", 0, ex, ey);
+  if (state.entry) {
+    // Par les routes depuis l'entrée jusqu'à la porte de la maison.
+    const path = findRoadPath(state, rules, [ex, ey], accessTiles(state, rules, house), 4000);
+    if (path) w.path = path.slice(2);
+  }
   w.target = house.id;
   w.amount = count;
   house.incoming += count;
+  state.walkers.push(w);
+}
+
+/**
+ * Un marchand étranger entre par la route d'entrée, passe au comptoir et
+ * repart par la sortie (le commerce lui-même se règle chaque mois).
+ */
+export function sendTrader(state: GameState, rules: Rules, post: Building): void {
+  const entry = state.entry;
+  const exit = state.exit;
+  if (!entry || !exit) return;
+  const doors = accessTiles(state, rules, post);
+  const inbound = findRoadPath(state, rules, [entry.x, entry.y], doors, 4000);
+  if (!inbound) return;
+  const last = inbound.slice(-2);
+  const outbound = findRoadPath(state, rules, last, [exit.x, exit.y], 4000) ?? [];
+  const w = newWalker(state, rules, "trader", post.id, entry.x, entry.y);
+  w.path = [...inbound.slice(2), ...outbound.slice(2)];
   state.walkers.push(w);
 }
 
@@ -471,7 +494,19 @@ export function sendEmigrants(
   count: number,
 ): void {
   const w = newWalker(state, rules, "emigrant", 0, house.x, house.y);
-  w.path = nearestEdge(state, house);
+  const exit = state.exit;
+  const road = exit
+    ? findRoadPath(state, rules, accessTiles(state, rules, house), [exit.x, exit.y], 4000)
+    : null;
+  if (road) {
+    // Par les routes jusqu'à la sortie de la carte.
+    w.x = road[0]!;
+    w.y = road[1]!;
+    w.path = road.slice(2);
+    w.target = 1;
+  } else {
+    w.path = exit ? [exit.x, exit.y] : nearestEdge(state, house);
+  }
   w.amount = count;
   state.walkers.push(w);
 }
@@ -506,7 +541,10 @@ function moveWalker(state: GameState, rules: Rules, w: Walker, ctx: Tick): boole
     case "settler":
       return stepSettler(state, rules, w, ctx.byId);
     case "emigrant":
+      if (w.target === 1) return followPath(w);
       return stepTowards(w, w.path[0] ?? 0, w.path[1] ?? 0);
+    case "trader":
+      return followPath(w);
   }
 }
 
@@ -817,6 +855,7 @@ function walkHome(state: GameState, rules: Rules, w: Walker, home: Building): bo
 function stepSettler(state: GameState, rules: Rules, w: Walker, byId: ById): boolean {
   const house = byId.get(w.target);
   if (!house) return false;
+  if (followPath(w)) return true;
   const tx = Math.max(house.x, Math.min(house.x + house.size - 1, w.x));
   const ty = Math.max(house.y, Math.min(house.y + house.size - 1, w.y));
   if (tx === w.x && ty === w.y) {

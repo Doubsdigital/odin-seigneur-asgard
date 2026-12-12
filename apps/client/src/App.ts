@@ -10,7 +10,7 @@ import type { Locale, Translator } from "@odin/i18n";
 import { INSPECT } from "./input/tools";
 import type { Tool } from "./input/tools";
 import { PointerController } from "./input/PointerController";
-import { FixedLoop } from "./loop/FixedLoop";
+import { DEFAULT_SPEED, FixedLoop } from "./loop/FixedLoop";
 import type { Vec } from "./render/iso";
 import { WorldRenderer, actionRadius } from "./render/WorldRenderer";
 import type { Preview } from "./render/WorldRenderer";
@@ -52,7 +52,7 @@ export class App {
   private lastHudRefresh = 0;
   private openPanel: OpenPanel = null;
   /** Vitesse à restaurer quand une fenêtre se ferme. */
-  private resumeSpeed = 1;
+  private resumeSpeed = DEFAULT_SPEED;
   /** Faux tant que le joueur n'a pas quitté le menu principal : rien à sauvegarder. */
   private playing = false;
 
@@ -140,7 +140,7 @@ export class App {
     const { ReferenceBuilder, prepareReferenceMap } = await import("@odin/data");
     const { step } = await import("@odin/core");
     const state = createGame(this.rules, { seed: 1 });
-    prepareReferenceMap(state);
+    prepareReferenceMap(state, this.rules);
     const builder = new ReferenceBuilder();
     const perDay = this.rules.time.ticksPerDay;
     for (let t = 0; t < days * perDay; t++) {
@@ -151,7 +151,7 @@ export class App {
     this.playing = true;
     this.centerOnCity();
     this.modal.close();
-    this.setSpeed(1);
+    this.setSpeed(DEFAULT_SPEED);
   }
 
   // --- Session -------------------------------------------------------------
@@ -197,7 +197,7 @@ export class App {
     this.selectTool(INSPECT);
     this.centerOnCity();
     this.modal.close();
-    this.setSpeed(1);
+    this.setSpeed(DEFAULT_SPEED);
   }
 
   private autosave(): void {
@@ -238,7 +238,7 @@ export class App {
     content: Node[],
     options: { wide?: boolean; dismissable?: boolean } = {},
   ): void {
-    if (!this.modal.isOpen) this.resumeSpeed = this.loop.speed || 1;
+    if (!this.modal.isOpen) this.resumeSpeed = this.loop.speed || DEFAULT_SPEED;
     this.setSpeed(0);
     this.modal.open(content, {
       ...options,

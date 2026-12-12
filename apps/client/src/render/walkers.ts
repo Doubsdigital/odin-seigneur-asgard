@@ -74,6 +74,8 @@ function lookFor(w: Walker, job: GatherSource | undefined): Look {
       return { body: 0x8a7a50, item: 0xa88b62 };
     case "emigrant":
       return { body: 0x707070, item: 0x6a6a6a };
+    case "trader":
+      return { body: 0x2f5a8a, hat: 0xb5402e, item: 0xd9a441 };
   }
   return { body: 0x888888 };
 }
@@ -138,6 +140,11 @@ export function drawWalker(
     g.roundRect(X(-1), Y(-18), 7 * S, 6 * S, S)
       .fill({ color })
       .stroke({ width: 1, color: shade(color, 0.6) });
+  } else if (w.kind === "trader") {
+    // Ballot de marchandises sur le dos.
+    g.roundRect(X(-1.5), Y(-19), 8 * S, 7 * S, S)
+      .fill({ color: 0xd9a441 })
+      .stroke({ width: 1, color: 0x7a5a20 });
   } else if (w.kind === "settler" || w.kind === "emigrant") {
     // Baluchon d'autant plus gros que le groupe est nombreux.
     const size = 3 + Math.min(4, w.amount / 2);

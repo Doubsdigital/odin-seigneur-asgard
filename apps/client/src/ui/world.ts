@@ -4,7 +4,7 @@
  * commerce de chaque ressource.
  */
 
-import { RESOURCES } from "@odin/core";
+import { RESOURCES, salePrice } from "@odin/core";
 import type { GameState, Resource, Rules, WorldCityRule } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -130,6 +130,7 @@ function map(state: GameState, rules: Rules, i18n: Translator, a: WorldActions):
 
 function offers(
   state: GameState,
+  rules: Rules,
   c: WorldCityRule,
   side: "buys" | "sells",
   i18n: Translator,
@@ -138,8 +139,10 @@ function offers(
     const o = c[side][r];
     if (!o) return [];
     const left = Math.max(0, o.perYear - (state.world.traded[`${c.id}:${r}`] ?? 0));
+    // Prix réellement payé (le niveau de difficulté est déjà compris).
+    const price = side === "buys" ? salePrice(rules, state.city.difficulty, o.price) : o.price;
     return [
-      `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)} ${o.price} ${GOLD} (${i18n.t("world.left", { left, max: o.perYear })})`,
+      `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)} ${price} ${GOLD} (${i18n.t("world.left", { left, max: o.perYear })})`,
     ];
   });
   return parts.length > 0 ? parts.join(" · ") : "—";
@@ -158,8 +161,8 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
     return nodes;
   }
   nodes.push(
-    el("p", {}, `📥 ${i18n.t("world.buys")} : ${offers(state, c, "buys", i18n)}`),
-    el("p", {}, `📤 ${i18n.t("world.sells")} : ${offers(state, c, "sells", i18n)}`),
+    el("p", {}, `📥 ${i18n.t("world.buys")} : ${offers(state, rules, c, "buys", i18n)}`),
+    el("p", {}, `📤 ${i18n.t("world.sells")} : ${offers(state, rules, c, "sells", i18n)}`),
   );
   if (open) {
     nodes.push(el("p", { class: "good" }, `⛵ ${i18n.t("world.routeOpen")}`));
@@ -180,7 +183,11 @@ function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActi
 function bestPrice(state: GameState, rules: Rules, r: Resource, side: "buys" | "sells"): string {
   const prices = rules.world.cities
     .filter((c) => state.world.routes.includes(c.id))
-    .flatMap((c) => (c[side][r] ? [c[side][r].price] : []));
+    .flatMap((c) => {
+      const o = c[side][r];
+      if (!o) return [];
+      return [side === "buys" ? salePrice(rules, state.city.difficulty, o.price) : o.price];
+    });
   if (prices.length === 0) return "—";
   return `${side === "buys" ? Math.max(...prices) : Math.min(...prices)} ${GOLD}`;
 }

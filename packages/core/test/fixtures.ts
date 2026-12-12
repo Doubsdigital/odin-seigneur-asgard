@@ -10,7 +10,7 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
   return {
     version: 1,
     time: { ticksPerDay: 1, daysPerMonth: 10, monthsPerYear: 12 },
-    map: { width: 24, height: 24 },
+    map: { width: 24, height: 24, entryRoad: false },
     startingTreasury: 10_000,
     startingMood: 60,
     houseBuildingId: "house",

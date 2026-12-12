@@ -102,7 +102,7 @@
     "title": "Conseil de la völva",
     "skip": "Masquer les conseils",
     "done": "Les conseils sont terminés. Que les dieux vous gardent !",
-    "road": "Tracez un chemin : ouvrez « Routes » dans le panneau de droite et glissez sur la carte. Tout bâtiment doit toucher un chemin.",
+    "road": "Une route vient de l'extérieur (poteau à bannière verte) : c'est par elle qu'arrivent colons et marchands, et les émigrants repartent par la bannière rouge. Tracez un chemin qui part de cette route : ouvrez « Routes » dans le panneau de droite et glissez sur la carte.",
     "houses": "Placez 4 habitations le long du chemin. Les colons viendront s'y installer.",
     "well": "Construisez un puits près des maisons : avec l'eau, elles deviennent des chaumières.",
     "woodcutter": "Le bois sert à bâtir et à se chauffer l'hiver. Construisez un bûcheron près d'une forêt, au bord d'un chemin qui passe près des maisons (son recruteur doit y trouver des ouvriers).",
@@ -445,7 +445,8 @@
     "reqStock": "{min} {resource} en réserve",
     "reqBuilding": "un bâtiment : {building}",
     "reqElite": "{min} notables",
-    "reqFavor": "faveur de {god} à {min}"
+    "reqFavor": "faveur de {god} à {min}",
+    "notLinked": "Pas reliée à la route d'entrée (poteau à bannière verte au bord de la carte) : aucun colon ne peut venir s'y installer."
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",

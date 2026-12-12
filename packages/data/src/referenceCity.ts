@@ -6,7 +6,16 @@
  * qu'un joueur normal n'y arriverait pas non plus.
  */
 
-import { TERRAIN, applyCommand, buildingAt, cityDefense, tileIndex } from "@odin/core";
+import {
+  TERRAIN,
+  applyCommand,
+  buildingAt,
+  buildingCost,
+  cityDefense,
+  layRoad,
+  removeBuilding,
+  tileIndex,
+} from "@odin/core";
 import type { GameState, Resource, Rules } from "@odin/core";
 
 export interface PlannedBuild {
@@ -16,7 +25,7 @@ export interface PlannedBuild {
 }
 
 /** Carte de test : herbe, rivage à l'ouest, forêt et rochers à l'est. */
-export function prepareReferenceMap(state: GameState): void {
+export function prepareReferenceMap(state: GameState, rules: Rules): void {
   state.terrain = state.terrain.map(() => TERRAIN.Grass);
   const set = (x: number, y: number, t: (typeof TERRAIN)[keyof typeof TERRAIN]): void => {
     state.terrain[tileIndex(state, x, y)] = t;
@@ -27,6 +36,14 @@ export function prepareReferenceMap(state: GameState): void {
   }
   for (let y = 0; y < 10; y++) for (let x = 40; x < 46; x++) set(x, y, TERRAIN.Forest);
   for (let y = 16; y < 26; y++) for (let x = 40; x < 46; x++) set(x, y, TERRAIN.Rock);
+  // Route d'entrée propre à cette carte : de l'est (rangée 27) vers le nord (colonne 39).
+  for (const b of [...state.buildings]) removeBuilding(state, b);
+  const tiles: Array<[number, number]> = [];
+  for (let x = state.width - 1; x >= 39; x--) tiles.push([x, 27]);
+  for (let y = 26; y >= 0; y--) tiles.push([39, y]);
+  layRoad(state, rules, tiles);
+  state.entry = { x: state.width - 1, y: 27 };
+  state.exit = { x: 39, y: 0 };
 }
 
 /** Plan dans l'ordre de priorité : on ne construit que quand l'or et les matériaux suffisent. */
@@ -160,6 +177,8 @@ const SELL_ORDERS: Array<[Resource, number]> = [
   ["oil", 100],
   ["weapons", 150],
 ];
+/** Or gardé de côté pour les salaires (on ne construit pas en dessous). */
+const SAFETY_RESERVE = 250;
 const ROUTES = ["kaupang", "hedeby", "birka"];
 
 /**
@@ -206,6 +225,16 @@ export class ReferenceBuilder {
       applyCommand(state, rules, { type: "payTribute" });
     for (const next of this.plan) {
       if (isBuilt(state, next)) continue;
+      // Comme un joueur prudent : garder une réserve pour les salaires.
+      const rule = rules.buildings.find((b) => b.id === next.building);
+      if (
+        rule &&
+        next.building !== rules.roadBuildingId &&
+        next.building !== rules.houseBuildingId &&
+        next.building !== "watch_house" &&
+        state.city.treasury - buildingCost(rules, rule, state.city.difficulty) < SAFETY_RESERVE
+      )
+        return;
       const result = applyCommand(state, rules, { type: "build", ...next });
       if (
         !result.ok &&
