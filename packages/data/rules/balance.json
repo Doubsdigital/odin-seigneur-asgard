@@ -164,19 +164,6 @@
     "coldMoodPenalty": 20,
     "coldDiseaseRisk": 15
   },
-  "trade": {
-    "prices": {
-      "wood": 1,
-      "stone": 2,
-      "iron": 4,
-      "wool": 2,
-      "honey": 2,
-      "mead": 5,
-      "oil": 3,
-      "weapons": 8
-    },
-    "reserve": 200
-  },
   "religion": {
     "startingFavor": 50,
     "maxFavor": 100,
@@ -216,7 +203,8 @@
         "taxMoodDelta": [6, 4, 4, 0, 2, 4],
         "workforcePercent": [42, 46, 49, 52, 55, 57],
         "invasionPercent": 75,
-        "tributePercent": 33
+        "tributePercent": 33,
+        "tradePercent": 110
       },
       {
         "id": "mortal",
@@ -229,7 +217,8 @@
         "taxMoodDelta": [0, 0, 0, 0, 0, 0],
         "workforcePercent": [37, 41, 44, 47, 50, 52],
         "invasionPercent": 100,
-        "tributePercent": 100
+        "tributePercent": 100,
+        "tradePercent": 100
       },
       {
         "id": "hero",
@@ -242,7 +231,8 @@
         "taxMoodDelta": [-2, 0, 0, -2, -2, -2],
         "workforcePercent": [32, 36, 39, 42, 45, 47],
         "invasionPercent": 113,
-        "tributePercent": 133
+        "tributePercent": 133,
+        "tradePercent": 100
       },
       {
         "id": "titan",
@@ -255,7 +245,8 @@
         "taxMoodDelta": [-4, -2, 0, -4, -4, -4],
         "workforcePercent": [29, 33, 36, 39, 42, 44],
         "invasionPercent": 125,
-        "tributePercent": 167
+        "tributePercent": 167,
+        "tradePercent": 100
       },
       {
         "id": "olympian",
@@ -268,7 +259,8 @@
         "taxMoodDelta": [-6, -2, 0, -6, -6, -6],
         "workforcePercent": [27, 31, 34, 37, 40, 42],
         "invasionPercent": 150,
-        "tributePercent": 233
+        "tributePercent": 233,
+        "tradePercent": 70
       }
     ]
   },

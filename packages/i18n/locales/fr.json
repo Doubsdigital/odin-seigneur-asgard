@@ -521,7 +521,11 @@
     "helpNotReady": "Ce dieu a déjà aidé la cité : il faut attendre.",
     "noQuest": "Aucune quête en attente.",
     "heroNotHere": "Ce héros n'est pas dans la cité.",
-    "noInvasion": "Aucun pillard annoncé."
+    "noInvasion": "Aucun pillard annoncé.",
+    "unknownCity": "Cité inconnue.",
+    "noTrade": "Pas de commerce possible avec cette cité.",
+    "routeAlreadyOpen": "Cette route est déjà ouverte.",
+    "unknownResource": "Ressource inconnue."
   },
   "walker": {
     "market": "La marchande",
@@ -575,6 +579,9 @@
     },
     "army": {
       "title": "Armée"
+    },
+    "world": {
+      "title": "Monde"
     },
     "gods": {
       "title": "Dieux"
@@ -691,5 +698,70 @@
     "weWin": "Notre force suffit pour les repousser.",
     "weLose": "Nous sommes trop faibles : ils pilleront le trésor et brûleront des bâtiments.",
     "payTribute": "Payer le tribut ({gold}) pour qu'ils repartent"
+  },
+  "world": {
+    "hint": "Ouvrez des routes commerciales vers les cités du monde, puis réglez ce que vos comptoirs vendent ou achètent chaque mois. Chaque cité limite ses quantités par an.",
+    "noPost": "Il faut un comptoir (au bord de l'eau) pour commercer.",
+    "home": "Votre cité",
+    "pick": "Touchez une cité sur la carte pour voir ce qu'elle achète et vend.",
+    "attitude": {
+      "friendly": "amie",
+      "neutral": "neutre",
+      "rival": "rivale"
+    },
+    "noTrade": "Cité rivale : aucun commerce possible.",
+    "buys": "Nous achète",
+    "sells": "Nous vend",
+    "left": "encore {left} / {max} cette année",
+    "routeOpen": "Route commerciale ouverte.",
+    "openRoute": "Ouvrir la route ({cost} ⛁)",
+    "routeOpened": "Route commerciale ouverte vers {city} !",
+    "ordersTitle": "Ordres de commerce",
+    "ordersHint": "Vendre : le comptoir vend tout ce qui dépasse le seuil. Acheter : il achète jusqu'au seuil.",
+    "resource": "Ressource",
+    "stock": "Stock",
+    "mode": "Ordre",
+    "keep": "Seuil",
+    "sellPrice": "Vente",
+    "buyPrice": "Achat",
+    "order": {
+      "none": "—",
+      "sell": "Vendre",
+      "buy": "Acheter"
+    }
+  },
+  "city": {
+    "kaupang": {
+      "name": "Kaupang",
+      "desc": "Marché du sud de la Norvège, tout proche : achète bois et huile, vend pierre, fer et laine."
+    },
+    "hedeby": {
+      "name": "Hedeby",
+      "desc": "Grand marché danois : avide d'armes, d'hydromel et de laine ; vend fer, vivres et pierre."
+    },
+    "birka": {
+      "name": "Birka",
+      "desc": "Comptoir suédois du lac Mälar : achète miel, hydromel et armes ; vend laine, huile et vivres."
+    },
+    "jorvik": {
+      "name": "Jorvik",
+      "desc": "Royaume viking d'York : manque de bois et de pierre ; vend laine, vivres et fer."
+    },
+    "dyflin": {
+      "name": "Dyflin",
+      "desc": "Port viking d'Irlande : achète armes et huile ; vend vivres et miel."
+    },
+    "holmgard": {
+      "name": "Holmgard",
+      "desc": "Cité des Rus', lointaine : paie cher armes, laine et hydromel ; vend miel, huile et fer."
+    },
+    "miklagard": {
+      "name": "Miklagard",
+      "desc": "La grande cité de l'empereur, au bout du monde : paie très cher armes, huile et miel ; vend hydromel et fer."
+    },
+    "jomsborg": {
+      "name": "Jomsborg",
+      "desc": "Forteresse des Jomsvikings : des pillards, pas des marchands."
+    }
   }
 }

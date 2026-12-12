@@ -248,6 +248,36 @@ export interface HeroRule {
 }
 
 /** Quêtes des dieux : envoyer tel héros accomplir un exploit. */
+/** Ce qu'une cité étrangère achète ou vend : prix unitaire et quantité par an. */
+export interface TradeOffer {
+  price: number;
+  perYear: number;
+}
+
+export type CityAttitude = "friendly" | "neutral" | "rival";
+
+/** Cité du monde (Hedeby, Birka, Dyflin…), placée sur la carte du monde (0–100). */
+export interface WorldCityRule {
+  id: string;
+  x: number;
+  y: number;
+  attitude: CityAttitude;
+  /** Prix d'ouverture de la route commerciale (0 = pas de commerce possible). */
+  routeCost: number;
+  /** Ce que cette cité NOUS achète. */
+  buys: Partial<Record<Resource, TradeOffer>>;
+  /** Ce que cette cité NOUS vend. */
+  sells: Partial<Record<Resource, TradeOffer>>;
+}
+
+export interface WorldRule {
+  /** Position de notre cité sur la carte du monde. */
+  home: { x: number; y: number };
+  /** Routes ouvertes dès le début de la partie (le marché voisin). */
+  startRoutes?: string[];
+  cities: WorldCityRule[];
+}
+
 /** Armée : huscarls formés à la halle des guerriers, drakkars bâtis au chantier naval. */
 export interface ArmyRule {
   /** Armes consommées pour former un huscarl. */
@@ -392,6 +422,8 @@ export interface DifficultyRule {
   invasionPercent?: number;
   /** Prix du tribut pour acheter leur départ (Zeus : 1 / 3 / 4 / 5 / 7). Défaut 100. */
   tributePercent?: number;
+  /** Prix obtenus en vendant aux cités du monde. Défaut 100. */
+  tradePercent?: number;
 }
 
 export interface Rules {
@@ -526,12 +558,7 @@ export interface Rules {
     coldMoodPenalty: number;
     coldDiseaseRisk: number;
   };
-  trade: {
-    /** Prix de vente par unité. */
-    prices: ResourceAmounts;
-    /** Stock gardé en réserve, jamais vendu. */
-    reserve: number;
-  };
+  world: WorldRule;
   religion: {
     startingFavor: number;
     maxFavor: number;

@@ -7,7 +7,7 @@
  */
 
 import { TERRAIN, applyCommand, buildingAt, cityDefense, tileIndex } from "@odin/core";
-import type { GameState, Rules } from "@odin/core";
+import type { GameState, Resource, Rules } from "@odin/core";
 
 export interface PlannedBuild {
   building: string;
@@ -151,6 +151,17 @@ export function referencePlan(): PlannedBuild[] {
   return plan;
 }
 
+/** Ordres de vente de la cité de référence : on garde de quoi construire et s'armer. */
+const SELL_ORDERS: Array<[Resource, number]> = [
+  ["wood", 300],
+  ["wool", 100],
+  ["honey", 100],
+  ["mead", 100],
+  ["oil", 100],
+  ["weapons", 150],
+];
+const ROUTES = ["kaupang", "hedeby", "birka"];
+
 /**
  * Joue le plan comme un joueur : construit ce qui est abordable, dans l'ordre,
  * et reconstruit ce que les monstres, la foudre ou les émeutes ont détruit.
@@ -168,6 +179,28 @@ export class ReferenceBuilder {
     // Comme un joueur : envoie le héros dès qu'un dieu demande une quête.
     if (state.quest && state.quest.returns === 0)
       applyCommand(state, rules, { type: "sendOnQuest" });
+    // Commerce : vendre les surplus, ouvrir les routes les plus utiles dès qu'on peut.
+    if (Object.keys(state.world.orders).length === 0) {
+      for (const [resource, keep] of SELL_ORDERS) {
+        applyCommand(state, rules, { type: "setTradeOrder", resource, mode: "sell", keep });
+      }
+    }
+    // Bois et pierre : vendus seulement quand le plan est fini (on en a besoin pour bâtir).
+    if (!state.world.orders.stone && this.remaining(state) === 0) {
+      for (const resource of ["wood", "stone"] as const) {
+        applyCommand(state, rules, { type: "setTradeOrder", resource, mode: "sell", keep: 500 });
+      }
+    }
+    const year = rules.time.ticksPerDay * rules.time.daysPerMonth * rules.time.monthsPerYear;
+    for (const city of state.tick < year ? [] : ROUTES) {
+      const rule = rules.world.cities.find((c) => c.id === city);
+      if (
+        rule &&
+        !state.world.routes.includes(city) &&
+        state.city.treasury >= rule.routeCost + 2500
+      )
+        applyCommand(state, rules, { type: "openRoute", city });
+    }
     // Pillards trop forts pour la garnison : on paie le tribut si le trésor le permet.
     if (state.invasion && cityDefense(state, rules) < state.invasion.strength)
       applyCommand(state, rules, { type: "payTribute" });

@@ -329,6 +329,23 @@ export class App {
       this.session.advance();
       this.refreshPanel();
     },
+    world: {
+      onOpenRoute: (city) => {
+        this.session.issue({ type: "openRoute", city });
+        this.session.advance();
+        this.messages.push(
+          this.i18n.t("world.routeOpened", { city: this.i18n.t(`city.${city}.name`) }),
+          "good",
+        );
+        this.refreshPanel();
+      },
+      onTradeOrder: (resource, mode, keep) => {
+        this.session.issue({ type: "setTradeOrder", resource, mode, keep });
+        this.session.advance();
+        this.refreshPanel();
+      },
+      onRefresh: () => this.refreshPanel(),
+    },
   };
 
   private refreshPanel(): void {

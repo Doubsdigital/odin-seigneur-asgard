@@ -37,6 +37,8 @@ export type Command =
   | { type: "requestHelp"; god: string }
   | { type: "sendOnQuest" }
   | { type: "payTribute" }
+  | { type: "openRoute"; city: string }
+  | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   | { type: "setStorage"; building: number; resource: Resource; accept: boolean };
 
@@ -59,6 +61,10 @@ export type CommandError =
   | "noQuest"
   | "heroNotHere"
   | "noInvasion"
+  | "unknownCity"
+  | "noTrade"
+  | "routeAlreadyOpen"
+  | "unknownResource"
   | "notAStorage"
   | "alreadyBuilt";
 
@@ -161,6 +167,17 @@ export function validateCommand(state: GameState, rules: Rules, command: Command
       if (!inv || state.pendingTribute) return fail("noInvasion");
       return state.city.treasury >= inv.tribute ? OK : fail("notEnoughMoney");
     }
+    case "openRoute": {
+      const c = rules.world.cities.find((x) => x.id === command.city);
+      if (!c) return fail("unknownCity");
+      if (c.routeCost <= 0 || c.attitude === "rival") return fail("noTrade");
+      if (state.world.routes.includes(c.id)) return fail("routeAlreadyOpen");
+      return state.city.treasury >= c.routeCost ? OK : fail("notEnoughMoney");
+    }
+    case "setTradeOrder":
+      return RESOURCES.includes(command.resource) && command.keep >= 0
+        ? OK
+        : fail("unknownResource");
     case "festival":
       if (!findGodRule(rules, command.god)) return fail("unknownGod");
       return state.city.treasury >= rules.religion.festivalCost ? OK : fail("notEnoughMoney");
@@ -211,6 +228,21 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       state.pendingQuestStart = true;
       break;
     }
+    case "openRoute": {
+      const c = rules.world.cities.find((x) => x.id === command.city);
+      if (!c) break;
+      state.city.treasury -= c.routeCost;
+      state.world.routes.push(c.id);
+      break;
+    }
+    case "setTradeOrder":
+      if (command.mode === "none") delete state.world.orders[command.resource];
+      else
+        state.world.orders[command.resource] = {
+          mode: command.mode,
+          keep: Math.floor(command.keep),
+        };
+      break;
     case "payTribute":
       if (state.invasion) {
         state.city.treasury -= state.invasion.tribute;

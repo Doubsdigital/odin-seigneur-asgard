@@ -102,17 +102,54 @@ describe("hiver", () => {
 });
 
 describe("commerce", () => {
-  it("le comptoir vend le surplus au-delà de la réserve", () => {
+  it("sans route ouverte, le comptoir ne vend rien", () => {
     const rules = testRules();
     const state = flatGame(rules);
     village(state, rules, 1);
     build(state, rules, "trading_post", 4, 3);
-    const before = state.city.treasury;
+    applyCommand(state, rules, { type: "setTradeOrder", resource: "wood", mode: "sell", keep: 10 });
     runDays(state, rules, rules.time.daysPerMonth);
-    // 50 unités de bois vendues à 2 (la réserve de 10 reste intacte).
-    expect(state.city.lastMonth.trade).toBe(100);
-    expect(state.city.stock.wood).toBe(50);
-    expect(state.city.treasury).toBe(before + state.city.lastMonth.balance);
+    expect(state.city.lastMonth.trade).toBe(0);
+  });
+
+  it("vend le surplus à la cité partenaire, dans sa limite annuelle", () => {
+    const rules = testRules();
+    const state = flatGame(rules);
+    village(state, rules, 1);
+    build(state, rules, "trading_post", 4, 3);
+    state.city.treasury = 1000;
+    expect(applyCommand(state, rules, { type: "openRoute", city: "port" }).ok).toBe(true);
+    expect(state.city.treasury).toBe(950);
+    expect(applyCommand(state, rules, { type: "openRoute", city: "port" }).ok).toBe(false);
+    expect(applyCommand(state, rules, { type: "openRoute", city: "foe" }).ok).toBe(false);
+    applyCommand(state, rules, { type: "setTradeOrder", resource: "wood", mode: "sell", keep: 10 });
+    const wood = state.city.stock.wood;
+    runDays(state, rules, rules.time.daysPerMonth);
+    // Le port n'achète que 40 bois par an, à 2 pièces.
+    expect(state.city.lastMonth.trade).toBe(80);
+    expect(state.city.stock.wood).toBe(wood - 40);
+    runDays(state, rules, rules.time.daysPerMonth);
+    expect(state.city.lastMonth.trade).toBe(0);
+  });
+
+  it("achète jusqu'au niveau voulu", () => {
+    const rules = testRules();
+    const state = flatGame(rules);
+    village(state, rules, 1);
+    build(state, rules, "trading_post", 4, 3);
+    state.city.treasury = 1000;
+    build(state, rules, "granary", 10, 3);
+    applyCommand(state, rules, { type: "openRoute", city: "port" });
+    const stone = state.city.stock.stone;
+    applyCommand(state, rules, {
+      type: "setTradeOrder",
+      resource: "stone",
+      mode: "buy",
+      keep: stone + 20,
+    });
+    runDays(state, rules, rules.time.daysPerMonth);
+    expect(state.city.stock.stone).toBe(stone + 20);
+    expect(state.city.lastMonth.trade).toBe(-60);
   });
 });
 

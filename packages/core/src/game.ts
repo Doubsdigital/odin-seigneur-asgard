@@ -53,6 +53,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     invasion: null,
     invasionsRepelled: 0,
     pendingTribute: false,
+    world: { routes: [...(rules.world.startRoutes ?? [])], traded: {}, orders: {} },
     nextMonsterId: 1,
     animals: [],
     nextAnimalId: 1,

@@ -1,0 +1,262 @@
+/**
+ * Conseiller « Monde » (comme la carte du monde de Zeus) : les cités voisines,
+ * ce qu'elles achètent et vendent, les routes commerciales et les ordres de
+ * commerce de chaque ressource.
+ */
+
+import { RESOURCES } from "@odin/core";
+import type { GameState, Resource, Rules, WorldCityRule } from "@odin/core";
+import type { Translator } from "@odin/i18n";
+import { el } from "./dom";
+import { GOLD, RESOURCE_ICONS } from "./icons";
+
+export interface WorldActions {
+  onOpenRoute(city: string): void;
+  onTradeOrder(resource: Resource, mode: "none" | "sell" | "buy", keep: number): void;
+  /** Redessine le panneau (sélection d'une cité sur la carte). */
+  onRefresh(): void;
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+let selected: string | null = null;
+
+function svg<K extends keyof SVGElementTagNameMap>(
+  tag: K,
+  attrs: Record<string, string | number>,
+): SVGElementTagNameMap[K] {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  return node;
+}
+
+/** Côtes stylisées (Scandinavie, Bretagne, Irlande, continent) sur une carte 0–100. */
+const LANDS = [
+  "30,8 44,2 62,4 74,14 70,30 66,46 58,54 52,50 50,40 44,46 36,40 32,28",
+  "60,4 80,2 96,10 98,40 88,48 76,44 72,30",
+  "40,56 52,54 50,62 46,66 40,64",
+  "18,48 28,50 30,62 26,74 18,72 16,60",
+  "4,54 12,52 14,62 8,66 3,62",
+  "34,70 50,68 70,66 98,62 100,100 30,100",
+];
+
+const ATTITUDE_COLOR: Record<WorldCityRule["attitude"], string> = {
+  friendly: "#3f8f4f",
+  neutral: "#c89b3c",
+  rival: "#b5402e",
+};
+
+function map(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): SVGSVGElement {
+  const root = svg("svg", { viewBox: "0 0 100 100", class: "world-map", role: "img" });
+  root.append(svg("rect", { x: 0, y: 0, width: 100, height: 100, fill: "#2c5a7a" }));
+  for (const points of LANDS) {
+    root.append(
+      svg("polygon", { points, fill: "#7d8a5a", stroke: "#5a6440", "stroke-width": 0.4 }),
+    );
+  }
+  const home = rules.world.home;
+  for (const c of rules.world.cities) {
+    if (!state.world.routes.includes(c.id)) continue;
+    root.append(
+      svg("line", {
+        x1: home.x,
+        y1: home.y,
+        x2: c.x,
+        y2: c.y,
+        stroke: "#f0d890",
+        "stroke-width": 0.8,
+        "stroke-dasharray": "2 1.2",
+      }),
+    );
+  }
+  for (const c of rules.world.cities) {
+    const g = svg("g", { class: "world-city", tabindex: 0 });
+    const active = selected === c.id;
+    g.append(
+      svg("circle", {
+        cx: c.x,
+        cy: c.y,
+        r: active ? 3.2 : 2.4,
+        fill: ATTITUDE_COLOR[c.attitude],
+        stroke: active ? "#ffffff" : "#1a1a1a",
+        "stroke-width": 0.6,
+      }),
+    );
+    const label = svg("text", {
+      x: c.x,
+      y: c.y - 3.6,
+      "text-anchor": "middle",
+      "font-size": 3.4,
+      fill: "#ffffff",
+      stroke: "#1a1a1a",
+      "stroke-width": 0.5,
+      "paint-order": "stroke",
+    });
+    label.textContent = i18n.t(`city.${c.id}.name`);
+    g.append(label);
+    const pick = (): void => {
+      selected = c.id;
+      a.onRefresh();
+    };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") pick();
+    });
+    root.append(g);
+  }
+  root.append(
+    svg("circle", {
+      cx: home.x,
+      cy: home.y,
+      r: 2.8,
+      fill: "#f0c040",
+      stroke: "#1a1a1a",
+      "stroke-width": 0.6,
+    }),
+  );
+  const homeLabel = svg("text", {
+    x: home.x,
+    y: home.y - 4,
+    "text-anchor": "middle",
+    "font-size": 3.4,
+    fill: "#fff4c0",
+    stroke: "#1a1a1a",
+    "stroke-width": 0.5,
+    "paint-order": "stroke",
+  });
+  homeLabel.textContent = i18n.t("world.home");
+  root.append(homeLabel);
+  return root;
+}
+
+function offers(
+  state: GameState,
+  c: WorldCityRule,
+  side: "buys" | "sells",
+  i18n: Translator,
+): string {
+  const parts = RESOURCES.flatMap((r) => {
+    const o = c[side][r];
+    if (!o) return [];
+    const left = Math.max(0, o.perYear - (state.world.traded[`${c.id}:${r}`] ?? 0));
+    return [
+      `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)} ${o.price} ${GOLD} (${i18n.t("world.left", { left, max: o.perYear })})`,
+    ];
+  });
+  return parts.length > 0 ? parts.join(" · ") : "—";
+}
+
+function cityCard(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node[] {
+  const c = rules.world.cities.find((x) => x.id === selected);
+  if (!c) return [el("p", { class: "muted" }, i18n.t("world.pick"))];
+  const open = state.world.routes.includes(c.id);
+  const nodes: Node[] = [
+    el("h3", {}, `${i18n.t(`city.${c.id}.name`)} — ${i18n.t(`world.attitude.${c.attitude}`)}`),
+    el("p", { class: "muted" }, i18n.t(`city.${c.id}.desc`)),
+  ];
+  if (c.attitude === "rival" || c.routeCost <= 0) {
+    nodes.push(el("p", { class: "warn" }, i18n.t("world.noTrade")));
+    return nodes;
+  }
+  nodes.push(
+    el("p", {}, `📥 ${i18n.t("world.buys")} : ${offers(state, c, "buys", i18n)}`),
+    el("p", {}, `📤 ${i18n.t("world.sells")} : ${offers(state, c, "sells", i18n)}`),
+  );
+  if (open) {
+    nodes.push(el("p", { class: "good" }, `⛵ ${i18n.t("world.routeOpen")}`));
+  } else {
+    const b = el(
+      "button",
+      { class: "primary" },
+      `⛵ ${i18n.t("world.openRoute", { cost: c.routeCost })}`,
+    );
+    b.disabled = state.city.treasury < c.routeCost;
+    b.addEventListener("click", () => a.onOpenRoute(c.id));
+    nodes.push(b);
+  }
+  return nodes;
+}
+
+/** Meilleur prix proposé par les routes ouvertes, pour vendre ou acheter. */
+function bestPrice(state: GameState, rules: Rules, r: Resource, side: "buys" | "sells"): string {
+  const prices = rules.world.cities
+    .filter((c) => state.world.routes.includes(c.id))
+    .flatMap((c) => (c[side][r] ? [c[side][r].price] : []));
+  if (prices.length === 0) return "—";
+  return `${side === "buys" ? Math.max(...prices) : Math.min(...prices)} ${GOLD}`;
+}
+
+function ordersTable(state: GameState, rules: Rules, i18n: Translator, a: WorldActions): Node {
+  const rows = RESOURCES.map((r) => {
+    const order = state.world.orders[r];
+    const mode = el("select", { "aria-label": i18n.t("world.mode") });
+    for (const m of ["none", "sell", "buy"] as const) {
+      mode.append(el("option", { value: m }, i18n.t(`world.order.${m}`)));
+    }
+    mode.value = order?.mode ?? "none";
+    const keep = el("input", {
+      type: "number",
+      min: 0,
+      step: 50,
+      value: order?.keep ?? 200,
+      "aria-label": i18n.t("world.keep"),
+      class: "keep-input",
+    });
+    const send = (): void =>
+      a.onTradeOrder(
+        r,
+        mode.value as "none" | "sell" | "buy",
+        Math.max(0, Number(keep.value) || 0),
+      );
+    mode.addEventListener("change", send);
+    keep.addEventListener("change", send);
+    return el(
+      "tr",
+      {},
+      el("td", {}, `${RESOURCE_ICONS[r] ?? ""} ${i18n.t(`resource.${r}`)}`),
+      el("td", {}, String(state.city.stock[r])),
+      el("td", {}, mode),
+      el("td", {}, keep),
+      el("td", {}, bestPrice(state, rules, r, "buys")),
+      el("td", {}, bestPrice(state, rules, r, "sells")),
+    );
+  });
+  return el(
+    "table",
+    { class: "advisor-table" },
+    el(
+      "thead",
+      {},
+      el(
+        "tr",
+        {},
+        ...[
+          i18n.t("world.resource"),
+          i18n.t("world.stock"),
+          i18n.t("world.mode"),
+          i18n.t("world.keep"),
+          i18n.t("world.sellPrice"),
+          i18n.t("world.buyPrice"),
+        ].map((h) => el("th", {}, h)),
+      ),
+    ),
+    el("tbody", {}, ...rows),
+  );
+}
+
+export function worldPanel(
+  state: GameState,
+  rules: Rules,
+  i18n: Translator,
+  a: WorldActions,
+): Node[] {
+  const hasPost = state.buildings.some((b) => rules.buildings.find((r) => r.id === b.type)?.trade);
+  return [
+    el("p", { class: "muted" }, i18n.t("world.hint")),
+    ...(hasPost ? [] : [el("p", { class: "warn" }, i18n.t("world.noPost"))]),
+    map(state, rules, i18n, a),
+    ...cityCard(state, rules, i18n, a),
+    el("h3", {}, i18n.t("world.ordersTitle")),
+    el("p", { class: "muted" }, i18n.t("world.ordersHint")),
+    ordersTable(state, rules, i18n, a),
+  ];
+}

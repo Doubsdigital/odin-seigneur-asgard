@@ -8,7 +8,7 @@
 
 import type { Need, Resource, Rules, ServiceKind } from "./rules";
 
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 export const TERRAIN = {
   Grass: 0,
@@ -185,6 +185,20 @@ export interface MonthReport {
 
 export type Outcome = "playing" | "won" | "lost";
 
+/** Ordre de commerce d'une ressource : vendre au-delà de `keep`, ou acheter jusqu'à `keep`. */
+export interface TradeOrder {
+  mode: "sell" | "buy";
+  keep: number;
+}
+
+export interface WorldState {
+  /** Cités avec qui une route commerciale est ouverte. */
+  routes: string[];
+  /** Unités échangées cette année, par « cité:ressource ». */
+  traded: Record<string, number>;
+  orders: Partial<Record<Resource, TradeOrder>>;
+}
+
 export interface CityState {
   treasury: number;
   taxSetting: number;
@@ -260,6 +274,7 @@ export interface GameState {
   invasionsRepelled: number;
   /** Tribut payé (événement émis au tick suivant). */
   pendingTribute: boolean;
+  world: WorldState;
   nextMonsterId: number;
   animals: Animal[];
   nextAnimalId: number;

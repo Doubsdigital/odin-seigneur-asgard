@@ -575,3 +575,22 @@ button.primary {
 #info .toggle.on {
   background: #2f5a35;
 }
+
+/* Carte du monde (conseiller « Monde »). */
+.world-map {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin: 0.5rem auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.world-city {
+  cursor: pointer;
+}
+.keep-input {
+  width: 5em;
+}

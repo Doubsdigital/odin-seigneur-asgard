@@ -17,6 +17,8 @@ import type { Translator } from "@odin/i18n";
 import { el } from "./dom";
 import { BUILDING_ICONS, GOLD, RESOURCE_ICONS } from "./icons";
 import { ADVISORS } from "./SidePanel";
+import { worldPanel } from "./world";
+import type { WorldActions } from "./world";
 import type { AdvisorId } from "./SidePanel";
 
 export interface AdvisorActions {
@@ -24,6 +26,7 @@ export interface AdvisorActions {
   onTax(setting: number): void;
   onWage(setting: number): void;
   onTribute(): void;
+  world: WorldActions;
   onClose(): void;
 }
 
@@ -295,7 +298,7 @@ function finance(state: GameState, rules: Rules, i18n: Translator, a: AdvisorAct
       [i18n.t("advisor.item"), GOLD],
       [
         [i18n.t("advisor.taxes"), `+${m.taxes}`],
-        [i18n.t("advisor.trade"), `+${m.trade}`],
+        [i18n.t("advisor.trade"), m.trade >= 0 ? `+${m.trade}` : `−${-m.trade}`],
         [i18n.t("advisor.wages"), `−${m.wages}`],
         [i18n.t("advisor.balance"), m.balance >= 0 ? `+${m.balance}` : String(m.balance)],
       ],
@@ -399,7 +402,9 @@ export function advisorPanel(
             ? storage(state, rules, i18n)
             : id === "army"
               ? army(state, rules, i18n, a)
-              : finance(state, rules, i18n, a);
+              : id === "world"
+                ? worldPanel(state, rules, i18n, a.world)
+                : finance(state, rules, i18n, a);
   return [tabs(id, i18n, a), el("h2", {}, i18n.t(`advisor.${id}.title`)), ...body];
 }
 

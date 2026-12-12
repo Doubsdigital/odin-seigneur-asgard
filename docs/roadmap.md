@@ -114,9 +114,11 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Scénario « Le Fjord des Origines » : 5 objectifs, victoire et défaite.
 - Reste à faire : Loki, héros, palissades, plusieurs scénarios.
 
-## Jalon 3 — Le monde
+## Jalon 3 — Le monde (en cours, voir phase D)
 
-- Carte du monde, drakkars, commerce, comptoirs/colonies.
+- ✅ D1 : carte du monde et commerce par routes.
+- D2 : relations, demandes et cadeaux entre cités ; pillards venus de Jomsborg.
+- D3 : campagne en épisodes.
 - Campagne narrative en épisodes + éditeur de scénarios.
 
 ## Jalon 4 — Graphismes et son (en partie fait)
@@ -152,3 +154,19 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Équilibrage (cité de référence, 5 ans, graines 1, 7 et 42) : Novice, Mortel,
   Héros et Géant gagnent (le Géant doit payer des tributs) ; Ase perd, ce qui
   est voulu (un test le vérifie).
+
+## Phase D1 — Carte du monde et routes commerciales ✅ (d'après Zeus)
+
+- Nouveau conseiller « Monde » : carte stylisée de la mer du Nord et de la
+  Baltique, 8 cités (Kaupang, Hedeby, Birka, Jorvik, Dyflin, Holmgard,
+  Miklagard ; Jomsborg la rivale). Toucher une cité montre ce qu'elle achète
+  et vend, à quel prix, et ce qu'il reste de son quota annuel.
+- Ouvrir une route coûte de 200 ⛁ (Kaupang) à 1 500 ⛁ (Miklagard).
+- Ordres de commerce par ressource : vendre au-delà d'un seuil, ou acheter
+  jusqu'à un seuil. Le comptoir passe par les routes ouvertes, meilleur prix
+  d'abord, dans la limite de sa capacité mensuelle.
+- Fin de la vente automatique de tout surplus : sans route ni ordre, rien ne se vend.
+  La route de Kaupang (marché voisin) est ouverte dès le début de la partie.
+- Difficulté : prix de vente × 110 % (Novice) … 70 % (Ase).
+- Équilibrage (cité de référence, 5 ans, graines 1, 7 et 42) : Novice, Mortel,
+  Héros et Géant gagnent ; Ase n'est jamais gagné (test automatique).

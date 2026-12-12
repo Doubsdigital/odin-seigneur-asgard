@@ -42,16 +42,21 @@ describe("règles par défaut", () => {
     }
   }, 180_000); // 3 parties de 5 ans : 20 à 60 secondes selon la machine
 
-  it("le niveau Ase reste très difficile : la cité de référence ne le gagne pas", () => {
-    const rules = defaultRules;
-    const state = createGame(rules, { seed: 1, difficulty: "olympian" });
-    prepareReferenceMap(state);
-    const builder = new ReferenceBuilder();
-    const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
-    for (let d = 0; d < days && state.outcome === "playing"; d++) {
-      builder.buildAffordable(state, rules);
-      for (let t = 0; t < rules.time.ticksPerDay; t++) step(state, rules);
-    }
-    expect(state.outcome).not.toBe("won");
-  }, 120_000);
+  it.each([1, 7, 42])(
+    "le niveau Ase reste très difficile : la cité de référence ne le gagne pas (graine %i)",
+    (seed) => {
+      const rules = defaultRules;
+      const state = createGame(rules, { seed, difficulty: "olympian" });
+      prepareReferenceMap(state);
+      const builder = new ReferenceBuilder();
+      const days = rules.time.daysPerMonth * rules.time.monthsPerYear * 5;
+      for (let d = 0; d < days && state.outcome === "playing"; d++) {
+        builder.buildAffordable(state, rules);
+        for (let t = 0; t < rules.time.ticksPerDay; t++) step(state, rules);
+      }
+      // Perdue, ou survivante sans avoir rempli les objectifs : jamais gagnée en 5 ans.
+      expect(state.outcome).not.toBe("won");
+    },
+    120_000,
+  );
 });

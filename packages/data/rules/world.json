@@ -1,0 +1,243 @@
+{
+  "home": {
+    "x": 38,
+    "y": 30
+  },
+  "startRoutes": ["kaupang"],
+  "cities": [
+    {
+      "id": "kaupang",
+      "x": 47,
+      "y": 46,
+      "attitude": "friendly",
+      "routeCost": 200,
+      "buys": {
+        "wood": {
+          "price": 2,
+          "perYear": 1200
+        },
+        "oil": {
+          "price": 4,
+          "perYear": 200
+        }
+      },
+      "sells": {
+        "stone": {
+          "price": 2,
+          "perYear": 500
+        },
+        "iron": {
+          "price": 5,
+          "perYear": 200
+        },
+        "wool": {
+          "price": 3,
+          "perYear": 200
+        }
+      }
+    },
+    {
+      "id": "hedeby",
+      "x": 46,
+      "y": 64,
+      "attitude": "friendly",
+      "routeCost": 300,
+      "buys": {
+        "weapons": {
+          "price": 9,
+          "perYear": 300
+        },
+        "mead": {
+          "price": 6,
+          "perYear": 200
+        },
+        "wool": {
+          "price": 3,
+          "perYear": 300
+        }
+      },
+      "sells": {
+        "iron": {
+          "price": 5,
+          "perYear": 300
+        },
+        "food": {
+          "price": 2,
+          "perYear": 600
+        },
+        "stone": {
+          "price": 3,
+          "perYear": 400
+        }
+      }
+    },
+    {
+      "id": "birka",
+      "x": 63,
+      "y": 38,
+      "attitude": "neutral",
+      "routeCost": 450,
+      "buys": {
+        "honey": {
+          "price": 3,
+          "perYear": 300
+        },
+        "mead": {
+          "price": 6,
+          "perYear": 200
+        },
+        "weapons": {
+          "price": 10,
+          "perYear": 200
+        }
+      },
+      "sells": {
+        "wool": {
+          "price": 2,
+          "perYear": 400
+        },
+        "oil": {
+          "price": 4,
+          "perYear": 200
+        },
+        "food": {
+          "price": 2,
+          "perYear": 400
+        }
+      }
+    },
+    {
+      "id": "jorvik",
+      "x": 24,
+      "y": 62,
+      "attitude": "neutral",
+      "routeCost": 500,
+      "buys": {
+        "wood": {
+          "price": 3,
+          "perYear": 500
+        },
+        "stone": {
+          "price": 4,
+          "perYear": 300
+        }
+      },
+      "sells": {
+        "wool": {
+          "price": 2,
+          "perYear": 500
+        },
+        "food": {
+          "price": 2,
+          "perYear": 500
+        },
+        "iron": {
+          "price": 6,
+          "perYear": 200
+        }
+      }
+    },
+    {
+      "id": "dyflin",
+      "x": 10,
+      "y": 58,
+      "attitude": "neutral",
+      "routeCost": 600,
+      "buys": {
+        "weapons": {
+          "price": 11,
+          "perYear": 300
+        },
+        "oil": {
+          "price": 5,
+          "perYear": 200
+        }
+      },
+      "sells": {
+        "food": {
+          "price": 2,
+          "perYear": 800
+        },
+        "honey": {
+          "price": 3,
+          "perYear": 300
+        }
+      }
+    },
+    {
+      "id": "holmgard",
+      "x": 86,
+      "y": 36,
+      "attitude": "neutral",
+      "routeCost": 900,
+      "buys": {
+        "weapons": {
+          "price": 12,
+          "perYear": 400
+        },
+        "wool": {
+          "price": 4,
+          "perYear": 300
+        },
+        "mead": {
+          "price": 7,
+          "perYear": 200
+        }
+      },
+      "sells": {
+        "honey": {
+          "price": 2,
+          "perYear": 500
+        },
+        "oil": {
+          "price": 3,
+          "perYear": 300
+        },
+        "iron": {
+          "price": 4,
+          "perYear": 400
+        }
+      }
+    },
+    {
+      "id": "miklagard",
+      "x": 92,
+      "y": 94,
+      "attitude": "friendly",
+      "routeCost": 1500,
+      "buys": {
+        "oil": {
+          "price": 7,
+          "perYear": 300
+        },
+        "honey": {
+          "price": 5,
+          "perYear": 300
+        },
+        "weapons": {
+          "price": 14,
+          "perYear": 300
+        }
+      },
+      "sells": {
+        "mead": {
+          "price": 6,
+          "perYear": 200
+        },
+        "iron": {
+          "price": 5,
+          "perYear": 300
+        }
+      }
+    },
+    {
+      "id": "jomsborg",
+      "x": 60,
+      "y": 66,
+      "attitude": "rival",
+      "routeCost": 0,
+      "buys": {},
+      "sells": {}
+    }
+  ]
+}

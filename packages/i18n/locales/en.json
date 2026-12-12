@@ -521,7 +521,11 @@
     "helpNotReady": "This god already helped: you must wait.",
     "noQuest": "No quest waiting.",
     "heroNotHere": "This hero is not in the city.",
-    "noInvasion": "No raiders announced."
+    "noInvasion": "No raiders announced.",
+    "unknownCity": "Unknown city.",
+    "noTrade": "No trade possible with this city.",
+    "routeAlreadyOpen": "This route is already open.",
+    "unknownResource": "Unknown resource."
   },
   "walker": {
     "market": "The market woman",
@@ -575,6 +579,9 @@
     },
     "army": {
       "title": "Army"
+    },
+    "world": {
+      "title": "World"
     },
     "gods": {
       "title": "Gods"
@@ -691,5 +698,70 @@
     "weWin": "Our strength is enough to drive them back.",
     "weLose": "We are too weak: they will loot the treasury and burn buildings.",
     "payTribute": "Pay tribute ({gold}) to send them away"
+  },
+  "world": {
+    "hint": "Open trade routes to the cities of the world, then choose what your trading posts sell or buy each month. Each city limits its quantities per year.",
+    "noPost": "You need a trading post (on the shore) to trade.",
+    "home": "Your city",
+    "pick": "Tap a city on the map to see what it buys and sells.",
+    "attitude": {
+      "friendly": "friendly",
+      "neutral": "neutral",
+      "rival": "rival"
+    },
+    "noTrade": "Rival city: no trade possible.",
+    "buys": "Buys from us",
+    "sells": "Sells to us",
+    "left": "{left} / {max} left this year",
+    "routeOpen": "Trade route open.",
+    "openRoute": "Open the route ({cost} ⛁)",
+    "routeOpened": "Trade route opened to {city}!",
+    "ordersTitle": "Trade orders",
+    "ordersHint": "Sell: the post sells everything above the threshold. Buy: it buys up to the threshold.",
+    "resource": "Resource",
+    "stock": "Stock",
+    "mode": "Order",
+    "keep": "Threshold",
+    "sellPrice": "Sell",
+    "buyPrice": "Buy",
+    "order": {
+      "none": "—",
+      "sell": "Sell",
+      "buy": "Buy"
+    }
+  },
+  "city": {
+    "kaupang": {
+      "name": "Kaupang",
+      "desc": "Market of southern Norway, close by: buys wood and oil, sells stone, iron and wool."
+    },
+    "hedeby": {
+      "name": "Hedeby",
+      "desc": "Great Danish market: hungry for weapons, mead and wool; sells iron, food and stone."
+    },
+    "birka": {
+      "name": "Birka",
+      "desc": "Swedish trading town on Lake Mälaren: buys honey, mead and weapons; sells wool, oil and food."
+    },
+    "jorvik": {
+      "name": "Jorvik",
+      "desc": "Viking kingdom of York: short of wood and stone; sells wool, food and iron."
+    },
+    "dyflin": {
+      "name": "Dyflin",
+      "desc": "Viking port of Ireland: buys weapons and oil; sells food and honey."
+    },
+    "holmgard": {
+      "name": "Holmgard",
+      "desc": "City of the Rus', far away: pays well for weapons, wool and mead; sells honey, oil and iron."
+    },
+    "miklagard": {
+      "name": "Miklagard",
+      "desc": "The emperor's great city at the end of the world: pays a fortune for weapons, oil and honey; sells mead and iron."
+    },
+    "jomsborg": {
+      "name": "Jomsborg",
+      "desc": "Fortress of the Jomsvikings: raiders, not merchants."
+    }
   }
 }

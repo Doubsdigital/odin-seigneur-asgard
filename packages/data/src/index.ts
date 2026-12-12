@@ -5,13 +5,21 @@
  * `pnpm test` (validation) et `pnpm simulate` (partie automatique).
  */
 
-import type { BuildingRule, GodRule, HousingLevelRule, MonsterRule, Rules } from "@odin/core";
+import type {
+  BuildingRule,
+  GodRule,
+  HousingLevelRule,
+  MonsterRule,
+  Rules,
+  WorldRule,
+} from "@odin/core";
 import balance from "../rules/balance.json";
 import buildings from "../rules/buildings.json";
 import gods from "../rules/gods.json";
 import housing from "../rules/housing.json";
 import monsters from "../rules/monsters.json";
 import scenario from "../rules/scenario.json";
+import world from "../rules/world.json";
 import { assertValidRules } from "./validate";
 
 export { validateRules, assertValidRules } from "./validate";
@@ -19,7 +27,13 @@ export { ReferenceBuilder, prepareReferenceMap, referencePlan } from "./referenc
 export type { PlannedBuild } from "./referenceCity";
 
 type Sections =
-  "buildings" | "housingLevels" | "gods" | "monsters" | "objectives" | "defeatAfterPopulation";
+  | "buildings"
+  | "housingLevels"
+  | "gods"
+  | "monsters"
+  | "objectives"
+  | "defeatAfterPopulation"
+  | "world";
 
 export const defaultRules: Rules = assertValidRules({
   ...(balance as Omit<Rules, Sections>),
@@ -28,4 +42,5 @@ export const defaultRules: Rules = assertValidRules({
   housingLevels: housing as HousingLevelRule[],
   gods: gods as GodRule[],
   monsters: monsters as MonsterRule[],
+  world: world as WorldRule,
 });

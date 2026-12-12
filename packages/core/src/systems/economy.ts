@@ -2,7 +2,7 @@
  * Économie mensuelle : impôts encaissés, salaires versés, alertes.
  *
  * Trésor négatif → salaires impayés → moral en chute (voir mood.ts).
- * Les comptoirs vendent aux marchands de passage le surplus au-delà de la réserve.
+ * Les comptoirs commercent avec les cités du monde (routes ouvertes, ordres par ressource).
  */
 
 import {
@@ -19,7 +19,7 @@ import type { GameState } from "../state";
 import type { GameDate } from "../time";
 import type { DayContext } from "./context";
 import { efficiencyPercent } from "./labour";
-import { takeStock } from "./stock";
+import { addStock, takeStock } from "./stock";
 
 export function runMonthlyEconomy(
   state: GameState,
@@ -49,7 +49,7 @@ export function runMonthlyEconomy(
   const wages = Math.round(
     (city.employed * rules.economy.wagePerWorkerPerMonth * wagePercent) / 100,
   );
-  const trade = sellSurplus(state, rules);
+  const trade = worldTrade(state, rules, date);
 
   city.treasury += taxes + trade - wages;
   city.lastMonth = { taxes, wages, trade, balance: taxes + trade - wages };
@@ -69,22 +69,56 @@ export function runMonthlyEconomy(
   }
 }
 
-/** Vend le surplus de ressources via les comptoirs actifs ; renvoie le revenu. */
-function sellSurplus(state: GameState, rules: Rules): number {
+/**
+ * Commerce avec les cités du monde, via les comptoirs (capacité mensuelle).
+ * Pour chaque ressource à ordre : vente du surplus au-delà de `keep` aux cités
+ * qui l'achètent (meilleur prix d'abord), ou achat jusqu'à `keep` auprès de
+ * celles qui la vendent (moins cher d'abord). Chaque cité limite ses
+ * quantités par an. Renvoie le solde (ventes − achats).
+ */
+export function worldTrade(state: GameState, rules: Rules, date: GameDate): number {
+  const world = state.world;
+  if (date.month === 0) world.traded = {};
   let capacity = 0;
   for (const b of state.buildings) {
     const trade = getBuildingRule(rules, b.type).trade;
     if (!trade || b.onStrike || !b.hasRoad) continue;
     capacity += Math.floor((trade.unitsPerMonth * efficiencyPercent(b, rules)) / 100);
   }
-  let income = 0;
+  const sellPercent = getDifficulty(rules, state.city.difficulty).tradePercent ?? 100;
+  const partners = rules.world.cities.filter((c) => world.routes.includes(c.id));
+  let net = 0;
   for (const resource of RESOURCES) {
-    const price = rules.trade.prices[resource] ?? 0;
-    if (price <= 0 || capacity <= 0) continue;
-    const sold = Math.min(capacity, Math.max(0, state.city.stock[resource] - rules.trade.reserve));
-    takeStock(state, rules, resource, sold);
-    capacity -= sold;
-    income += sold * price;
+    const order = world.orders[resource];
+    if (!order || capacity <= 0) continue;
+    const side = order.mode === "sell" ? "buys" : "sells";
+    const offers = partners
+      .map((c) => ({ city: c.id, offer: c[side][resource] }))
+      .filter((o): o is { city: string; offer: { price: number; perYear: number } } => !!o.offer)
+      .sort((a, b) =>
+        order.mode === "sell" ? b.offer.price - a.offer.price : a.offer.price - b.offer.price,
+      );
+    for (const { city, offer } of offers) {
+      const key = `${city}:${resource}`;
+      const left = Math.max(0, offer.perYear - (world.traded[key] ?? 0));
+      let units: number;
+      if (order.mode === "sell") {
+        units = Math.min(capacity, left, Math.max(0, state.city.stock[resource] - order.keep));
+        if (units <= 0) continue;
+        takeStock(state, rules, resource, units);
+        net += Math.floor((units * offer.price * sellPercent) / 100);
+      } else {
+        const want = Math.max(0, order.keep - state.city.stock[resource]);
+        const affordable = Math.floor(Math.max(0, state.city.treasury + net) / offer.price);
+        units = Math.min(capacity, left, want, affordable);
+        if (units <= 0) continue;
+        units -= addStock(state, rules, resource, units);
+        if (units <= 0) continue;
+        net -= units * offer.price;
+      }
+      world.traded[key] = (world.traded[key] ?? 0) + units;
+      capacity -= units;
+    }
   }
-  return income;
+  return net;
 }

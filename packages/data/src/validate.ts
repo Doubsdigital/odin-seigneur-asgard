@@ -3,7 +3,8 @@
  * qu'elles ne deviennent des bugs en jeu (ids dupliqués, références cassées…).
  */
 
-import type { Rules } from "@odin/core";
+import { RESOURCES } from "@odin/core";
+import type { Resource, Rules } from "@odin/core";
 
 export function validateRules(rules: Rules): string[] {
   const errors: string[] = [];
@@ -51,6 +52,14 @@ export function validateRules(rules: Rules): string[] {
         errors.push(`Héros ${hero.id} : bâtiment exigé inconnu ${r.building}`);
       if (r.kind === "favor" && !rules.gods.some((g) => g.id === r.god))
         errors.push(`Héros ${hero.id} : dieu inconnu ${r.god}`);
+    }
+  }
+  const cityIds = new Set<string>();
+  for (const c of rules.world.cities) {
+    if (cityIds.has(c.id)) errors.push(`Cité du monde en double : ${c.id}`);
+    cityIds.add(c.id);
+    for (const r of [...Object.keys(c.buys), ...Object.keys(c.sells)]) {
+      if (!RESOURCES.includes(r as Resource)) errors.push(`Cité ${c.id} : ressource inconnue ${r}`);
     }
   }
   const wageCount = rules.economy.wageSettings.length;

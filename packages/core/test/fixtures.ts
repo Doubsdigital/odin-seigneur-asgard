@@ -89,7 +89,21 @@ export function testRules(overrides: Partial<Rules> = {}): Rules {
       coldMoodPenalty: 0,
       coldDiseaseRisk: 0,
     },
-    trade: { prices: { wood: 2 }, reserve: 10 },
+    world: {
+      home: { x: 50, y: 50 },
+      cities: [
+        {
+          id: "port",
+          x: 10,
+          y: 10,
+          attitude: "friendly",
+          routeCost: 50,
+          buys: { wood: { price: 2, perYear: 40 } },
+          sells: { stone: { price: 3, perYear: 100 } },
+        },
+        { id: "foe", x: 90, y: 90, attitude: "rival", routeCost: 0, buys: {}, sells: {} },
+      ],
+    },
     religion: {
       startingFavor: 50,
       maxFavor: 100,
