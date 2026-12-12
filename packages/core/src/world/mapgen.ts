@@ -296,9 +296,10 @@ function scatterClusters(
 }
 
 /**
- * Relief en paliers (Zeus) : de grands plateaux plats, reliés par des pentes
- * d'un seul niveau. Hauteur des coins de case, 0 au bord de l'eau, plus haut
- * au pied des montagnes. Grille (width + 1) × (height + 1).
+ * Relief (comme dans Zeus) : la plaine reste plate, au niveau 0. Le sol ne
+ * monte qu'autour des montagnes, en paliers séparés par des pentes rocheuses ;
+ * une cuvette encadrée de montagnes devient un haut plateau (on peut y bâtir).
+ * Hauteur des coins de case, grille (width + 1) × (height + 1).
  */
 export function generateElevation(
   terrain: readonly Terrain[],
@@ -309,77 +310,92 @@ export function generateElevation(
 ): number[] {
   const W = width + 1;
   const H = height + 1;
-  const max = kind === "islands" ? 2 : kind === "fjord" ? 3 : 4;
-  // Bruit lissé : valeurs au hasard tous les `step` coins, interpolées.
-  const step = 9;
-  const gw = Math.ceil(W / step) + 2;
-  const gh = Math.ceil(H / step) + 2;
-  const grid: number[] = [];
-  for (let i = 0; i < gw * gh; i++) grid.push(nextInt(rng, 1001));
-  const tileAt = (x: number, y: number): Terrain | undefined =>
-    x >= 0 && y >= 0 && x < width && y < height ? terrain[y * width + x] : undefined;
-  const out: number[] = new Array<number>(W * H).fill(0);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const gx = Math.floor(x / step);
-      const gy = Math.floor(y / step);
-      const fx = x - gx * step;
-      const fy = y - gy * step;
-      const v = (i: number, j: number): number => grid[(gy + j) * gw + gx + i]!;
-      const top = v(0, 0) * (step - fx) + v(1, 0) * fx;
-      const bottom = v(0, 1) * (step - fx) + v(1, 1) * fx;
-      let n = (top * (step - fy) + bottom * fy) / (step * step);
-      // Les montagnes relèvent le sol autour d'elles.
-      let nearMountain = false;
-      for (let dy = -2; dy <= 1 && !nearMountain; dy++)
-        for (let dx = -2; dx <= 1; dx++) {
-          const t = tileAt(x + dx, y + dy);
-          if (t === TERRAIN.Mountain || t === TERRAIN.Volcano) nearMountain = true;
-        }
-      if (nearMountain) n += 350;
-      out[y * W + x] = Math.max(0, Math.min(max, Math.floor((n * (max + 1)) / 1350)));
+  const max = kind === "islands" ? 1 : kind === "fjord" ? 2 : 3;
+  const isPeak = (x: number, y: number): boolean => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return false;
+    const t = terrain[y * width + x];
+    return t === TERRAIN.Mountain || t === TERRAIN.Volcano;
+  };
+  const isWater = (x: number, y: number): boolean =>
+    x >= 0 && y >= 0 && x < width && y < height && terrain[y * width + x] === TERRAIN.Water;
+  // Distance (en cases) de chaque case à la montagne la plus proche.
+  const dist = new Array<number>(width * height).fill(99);
+  const queue: number[] = [];
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      if (isPeak(x, y)) {
+        dist[y * width + x] = 0;
+        queue.push(y * width + x);
+      }
+  for (let q = 0; q < queue.length; q++) {
+    const i = queue[q]!;
+    const x = i % width;
+    const y = Math.floor(i / width);
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const j = ny * width + nx;
+      if (dist[j]! > dist[i]! + 1) {
+        dist[j] = dist[i]! + 1;
+        queue.push(j);
+      }
     }
   }
-  // Le bord de l'eau et le bord de la carte restent au niveau 0.
-  for (let y = 0; y < H; y++) {
+  // Cuvette : beaucoup de montagnes dans un rayon de 6 cases.
+  const R = 6;
+  const basin = (x: number, y: number): boolean => {
+    let n = 0;
+    for (let dy = -R; dy <= R; dy++)
+      for (let dx = -R; dx <= R; dx++) if (isPeak(x + dx, y + dy)) n++;
+    return n >= 34;
+  };
+  const jitter = nextInt(rng, 2); // un peu de variété d'une partie à l'autre
+  const tileLevel = (x: number, y: number): number => {
+    if (x < 0 || y < 0 || x >= width || y >= height || isWater(x, y)) return 0;
+    const d = dist[y * width + x]!;
+    let h = d === 0 ? 2 : d <= 1 + jitter ? 1 : 0;
+    if (d <= 4 && basin(x, y)) h += 1;
+    return Math.min(max, h);
+  };
+  const out: number[] = new Array<number>(W * H).fill(0);
+  for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
-      if (x === 0 || y === 0 || x === W - 1 || y === H - 1) out[y * W + x] = 0;
+      // Un coin prend le niveau le plus bas des cases qui le touchent :
+      // les paliers restent plats, la pente se fait sur leur pourtour.
+      let h = Infinity;
       for (const [dx, dy] of [
         [0, 0],
         [-1, 0],
         [0, -1],
         [-1, -1],
       ] as const)
-        if (tileAt(x + dx, y + dy) === TERRAIN.Water) out[y * W + x] = 0;
+        h = Math.min(h, tileLevel(x + dx, y + dy));
+      out[y * W + x] = x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 0 : h;
     }
-  }
   // Pentes d'un seul niveau : un coin ne dépasse jamais un voisin de plus de 1.
   for (let changed = true; changed;) {
     changed = false;
-    for (let y = 0; y < H; y++) {
+    for (let y = 0; y < H; y++)
       for (let x = 0; x < W; x++) {
         let low = out[y * W + x]!;
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-          [1, 1],
-          [-1, -1],
-          [1, -1],
-          [-1, 1],
-        ] as const) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-          low = Math.min(low, out[ny * W + nx]! + 1);
-        }
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+            low = Math.min(low, out[ny * W + nx]! + 1);
+          }
         if (low < out[y * W + x]!) {
           out[y * W + x] = low;
           changed = true;
         }
       }
-    }
   }
   return out;
 }

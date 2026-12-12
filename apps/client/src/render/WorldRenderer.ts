@@ -140,6 +140,24 @@ function blurredOverlay(
   sprite.scale.set(1 / S);
 }
 
+/** Une forêt à une ou deux cases ? */
+function forestNear(state: GameState, x: number, y: number): boolean {
+  for (let dy = -2; dy <= 2; dy++)
+    for (let dx = -2; dx <= 2; dx++)
+      if (Math.abs(dx) + Math.abs(dy) <= 2 && terrainAt(state, x + dx, y + dy) === TERRAIN.Forest)
+        return true;
+  return false;
+}
+
+/** La case est-elle en pente (coins à des hauteurs différentes) ? */
+function isSlope(state: GameState, x: number, y: number): boolean {
+  const e = state.elevation;
+  if (!e) return false;
+  const W = state.width + 1;
+  const h = e[y * W + x];
+  return e[y * W + x + 1] !== h || e[(y + 1) * W + x] !== h || e[(y + 1) * W + x + 1] !== h;
+}
+
 /** Ordre des sols pour les fondus : un sol plus « fort » déborde sur les plus faibles. */
 const GROUND_RANK: Record<string, number> = {
   "terrain/water": 0,
@@ -209,6 +227,8 @@ export class WorldRenderer {
   });
   /** Hauts-fonds turquoise le long des rives (flou, sans quadrillage). */
   private readonly shallows = new Sprite();
+  /** Taches d'herbe sèche ou grasse (flou). */
+  private readonly patches = new Sprite();
   /** Sous-bois assombri sous les forêts (flou). */
   private readonly undergrowth = new Sprite();
   /** Falaises du bord de la carte, côté terre. */
@@ -252,6 +272,7 @@ export class WorldRenderer {
       this.cliffLayer,
       this.terrainLayer,
       this.terrainSprites,
+      this.patches,
       this.undergrowth,
       this.scene,
       this.fxLayer,
@@ -322,6 +343,9 @@ export class WorldRenderer {
       this.drawnObjectsKey = objectsKey;
     }
     const now = performance.now();
+    // Eau vivante : la houle dérive lentement, les hauts-fonds respirent.
+    this.ocean.tilePosition.set((now * 0.006) % 4096, Math.sin(now / 2600) * 6);
+    this.shallows.alpha = 0.85 + Math.sin(now / 1900) * 0.15;
     this.drawFx(state, rules, now, alpha);
     this.scene.alpha = this.viewMode === "normal" ? 1 : 0.45;
     this.fxLayer.alpha = this.scene.alpha;
@@ -337,6 +361,7 @@ export class WorldRenderer {
     const palette = winter ? WINTER : SUMMER;
     this.drawCoast(state, winter);
     this.drawShallows(state, winter);
+    this.drawGroundPatches(state, winter);
     this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {
       // Pas d'images de sol : sol peint d'un seul tenant.
@@ -350,7 +375,15 @@ export class WorldRenderer {
     const keyAt = (x: number, y: number): string | undefined => {
       const t = state.terrain[tileIndex(state, x, y)] ?? TERRAIN.Grass;
       const sand = t === TERRAIN.Grass && this.nearWater(state, x, y);
-      return sand && this.sprites.has("terrain/sand") ? "terrain/sand" : TERRAIN_KEYS[t];
+      if (sand && this.sprites.has("terrain/sand")) return "terrain/sand";
+      // Pente autour des montagnes : paroi rocheuse, comme les falaises de Zeus.
+      if (
+        (t === TERRAIN.Grass || t === TERRAIN.Meadow) &&
+        isSlope(state, x, y) &&
+        this.sprites.has("terrain/rock")
+      )
+        return "terrain/rock";
+      return TERRAIN_KEYS[t];
     };
     const blends: Array<{ sprite: Sprite; rank: number }> = [];
     for (let y = 0; y < state.height; y++) {
@@ -449,12 +482,39 @@ export class WorldRenderer {
     });
   }
 
+  /** Herbe variée : grandes taches d'herbe sèche et d'herbe grasse, sans bords. */
+  private drawGroundPatches(state: GameState, winter: boolean): void {
+    if (winter) {
+      blurredOverlay(this.patches, state, 6, () => null);
+      return;
+    }
+    blurredOverlay(this.patches, state, 7, (x, y) => {
+      const t = state.terrain[y * state.width + x];
+      if (t !== TERRAIN.Grass) return null;
+      // Bruit à grande échelle : deux octaves de hash lissées par le flou.
+      const n = hash2(x >> 3, (y >> 3) + 11) * 0.65 + hash2(x >> 1, (y >> 1) + 23) * 0.35;
+      if (n > 0.68) return `rgba(176,150,78,${((n - 0.68) * 1.6).toFixed(2)})`; // herbe sèche
+      if (n < 0.3) return `rgba(52,96,30,${((0.3 - n) * 1.4).toFixed(2)})`; // herbe grasse
+      return null;
+    });
+  }
+
   /** Sous-bois : l'herbe s'assombrit sous les forêts, sans bords nets. */
   private drawUndergrowth(state: GameState, winter: boolean): void {
     const color = winter ? "rgba(70,80,70,0.25)" : "rgba(34,52,18,0.72)";
-    blurredOverlay(this.undergrowth, state, 4, (x, y) =>
-      state.terrain[y * state.width + x] === TERRAIN.Forest ? color : null,
-    );
+    blurredOverlay(this.undergrowth, state, 4, (x, y) => {
+      if (state.terrain[y * state.width + x] === TERRAIN.Forest) return color;
+      // Lisière : l'ombre déborde un peu sur l'herbe voisine.
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ] as const)
+        if (terrainAt(state, x + dx, y + dy) === TERRAIN.Forest)
+          return winter ? null : "rgba(34,52,18,0.25)";
+      return null;
+    });
   }
 
   /** Océan, falaises au bord de la carte, cascades et volcans. */
@@ -506,12 +566,22 @@ export class WorldRenderer {
     return suffix && this.sprites.has(key + suffix) ? key + suffix : key;
   }
 
+  /** Plage : bord de l'eau, et par endroits une deuxième rangée (rivage irrégulier). */
   private nearWater(state: GameState, x: number, y: number): boolean {
+    const at = (dx: number, dy: number): boolean =>
+      terrainAt(state, x + dx, y + dy) === TERRAIN.Water;
+    if (at(1, 0) || at(-1, 0) || at(0, 1) || at(0, -1)) return true;
+    // Plages plus larges en grandes anses, pas case par case.
+    if (hash2(x >> 2, (y >> 2) + 57) < 0.55) return false;
     return (
-      terrainAt(state, x + 1, y) === TERRAIN.Water ||
-      terrainAt(state, x - 1, y) === TERRAIN.Water ||
-      terrainAt(state, x, y + 1) === TERRAIN.Water ||
-      terrainAt(state, x, y - 1) === TERRAIN.Water
+      at(2, 0) ||
+      at(-2, 0) ||
+      at(0, 2) ||
+      at(0, -2) ||
+      at(1, 1) ||
+      at(-1, -1) ||
+      at(1, -1) ||
+      at(-1, 1)
     );
   }
 
@@ -609,6 +679,30 @@ export class WorldRenderer {
               if (b > 0.4) pine(g, x + 0.7, y + 0.65 + a * 0.15, 0.7 + a * 0.3, PINE, winter);
             },
           });
+        } else if (
+          t === TERRAIN.Grass &&
+          !state.occupancy[tileIndex(state, x, y)] &&
+          !isSlope(state, x, y) &&
+          forestNear(state, x, y)
+        ) {
+          // Lisière progressive : quelques arbres isolés devant la forêt.
+          const a = hash2(x + 7, y + 3);
+          if (a > 0.62) {
+            const px = x + 0.3 + hash2(y, x + 5) * 0.4;
+            const py = y + 0.3 + a * 0.3;
+            const p = tileToWorld(px, py);
+            const size = 0.55 + (a - 0.62) * 0.8;
+            items.push({
+              depth: depthAt(px, py),
+              sprite: {
+                key: a > 0.85 ? "decor/birch" : "decor/tree",
+                size,
+                south: { x: p.x, y: p.y + size * (TILE_H / 2) },
+                pick: a,
+              },
+              draw: () => {},
+            });
+          }
         } else if (t === TERRAIN.Stump) {
           items.push({
             depth: depthAt(x + 0.5, y + 0.5),

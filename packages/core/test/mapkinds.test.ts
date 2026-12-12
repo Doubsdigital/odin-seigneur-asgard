@@ -93,6 +93,17 @@ describe("relief", () => {
     for (let y = 0; y < state.height; y++)
       for (let x = 0; x < W - 1; x++)
         expect(Math.abs(e[y * W + x]! - e[y * W + x + 1]!)).toBeLessThanOrEqual(1);
+    // La plaine loin des montagnes reste plate (niveau 0).
+    const peak = (x: number, y: number): boolean =>
+      state.terrain[y * state.width + x] === TERRAIN.Mountain ||
+      state.terrain[y * state.width + x] === TERRAIN.Volcano;
+    for (let y = 6; y < state.height - 6; y += 3)
+      for (let x = 6; x < state.width - 6; x += 3) {
+        let far = true;
+        for (let dy = -6; dy <= 6 && far; dy++)
+          for (let dx = -6; dx <= 6; dx++) if (peak(x + dx, y + dy)) far = false;
+        if (far) expect(e[y * W + x]).toBe(0);
+      }
     // Une maison refuse la pente, un chemin l'accepte.
     const size = rules.buildings.find((b) => b.id === "house")!.size;
     const grass = (x: number, y: number): boolean => {
