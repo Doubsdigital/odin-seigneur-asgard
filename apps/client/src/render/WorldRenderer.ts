@@ -13,6 +13,7 @@
  */
 
 import { Application, Container, Graphics, Sprite, Texture, TilingSprite } from "pixi.js";
+import { drawBattle } from "./battle";
 import { oceanCanvas, paintGround } from "./ground";
 import {
   FIRE_WARNING,
@@ -519,6 +520,8 @@ export class WorldRenderer {
       g.rect(c.x - 8, c.y - 36, 16, 36).fill({ color: 0xd8ecf2, alpha: 0.35 });
       g.ellipse(c.x, c.y, 11, 4).fill({ color: 0xffffff, alpha: 0.5 });
     }
+    // Pillards : drakkars qui approchent, puis mêlée au débarquement.
+    drawBattle(g, state, rules, now);
     // Volcans : panache de fumée et lueur du cratère.
     for (const [x, y] of this.volcanoes) {
       const top = tileToWorld(x + 0.5, y + 0.5);

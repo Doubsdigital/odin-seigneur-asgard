@@ -244,3 +244,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - Musique générée par le navigateur (bourdon, lyre en ré dorien, tambour) et bruitages : cor d'alerte (pillards, monstres), éboulement, incendie, fanfare (sanctuaire, victoire), « toc » de construction. Bouton 🎵 pour couper (mémorisé).
 - Ruines après un incendie (poutres calcinées) ou un effondrement (pierres) : elles restent deux mois, ou jusqu'à ce qu'on rebâtisse dessus.
 - Fumée des cheminées et paniers du marché suivent l'orientation du bâtiment.
+
+## Combats visibles ✅
+
+- Pendant l'alerte, les drakkars des pillards approchent du rivage le plus proche de la cité.
+- Au débarquement, deux jours de mêlée : guerriers aux boucliers rouges (pillards) contre bleus (cité) ; le camp vaincu tombe peu à peu. L'issue reste celle calculée par la simulation.
+- Développement : `?demo=60&raid=1` (flotte dans 3 jours) ou `&raid=battle` (mêlée immédiate).

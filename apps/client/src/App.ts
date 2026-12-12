@@ -171,6 +171,23 @@ export class App {
       if (t % perDay === 0) builder.buildAffordable(state, this.rules);
       step(state, this.rules);
     }
+    // `&raid=1` : une flotte de pillards débarque dans 3 jours (voir les combats) ;
+    // `&raid=battle` : la mêlée elle-même.
+    const raid = new URLSearchParams(location.search).get("raid");
+    if (raid === "battle") {
+      const { landingSite } = await import("@odin/core");
+      const site = landingSite(state, this.rules);
+      state.battle = {
+        ...site,
+        raiders: 10,
+        defenders: 8,
+        won: true,
+        start: state.tick,
+        end: state.tick + perDay * 2,
+      };
+    } else if (raid) {
+      state.invasion = { strength: 60, arrives: state.tick + perDay * 3, tribute: 100 };
+    }
     this.session.replaceState(state);
     this.playing = true;
     this.centerOnCity();

@@ -14,6 +14,7 @@
 import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule, getDifficulty, scaled } from "../rules";
 import type { Rules } from "../rules";
+import { TERRAIN, terrainAt } from "../state";
 import type { Building, GameState } from "../state";
 import { removeBuilding } from "../commands";
 import type { GameDate } from "../time";
@@ -88,6 +89,17 @@ export function armyDay(state: GameState, rules: Rules, ctx: DayContext): void {
   if (state.tick < inv.arrives) return;
   state.invasion = null;
   const defense = cityDefense(state, rules);
+  // La bataille se montre deux jours au point de débarquement.
+  const site = landingSite(state, rules);
+  const fighters = (power: number): number => Math.max(0, Math.min(20, Math.ceil(power / 15)));
+  state.battle = {
+    ...site,
+    raiders: Math.max(3, fighters(inv.strength)),
+    defenders: fighters(defense),
+    won: defense >= inv.strength,
+    start: state.tick,
+    end: state.tick + rules.time.ticksPerDay * 2,
+  };
   if (defense >= inv.strength) {
     const lost = Math.min(
       state.huscarls,
@@ -151,4 +163,41 @@ export function armyMonth(state: GameState, rules: Rules, date: GameDate, ctx: D
     tribute,
     ...(rival ? { city: rival } : {}),
   });
+}
+
+/**
+ * Point de débarquement des pillards : la case de rivage (terre au bord de
+ * l'eau) la plus proche du cœur de la cité. Déterministe.
+ */
+export function landingSite(state: GameState, rules: Rules): { x: number; y: number } {
+  let sx = 0;
+  let sy = 0;
+  let n = 0;
+  for (const b of state.buildings) {
+    if (b.type === rules.roadBuildingId) continue;
+    sx += b.x;
+    sy += b.y;
+    n++;
+  }
+  const cx = n ? Math.floor(sx / n) : Math.floor(state.width / 2);
+  const cy = n ? Math.floor(sy / n) : Math.floor(state.height / 2);
+  let best = { x: cx, y: cy };
+  let bestDist = Infinity;
+  for (let y = 0; y < state.height; y++) {
+    for (let x = 0; x < state.width; x++) {
+      if (terrainAt(state, x, y) === TERRAIN.Water) continue;
+      const shore =
+        terrainAt(state, x + 1, y) === TERRAIN.Water ||
+        terrainAt(state, x - 1, y) === TERRAIN.Water ||
+        terrainAt(state, x, y + 1) === TERRAIN.Water ||
+        terrainAt(state, x, y - 1) === TERRAIN.Water;
+      if (!shore) continue;
+      const d = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+      if (d < bestDist) {
+        bestDist = d;
+        best = { x, y };
+      }
+    }
+  }
+  return best;
 }

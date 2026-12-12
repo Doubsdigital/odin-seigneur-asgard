@@ -66,13 +66,13 @@ Priorité : ★★★ indispensable pour « faire Zeus » · ★★ important ·
 
 ## 7. Armée et monde
 
-| Zeus                                                                       | Odin                                                                          | Prio |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---- |
-| Soldats visibles qui combattent sur la carte (hoplites, cavaliers, milice) | 🟡 Force de défense calculée, aucun combat visible                            | ★★★  |
-| Envoyer l'armée et la flotte chez une autre cité (conquête, aide, vassal)  | ❌                                                                            | ★★   |
-| Carte du monde, routes terrestres et maritimes, prix qui évoluent          | 🟡 Routes et ordres de commerce ; prix fixes ; pas de distinction terre / mer | ★★   |
-| Relations, demandes, cadeaux, alliés, rivaux, vassaux qui paient tribut    | 🟡 Tout sauf les vassaux et les tributs reçus                                 | ★★   |
-| Colonies (Poséidon)                                                        | ❌                                                                            | ★    |
+| Zeus                                                                       | Odin                                                                                                  | Prio |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---- |
+| Soldats visibles qui combattent sur la carte (hoplites, cavaliers, milice) | 🟡 Drakkars qui approchent, mêlée visible au débarquement (issue calculée) ; pas de soldats à diriger | ★★★  |
+| Envoyer l'armée et la flotte chez une autre cité (conquête, aide, vassal)  | ❌                                                                                                    | ★★   |
+| Carte du monde, routes terrestres et maritimes, prix qui évoluent          | 🟡 Routes et ordres de commerce ; prix fixes ; pas de distinction terre / mer                         | ★★   |
+| Relations, demandes, cadeaux, alliés, rivaux, vassaux qui paient tribut    | 🟡 Tout sauf les vassaux et les tributs reçus                                                         | ★★   |
+| Colonies (Poséidon)                                                        | ❌                                                                                                    | ★    |
 
 ## 8. Scénarios et outils
 

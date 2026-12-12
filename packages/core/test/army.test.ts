@@ -1,7 +1,7 @@
 /** Phase C3 : huscarls, drakkars, invasions de pillards et tribut. */
 
 import { describe, expect, it } from "vitest";
-import { applyCommand, cityDefense } from "../src";
+import { TERRAIN, applyCommand, cityDefense, landingSite } from "../src";
 import type { BuildingRule, GameEvent, GameState, Rules } from "../src";
 import { syncStock } from "../src/systems/stock";
 import { flatGame, runDays, testRules } from "./fixtures";
@@ -97,6 +97,21 @@ describe("invasions", () => {
     expect(events.some((e) => e.type === "invasionRepelled")).toBe(true);
     expect(state.invasionsRepelled).toBe(1);
     expect(state.huscarls).toBeLessThan(10);
+  });
+
+  it("la bataille est gardée pour être montrée au point de débarquement", () => {
+    const rules = armyRules();
+    const state = withHall(rules);
+    state.terrain[4 * state.width + 14] = TERRAIN.Water;
+    state.huscarls = 10;
+    state.invasion = { strength: 50, arrives: state.tick + 1, tribute: 100 };
+    runDays(state, rules, 1);
+    const battle = state.battle!;
+    expect(battle.won).toBe(true);
+    expect(battle.raiders).toBeGreaterThan(0);
+    expect(battle.defenders).toBeGreaterThan(0);
+    expect(battle.end).toBeGreaterThan(battle.start);
+    expect(landingSite(state, rules)).toEqual({ x: 13, y: 4 });
   });
 
   it("une cité trop faible est pillée et incendiée", () => {

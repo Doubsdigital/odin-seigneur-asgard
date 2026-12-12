@@ -334,6 +334,8 @@ export interface GameState {
    * disparaissent avec le temps, ou dès qu'on rebâtit dessus.
    */
   ruins?: Ruin[];
+  /** Dernière bataille contre des pillards, gardée pour l'afficher (résultat déjà calculé). */
+  battle?: Battle | null;
 }
 
 export function tileIndex(state: Pick<GameState, "width">, x: number, y: number): number {
@@ -417,4 +419,16 @@ export interface Ruin {
   burnt: boolean;
   /** Tick de disparition. */
   until: number;
+}
+
+/** Bataille au débarquement : nombre de combattants de chaque camp et issue. */
+export interface Battle {
+  x: number;
+  y: number;
+  raiders: number;
+  defenders: number;
+  /** La cité a repoussé les pillards. */
+  won: boolean;
+  start: number;
+  end: number;
 }
