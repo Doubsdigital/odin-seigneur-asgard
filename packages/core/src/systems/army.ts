@@ -15,7 +15,7 @@ import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule, getDifficulty, scaled } from "../rules";
 import type { Rules } from "../rules";
 import { TERRAIN, terrainAt } from "../state";
-import type { Building, GameState } from "../state";
+import type { Building, Fighter, GameState } from "../state";
 import { removeBuilding } from "../commands";
 import type { GameDate } from "../time";
 import { refreshRoadAccess } from "./access";
@@ -86,33 +86,83 @@ export function armyDay(state: GameState, rules: Rules, ctx: DayContext): void {
     ctx.events.push({ type: "tributePaid", gold: inv.tribute });
     return;
   }
-  if (state.tick < inv.arrives) return;
+  if (state.tick < inv.arrives || (state.battle && state.battle.end === undefined)) return;
   state.invasion = null;
+  startBattle(state, rules, inv);
+}
+
+/** Combattants : un par tranche de 15 de puissance (3 à 30 pillards, 0 à 30 défenseurs). */
+const POWER_PER_FIGHTER = 15;
+const MAX_FIGHTERS = 30;
+/** Un échange de coups tous les 2 ticks ; au plus 60 échanges (3 jours). */
+const ROUND_TICKS = 2;
+const MAX_ROUNDS = 60;
+const FIGHTER_HP = 100;
+
+function startBattle(
+  state: GameState,
+  rules: Rules,
+  inv: { strength: number; tribute: number },
+): void {
   const defense = cityDefense(state, rules);
-  // La bataille se montre deux jours au point de débarquement.
   const site = landingSite(state, rules);
-  const fighters = (power: number): number => Math.max(0, Math.min(20, Math.ceil(power / 15)));
+  const fighters: Fighter[] = [];
+  const add = (side: 0 | 1, power: number, min: number): void => {
+    const n = Math.max(min, Math.min(MAX_FIGHTERS, Math.ceil(power / POWER_PER_FIGHTER)));
+    // Toute la puissance du camp est répartie entre ses combattants.
+    const attack = n > 0 ? Math.max(1, Math.round((power * 2) / (3 * n))) : 0;
+    for (let i = 0; i < n; i++) fighters.push({ side, slot: i, hp: FIGHTER_HP, attack, hitAt: -1 });
+  };
+  add(0, inv.strength, 3);
+  add(1, defense, 0);
   state.battle = {
     ...site,
-    raiders: Math.max(3, fighters(inv.strength)),
-    defenders: fighters(defense),
-    won: defense >= inv.strength,
+    fighters,
+    strength: inv.strength,
+    tribute: inv.tribute,
+    defense,
     start: state.tick,
-    end: state.tick + rules.time.ticksPerDay * 2,
+    rounds: 0,
   };
-  if (defense >= inv.strength) {
-    const lost = Math.min(
-      state.huscarls,
-      Math.ceil((state.huscarls * inv.strength) / Math.max(1, defense) / 3),
-    );
+}
+
+/** Chaque tick : la mêlée continue ; à la fin, la cité repousse les pillards ou est pillée. */
+export function fightBattle(state: GameState, rules: Rules, ctx: DayContext): void {
+  const b = state.battle;
+  if (!b || b.end !== undefined) return;
+  if ((state.tick - b.start) % ROUND_TICKS !== 0) return;
+  b.rounds++;
+  const alive = (side: 0 | 1): Fighter[] => b.fighters.filter((f) => f.side === side && f.hp > 0);
+  // Ordre fixe (pillards puis défenseurs, par rang) : déterministe.
+  for (const f of b.fighters) {
+    if (f.hp <= 0) continue;
+    const foes = alive(f.side === 0 ? 1 : 0);
+    if (foes.length === 0) break;
+    const target = foes[nextInt(state, foes.length)]!;
+    target.hp -= Math.max(1, Math.floor((f.attack * (50 + nextInt(state, 101))) / 100));
+    target.hitAt = state.tick;
+  }
+  const raiders = alive(0);
+  const defenders = alive(1);
+  if (raiders.length > 0 && defenders.length > 0 && b.rounds < MAX_ROUNDS) return;
+  // Fin : un camp est tombé (ou, à bout de temps, celui qui garde le plus de vie gagne).
+  const hp = (list: Fighter[]): number => list.reduce((s, f) => s + f.hp, 0);
+  const won = raiders.length === 0 || (defenders.length > 0 && hp(defenders) >= hp(raiders));
+  b.won = won;
+  b.end = state.tick;
+  const total = b.fighters.filter((f) => f.side === 1).length;
+  const fallen = total - defenders.length;
+  if (won) {
+    const lost =
+      total > 0 ? Math.min(state.huscarls, Math.round((state.huscarls * fallen) / total)) : 0;
     state.huscarls -= lost;
     state.invasionsRepelled++;
     const rival = raidingCity(state, rules);
     if (rival) changeRelation(state, rival, -(rules.world.diplomacy?.repelledLoss ?? 0));
     ctx.events.push({
       type: "invasionRepelled",
-      strength: inv.strength,
-      defense,
+      strength: b.strength,
+      defense: b.defense,
       lost,
       allies: state.world.allies.length,
     });
@@ -124,16 +174,16 @@ export function armyDay(state: GameState, rules: Rules, ctx: DayContext): void {
   state.huscarls = Math.floor(state.huscarls / 2);
   let burned = 0;
   for (let i = 0; i < (s?.buildingsBurned ?? 0); i++) {
-    const targets = state.buildings.filter((b) => {
-      const rule = getBuildingRule(rules, b.type);
-      return b.type !== "road" && !rule.sanctuary;
+    const targets = state.buildings.filter((x) => {
+      const rule = getBuildingRule(rules, x.type);
+      return x.type !== "road" && !rule.sanctuary;
     });
     if (targets.length === 0) break;
     removeBuilding(state, targets[nextInt(state, targets.length)]!);
     burned++;
   }
   if (burned > 0) refreshRoadAccess(state, rules);
-  ctx.events.push({ type: "invasionLost", strength: inv.strength, defense, gold, burned });
+  ctx.events.push({ type: "invasionLost", strength: b.strength, defense: b.defense, gold, burned });
 }
 
 /** Chaque mois : solde des huscarls, annonce éventuelle d'une flotte de pillards. */

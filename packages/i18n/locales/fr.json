@@ -578,7 +578,8 @@
     "unknownResource": "Ressource inconnue.",
     "noRequest": "Aucune demande en cours.",
     "notEnoughGoods": "Pas assez de marchandises en stock.",
-    "relationTooLow": "Relation trop froide avec cette cité."
+    "relationTooLow": "Relation trop froide avec cette cité.",
+    "ruinsInTheWay": "Des ruines gênent : déblayez-les avec l'outil Démolir (petite somme)."
   },
   "walker": {
     "market": "La marchande",

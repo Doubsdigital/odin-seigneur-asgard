@@ -330,8 +330,8 @@ export interface GameState {
   /** Incrémenté à chaque changement de bâtiments (utile au rendu). */
   revision: number;
   /**
-   * Ruines laissées par un incendie ou un effondrement (décor) : elles
-   * disparaissent avec le temps, ou dès qu'on rebâtit dessus.
+   * Ruines laissées par un incendie ou un effondrement : elles restent et
+   * gênent la construction jusqu'à ce qu'on les déblaie (outil Démolir, payant).
    */
   ruins?: Ruin[];
   /** Dernière bataille contre des pillards, gardée pour l'afficher (résultat déjà calculé). */
@@ -417,18 +417,43 @@ export interface Ruin {
   y: number;
   size: number;
   burnt: boolean;
-  /** Tick de disparition. */
-  until: number;
+  /** Ancien format (ruines temporaires) : ignoré. */
+  until?: number;
 }
 
-/** Bataille au débarquement : nombre de combattants de chaque camp et issue. */
+/** Un combattant de la bataille (pillard ou défenseur), avec ses propres points de vie. */
+export interface Fighter {
+  /** 0 = pillard, 1 = défenseur de la cité. */
+  side: 0 | 1;
+  /** Rang dans sa ligne (sert à le placer à l'écran). */
+  slot: number;
+  hp: number;
+  attack: number;
+  /** Tick du dernier coup reçu (éclair rouge à l'écran). */
+  hitAt: number;
+}
+
+/**
+ * Bataille au débarquement, combattue tick par tick : chaque combattant frappe
+ * un ennemi vivant au hasard ; le camp qui n'a plus personne debout a perdu.
+ */
 export interface Battle {
   x: number;
   y: number;
-  raiders: number;
-  defenders: number;
-  /** La cité a repoussé les pillards. */
-  won: boolean;
+  fighters: Fighter[];
+  /** Force d'attaque des pillards, rançon et puissance de défense au départ. */
+  strength: number;
+  tribute: number;
+  defense: number;
   start: number;
-  end: number;
+  rounds: number;
+  /** Fin de la bataille (tick) ; absente tant qu'on se bat. */
+  end?: number;
+  /** La cité a repoussé les pillards (connu à la fin). */
+  won?: boolean;
+}
+
+/** Ruines qui couvrent cette case. */
+export function ruinAt(state: GameState, x: number, y: number): Ruin | undefined {
+  return state.ruins?.find((r) => x >= r.x && x < r.x + r.size && y >= r.y && y < r.y + r.size);
 }

@@ -105,18 +105,16 @@ export function drawBattle(g: Graphics, state: GameState, rules: Rules, now: num
     }
   }
 
-  // Mêlée au point de débarquement.
+  // Mêlée au point de débarquement : chaque guerrier suit ses propres points de vie.
   const b = state.battle;
-  if (!b || state.tick >= b.end) return;
-  const t = (state.tick - b.start) / (b.end - b.start);
+  if (!b?.fighters) return;
+  // Après la bataille, les corps restent deux jours sur le rivage.
+  if (b.end !== undefined && state.tick > b.end + day * 2) return;
   const [dx, dy] = seaward(state, b.x, b.y);
   const c = { x: b.x + 0.5, y: b.y + 0.5 };
   // Les drakkars échoués restent sur le rivage.
   const beach = tileToWorld(c.x + dx * 1.6, c.y + dy * 1.6);
   drakkar(g, beach.x, beach.y, 0);
-  // Pertes : le camp perdant tombe peu à peu, le vainqueur perd un tiers au plus.
-  const raidersDown = Math.floor(b.raiders * t * (b.won ? 1 : 0.35));
-  const defendersDown = Math.floor(b.defenders * t * (b.won ? 0.35 : 1));
   const place = (i: number, side: 1 | -1): { x: number; y: number } => {
     const row = Math.floor(i / 5);
     const col = (i % 5) - 2;
@@ -125,24 +123,27 @@ export function drawBattle(g: Graphics, state: GameState, rules: Rules, now: num
     const depth = side * (0.45 + row * 0.6) + (rand(i, side + 7) - 0.5) * 0.2;
     return tileToWorld(c.x + dx * depth - dy * along, c.y + dy * depth + dx * along);
   };
-  const fighters: Array<{ x: number; y: number; draw: () => void }> = [];
-  for (let i = 0; i < b.raiders; i++) {
-    const p = place(i, 1);
-    const fallen = i < raidersDown ? 1 : 0;
-    fighters.push({
-      ...p,
-      draw: () => warrior(g, p.x, p.y, 0xa8322a, -1, (Math.sin(now / 180 + i) + 1) / 2, fallen),
-    });
-  }
-  for (let i = 0; i < b.defenders; i++) {
-    const p = place(i, -1);
-    const fallen = i < defendersDown ? 1 : 0;
-    fighters.push({
-      ...p,
-      draw: () =>
-        warrior(g, p.x, p.y, 0x2f5a8a, 1, (Math.sin(now / 170 + i * 1.7) + 1) / 2, fallen),
-    });
-  }
-  fighters.sort((a, z) => a.y - z.y);
-  for (const f of fighters) f.draw();
+  const fighting = b.end === undefined;
+  const list = b.fighters.map((f) => {
+    const p = place(f.slot, f.side === 0 ? 1 : -1);
+    const down = f.hp <= 0 ? 1 : 0;
+    const swing =
+      fighting && !down ? (Math.sin(now / (175 + f.side * 10) + f.slot * 1.7) + 1) / 2 : 0.3;
+    const draw = (): void => {
+      warrior(g, p.x, p.y, f.side === 0 ? 0xa8322a : 0x2f5a8a, f.side === 0 ? -1 : 1, swing, down);
+      if (down) return;
+      // Éclair rouge quand il vient d'encaisser un coup.
+      if (fighting && state.tick - f.hitAt <= 1)
+        g.circle(p.x, p.y - 12 * S, 6 * S).fill({ color: 0xff3020, alpha: 0.35 });
+      // Jauge de vie au-dessus du casque.
+      const life = Math.max(0, f.hp) / 100;
+      g.rect(p.x - 5 * S, p.y - 22 * S, 10 * S, 1.6 * S).fill({ color: 0x1a1a1a, alpha: 0.6 });
+      g.rect(p.x - 5 * S, p.y - 22 * S, 10 * S * life, 1.6 * S).fill({
+        color: life > 0.5 ? 0x5ac04a : life > 0.25 ? 0xe0c040 : 0xe04a2a,
+      });
+    };
+    return { y: p.y, draw };
+  });
+  list.sort((a, z) => a.y - z.y);
+  for (const f of list) f.draw();
 }

@@ -32,7 +32,7 @@ export function updateFire(state: GameState, rules: Rules, ctx: DayContext): voi
       ctx.events.push({ type: "fireRisk", buildingId: b.id });
     if (b.risk >= FIRE_LIMIT) {
       removeBuilding(state, b);
-      leaveRuin(state, rules, b, true);
+      leaveRuin(state, b, true);
       ctx.events.push({ type: "fire", buildingType: b.type, x: b.x, y: b.y });
     }
   }
@@ -55,17 +55,13 @@ export function updateCollapse(state: GameState, rules: Rules, ctx: DayContext):
       ctx.events.push({ type: "collapseRisk", buildingId: b.id });
     if (b.damage >= FIRE_LIMIT) {
       removeBuilding(state, b);
-      leaveRuin(state, rules, b, false);
+      leaveRuin(state, b, false);
       ctx.events.push({ type: "collapse", buildingType: b.type, x: b.x, y: b.y });
     }
   }
 }
 
-/** Durée de vie des ruines : deux mois. */
-function leaveRuin(state: GameState, rules: Rules, b: Building, burnt: boolean): void {
-  const until = state.tick + rules.time.ticksPerDay * rules.time.daysPerMonth * 2;
-  state.ruins = [
-    ...(state.ruins ?? []).filter((r) => r.until > state.tick),
-    { x: b.x, y: b.y, size: b.size, burnt, until },
-  ];
+/** Les ruines restent jusqu'à ce que le joueur les déblaie. */
+function leaveRuin(state: GameState, b: Building, burnt: boolean): void {
+  state.ruins = [...(state.ruins ?? []), { x: b.x, y: b.y, size: b.size, burnt }];
 }

@@ -435,7 +435,6 @@ export class WorldRenderer {
     }
     // Ruines : tas de pierres et poutres (calcinées après un incendie).
     for (const r of state.ruins ?? []) {
-      if (r.until <= state.tick) continue;
       items.push({
         depth: depthAt(r.x + r.size / 2, r.y + r.size / 2),
         draw: (g) => ruins(g, r.x, r.y, r.size, r.burnt, winter),

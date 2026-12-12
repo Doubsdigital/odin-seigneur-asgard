@@ -93,25 +93,32 @@ describe("invasions", () => {
     state.huscarls = 10;
     state.invasion = { strength: 50, arrives: state.tick + 1, tribute: 100 };
     const events: GameEvent[] = [];
-    runDays(state, rules, 2, (e) => events.push(e));
+    runDays(state, rules, 20, (e) => events.push(e));
     expect(events.some((e) => e.type === "invasionRepelled")).toBe(true);
     expect(state.invasionsRepelled).toBe(1);
-    expect(state.huscarls).toBeLessThan(10);
+    // Les huscarls perdus sont ceux réellement tombés dans la mêlée (parfois aucun).
+    expect(state.huscarls).toBeLessThanOrEqual(10);
   });
 
-  it("la bataille est gardée pour être montrée au point de débarquement", () => {
+  it("la bataille se joue soldat par soldat et décide de l'issue", () => {
     const rules = armyRules();
     const state = withHall(rules);
     state.terrain[4 * state.width + 14] = TERRAIN.Water;
     state.huscarls = 10;
     state.invasion = { strength: 50, arrives: state.tick + 1, tribute: 100 };
-    runDays(state, rules, 1);
+    runDays(state, rules, 2);
     const battle = state.battle!;
-    expect(battle.won).toBe(true);
-    expect(battle.raiders).toBeGreaterThan(0);
-    expect(battle.defenders).toBeGreaterThan(0);
-    expect(battle.end).toBeGreaterThan(battle.start);
     expect(landingSite(state, rules)).toEqual({ x: 13, y: 4 });
+    expect(battle.fighters.filter((f) => f.side === 0).length).toBe(4);
+    expect(battle.fighters.filter((f) => f.side === 1).length).toBeGreaterThan(4);
+    // Au début, tout le monde est debout ; on se bat pendant quelques ticks.
+    expect(battle.end).toBeUndefined();
+    runDays(state, rules, 20);
+    expect(battle.end).toBeDefined();
+    expect(battle.won).toBe(true);
+    // Chaque pillard est tombé sous les coups, un par un.
+    expect(battle.fighters.filter((f) => f.side === 0).every((f) => f.hp <= 0)).toBe(true);
+    expect(battle.rounds).toBeGreaterThan(1);
   });
 
   it("une cité trop faible est pillée et incendiée", () => {
@@ -123,7 +130,7 @@ describe("invasions", () => {
     const before = state.buildings.length;
     state.invasion = { strength: 999, arrives: state.tick + 1, tribute: 100 };
     const events: GameEvent[] = [];
-    runDays(state, rules, 2, (e) => events.push(e));
+    runDays(state, rules, 20, (e) => events.push(e));
     const lost = events.find((e) => e.type === "invasionLost");
     expect(lost).toBeDefined();
     expect(state.city.treasury).toBeLessThanOrEqual(500);

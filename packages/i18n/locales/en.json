@@ -578,7 +578,8 @@
     "unknownResource": "Unknown resource.",
     "noRequest": "No request pending.",
     "notEnoughGoods": "Not enough goods in store.",
-    "relationTooLow": "Relation too cold with this city."
+    "relationTooLow": "Relation too cold with this city.",
+    "ruinsInTheWay": "Ruins are in the way: clear them with the Demolish tool (small fee)."
   },
   "walker": {
     "market": "The market woman",

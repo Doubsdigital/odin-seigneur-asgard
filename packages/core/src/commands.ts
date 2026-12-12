@@ -20,6 +20,7 @@ import {
   TERRAIN,
   buildingAt,
   isOpenGround,
+  ruinAt,
   hasSanctuary,
   inBounds,
   isEliteHouse,
@@ -60,6 +61,7 @@ export type CommandError =
   | "notEnoughMaterials"
   | "unknownGod"
   | "nothingToDemolish"
+  | "ruinsInTheWay"
   | "notARoad"
   | "invalidTaxSetting"
   | "invalidWageSetting"
@@ -101,6 +103,7 @@ export function canPlace(
       const t = terrainAt(state, tx, ty);
       if (!isOpenGround(t)) return fail("blockedTerrain");
       if (state.occupancy[tileIndex(state, tx, ty)] !== 0) return fail("occupied");
+      if (ruinAt(state, tx, ty)) return fail("ruinsInTheWay");
     }
   }
   if (rule.placement === "shore" && !terrainNear(state, rule, x, y, TERRAIN.Water, 1))
@@ -146,12 +149,22 @@ export function roadblockCost(rules: Rules, state: GameState): number {
 }
 const ROADBLOCK_COST = 8;
 
+/** Prix du déblaiement d'un tas de ruines. */
+export function clearRuinsCost(rules: Rules, state: GameState): number {
+  return Math.max(
+    1,
+    Math.round((5 * getDifficulty(rules, state.city.difficulty).costPercent) / 100),
+  );
+}
+
 export function validateCommand(state: GameState, rules: Rules, command: Command): CommandResult {
   switch (command.type) {
     case "build":
       return canPlace(state, rules, command.building, command.x, command.y);
     case "demolish":
-      return buildingAt(state, command.x, command.y) ? OK : fail("nothingToDemolish");
+      if (buildingAt(state, command.x, command.y)) return OK;
+      if (!ruinAt(state, command.x, command.y)) return fail("nothingToDemolish");
+      return state.city.treasury >= clearRuinsCost(rules, state) ? OK : fail("notEnoughMoney");
     case "toggleRoadblock": {
       const road = buildingAt(state, command.x, command.y);
       if (road?.type !== rules.roadBuildingId) return fail("notARoad");
@@ -233,6 +246,13 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
     case "demolish": {
       const target = buildingAt(state, command.x, command.y);
       if (target) removeBuilding(state, target);
+      else {
+        // Déblayer des ruines : une petite somme, comme dans Zeus.
+        const ruin = ruinAt(state, command.x, command.y);
+        state.ruins = (state.ruins ?? []).filter((r) => r !== ruin);
+        state.city.treasury -= clearRuinsCost(rules, state);
+        state.revision++;
+      }
       refreshRoadAccess(state, rules);
       break;
     }
@@ -371,12 +391,6 @@ export function placeBuilding(
     built: {},
   };
   if (isEliteHouse(building, rules)) building.level = Math.max(0, firstEliteLevel(rules));
-  // Rebâtir sur des ruines les déblaie.
-  if (state.ruins?.length) {
-    state.ruins = state.ruins.filter(
-      (r) => r.x >= x + rule.size || r.x + r.size <= x || r.y >= y + rule.size || r.y + r.size <= y,
-    );
-  }
   state.buildings.push(building);
   for (let dy = 0; dy < rule.size; dy++) {
     for (let dx = 0; dx < rule.size; dx++) {

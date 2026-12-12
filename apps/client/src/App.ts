@@ -9,6 +9,7 @@ import {
   createGame,
   findDifficulty,
   getBuildingRule,
+  ruinAt,
   validateCommand,
 } from "@odin/core";
 import type { Building, GameEvent, GameState, Rules } from "@odin/core";
@@ -175,16 +176,14 @@ export class App {
     // `&raid=battle` : la mêlée elle-même.
     const raid = new URLSearchParams(location.search).get("raid");
     if (raid === "battle") {
-      const { landingSite } = await import("@odin/core");
-      const site = landingSite(state, this.rules);
-      state.battle = {
-        ...site,
-        raiders: 10,
-        defenders: 8,
-        won: true,
-        start: state.tick,
-        end: state.tick + perDay * 2,
-      };
+      // Une flotte qui débarque tout de suite : la vraie bataille se joue.
+      state.invasion = { strength: 120, arrives: state.tick, tribute: 100 };
+      // On avance jusqu'au milieu de la mêlée.
+      for (let t = 0; t < 400; t++) {
+        const b = state.battle;
+        if (b && (b.rounds >= 3 || b.end !== undefined)) break;
+        step(state, this.rules);
+      }
     } else if (raid) {
       state.invasion = { strength: 60, arrives: state.tick + perDay * 3, tribute: 100 };
     }
@@ -512,8 +511,11 @@ export class App {
         this.select(buildingAt(state, tile.x, tile.y) ?? null);
         break;
       case "demolish":
-        if (buildingAt(state, tile.x, tile.y))
-          this.session.issue({ type: "demolish", x: tile.x, y: tile.y });
+        if (buildingAt(state, tile.x, tile.y) || ruinAt(state, tile.x, tile.y)) {
+          const check = validateCommand(state, this.rules, { type: "demolish", ...tile });
+          if (!check.ok) this.messages.push(this.i18n.t(`error.${check.error}`), "bad");
+          else this.session.issue({ type: "demolish", x: tile.x, y: tile.y });
+        }
         break;
       case "roadblock": {
         // Un clic pose ou retire le barrage (pas de tracé continu : on basculerait sans arrêt).
@@ -647,7 +649,9 @@ export class App {
       return { x: this.hover.x, y: this.hover.y, size: 1, valid: ok };
     }
     if (this.tool.kind === "demolish") {
-      const target = buildingAt(this.session.state, this.hover.x, this.hover.y);
+      const target =
+        buildingAt(this.session.state, this.hover.x, this.hover.y) ??
+        ruinAt(this.session.state, this.hover.x, this.hover.y);
       return target ? { x: target.x, y: target.y, size: target.size, valid: false } : null;
     }
     return null;

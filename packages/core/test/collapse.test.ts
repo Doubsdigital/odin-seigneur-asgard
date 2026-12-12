@@ -94,12 +94,21 @@ describe("usure des maisons vides", () => {
 });
 
 describe("ruines", () => {
-  it("un bâtiment effondré laisse des ruines, qu'on déblaie en rebâtissant", () => {
+  it("les ruines restent, gênent la construction et se déblaient contre une petite somme", () => {
     const rules = wearRules();
     const state = street(rules);
-    runDays(state, rules, 40);
+    runDays(state, rules, 200);
     expect(state.ruins?.some((r) => r.x === 0 && r.y === 0)).toBe(true);
-    applyCommand(state, rules, { type: "build", building: "house", x: 0, y: 0 });
+    expect(applyCommand(state, rules, { type: "build", building: "house", x: 0, y: 0 })).toEqual({
+      ok: false,
+      error: "ruinsInTheWay",
+    });
+    const before = state.city.treasury;
+    expect(applyCommand(state, rules, { type: "demolish", x: 1, y: 1 }).ok).toBe(true);
+    expect(state.city.treasury).toBeLessThan(before);
     expect(state.ruins?.some((r) => r.x === 0 && r.y === 0)).toBe(false);
+    expect(applyCommand(state, rules, { type: "build", building: "house", x: 0, y: 0 }).ok).toBe(
+      true,
+    );
   });
 });
