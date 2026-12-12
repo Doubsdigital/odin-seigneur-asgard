@@ -398,7 +398,17 @@ export class WorldRenderer {
     const src = (k: string): CanvasImageSource | undefined =>
       this.sprites.source(`terrain/${k}`, winter) ?? undefined;
     const sources: GroundSources = {};
-    for (const k of ["grass", "meadow", "sand", "rock", "forest"] as const) {
+    for (const k of [
+      "grass",
+      "meadow",
+      "sand",
+      "rock",
+      "forest",
+      "cliff",
+      "dry",
+      "lush",
+      "dirt",
+    ] as const) {
       const s = src(k);
       if (s) sources[k] = s;
     }
@@ -750,8 +760,29 @@ export class WorldRenderer {
           // Petits détails : rochers, buissons, fleurs, troncs couchés.
           const kind = detailAt(x, y)!;
           const autumn = this.autumn;
+          // Image peinte (ChatGPT) si elle existe, sinon petit dessin de secours.
+          const key = {
+            rock: "decor/pebbles",
+            bush: "decor/bush",
+            flowers: "decor/flowers",
+            log: "decor/log",
+          }[kind];
+          const px = x + 0.3 + hash2(x, y) * 0.4;
+          const py = y + 0.3 + hash2(y, x) * 0.4;
+          const p = tileToWorld(px, py);
+          const size = 0.42;
           items.push({
-            depth: depthAt(x + 0.5, y + 0.5),
+            depth: depthAt(px, py),
+            ...(this.sprites.has(key) && !(winter && kind === "flowers")
+              ? {
+                  sprite: {
+                    key,
+                    size,
+                    south: { x: p.x, y: p.y + size * (TILE_H / 2) },
+                    pick: hash2(y + 3, x),
+                  },
+                }
+              : {}),
             draw: (g) => drawDetail(g, kind, x, y, winter, autumn),
           });
         } else if (
@@ -814,9 +845,12 @@ export class WorldRenderer {
             });
             continue;
           }
+          // Montagne isolée : piton rocheux une fois sur deux (si l'image existe).
+          const single =
+            a > 0.5 && this.sprites.has("decor/crag") ? "decor/crag" : "decor/mountain";
           items.push({
             depth: depthAt(x + 0.5, y + 0.5),
-            sprite: decor(x, y, "decor/mountain", a),
+            sprite: decor(x, y, single, a),
             draw: (g) => mountain(g, x, y, 42 + a * 34, winter, a),
           });
         } else if (t === TERRAIN.Volcano) {

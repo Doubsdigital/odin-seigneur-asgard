@@ -73,7 +73,7 @@ export function projectRaw(x: number, y: number): Vec {
 }
 
 /** Hauteur d'un palier de relief, en pixels du monde. */
-export const LEVEL_H = 10;
+export const LEVEL_H = 18;
 
 const relief: { data: readonly number[] | null; w: number; h: number; fixed: number | null } = {
   data: null,

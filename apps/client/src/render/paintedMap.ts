@@ -17,7 +17,10 @@ import { footprint, tileToWorld } from "./iso";
 import { hash2 } from "./palette";
 
 export type GroundSources = Partial<
-  Record<"grass" | "meadow" | "sand" | "rock" | "forest", CanvasImageSource>
+  Record<
+    "grass" | "meadow" | "sand" | "rock" | "forest" | "cliff" | "dry" | "lush" | "dirt",
+    CanvasImageSource
+  >
 >;
 
 export interface PaintedMap {
@@ -202,6 +205,9 @@ export function paintMap(
   const meadow = pat(sources.meadow, 2);
   const sand = pat(sources.sand, 3);
   const rock = pat(sources.rock, 4);
+  const cliff = pat(sources.cliff, 5) ?? rock;
+  const dryGrass = season.winter ? null : pat(sources.dry, 6);
+  const lushGrass = season.winter ? null : pat(sources.lush, 7);
 
   const slope = (x: number, y: number): boolean => {
     const e = state.elevation;
@@ -222,24 +228,24 @@ export function paintMap(
   // 2. Grandes taches de couleur : herbe sèche dorée, herbe grasse, (automne : rousse).
   const dry = season.winter ? "#ffffff" : season.autumn ? "#c07a30" : "#c9a54e";
   layer(
-    dry,
+    dryGrass && !season.autumn ? dryGrass : dry,
     (x, y) => {
       if (water(x, y)) return 0;
       const n = hash2(x >> 3, (y >> 3) + 11) * 0.7 + hash2(x >> 2, (y >> 2) + 3) * 0.3;
       return n > 0.55 ? (n - 0.55) * (season.autumn ? 1.6 : 1.1) : 0;
     },
     34,
-    season.winter ? "source-over" : "soft-light",
+    season.winter || (dryGrass && !season.autumn) ? "source-over" : "soft-light",
   );
   layer(
-    season.winter ? "#dfe8ee" : "#3d6b24",
+    lushGrass ?? (season.winter ? "#dfe8ee" : "#3d6b24"),
     (x, y) => {
       if (water(x, y)) return 0;
       const n = hash2((x >> 3) + 5, (y >> 3) + 29);
       return n < 0.4 ? (0.4 - n) * 1.4 : 0;
     },
     30,
-    "multiply",
+    lushGrass ? "source-over" : "multiply",
   );
   // 3. Prés fleuris.
   layer(meadow, (x, y) => (T(x, y) === TERRAIN.Meadow ? 1 : 0), 14);
@@ -254,11 +260,12 @@ export function paintMap(
     rock,
     (x, y) => {
       const t = T(x, y);
-      if (t === TERRAIN.Rock || t === TERRAIN.Mountain || t === TERRAIN.Volcano) return 1;
-      return !water(x, y) && slope(x, y) ? 0.9 : 0;
+      return t === TERRAIN.Rock || t === TERRAIN.Mountain || t === TERRAIN.Volcano ? 1 : 0;
     },
     8,
   );
+  // Pentes du relief : éboulis et parois (image « falaise » si elle existe).
+  layer(cliff, (x, y) => (!water(x, y) && slope(x, y) ? 1 : 0), 5);
   // 6. Plages au bord de l'eau, plus larges en anses.
   layer(
     sand,

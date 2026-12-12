@@ -4603,6 +4603,122 @@ No text, no letters, no logos, no frame, no UI, no watermark.
 Square image, 1024×1024.
 ```
 
+### Sols
+
+**Pente rocheuse / falaise (tuile)** → `terrain__cliff.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of grey-brown rocky cliff scree: broken rock slabs, loose stones and small moss patches, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Herbe sèche dorée (tuile)** → `terrain__dry.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of dry golden late-summer grass with a few bare earth spots, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Herbe grasse (tuile)** → `terrain__lush.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of lush dark green thick grass with clover, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Terre battue usée (tuile)** → `terrain__dirt.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of trampled brown earth path with footprints and small pebbles, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+### Décor
+
+**Piton rocheux — planche de 4 variantes** → `decor__crag.sheet.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of a tall jagged Nordic rocky crag with steep grey cliffs, a few pines clinging to ledges, no ground tile under it, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Buisson — planche de 4 variantes** → `decor__bush.sheet.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of one small round Nordic juniper bush, no ground tile under it, small object centered, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Touffe de fleurs sauvages — planche de 4 variantes** → `decor__flowers.sheet.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of one small clump of Nordic wildflowers (yellow, white, purple) in grass, no ground tile under it, small object centered, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Tronc couché** → `decor__log.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one fallen mossy pine log lying on the ground, no ground tile under it, small object centered.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Petits rochers — planche de 4 variantes** → `decor__pebbles.sheet.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of a small group of three grey mossy boulders, no ground tile under it, small object centered, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: bright northern summer.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
 ## Hiver (facultatif)
 
 ### Sols
@@ -9191,6 +9307,85 @@ Hand-painted isometric game art for a Viking city-building game: a Norse watch t
 True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 2×2 tiles and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
 Show the building from its other side: the camera has orbited 90° to the west, so we see what was its left side. If you already drew this building in this conversation, keep it exactly identical (same size, shape, colours and details), only seen from this side.
 Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+### Sols
+
+**Pente rocheuse / falaise (tuile)** → `terrain__cliff@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of grey-brown rocky cliff scree: broken rock slabs, loose stones and small moss patches, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Terre battue usée (tuile)** → `terrain__dirt@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one ground tile showing a single flat isometric ground tile of trampled brown earth path with footprints and small pebbles, seamless edges.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The tile is perfectly flat (no height, no objects) and its diamond fills the full width of the image: left and right corners touch the image edges.
+Background: fully transparent outside the diamond (PNG with alpha).
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+### Décor
+
+**Piton rocheux — planche de 4 variantes** → `decor__crag.sheet@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of a tall jagged Nordic rocky crag with steep grey cliffs, a few pines clinging to ledges, no ground tile under it, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Buisson — planche de 4 variantes** → `decor__bush.sheet@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of one small round Nordic juniper bush, no ground tile under it, small object centered, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Tronc couché** → `decor__log@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: one fallen mossy pine log lying on the ground, no ground tile under it, small object centered.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. The footprint covers 1×1 tile and spans the full width of the image: its left and right corners touch the image edges. The object rises above it; leave empty space only at the top. One single object, centred, entirely visible, nothing cropped. A person would be about one third of a tile wide.
+Background: fully transparent (PNG with alpha). Nothing outside the footprint: no extra ground, no scenery, no other buildings.
+Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
+Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
+No text, no letters, no logos, no frame, no UI, no watermark.
+Square image, 1024×1024.
+```
+
+**Petits rochers — planche de 4 variantes** → `decor__pebbles.sheet@winter.png`
+
+```text
+Hand-painted isometric game art for a Viking city-building game: a sprite sheet of FOUR different variations of a small group of three grey mossy boulders, no ground tile under it, small object centered, standing on a one-tile diamond footprint.
+Layout: a 2×2 grid. The image is split into four equal quarters; put exactly one variation in each quarter, centred in it, entirely inside it, with wide empty margins so that nothing crosses into another quarter. The four variations must differ (shape, details) but share the same size, style, angle and lighting.
+True 2:1 isometric (dimetric) projection, camera looking from the south: the ground footprint is a diamond exactly twice as wide as it is tall. In each quarter, the footprint diamond is about 90% of the quarter's width.
+Background: one uniform flat pure white (#FFFFFF) everywhere around and between the four variations; no ground, no scenery, no grid lines, no borders.
 Style: detailed hand-painted digital painting in the spirit of the classic 2000s isometric city-building games, natural Nordic colours (weathered wood, green turf, grey stone, red and ochre accents), slightly stylised and readable at small size. Warm sunlight from the upper-left, soft shadow falling to the lower-right.
 Season: deep winter: thick snow on roofs and on the ground, frosty pale colours, a few icicles.
 No text, no letters, no logos, no frame, no UI, no watermark.

@@ -794,6 +794,82 @@
       "subject": "a Norse watch tower: square stone base, timber lookout platform with railings, steep shingled pyramid roof, a horn hanging, an archer on watch",
       "winterVariant": true,
       "variants": 1
+    },
+    {
+      "key": "terrain/cliff",
+      "size": 1,
+      "fr": "Pente rocheuse / falaise (tuile)",
+      "subject": "a single flat isometric ground tile of grey-brown rocky cliff scree: broken rock slabs, loose stones and small moss patches, seamless edges",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "terrain/dry",
+      "size": 1,
+      "fr": "Herbe sèche dorée (tuile)",
+      "subject": "a single flat isometric ground tile of dry golden late-summer grass with a few bare earth spots, seamless edges",
+      "winterVariant": false,
+      "variants": 1
+    },
+    {
+      "key": "terrain/lush",
+      "size": 1,
+      "fr": "Herbe grasse (tuile)",
+      "subject": "a single flat isometric ground tile of lush dark green thick grass with clover, seamless edges",
+      "winterVariant": false,
+      "variants": 1
+    },
+    {
+      "key": "terrain/dirt",
+      "size": 1,
+      "fr": "Terre battue usée (tuile)",
+      "subject": "a single flat isometric ground tile of trampled brown earth path with footprints and small pebbles, seamless edges",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
+      "key": "decor/crag",
+      "size": 1,
+      "fr": "Piton rocheux",
+      "subject": "a tall jagged Nordic rocky crag with steep grey cliffs, a few pines clinging to ledges, no ground tile under it",
+      "winterVariant": true,
+      "variants": 4,
+      "sheet": true
+    },
+    {
+      "key": "decor/bush",
+      "size": 1,
+      "fr": "Buisson",
+      "subject": "one small round Nordic juniper bush, no ground tile under it, small object centered",
+      "winterVariant": true,
+      "variants": 4,
+      "sheet": true
+    },
+    {
+      "key": "decor/flowers",
+      "size": 1,
+      "fr": "Touffe de fleurs sauvages",
+      "subject": "one small clump of Nordic wildflowers (yellow, white, purple) in grass, no ground tile under it, small object centered",
+      "winterVariant": false,
+      "variants": 4,
+      "sheet": true
+    },
+    {
+      "key": "decor/log",
+      "size": 1,
+      "fr": "Tronc couché",
+      "subject": "one fallen mossy pine log lying on the ground, no ground tile under it, small object centered",
+      "winterVariant": true,
+      "variants": 2
+    },
+    {
+      "key": "decor/pebbles",
+      "size": 1,
+      "fr": "Petits rochers",
+      "subject": "a small group of three grey mossy boulders, no ground tile under it, small object centered",
+      "winterVariant": true,
+      "variants": 4,
+      "sheet": true
     }
   ]
 }
