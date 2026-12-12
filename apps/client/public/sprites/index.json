@@ -1,4 +1,7 @@
 {
+  "building/apiary": {
+    "file": "building__apiary.png"
+  },
   "building/apple_orchard": {
     "file": "building__apple_orchard.png"
   },
@@ -20,6 +23,9 @@
   "building/granary": {
     "file": "building__granary.png"
   },
+  "building/guard_post": {
+    "file": "building__guard_post.png"
+  },
   "building/healer_hut": {
     "file": "building__healer_hut.png"
   },
@@ -35,6 +41,9 @@
   "building/market": {
     "file": "building__market.png"
   },
+  "building/mead_brewery": {
+    "file": "building__mead_brewery.png"
+  },
   "building/mead_hall": {
     "file": "building__mead_hall.png"
   },
@@ -46,6 +55,21 @@
   },
   "building/runestone": {
     "file": "building__runestone.png"
+  },
+  "building/sauna": {
+    "file": "building__sauna.png"
+  },
+  "building/sealer": {
+    "file": "building__sealer.png"
+  },
+  "building/sheepfold": {
+    "file": "building__sheepfold.png"
+  },
+  "building/skald_hall": {
+    "file": "building__skald_hall.png"
+  },
+  "building/smithy": {
+    "file": "building__smithy.png"
   },
   "building/stall_horses": {
     "file": "building__stall_horses.png"
@@ -64,6 +88,9 @@
   },
   "building/storehouse": {
     "file": "building__storehouse.png"
+  },
+  "building/tax_office": {
+    "file": "building__tax_office.png"
   },
   "building/temple_freyja": {
     "file": "building__temple_freyja.png"
@@ -97,6 +124,9 @@
   },
   "building/vegetable_farm": {
     "file": "building__vegetable_farm.png"
+  },
+  "building/warrior_hall": {
+    "file": "building__warrior_hall.png"
   },
   "building/watch_house": {
     "file": "building__watch_house.png"
