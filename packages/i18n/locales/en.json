@@ -146,7 +146,7 @@
     "inspect": "Inspect",
     "demolish": "Demolish",
     "roadblock": "Roadblock (place / remove)",
-    "squad": "Huscarl squad: click the map to send it there (monsters, landings); click it to send it back to the hall"
+    "squad": "Huscarl squad: click the map to send it there (landings, monsters: they barely scratch them, a hero is better; useless against a god); click it to send it back to the hall"
   },
   "category": {
     "road": "Roads",
@@ -536,7 +536,7 @@
       "name": "Tyr",
       "title": "The god of war and oaths",
       "blessing": "warriors join the garrison",
-      "wrath": "the treasury loses part of its gold",
+      "wrath": "huscarls perish in battle",
       "help": "sends 10 warriors to the garrison",
       "walk": "brings a little gold to the houses"
     },
@@ -544,7 +544,7 @@
       "name": "Njord",
       "title": "God of the sea and winds",
       "blessing": "miraculous catch",
-      "wrath": "crops rot",
+      "wrath": "a storm sinks a drakkar and spoils supplies",
       "help": "600 food",
       "walk": "leaves a little gold"
     },
@@ -552,7 +552,7 @@
       "name": "Frigg",
       "title": "Queen of Asgard, keeper of homes",
       "blessing": "heals all the sick",
-      "wrath": "the treasury loses part of its gold",
+      "wrath": "sickness strikes households",
       "help": "400 gold",
       "walk": "heals the sick"
     },
@@ -560,7 +560,7 @@
       "name": "Heimdall",
       "title": "Guardian of the Bifröst",
       "blessing": "slays the monsters",
-      "wrath": "lightning strikes a building",
+      "wrath": "fire smoulders in several buildings (the watch can still save them)",
       "help": "drives out monsters and hostile gods",
       "walk": "keeps fire away and drives out hostile gods"
     },
@@ -736,7 +736,10 @@
     "godDuelLost": "{foeName} defeated {godName} in a duel: {godName} goes home.",
     "callForHelp": "{cityName} is besieged (strength {strength}) and calls for help! Send the army within {days} days (World advisor).",
     "helpGiven": "Your warriors saved {cityName}! The city thanks you: {gold} ⛁ and stronger friendship ({lost} huscarls fell).",
-    "helpRefused": "Nobody came to help {cityName}: the city resents you."
+    "helpRefused": "Nobody came to help {cityName}: the city resents you.",
+    "wrathCaprice": "Whim of the gods: {godName} grows angry for no reason, {effectName}!",
+    "monsterSentByCity": "{cityName} prayed to {godName} against you: {monsterName} falls upon the city! Your soldiers will struggle to slay it; a hero would do it easily.",
+    "godSentByCity": "{cityName} prayed to {godName} against you: the god descends to ravage the city! No soldier can defeat a god; only your friendly gods can face it."
   },
   "error": {
     "unknownBuilding": "Unknown building.",

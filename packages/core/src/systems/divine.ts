@@ -207,7 +207,13 @@ function wander(state: GameState, rules: Rules, a: Avatar): void {
 }
 
 /** Un dieu en colère (ou Loki) surgit au bord de la carte et ravage la cité. */
-export function godAttacks(state: GameState, rules: Rules, god: string, ctx: DayContext): void {
+export function godAttacks(
+  state: GameState,
+  rules: Rules,
+  god: string,
+  ctx: DayContext,
+  city?: string,
+): void {
   if (!rules.loki || state.avatars.some((a) => a.hostile)) return;
   const along = nextInt(state, state.width);
   const last = state.width - 1;
@@ -230,7 +236,11 @@ export function godAttacks(state: GameState, rules: Rules, god: string, ctx: Day
     progress: 0,
     destroyed: 0,
   });
-  ctx.events.push(god === "loki" ? { type: "lokiAppeared" } : { type: "godAttacks", god });
+  ctx.events.push(
+    god === "loki"
+      ? { type: "lokiAppeared" }
+      : { type: "godAttacks", god, ...(city ? { city } : {}) },
+  );
 }
 
 /** Durée d'un duel entre dieux (ticks). */

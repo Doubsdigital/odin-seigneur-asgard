@@ -115,12 +115,14 @@ export function describeEvent(
     case "wrath":
       params.godName = i18n.t(`god.${event.god}.name`);
       params.effectName = i18n.t(`god.${event.god}.${event.type}`);
+      if (event.type === "wrath" && event.caprice) key = "event.wrathCaprice";
       break;
     case "monsterAppeared":
       params.monsterName = i18n.t(`monster.${event.monster}`);
       if (event.god) {
-        key = "event.monsterSentBy";
+        key = event.city ? "event.monsterSentByCity" : "event.monsterSentBy";
         params.godName = i18n.t(`god.${event.god}.name`);
+        if (event.city) params.cityName = i18n.t(`city.${event.city}.name`);
       }
       break;
     case "monsterLeft":
@@ -128,6 +130,10 @@ export function describeEvent(
       break;
     case "godAttacks":
       params.godName = i18n.t(`god.${event.god}.name`);
+      if (event.city) {
+        key = "event.godSentByCity";
+        params.cityName = i18n.t(`city.${event.city}.name`);
+      }
       break;
     case "godDuel":
       key = event.won ? "event.godDuelWon" : "event.godDuelLost";

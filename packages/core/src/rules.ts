@@ -265,6 +265,14 @@ export type DivineEffect =
   | { kind: "loseGold"; percent: number }
   | { kind: "blight"; percent: number }
   | { kind: "lightning" }
+  /** Tyr : une part des huscarls périt. */
+  | { kind: "loseHuscarls"; percent: number }
+  /** Njord : tempête, un drakkar sombre et une part des vivres est perdue. */
+  | { kind: "storm"; percent: number }
+  /** Frigg : la maladie frappe des foyers. */
+  | { kind: "sickness"; houses: number }
+  /** Heimdall : des bâtiments prennent feu (le guet peut encore les sauver). */
+  | { kind: "fire"; count: number }
   /** Chasse monstres et dieux hostiles de la cité. */
   | { kind: "banish" };
 
@@ -332,6 +340,8 @@ export interface WorldCityRule {
   land?: true;
   /** Puissance de sa garnison face à une expédition (défaut : selon l'attitude). */
   garrison?: number;
+  /** Dieu que vénère cette cité : fâchée contre nous, elle peut nous l'envoyer. */
+  god?: string;
 }
 
 /** Diplomatie (d'après Zeus) : relations, demandes des cités, cadeaux, alliés. */
@@ -362,6 +372,8 @@ export interface DiplomacyRule {
   /** Tribut payé : la rivale est un peu apaisée ; invasion repoussée : elle enrage. */
   tributeGain: number;
   repelledLoss: number;
+  /** Cités fâchées qui envoient leur dieu (ou son monstre) : chance mensuelle, seuil de relation. */
+  godSend?: { perMille: number; belowRelation: number; minPopulation: number };
   /** Appels à l'aide militaire : chance mensuelle (pour mille), force des pillards, délai, récompense. */
   help?: {
     perMille: number;
@@ -719,6 +731,9 @@ export interface Rules {
     favorMoodBonus: number;
     /** Colère : chance (pour mille) que le dieu envoie aussi son monstre. */
     wrathMonsterPerMille?: number;
+    /** Caprices : chance mensuelle (pour mille) qu'un dieu se fâche sans raison, et qu'il envoie alors son monstre. */
+    capricePerMille?: number;
+    capriceMonsterPerMille?: number;
     /** Population à partir de laquelle un dieu furieux vient ravager la cité en personne. */
     godAttackMinPopulation?: number;
   };
@@ -728,6 +743,8 @@ export interface Rules {
     minPopulation: number;
     /** Chance mensuelle (pour mille) d'attaque. */
     attackPerMille: number;
+    /** Dégâts des soldats et des tours sur les monstres, en % (les héros, eux, frappent fort). */
+    armorPercent?: number;
   };
   difficulty: { default: string; levels: DifficultyRule[] };
   /** Objectifs du scénario : tous atteints = victoire. */

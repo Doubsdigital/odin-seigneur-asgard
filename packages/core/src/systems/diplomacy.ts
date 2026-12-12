@@ -14,6 +14,8 @@ import { RESOURCES, salePrice } from "../rules";
 import type { Resource, Rules } from "../rules";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
+import { godAttacks } from "./divine";
+import { spawnMonster } from "./monsters";
 
 function relation(state: GameState, city: string): number {
   return state.world.relations[city] ?? 50;
@@ -59,6 +61,7 @@ export function diplomacyMonth(state: GameState, rules: Rules, ctx: DayContext):
   const d = rules.world.diplomacy;
   if (!d) return;
   callsForHelp(state, rules, ctx);
+  godsSentByFoes(state, rules, ctx);
   for (const c of rules.world.cities) {
     const start = d.startRelation[c.attitude];
     const now = relation(state, c.id);
@@ -131,4 +134,29 @@ function callsForHelp(state: GameState, rules: Rules, ctx: DayContext): void {
     deadline: state.tick + h.days * rules.time.ticksPerDay,
   };
   ctx.events.push({ type: "callForHelp", city: city.id, strength, days: h.days });
+}
+
+/**
+ * Une cité fâchée contre nous (ou rivale) prie son dieu de nous punir : il
+ * vient en personne ravager la cité, ou envoie son monstre. Les soldats n'y
+ * peuvent rien contre un dieu : seuls nos dieux amis l'affrontent en duel.
+ */
+function godsSentByFoes(state: GameState, rules: Rules, ctx: DayContext): void {
+  const g = rules.world.diplomacy?.godSend;
+  if (!g || state.city.population < g.minPopulation) return;
+  const foes = rules.world.cities.filter(
+    (c) =>
+      c.god &&
+      !(state.world.vassals ?? []).includes(c.id) &&
+      (c.attitude === "rival" || relation(state, c.id) < g.belowRelation),
+  );
+  for (const c of foes) {
+    if (!chancePerMille(state, g.perMille)) continue;
+    const god = rules.gods.find((x) => x.id === c.god);
+    if (!god) continue;
+    if (god.monster && nextInt(state, 2) === 0)
+      spawnMonster(state, rules, god.monster, ctx, god.id, c.id);
+    else godAttacks(state, rules, god.id, ctx, c.id);
+    return;
+  }
 }

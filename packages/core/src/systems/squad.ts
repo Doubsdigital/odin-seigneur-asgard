@@ -82,8 +82,10 @@ export function updateSquad(state: GameState, rules: Rules, ctx: DayContext): vo
   if (state.tick % 5 !== 0) return;
   for (const m of state.monsters) {
     if (dist(sq, m) > 1) continue;
-    m.hp -= Math.max(1, Math.ceil((state.huscarls * army.huscarlPower) / 20));
-    if (nextInt(state, 100) < 8) state.huscarls = Math.max(0, state.huscarls - 1);
+    // Les monstres ont la peau dure : les huscarls les entament à peine et y laissent des hommes.
+    const armor = rules.monsterSettings.armorPercent ?? 100;
+    m.hp -= Math.max(1, Math.floor((state.huscarls * army.huscarlPower * armor) / 2000));
+    if (nextInt(state, 100) < 25) state.huscarls = Math.max(0, state.huscarls - 1);
   }
   const slain = state.monsters.filter((m) => m.hp <= 0);
   for (const m of slain) ctx.events.push({ type: "monsterSlain", monster: m.type, by: "warriors" });

@@ -48,10 +48,16 @@ export function spawnMonster(
   typeId: string,
   ctx: DayContext,
   god?: string,
+  city?: string,
 ): void {
   const type = rules.monsters.find((m) => m.id === typeId);
   if (!type) return;
-  ctx.events.push({ type: "monsterAppeared", monster: type.id, ...(god ? { god } : {}) });
+  ctx.events.push({
+    type: "monsterAppeared",
+    monster: type.id,
+    ...(god ? { god } : {}),
+    ...(city ? { city } : {}),
+  });
   const champion = championGod(state, rules);
   if (champion && champion.id !== god) {
     state.monstersSlain++;
@@ -126,7 +132,9 @@ export function defendCity(state: GameState, rules: Rules, ctx: DayContext): voi
       const cx = b.x + Math.floor(b.size / 2);
       const cy = b.y + Math.floor(b.size / 2);
       if (Math.max(Math.abs(cx - monster.x), Math.abs(cy - monster.y)) > defense.radius) continue;
-      monster.hp -= Math.floor((defense.power * efficiencyPercent(b, rules)) / 100);
+      // Cuir de monstre : les soldats ne l'entament qu'à peine.
+      const armor = rules.monsterSettings.armorPercent ?? 100;
+      monster.hp -= Math.floor((defense.power * efficiencyPercent(b, rules) * armor) / 10000);
     }
   }
   const slain = state.monsters.filter((m) => m.hp <= 0);

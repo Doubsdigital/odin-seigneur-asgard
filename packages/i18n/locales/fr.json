@@ -146,7 +146,7 @@
     "inspect": "Observer",
     "demolish": "Démolir",
     "roadblock": "Barrage routier (poser / retirer)",
-    "squad": "Troupe de huscarls : cliquez sur la carte pour l'y envoyer (monstres, débarquement) ; cliquez sur elle pour la renvoyer à la halle"
+    "squad": "Troupe de huscarls : cliquez sur la carte pour l'y envoyer (débarquement, monstres : ils les entament à peine, mieux vaut un héros ; rien à faire contre un dieu) ; cliquez sur elle pour la renvoyer à la halle"
   },
   "category": {
     "road": "Routes",
@@ -536,7 +536,7 @@
       "name": "Tyr",
       "title": "Le dieu de la guerre et du serment",
       "blessing": "des guerriers rejoignent la garnison",
-      "wrath": "le trésor perd une part de son or",
+      "wrath": "des huscarls périssent au combat",
       "help": "envoie 10 guerriers à la garnison",
       "walk": "apporte un peu d'or aux maisons"
     },
@@ -544,7 +544,7 @@
       "name": "Njord",
       "title": "Le dieu de la mer et des vents",
       "blessing": "pêche miraculeuse",
-      "wrath": "les récoltes pourrissent",
+      "wrath": "la tempête coule un drakkar et gâte les vivres",
       "help": "600 de nourriture",
       "walk": "laisse un peu d'or"
     },
@@ -552,7 +552,7 @@
       "name": "Frigg",
       "title": "La reine d'Asgard, gardienne des foyers",
       "blessing": "guérit tous les malades",
-      "wrath": "le trésor perd une part de son or",
+      "wrath": "la maladie frappe des foyers",
       "help": "400 pièces d'or",
       "walk": "guérit les malades"
     },
@@ -560,7 +560,7 @@
       "name": "Heimdall",
       "title": "Le gardien du pont Bifröst",
       "blessing": "abat les monstres",
-      "wrath": "la foudre frappe un bâtiment",
+      "wrath": "le feu couve dans plusieurs bâtiments (le guet peut encore les sauver)",
       "help": "chasse monstres et dieux hostiles",
       "walk": "écarte le feu et chasse les dieux hostiles"
     },
@@ -736,7 +736,10 @@
     "godDuelLost": "{foeName} a vaincu {godName} en duel : {godName} rentre chez lui.",
     "callForHelp": "{cityName} est assiégée (force {strength}) et appelle à l'aide ! Envoyez l'armée sous {days} jours (conseiller Monde).",
     "helpGiven": "Vos guerriers ont sauvé {cityName} ! La cité vous remercie : {gold} ⛁ et une amitié renforcée ({lost} huscarls sont tombés).",
-    "helpRefused": "Personne n'est venu au secours de {cityName} : la cité vous en veut."
+    "helpRefused": "Personne n'est venu au secours de {cityName} : la cité vous en veut.",
+    "wrathCaprice": "Caprice des dieux : {godName} se fâche sans raison, {effectName} !",
+    "monsterSentByCity": "{cityName} a prié {godName} contre vous : {monsterName} fond sur la cité ! Vos soldats peineront à l'abattre, un héros le ferait sans mal.",
+    "godSentByCity": "{cityName} a prié {godName} contre vous : le dieu descend ravager la cité ! Aucun soldat ne peut vaincre un dieu ; seuls vos dieux amis peuvent l'affronter."
   },
   "error": {
     "unknownBuilding": "Bâtiment inconnu.",

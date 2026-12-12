@@ -35,7 +35,8 @@
           "perYear": 200
         }
       },
-      "land": true
+      "land": true,
+      "god": "heimdall"
     },
     {
       "id": "hedeby",
@@ -70,7 +71,8 @@
           "price": 3,
           "perYear": 400
         }
-      }
+      },
+      "god": "freyja"
     },
     {
       "id": "birka",
@@ -106,7 +108,8 @@
           "perYear": 400
         }
       },
-      "land": true
+      "land": true,
+      "god": "njord"
     },
     {
       "id": "jorvik",
@@ -137,7 +140,8 @@
           "price": 6,
           "perYear": 200
         }
-      }
+      },
+      "god": "tyr"
     },
     {
       "id": "dyflin",
@@ -164,7 +168,8 @@
           "price": 3,
           "perYear": 300
         }
-      }
+      },
+      "god": "odin"
     },
     {
       "id": "holmgard",
@@ -201,7 +206,8 @@
         }
       },
       "garrison": 400,
-      "land": true
+      "land": true,
+      "god": "skadi"
     },
     {
       "id": "miklagard",
@@ -233,7 +239,8 @@
           "perYear": 300
         }
       },
-      "garrison": 900
+      "garrison": 900,
+      "god": "frigg"
     },
     {
       "id": "jomsborg",
@@ -242,7 +249,8 @@
       "attitude": "rival",
       "routeCost": 0,
       "buys": {},
-      "sells": {}
+      "sells": {},
+      "god": "thor"
     }
   ],
   "diplomacy": {
@@ -274,6 +282,11 @@
       "days": 100,
       "gain": 20,
       "goldPerStrength": 3
+    },
+    "godSend": {
+      "perMille": 80,
+      "belowRelation": 25,
+      "minPopulation": 250
     }
   }
 }

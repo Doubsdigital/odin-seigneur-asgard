@@ -99,8 +99,8 @@
       "amount": 4
     },
     "wrath": {
-      "kind": "loseGold",
-      "percent": 15
+      "kind": "loseHuscarls",
+      "percent": 30
     },
     "visit": {
       "everyDays": 20,
@@ -130,8 +130,8 @@
       "amount": 350
     },
     "wrath": {
-      "kind": "blight",
-      "percent": 30
+      "kind": "storm",
+      "percent": 25
     },
     "monster": "sea_serpent",
     "visit": {
@@ -161,8 +161,8 @@
       "kind": "heal"
     },
     "wrath": {
-      "kind": "loseGold",
-      "percent": 15
+      "kind": "sickness",
+      "houses": 4
     },
     "monster": "nidhogg",
     "visit": {
@@ -191,7 +191,8 @@
       "kind": "slayMonsters"
     },
     "wrath": {
-      "kind": "lightning"
+      "kind": "fire",
+      "count": 3
     },
     "monster": "fire_giant",
     "slaysMonstersAbove": 90,

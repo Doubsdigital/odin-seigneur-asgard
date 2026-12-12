@@ -276,3 +276,9 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 - **Personnages** plus animés (bras, sens de la marche, de dos) ; **voix des conseillers** (🗣️).
 - **3 emplacements de sauvegarde** ; **4 nouveaux épisodes** (9 en tout) et l'objectif « soumettre des cités » ; **4 types de carte** en partie libre.
 - Reste : images peintes (point 1, via Chrome), plus de héros, éditeur de cartes.
+
+## Colères divines plus vivantes ✅
+
+- **Caprices** : même honoré, un dieu se fâche parfois (environ 1 mois sur 7) et jette son propre sortilège : Odin pille le trésor, Thor foudroie un bâtiment, Freyja et Skadi gâtent les récoltes, Tyr fait périr des huscarls, Njord coule un drakkar, Frigg rend des foyers malades, Heimdall fait couver le feu. Parfois il lâche aussi son monstre.
+- **Dieux des cités ennemies** : chaque cité vénère un dieu. Rivale ou fâchée contre nous, elle peut nous l'envoyer en personne, ou son monstre.
+- **Soldats** : impuissants contre un dieu (seuls nos dieux amis l'affrontent en duel) ; contre un monstre ils ne font qu'un quart des dégâts et y perdent des hommes. Les héros restent la vraie parade.

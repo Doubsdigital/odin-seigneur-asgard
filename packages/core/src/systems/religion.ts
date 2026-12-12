@@ -10,6 +10,7 @@
  */
 
 import { spawnMonster } from "./monsters";
+import { FIRE_LIMIT } from "./fire";
 import { godAttacks } from "./divine";
 import { chancePerMille, nextInt } from "../rng";
 import { getBuildingRule, isRoadType } from "../rules";
@@ -54,6 +55,7 @@ export function averageFavor(state: GameState, rules: Rules): number {
 
 export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayContext): void {
   const r = rules.religion;
+  caprice(state, rules, ctx);
   for (const god of rules.gods) {
     if (god.optional && !worships(state, rules, god.id)) continue;
     const favor = state.gods[god.id] ?? 0;
@@ -81,6 +83,21 @@ export function monthlyDivineEvents(state: GameState, rules: Rules, ctx: DayCont
         godAttacks(state, rules, god.id, ctx);
     }
   }
+}
+
+/**
+ * Caprices des dieux (Zeus) : même honoré, un dieu se fâche parfois et jette
+ * son propre sortilège sur la cité, voire y lâche son monstre.
+ */
+function caprice(state: GameState, rules: Rules, ctx: DayContext): void {
+  const r = rules.religion;
+  if (state.city.population < r.minPopulationForWrath || rules.gods.length === 0) return;
+  if (!chancePerMille(state, r.capricePerMille ?? 0)) return;
+  const god = rules.gods[nextInt(state, rules.gods.length)]!;
+  const amount = applyEffect(state, rules, god.wrath, ctx);
+  ctx.events.push({ type: "wrath", god: god.id, effect: god.wrath.kind, amount, caprice: true });
+  if (god.monster && chancePerMille(state, r.capriceMonsterPerMille ?? 0))
+    spawnMonster(state, rules, god.monster, ctx, god.id);
 }
 
 /** La cité honore-t-elle ce dieu (un temple ou un sanctuaire à son nom) ? */
@@ -143,6 +160,40 @@ export function applyEffect(
     case "blight": {
       const lost = Math.floor((city.stock.food * effect.percent) / 100);
       return takeStock(state, rules, "food", lost);
+    }
+    case "loseHuscarls": {
+      const lost = Math.ceil((state.huscarls * effect.percent) / 100);
+      state.huscarls -= lost;
+      return lost;
+    }
+    case "storm": {
+      if (state.drakkars > 0) state.drakkars--;
+      const lost = Math.floor((city.stock.food * effect.percent) / 100);
+      return takeStock(state, rules, "food", lost);
+    }
+    case "sickness": {
+      const houses = state.buildings.filter((b) => isHouse(b, rules) && b.residents > 0);
+      let hit = 0;
+      for (let i = 0; i < effect.houses && houses.length > 0; i++) {
+        const h = houses.splice(nextInt(state, houses.length), 1)[0]!;
+        h.sick = Math.max(h.sick, Math.ceil(h.residents / 2));
+        hit++;
+      }
+      return hit;
+    }
+    case "fire": {
+      // Le feu couve : sans le passage du guet, ces bâtiments brûleront.
+      const targets = state.buildings.filter((b) => {
+        const rule = getBuildingRule(rules, b.type);
+        return (rule.fireRisk ?? 0) > 0 && !rule.temple;
+      });
+      let lit = 0;
+      for (let i = 0; i < effect.count && targets.length > 0; i++) {
+        const b = targets.splice(nextInt(state, targets.length), 1)[0]!;
+        b.risk = Math.max(b.risk, FIRE_LIMIT - 5);
+        lit++;
+      }
+      return lit;
     }
     case "lightning": {
       // La foudre épargne les maisons, les chemins et les temples.

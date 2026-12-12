@@ -176,12 +176,15 @@
     "favorMoodBonus": 6,
     "residentsPerExtraDecay": 300,
     "wrathMonsterPerMille": 250,
-    "godAttackMinPopulation": 500
+    "godAttackMinPopulation": 500,
+    "capricePerMille": 150,
+    "capriceMonsterPerMille": 300
   },
   "monsterSettings": {
     "firstYear": 2,
     "minPopulation": 150,
-    "attackPerMille": 150
+    "attackPerMille": 150,
+    "armorPercent": 25
   },
   "nature": {
     "regrowDays": 25,

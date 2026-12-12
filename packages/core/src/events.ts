@@ -37,8 +37,8 @@ export type GameEvent =
   | { type: "cold" }
   | { type: "trade"; income: number }
   | { type: "blessing"; god: string; effect: DivineEffect["kind"]; amount: number }
-  | { type: "wrath"; god: string; effect: DivineEffect["kind"]; amount: number }
-  | { type: "monsterAppeared"; monster: string; god?: string }
+  | { type: "wrath"; god: string; effect: DivineEffect["kind"]; amount: number; caprice?: true }
+  | { type: "monsterAppeared"; monster: string; god?: string; city?: string }
   | {
       type: "monsterSlain";
       monster: string;
@@ -80,7 +80,7 @@ export type GameEvent =
   | { type: "expeditionReturned"; city: string; huscarls: number; drakkars: number }
   | { type: "vassalTribute"; gold: number; cities: number }
   | { type: "squadJoined"; huscarls: number }
-  | { type: "godAttacks"; god: string }
+  | { type: "godAttacks"; god: string; city?: string }
   | { type: "callForHelp"; city: string; strength: number; days: number }
   | { type: "helpGiven"; city: string; gold: number; lost: number }
   | { type: "helpRefused"; city: string }
