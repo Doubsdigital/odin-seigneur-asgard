@@ -9,7 +9,8 @@
       "fr": "Sol d'herbe (tuile)",
       "subject": "a single flat isometric ground tile of short northern meadow grass with a few tiny wildflowers, seamless edges",
       "winterVariant": true,
-      "variants": 3
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "terrain/sand",
@@ -25,7 +26,8 @@
       "fr": "Eau du fjord (tuile)",
       "subject": "a single flat isometric tile of deep blue-green fjord water with subtle ripples, seamless edges",
       "winterVariant": true,
-      "variants": 2
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "terrain/forest",
@@ -49,7 +51,8 @@
       "fr": "Pré fertile (tuile)",
       "subject": "a single flat isometric ground tile of lush fertile green meadow with clover and many small wildflowers, seamless edges",
       "winterVariant": true,
-      "variants": 2
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "decor/tree",
@@ -57,7 +60,8 @@
       "fr": "Sapin (une ou deux par tuile)",
       "subject": "one or two tall Nordic spruce trees standing on a small patch of forest floor",
       "winterVariant": true,
-      "variants": 3
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "decor/stump",
@@ -65,7 +69,8 @@
       "fr": "Souche d'arbre abattu",
       "subject": "a freshly cut tree stump with wood chips and a small sapling regrowing",
       "winterVariant": true,
-      "variants": 1
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "decor/rock",
@@ -73,7 +78,8 @@
       "fr": "Gros rocher",
       "subject": "a large grey granite boulder with moss and lichen, minable",
       "winterVariant": true,
-      "variants": 2
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "decor/mountain",
@@ -81,7 +87,8 @@
       "fr": "Montagne (pic)",
       "subject": "a steep rocky Nordic mountain peak with grey granite cliffs, scree at its foot and a snow cap, standing on one tile",
       "winterVariant": true,
-      "variants": 3
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "decor/volcano",
@@ -97,7 +104,8 @@
       "fr": "Bosquet de bouleaux",
       "subject": "a small grove of two Nordic birch trees with white spotted trunks and light green leaves",
       "winterVariant": true,
-      "variants": 2
+      "variants": 4,
+      "sheet": true
     },
     {
       "key": "house/empty",

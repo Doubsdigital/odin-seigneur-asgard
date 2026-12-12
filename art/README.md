@@ -5,9 +5,9 @@ Le jeu dessine lui-même chaque élément tant que son image n'existe pas. On pe
 
 ## Remplacer les images (GPT, Gemini…)
 
-1. Ouvrez [`PROMPTS.md`](PROMPTS.md).
-2. Dans une **nouvelle conversation**, collez le **prompt maître**. Il fixe le style, l'angle, la lumière et le fond transparent, pour que toutes les images aillent ensemble.
-3. Demandez les images une par une avec les prompts de la section 2.
+1. Ouvrez [`PROMPTS.md`](PROMPTS.md). **Chaque prompt est complet** : copiez-le tel quel dans GPT ou Gemini, sans rien coller avant.
+2. **Petits décors et sols** : un seul prompt donne une **planche de 4 variantes** (grille 2 × 2 sur fond blanc), à enregistrer sous `….sheet.png` ; l'outil la découpe et détoure chaque variante.
+3. **Bâtiments** : faites leurs 4 faces (principale, est, nord, ouest) **dans la même conversation**, à la suite, pour que l'IA garde le même bâtiment.
 4. Enregistrez chaque image dans `art/inbox/`, sous le nom indiqué (exemple : `building__granary.png`).
 5. Lancez :
 
@@ -30,7 +30,7 @@ Le jeu dessine lui-même chaque élément tant que son image n'existe pas. On pe
 
 ## Variantes et hiver
 
-- **Variantes** : `decor__tree.2.png`, `decor__tree.3.png`… Le jeu en choisit une selon l'emplacement, ce qui évite une forêt de sapins tous identiques.
+- **Variantes** : `decor__tree.2.png`, `decor__tree.3.png`… ou toutes d'un coup avec une planche `decor__tree.sheet.png` (découpée en 4). Le jeu en choisit une selon l'emplacement, ce qui évite une forêt de sapins tous identiques.
 - **Hiver** : `building__granary@winter.png`. S'il n'y a pas de version d'hiver, le jeu garde l'image d'été.
 
 ## Ajuster une image
