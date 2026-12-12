@@ -6,7 +6,7 @@
  */
 
 import type { Objective, Rules } from "../rules";
-import { isHouse } from "../state";
+import { isHouse, sanctuaryRemaining } from "../state";
 import type { GameState } from "../state";
 import type { DayContext } from "./context";
 
@@ -32,9 +32,20 @@ export function objectiveProgress(state: GameState, rules: Rules, o: Objective):
       return { value: state.monstersSlain, target: o.target };
     case "building":
       return {
-        value: state.buildings.filter((b) => b.type === o.building).length,
+        // Un sanctuaire ne compte qu'une fois achevé.
+        value: state.buildings.filter(
+          (b) => b.type === o.building && sanctuaryRemaining(b, rules) <= 0,
+        ).length,
         target: o.count,
       };
+    case "routes":
+      return { value: state.world.routes.length, target: o.target };
+    case "allies":
+      return { value: state.world.allies.length, target: o.target };
+    case "invasionsRepelled":
+      return { value: state.invasionsRepelled, target: o.target };
+    case "questsDone":
+      return { value: state.questsDone, target: o.target };
   }
 }
 
@@ -42,7 +53,8 @@ export function updateObjectives(state: GameState, rules: Rules, ctx: DayContext
   state.peakPopulation = Math.max(state.peakPopulation, state.city.population);
   if (state.outcome !== "playing") return;
 
-  for (const o of rules.objectives) {
+  const { objectives, defeatAfterPopulation } = state.scenario;
+  for (const o of objectives) {
     if (state.objectivesDone.includes(o.id)) continue;
     const { value, target } = objectiveProgress(state, rules, o);
     if (value >= target) {
@@ -50,10 +62,10 @@ export function updateObjectives(state: GameState, rules: Rules, ctx: DayContext
       ctx.events.push({ type: "objectiveCompleted", objective: o.id });
     }
   }
-  if (rules.objectives.length > 0 && state.objectivesDone.length === rules.objectives.length) {
+  if (objectives.length > 0 && state.objectivesDone.length === objectives.length) {
     state.outcome = "won";
     ctx.events.push({ type: "victory" });
-  } else if (state.peakPopulation >= rules.defeatAfterPopulation && state.city.population === 0) {
+  } else if (state.peakPopulation >= defeatAfterPopulation && state.city.population === 0) {
     state.outcome = "lost";
     ctx.events.push({ type: "defeat" });
   }

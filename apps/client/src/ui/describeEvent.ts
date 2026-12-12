@@ -1,6 +1,6 @@
 /** Traduit un événement de simulation en message pour le joueur. */
 
-import type { GameEvent, Rules } from "@odin/core";
+import type { GameEvent, Rules, Objective } from "@odin/core";
 import type { Translator } from "@odin/i18n";
 import { objectiveLabel } from "./screens";
 
@@ -75,7 +75,12 @@ const QUIET: ReadonlySet<GameEvent["type"]> = new Set([
   "huscarlTrained",
 ]);
 
-export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator): Message | null {
+export function describeEvent(
+  event: GameEvent,
+  rules: Rules,
+  i18n: Translator,
+  objectives: readonly Objective[] = rules.objectives,
+): Message | null {
   if (QUIET.has(event.type)) return null;
   const params: Record<string, string | number> = {};
   for (const [key, value] of Object.entries(event)) {
@@ -168,7 +173,7 @@ export function describeEvent(event: GameEvent, rules: Rules, i18n: Translator):
       params.buildingName = i18n.t(`building.${event.buildingType}.name`);
       break;
     case "objectiveCompleted": {
-      const objective = rules.objectives.find((o) => o.id === event.objective);
+      const objective = objectives.find((o) => o.id === event.objective);
       params.objectiveName = objective ? objectiveLabel(objective, rules, i18n) : event.objective;
       break;
     }

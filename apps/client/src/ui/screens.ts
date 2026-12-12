@@ -4,7 +4,7 @@
  */
 
 import { hasSanctuary, objectiveProgress } from "@odin/core";
-import type { GameState, Objective, Rules } from "@odin/core";
+import type { GameState, Objective, Rules, EpisodeRule } from "@odin/core";
 import { AVAILABLE_LOCALES, LOCALES } from "@odin/i18n";
 import type { Locale, Translator } from "@odin/i18n";
 import { el } from "./dom";
@@ -29,6 +29,7 @@ function localeSelect(i18n: Translator, onLocale: (l: Locale) => void): HTMLLabe
 
 export interface MainMenuActions {
   hasSave: boolean;
+  onCampaign(): void;
   tutorial: boolean;
   onContinue(): void;
   /** Ids des niveaux de difficulté, du plus facile au plus dur. */
@@ -66,6 +67,7 @@ export function mainMenu(i18n: Translator, a: MainMenuActions): Node[] {
       () => a.onNewGame(tutorial.checked, difficulty.value),
       a.hasSave ? "big" : "primary big",
     ),
+    button(`📖 ${i18n.t("menu.campaign")}`, a.onCampaign, "big"),
     el("label", { class: "row" }, `⚔ ${i18n.t("menu.difficulty")} `, difficulty),
     difficultyDesc,
     el("label", { class: "row" }, tutorial, ` ${i18n.t("menu.tutorial")}`),
@@ -239,7 +241,7 @@ export function objectiveLabel(o: Objective, rules: Rules, i18n: Translator): st
 }
 
 export function objectivesPanel(state: GameState, rules: Rules, i18n: Translator): Node[] {
-  const rows = rules.objectives.map((o) => {
+  const rows = state.scenario.objectives.map((o) => {
     const done = state.objectivesDone.includes(o.id);
     const { value, target } = objectiveProgress(state, rules, o);
     const percent = done
@@ -257,7 +259,12 @@ export function objectivesPanel(state: GameState, rules: Rules, i18n: Translator
       ),
     );
   });
-  return [el("h2", {}, `🎯 ${i18n.t("panel.objectivesTitle")}`), ...rows];
+  const episode = state.scenario.episode;
+  return [
+    el("h2", {}, `🎯 ${i18n.t("panel.objectivesTitle")}`),
+    ...(episode ? [el("p", { class: "muted" }, `📖 ${i18n.t(`episode.${episode}.name`)}`)] : []),
+    ...rows,
+  ];
 }
 
 export function endScreen(
@@ -265,13 +272,63 @@ export function endScreen(
   i18n: Translator,
   onKeepPlaying: () => void,
   onRestart: () => void,
+  onNextEpisode?: () => void,
 ): Node[] {
   return [
+    ...(won && onNextEpisode
+      ? [button(`📖 ${i18n.t("campaign.next")}`, onNextEpisode, "primary big")]
+      : []),
     el("div", { class: "logo" }, won ? "🏆" : "🐦‍⬛"),
     el("h1", {}, i18n.t(won ? "panel.victoryTitle" : "panel.defeatTitle")),
     el("p", {}, i18n.t(won ? "panel.victoryText" : "panel.defeatText")),
     ...(won ? [button(`▶ ${i18n.t("panel.keepPlaying")}`, onKeepPlaying, "primary big")] : []),
     button(`✦ ${i18n.t("panel.restart")}`, onRestart, won ? "big" : "primary big"),
+  ];
+}
+
+export interface CampaignActions {
+  episodes: EpisodeRule[];
+  done: string[];
+  onPlay(episode: string): void;
+  onBack(): void;
+}
+
+/** Écran de la campagne : épisodes dans l'ordre, chacun débloqué par le précédent. */
+export function campaignScreen(rules: Rules, i18n: Translator, a: CampaignActions): Node[] {
+  const cards = a.episodes.map((e, index) => {
+    const done = a.done.includes(e.id);
+    const previous = a.episodes[index - 1];
+    const open = index === 0 || done || (previous !== undefined && a.done.includes(previous.id));
+    const goals = e.objectives.map((o) => `• ${objectiveLabel(o, rules, i18n)}`);
+    const card = el(
+      "div",
+      { class: open ? "episode" : "episode locked" },
+      el(
+        "h3",
+        {},
+        `${done ? "✅" : open ? "▶" : "🔒"} ${index + 1}. ${i18n.t(`episode.${e.id}.name`)}`,
+      ),
+      el("p", {}, i18n.t(`episode.${e.id}.desc`)),
+      el("p", { class: "muted" }, goals.join("  ")),
+    );
+    if (open) {
+      card.append(
+        button(
+          done ? i18n.t("campaign.replay") : i18n.t("campaign.play"),
+          () => a.onPlay(e.id),
+          done ? "" : "primary",
+        ),
+      );
+    } else {
+      card.append(el("p", { class: "muted" }, i18n.t("campaign.locked")));
+    }
+    return card;
+  });
+  return [
+    el("h1", {}, `📖 ${i18n.t("campaign.title")}`),
+    el("p", { class: "subtitle" }, i18n.t("campaign.intro")),
+    ...cards,
+    button(`← ${i18n.t("campaign.back")}`, a.onBack),
   ];
 }
 

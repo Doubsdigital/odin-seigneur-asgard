@@ -118,7 +118,7 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
 
 - ✅ D1 : carte du monde et commerce par routes.
 - ✅ D2 : relations, demandes et cadeaux entre cités ; pillards venus de Jomsborg.
-- D3 : campagne en épisodes.
+- ✅ D3 : campagne en épisodes.
 - Campagne narrative en épisodes + éditeur de scénarios.
 
 ## Jalon 4 — Graphismes et son (en partie fait)
@@ -193,3 +193,17 @@ client jouable PC/mobile (prototype graphique), sauvegarde locale, tests.
   envoie des guerriers (force 50) quand les pillards débarquent.
 - Les pillards viennent de Jomsborg. Tribut : +10 ; raid repoussé : −5.
   À 50, Jomsborg est apaisée et ne lance plus de raids.
+
+## Phase D3 — Campagne « La saga du fjord » ✅
+
+- Menu principal → « Campagne » : 5 épisodes, chacun débloqué par la victoire
+  du précédent (progression gardée dans le navigateur), « Épisode suivant »
+  proposé à la victoire. La partie libre « Le Fjord des Origines » reste.
+- 1. Les premiers foyers (sans menace) · 2. Les routes de la mer (3 routes,
+  monstres dès l'an 2) · 3. La faveur d'Asgard (sanctuaire d'Odin, quête,
+  Loki dès l'an 2) · 4. Les voiles de Jomsborg (2 raids repoussés, une cité
+  alliée) · 5. Le trône du jarl (600 habitants, demeures de jarl, 5 routes,
+  15 000 ⛁, toutes les menaces).
+- Nouveaux objectifs : routes ouvertes, cités alliées, invasions repoussées,
+  quêtes réussies ; un sanctuaire ne compte qu'achevé.
+- Cité de référence : épisodes 1 à 3 gagnés ; 4 et 5 à éprouver en vraie partie.

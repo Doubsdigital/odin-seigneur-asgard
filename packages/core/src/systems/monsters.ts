@@ -27,7 +27,11 @@ export function maybeSpawnMonster(
   ctx: DayContext,
 ): void {
   const s = rules.monsterSettings;
-  if (date.year < s.firstYear || state.city.population < s.minPopulation) return;
+  if (
+    date.year < (state.scenario.threats.monsters ?? s.firstYear) ||
+    state.city.population < s.minPopulation
+  )
+    return;
   const winter = isWinterMonth(rules, date.month);
   const candidates = rules.monsters.filter((m) => winter || !m.winterOnly);
   if (candidates.length === 0 || !chancePerMille(state, s.attackPerMille)) return;

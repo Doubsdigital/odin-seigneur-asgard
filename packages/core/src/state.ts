@@ -6,9 +6,9 @@
  * réseau ou haché pour détecter une désynchronisation.
  */
 
-import type { Need, Resource, Rules, ServiceKind } from "./rules";
+import type { Need, Objective, Resource, Rules, ServiceKind, Threats } from "./rules";
 
-export const SCHEMA_VERSION = 13;
+export const SCHEMA_VERSION = 14;
 
 export const TERRAIN = {
   Grass: 0,
@@ -285,6 +285,13 @@ export interface GameState {
   /** Tribut payé (événement émis au tick suivant). */
   pendingTribute: boolean;
   world: WorldState;
+  /** Scénario joué : épisode de campagne (ou partie libre) et ses objectifs. */
+  scenario: {
+    episode: string | null;
+    objectives: Objective[];
+    defeatAfterPopulation: number;
+    threats: Threats;
+  };
   /** Bord de carte par où arrivent colons et marchands (null : pas de route d'entrée). */
   entry: { x: number; y: number } | null;
   /** Bord de carte par où partent émigrants et marchands. */

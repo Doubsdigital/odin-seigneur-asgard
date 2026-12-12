@@ -7,6 +7,7 @@
 
 import type {
   BuildingRule,
+  EpisodeRule,
   GodRule,
   HousingLevelRule,
   MonsterRule,
@@ -20,6 +21,7 @@ import housing from "../rules/housing.json";
 import monsters from "../rules/monsters.json";
 import scenario from "../rules/scenario.json";
 import world from "../rules/world.json";
+import campaign from "../rules/campaign.json";
 import { assertValidRules } from "./validate";
 
 export { validateRules, assertValidRules } from "./validate";
@@ -33,7 +35,8 @@ type Sections =
   | "monsters"
   | "objectives"
   | "defeatAfterPopulation"
-  | "world";
+  | "world"
+  | "campaign";
 
 export const defaultRules: Rules = assertValidRules({
   ...(balance as Omit<Rules, Sections>),
@@ -43,4 +46,5 @@ export const defaultRules: Rules = assertValidRules({
   gods: gods as GodRule[],
   monsters: monsters as MonsterRule[],
   world: world as WorldRule,
+  campaign: campaign as EpisodeRule[],
 });

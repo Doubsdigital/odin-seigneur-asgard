@@ -599,3 +599,14 @@ button.primary {
   width: 6em;
   vertical-align: middle;
 }
+
+/* Campagne. */
+.episode {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  margin: 0.5rem 0;
+}
+.episode.locked {
+  opacity: 0.55;
+}

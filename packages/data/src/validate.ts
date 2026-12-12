@@ -99,19 +99,32 @@ export function validateRules(rules: Rules): string[] {
   }
   const monsterIds = new Set(rules.monsters.map((m) => m.id));
   if (monsterIds.size !== rules.monsters.length) errors.push("Monstre en double");
-  const objectiveIds = new Set<string>();
-  for (const o of rules.objectives) {
-    if (objectiveIds.has(o.id)) errors.push(`Objectif en double : ${o.id}`);
-    objectiveIds.add(o.id);
-    if (o.kind === "favor" && !gods.has(o.god)) errors.push(`Objectif ${o.id} : dieu inconnu`);
-    if (o.kind === "building" && !ids.has(o.building)) {
-      errors.push(`Objectif ${o.id} : bâtiment inconnu`);
-    }
-    if (o.kind === "housingLevel" && !rules.housingLevels[o.level]) {
-      errors.push(`Objectif ${o.id} : niveau inconnu`);
+  const lists: Array<[string, Rules["objectives"]]> = [
+    ["partie libre", rules.objectives],
+    ...(rules.campaign ?? []).map((e): [string, Rules["objectives"]] => [
+      `épisode ${e.id}`,
+      e.objectives,
+    ]),
+  ];
+  const episodeIds = new Set((rules.campaign ?? []).map((e) => e.id));
+  if (episodeIds.size !== (rules.campaign ?? []).length) errors.push("Épisode en double");
+  for (const [where, objectives] of lists) checkObjectives(where, objectives);
+  return errors;
+
+  function checkObjectives(where: string, objectives: Rules["objectives"]): void {
+    const objectiveIds = new Set<string>();
+    for (const o of objectives) {
+      if (objectiveIds.has(o.id)) errors.push(`${where} : objectif en double : ${o.id}`);
+      objectiveIds.add(o.id);
+      if (o.kind === "favor" && !gods.has(o.god)) errors.push(`Objectif ${o.id} : dieu inconnu`);
+      if (o.kind === "building" && !ids.has(o.building)) {
+        errors.push(`Objectif ${o.id} : bâtiment inconnu`);
+      }
+      if (o.kind === "housingLevel" && !rules.housingLevels[o.level]) {
+        errors.push(`Objectif ${o.id} : niveau inconnu`);
+      }
     }
   }
-  return errors;
 }
 
 /** Lève une erreur lisible si les règles sont invalides. */

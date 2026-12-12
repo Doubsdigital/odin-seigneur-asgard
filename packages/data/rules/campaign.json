@@ -1,0 +1,164 @@
+[
+  {
+    "id": "foundation",
+    "startingTreasury": 3500,
+    "defeatAfterPopulation": 40,
+    "threats": {
+      "monsters": 99,
+      "loki": 99,
+      "invasions": 99
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 200
+      },
+      {
+        "id": "market",
+        "kind": "building",
+        "building": "market",
+        "count": 1
+      },
+      {
+        "id": "longhouses",
+        "kind": "housingLevel",
+        "level": 2,
+        "count": 8
+      },
+      {
+        "id": "treasury",
+        "kind": "treasury",
+        "target": 5000
+      }
+    ]
+  },
+  {
+    "id": "searoads",
+    "startingTreasury": 3000,
+    "defeatAfterPopulation": 60,
+    "threats": {
+      "monsters": 2,
+      "loki": 99,
+      "invasions": 99
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 250
+      },
+      {
+        "id": "routes",
+        "kind": "routes",
+        "target": 3
+      },
+      {
+        "id": "halls",
+        "kind": "housingLevel",
+        "level": 4,
+        "count": 4
+      },
+      {
+        "id": "treasury",
+        "kind": "treasury",
+        "target": 4000
+      }
+    ]
+  },
+  {
+    "id": "asgard",
+    "startingTreasury": 3000,
+    "defeatAfterPopulation": 60,
+    "threats": {
+      "monsters": 1,
+      "loki": 2,
+      "invasions": 99
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 350
+      },
+      {
+        "id": "sanctuaryOdin",
+        "kind": "building",
+        "building": "sanctuary_odin",
+        "count": 1
+      },
+      {
+        "id": "quests",
+        "kind": "questsDone",
+        "target": 1
+      },
+      {
+        "id": "odinFavor",
+        "kind": "favor",
+        "god": "odin",
+        "target": 80
+      }
+    ]
+  },
+  {
+    "id": "jomsborg",
+    "startingTreasury": 3500,
+    "defeatAfterPopulation": 60,
+    "threats": {
+      "monsters": 1,
+      "loki": 3,
+      "invasions": 2
+    },
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 400
+      },
+      {
+        "id": "repelled",
+        "kind": "invasionsRepelled",
+        "target": 2
+      },
+      {
+        "id": "allies",
+        "kind": "allies",
+        "target": 1
+      },
+      {
+        "id": "monster",
+        "kind": "monstersSlain",
+        "target": 2
+      }
+    ]
+  },
+  {
+    "id": "jarl",
+    "startingTreasury": 3000,
+    "defeatAfterPopulation": 80,
+    "threats": {},
+    "objectives": [
+      {
+        "id": "population",
+        "kind": "population",
+        "target": 600
+      },
+      {
+        "id": "jarlHouses",
+        "kind": "housingLevel",
+        "level": 6,
+        "count": 4
+      },
+      {
+        "id": "routes",
+        "kind": "routes",
+        "target": 5
+      },
+      {
+        "id": "treasury",
+        "kind": "treasury",
+        "target": 15000
+      }
+    ]
+  }
+]

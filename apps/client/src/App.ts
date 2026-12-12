@@ -28,7 +28,14 @@ import type { AdvisorId } from "./ui/SidePanel";
 import { InfoPanel } from "./ui/InfoPanel";
 import { MessageLog } from "./ui/MessageLog";
 import { Modal } from "./ui/Modal";
-import { endScreen, gameMenu, godsPanel, mainMenu, objectivesPanel } from "./ui/screens";
+import {
+  campaignScreen,
+  endScreen,
+  gameMenu,
+  godsPanel,
+  mainMenu,
+  objectivesPanel,
+} from "./ui/screens";
 import { Tutorial } from "./ui/Tutorial";
 
 const HUD_REFRESH_MS = 250;
@@ -156,10 +163,11 @@ export class App {
 
   // --- Session -------------------------------------------------------------
 
-  private newState(): GameState {
+  private newState(episode?: string): GameState {
     return createGame(this.rules, {
       seed: Math.floor(Math.random() * 2 ** 31),
       difficulty: this.preferredDifficulty(),
+      ...(episode ? { episode } : {}),
     });
   }
 
@@ -180,17 +188,22 @@ export class App {
 
   private onEvents(events: GameEvent[]): void {
     for (const e of events) {
-      const message = describeEvent(e, this.rules, this.i18n);
+      const message = describeEvent(
+        e,
+        this.rules,
+        this.i18n,
+        this.session.state.scenario.objectives,
+      );
       if (message) this.messages.push(message.text, message.tone);
       if (e.type === "newMonth") this.autosave();
       if (e.type === "victory" || e.type === "defeat") this.showEnd(e.type === "victory");
     }
   }
 
-  private startNewGame(tutorial: boolean): void {
+  private startNewGame(tutorial: boolean, episode?: string): void {
     SaveStore.setTutorial(tutorial);
     this.tutorial.setEnabled(tutorial);
-    this.session.replaceState(this.newState());
+    this.session.replaceState(this.newState(episode));
     SaveStore.clearAutosave();
     this.playing = true;
     this.select(null);
@@ -266,6 +279,7 @@ export class App {
           SaveStore.setDifficulty(difficulty);
           this.startNewGame(tutorial);
         },
+        onCampaign: () => this.showCampaign(),
         onLocale: (l) => {
           this.setLocale(l);
           this.showMainMenu();
@@ -419,14 +433,32 @@ export class App {
   }
 
   private showEnd(won: boolean): void {
+    const episode = this.session.state.scenario.episode;
+    const episodes = this.rules.campaign ?? [];
+    if (won && episode) SaveStore.markEpisodeDone(episode);
+    const next = episode ? episodes[episodes.findIndex((e) => e.id === episode) + 1] : undefined;
     this.openModal(
       endScreen(
         won,
         this.i18n,
         () => this.modal.close(),
-        () => this.startNewGame(false),
+        () => this.startNewGame(false, episode ?? undefined),
+        next ? () => this.startNewGame(false, next.id) : undefined,
       ),
       { dismissable: false },
+    );
+  }
+
+  /** Écran de la campagne (depuis le menu principal). */
+  private showCampaign(): void {
+    this.openModal(
+      campaignScreen(this.rules, this.i18n, {
+        episodes: this.rules.campaign ?? [],
+        done: SaveStore.episodesDone(),
+        onPlay: (id) => this.startNewGame(false, id),
+        onBack: () => this.showMainMenu(),
+      }),
+      { dismissable: false, wide: true },
     );
   }
 

@@ -16,6 +16,7 @@ const AUTO_KEY = "odin.save.auto";
 const LOCALE_KEY = "odin.locale";
 const TUTORIAL_KEY = "odin.tutorial";
 const DIFFICULTY_KEY = "odin.difficulty";
+const CAMPAIGN_KEY = "odin.campaign";
 
 function read(key: string): GameState | null {
   const raw = localStorage.getItem(key);
@@ -86,5 +87,21 @@ export const SaveStore = {
 
   setDifficulty(id: string): void {
     localStorage.setItem(DIFFICULTY_KEY, id);
+  },
+
+  /** Épisodes de campagne déjà gagnés. */
+  episodesDone(): string[] {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CAMPAIGN_KEY) ?? "[]") as unknown;
+      return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  },
+
+  markEpisodeDone(id: string): void {
+    const done = new Set(SaveStore.episodesDone());
+    done.add(id);
+    localStorage.setItem(CAMPAIGN_KEY, JSON.stringify([...done]));
   },
 };

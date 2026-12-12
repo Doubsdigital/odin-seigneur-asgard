@@ -389,7 +389,29 @@ export type Objective =
   | { id: string; kind: "housingLevel"; level: number; count: number }
   | { id: string; kind: "favor"; god: string; target: number }
   | { id: string; kind: "monstersSlain"; target: number }
-  | { id: string; kind: "building"; building: string; count: number };
+  | { id: string; kind: "building"; building: string; count: number }
+  | { id: string; kind: "routes"; target: number }
+  | { id: string; kind: "allies"; target: number }
+  | { id: string; kind: "invasionsRepelled"; target: number }
+  | { id: string; kind: "questsDone"; target: number };
+
+/** Années d'apparition des menaces (99 = jamais dans cet épisode). */
+export interface Threats {
+  monsters?: number;
+  loki?: number;
+  invasions?: number;
+}
+
+/** Épisode de la campagne : objectifs et conditions de départ propres. */
+export interface EpisodeRule {
+  id: string;
+  objectives: Objective[];
+  defeatAfterPopulation?: number;
+  startingTreasury?: number;
+  /** Routes ouvertes au départ (remplace celles des règles). */
+  startRoutes?: string[];
+  threats?: Threats;
+}
 
 export interface HousingLevelRule {
   id: string;
@@ -627,6 +649,8 @@ export interface Rules {
   quests?: QuestRule;
   army?: ArmyRule;
   invasions?: InvasionRule;
+  /** Épisodes de la campagne, dans l'ordre. */
+  campaign?: EpisodeRule[];
 }
 
 export function getBuildingRule(rules: Rules, id: string): BuildingRule {

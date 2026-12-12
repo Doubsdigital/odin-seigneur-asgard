@@ -16,7 +16,8 @@
     "resume": "Resume",
     "quitToMenu": "Main menu",
     "confirmNew": "Start a new game? The current game will be lost if it is not saved.",
-    "difficulty": "Difficulty"
+    "difficulty": "Difficulty",
+    "campaign": "Campaign"
   },
   "hud": {
     "treasury": "Treasury",
@@ -95,8 +96,16 @@
     "population": "Reach {target} inhabitants",
     "halls": "Have {target} houses at Hall level",
     "odinFavor": "Gain {target} favour from Odin",
-    "monster": "Slay {target} monster",
-    "treasury": "Gather {target} gold in the treasury"
+    "monster": "Slay {target} monster(s)",
+    "treasury": "Gather {target} gold in the treasury",
+    "market": "Build {target} market",
+    "longhouses": "Have {target} houses at Longhouse level",
+    "routes": "Open {target} trade routes",
+    "sanctuaryOdin": "Complete Odin's sanctuary",
+    "quests": "Complete {target} quest for the gods",
+    "repelled": "Drive back {target} invasions",
+    "allies": "Have {target} allied city",
+    "jarlHouses": "Have {target} jarl houses"
   },
   "tutorial": {
     "title": "The völva's advice",
@@ -788,6 +797,37 @@
     "jomsborg": {
       "name": "Jomsborg",
       "desc": "Fortress of the Jomsvikings: raiders, not merchants."
+    }
+  },
+  "campaign": {
+    "title": "The saga of the fjord",
+    "intro": "Five episodes, from the first hearth to the jarl's throne. Each victory unlocks the next episode. The difficulty chosen in the menu applies.",
+    "play": "Play",
+    "replay": "Replay",
+    "locked": "Win the previous episode to unlock it.",
+    "back": "Back to menu",
+    "next": "Next episode"
+  },
+  "episode": {
+    "foundation": {
+      "name": "The first hearths",
+      "desc": "By a peaceful fjord, with no monsters or raiders: build houses, a market and fill the treasury."
+    },
+    "searoads": {
+      "name": "The sea roads",
+      "desc": "Trade makes the North rich: open three routes and grow your houses. Monsters prowl from year 2."
+    },
+    "asgard": {
+      "name": "The favor of Asgard",
+      "desc": "Raise Odin's sanctuary, complete a quest for the gods and win the Allfather's favor. Loki meddles from year 2."
+    },
+    "jomsborg": {
+      "name": "The sails of Jomsborg",
+      "desc": "The Jomsvikings attack from year 2: drive back two raids and win an allied city."
+    },
+    "jarl": {
+      "name": "The jarl's throne",
+      "desc": "Every threat at once: build a great city of 600 souls, with jarl houses, five routes and a royal treasury."
     }
   }
 }

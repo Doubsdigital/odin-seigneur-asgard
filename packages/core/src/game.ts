@@ -12,9 +12,15 @@ export interface NewGameOptions {
   seed: number;
   /** Id de difficulté ; par défaut celui des règles. */
   difficulty?: string;
+  /** Épisode de campagne ; sinon partie libre avec les objectifs des règles. */
+  episode?: string;
 }
 
 export function createGame(rules: Rules, options: NewGameOptions): GameState {
+  const episode = options.episode
+    ? rules.campaign?.find((e) => e.id === options.episode)
+    : undefined;
+  if (options.episode && !episode) throw new Error(`Épisode inconnu : ${options.episode}`);
   const { width, height } = rules.map;
   const rng = { rngState: seedToRngState(options.seed) };
   const terrain = generateTerrain(width, height, rng);
@@ -54,10 +60,16 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     invasion: null,
     invasionsRepelled: 0,
     pendingTribute: false,
+    scenario: {
+      episode: episode?.id ?? null,
+      objectives: episode?.objectives ?? rules.objectives,
+      defeatAfterPopulation: episode?.defeatAfterPopulation ?? rules.defeatAfterPopulation,
+      threats: episode?.threats ?? {},
+    },
     entry: null,
     exit: null,
     world: {
-      routes: [...(rules.world.startRoutes ?? [])],
+      routes: [...(episode?.startRoutes ?? rules.world.startRoutes ?? [])],
       traded: {},
       orders: {},
       relations: Object.fromEntries(
@@ -78,7 +90,7 @@ export function createGame(rules: Rules, options: NewGameOptions): GameState {
     objectivesDone: [],
     outcome: "playing",
     city: {
-      treasury: rules.startingTreasury,
+      treasury: episode?.startingTreasury ?? rules.startingTreasury,
       taxSetting: rules.economy.defaultTaxSetting,
       wageSetting: rules.economy.defaultWageSetting,
       difficulty: options.difficulty ?? rules.difficulty.default,

@@ -130,7 +130,7 @@ export function armyMonth(state: GameState, rules: Rules, date: GameDate, ctx: D
   if (army) state.city.treasury -= state.huscarls * army.upkeepPerMonth;
 
   const s = rules.invasions;
-  if (!s || state.invasion || date.year < s.firstYear) return;
+  if (!s || state.invasion || date.year < (state.scenario.threats.invasions ?? s.firstYear)) return;
   if (state.city.population < s.minPopulation) return;
   // Jomsborg apaisée : plus de raids.
   const rival = raidingCity(state, rules);

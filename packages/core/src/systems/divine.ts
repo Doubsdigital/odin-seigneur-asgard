@@ -212,7 +212,7 @@ export function maybeSpawnLoki(
   ctx: DayContext,
 ): void {
   const loki = rules.loki;
-  if (!loki || date.year < loki.firstYear) return;
+  if (!loki || date.year < (state.scenario.threats.loki ?? loki.firstYear)) return;
   if (state.city.population < loki.minPopulation) return;
   if (state.avatars.some((a) => a.hostile)) return;
   if (!chancePerMille(state, loki.attackPerMille)) return;

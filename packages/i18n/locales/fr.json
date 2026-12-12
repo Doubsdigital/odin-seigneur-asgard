@@ -16,7 +16,8 @@
     "resume": "Reprendre",
     "quitToMenu": "Menu principal",
     "confirmNew": "Commencer une nouvelle partie ? La partie en cours sera perdue si elle n'est pas sauvegardée.",
-    "difficulty": "Difficulté"
+    "difficulty": "Difficulté",
+    "campaign": "Campagne"
   },
   "hud": {
     "treasury": "Trésor",
@@ -95,8 +96,16 @@
     "population": "Atteindre {target} habitants",
     "halls": "Avoir {target} maisons au niveau Halle",
     "odinFavor": "Obtenir {target} de faveur d'Odin",
-    "monster": "Abattre {target} monstre",
-    "treasury": "Réunir {target} pièces d'or au trésor"
+    "monster": "Abattre {target} monstre(s)",
+    "treasury": "Réunir {target} pièces d'or au trésor",
+    "market": "Bâtir {target} marché",
+    "longhouses": "Avoir {target} maisons au niveau Maison longue",
+    "routes": "Ouvrir {target} routes commerciales",
+    "sanctuaryOdin": "Achever le sanctuaire d'Odin",
+    "quests": "Réussir {target} quête des dieux",
+    "repelled": "Repousser {target} invasions",
+    "allies": "Avoir {target} cité alliée",
+    "jarlHouses": "Avoir {target} demeures de jarl"
   },
   "tutorial": {
     "title": "Conseil de la völva",
@@ -788,6 +797,37 @@
     "jomsborg": {
       "name": "Jomsborg",
       "desc": "Forteresse des Jomsvikings : des pillards, pas des marchands."
+    }
+  },
+  "campaign": {
+    "title": "La saga du fjord",
+    "intro": "Cinq épisodes, du premier foyer au trône du jarl. Chaque victoire ouvre l'épisode suivant. La difficulté choisie au menu s'applique.",
+    "play": "Jouer",
+    "replay": "Rejouer",
+    "locked": "Gagnez l'épisode précédent pour l'ouvrir.",
+    "back": "Retour au menu",
+    "next": "Épisode suivant"
+  },
+  "episode": {
+    "foundation": {
+      "name": "Les premiers foyers",
+      "desc": "Au bord d'un fjord paisible, sans monstre ni pillard : bâtissez des maisons, un marché et remplissez le trésor."
+    },
+    "searoads": {
+      "name": "Les routes de la mer",
+      "desc": "Le commerce fait la richesse du Nord : ouvrez trois routes et faites grandir vos maisons. Les monstres rôdent dès l'an 2."
+    },
+    "asgard": {
+      "name": "La faveur d'Asgard",
+      "desc": "Élevez le sanctuaire d'Odin, accomplissez une quête pour les dieux et gagnez la faveur du Père de Tout. Loki s'en mêle dès l'an 2."
+    },
+    "jomsborg": {
+      "name": "Les voiles de Jomsborg",
+      "desc": "Les Jomsvikings attaquent dès l'an 2 : repoussez deux raids et gagnez une cité alliée."
+    },
+    "jarl": {
+      "name": "Le trône du jarl",
+      "desc": "Toutes les menaces à la fois : bâtissez une grande cité de 600 âmes, avec des demeures de jarl, cinq routes et un trésor royal."
     }
   }
 }
