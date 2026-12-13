@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { MAP_KINDS, TERRAIN, canPlace, createGame, isLevel } from "../src";
 import type { MapKind } from "../src";
-import { generateTerrain } from "../src/world/mapgen";
+import { carvePlateau, generateElevation, generateTerrain } from "../src/world/mapgen";
 import { seedToRngState } from "../src/rng";
 import { testRules } from "./fixtures";
 
@@ -121,5 +121,29 @@ describe("relief", () => {
     state.city.treasury = 10000;
     expect(canPlace(state, rules, "house", sx, sy)).toEqual({ ok: false, error: "slope" });
     expect(canPlace(state, rules, "road", sx, sy)).toEqual({ ok: true });
+  });
+});
+
+describe("plateau", () => {
+  it("une plaine entourée de montagnes, ouverte par un col, plus haute que le reste", () => {
+    const W = 64;
+    const H = 64;
+    const terrain = generateTerrain(W, H, { rngState: seedToRngState(3) }, "inland");
+    const rng = { rngState: seedToRngState(3 ^ 0x5eed) };
+    const p = carvePlateau(terrain, W, H, rng, "inland");
+    expect(p).not.toBeNull();
+    const e = generateElevation(terrain, W, H, rng, "inland", p);
+    const corner = (x: number, y: number): number => e[y * (W + 1) + x]!;
+    // Centre du plateau en hauteur, montagnes tout autour sauf au col.
+    expect(corner(p!.x, p!.y)).toBe(2);
+    expect(terrain[p!.y * W + p!.x]).not.toBe(TERRAIN.Mountain);
+    let peaks = 0;
+    for (let a = 0; a < 16; a++) {
+      const x = Math.round(p!.x + Math.cos((a / 16) * Math.PI * 2) * p!.r);
+      const y = Math.round(p!.y + Math.sin((a / 16) * Math.PI * 2) * p!.r);
+      if (terrain[y * W + x] === TERRAIN.Mountain) peaks++;
+    }
+    expect(peaks).toBeGreaterThanOrEqual(11);
+    expect(peaks).toBeLessThan(16);
   });
 });

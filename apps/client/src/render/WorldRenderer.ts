@@ -47,7 +47,7 @@ import {
 } from "./iso";
 import type { Vec } from "./iso";
 import { PINE, SAND, SUMMER, WINTER, hash2, mix, shade } from "./palette";
-import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./shapes";
+import { birch, boulder, mountain, pine, ruins, stump, volcano } from "./shapes";
 import { SpriteBank } from "./sprites";
 import { paintMap } from "./paintedMap";
 import type { GroundSources, PaintedMap } from "./paintedMap";
@@ -712,9 +712,8 @@ export class WorldRenderer {
       const t = terrainAt(state, x, y);
       return t !== undefined && t !== TERRAIN.Water;
     };
-    // Bords de carte : falaise sur les bords de devant (vus de face) ; sur ceux
-    // du fond, la falaise retomberait sur la terre : une plage irrégulière
-    // s'avance plutôt dans la mer.
+    // Bords de carte : une plage irrégulière s'avance dans la mer tout autour
+    // (plus de falaises dessinées, jugées laides).
     const sides: Array<[number, number, number]> = [];
     for (let i = 0; i < W; i++) {
       if (land(i, 0)) sides.push([i, 0, 0]);
@@ -733,12 +732,6 @@ export class WorldRenderer {
     const sand = winter ? 0xe8eef2 : 0xd9c48e;
     for (const [x, y, dir] of sides) {
       const [ox, oy] = OUT[dir]!;
-      const inside = tileToWorld(x + 0.5, y + 0.5);
-      const outside = tileToWorld(x + 0.5 + ox, y + 0.5 + oy);
-      if (outside.y > inside.y + 1) {
-        cliff(g, x, y, dir, 34);
-        continue;
-      }
       // Arête extérieure de la case, de a vers b.
       const ax = x + (dir === 1 ? 1 : 0);
       const ay = y + (dir === 2 ? 1 : 0);
@@ -783,6 +776,20 @@ export class WorldRenderer {
         )
           this.waterfalls.push([x, y]);
       }
+    }
+    // Une ou deux grandes cascades par carte (au cœur des massifs), pas une par case.
+    const score = ([x, y]: [number, number]): number => {
+      let n = 0;
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++) if (high(terrainAt(state, x + dx, y + dy))) n++;
+      return n + hash2(x, y);
+    };
+    const ranked = [...this.waterfalls].sort((a, b) => score(b) - score(a));
+    this.waterfalls = [];
+    for (const c of ranked) {
+      if (this.waterfalls.length >= 2) break;
+      if (this.waterfalls.every(([x, y]) => Math.abs(x - c[0]) + Math.abs(y - c[1]) >= 18))
+        this.waterfalls.push(c);
     }
   }
 
@@ -1182,18 +1189,29 @@ export class WorldRenderer {
   private drawFx(state: GameState, rules: Rules, now: number, alpha: number): void {
     const g = this.fxLayer.clear();
 
-    // Cascades : rideaux d'eau blanche qui tombent des montagnes.
+    // Cascades : un large rideau d'eau qui tombe des montagnes, écume et embruns.
     for (const [x, y] of this.waterfalls) {
       const c = tileToWorld(x + 0.5, y + 0.5);
-      for (let k = 0; k < 4; k++) {
-        const phase = (now / 700 + k / 4 + hash2(x, y + k)) % 1;
-        const sx = c.x + (k - 1.5) * 4;
-        g.moveTo(sx, c.y - 36 + phase * 30)
-          .lineTo(sx, c.y - 30 + phase * 30)
-          .stroke({ width: 2, color: 0xf2f8fa, alpha: 0.85 });
+      const H = 74;
+      const Wd = 30;
+      g.rect(c.x - Wd / 2, c.y - H, Wd, H).fill({ color: 0xcfe6ee, alpha: 0.45 });
+      g.rect(c.x - Wd / 2 + 4, c.y - H, Wd - 8, H).fill({ color: 0xeaf6fa, alpha: 0.35 });
+      for (let k = 0; k < 11; k++) {
+        const phase = (now / 650 + k / 11 + hash2(x + k, y)) % 1;
+        const sx = c.x - Wd / 2 + 2 + (k / 10) * (Wd - 4);
+        g.moveTo(sx, c.y - H + phase * (H - 10))
+          .lineTo(sx, c.y - H + 12 + phase * (H - 10))
+          .stroke({ width: 2, color: 0xffffff, alpha: 0.8 });
       }
-      g.rect(c.x - 8, c.y - 36, 16, 36).fill({ color: 0xd8ecf2, alpha: 0.35 });
-      g.ellipse(c.x, c.y, 11, 4).fill({ color: 0xffffff, alpha: 0.5 });
+      // Bassin d'écume et nuage d'embruns au pied.
+      g.ellipse(c.x, c.y, 26, 9).fill({ color: 0xffffff, alpha: 0.55 });
+      for (let k = 0; k < 5; k++) {
+        const phase = (now / 1800 + k / 5) % 1;
+        g.circle(c.x + (k - 2) * 9, c.y - 4 - phase * 16, 6 + phase * 8).fill({
+          color: 0xffffff,
+          alpha: 0.28 * (1 - phase),
+        });
+      }
     }
     // Pillards : drakkars qui approchent, puis mêlée au débarquement.
     drawBattle(g, state, rules, now);

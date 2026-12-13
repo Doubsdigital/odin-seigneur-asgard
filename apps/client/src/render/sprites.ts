@@ -51,7 +51,14 @@ export class SpriteBank {
           this.loaded.set(key, {
             texture: key.startsWith("terrain/")
               ? trimGround(texture)
-              : processObject(texture, /^decor\/(tree|birch|stump|rock)\b/.test(key)),
+              : processObject(
+                  texture,
+                  /^decor\/(tree|birch|stump|rock)\b/.test(key)
+                    ? "tree"
+                    : /^decor\/(mountain|crag)\b/.test(key)
+                      ? "mountain"
+                      : null,
+                ),
             entry,
           });
         } catch {
@@ -179,7 +186,12 @@ function trimGround(texture: Texture): Texture {
  * On l'estompe vers les bords pour que l'objet se fonde dans le terrain
  * (plus d'effet « carreau » sous chaque arbre).
  */
-function processObject(texture: Texture, soften: boolean): Texture {
+/**
+ * `tree` : la dalle d'herbe sous l'arbre s'efface, le pied reste.
+ * `mountain` : le socle en losange des montagnes s'arrondit et se fond dans
+ * le sol (plus de carrés au pied des massifs).
+ */
+function processObject(texture: Texture, soften: "tree" | "mountain" | null): Texture {
   const source = texture.source.resource as CanvasImageSource | undefined;
   const w = texture.width;
   const h = texture.height;
@@ -208,20 +220,22 @@ function processObject(texture: Texture, soften: boolean): Texture {
   if (!m) return texture;
   const top = h - w / 2; // haut du losange de sol
   // Tout ce qui est au-dessus de la dalle reste plein, puis s'efface en descendant.
-  const fade = m.createLinearGradient(0, top, 0, top + w / 5);
+  const mtn = soften === "mountain";
+  const fadeH = mtn ? w / 3.2 : w / 5;
+  const fade = m.createLinearGradient(0, top, 0, top + fadeH);
   fade.addColorStop(0, "rgba(0,0,0,1)");
   fade.addColorStop(1, "rgba(0,0,0,0)");
   m.fillStyle = "#000";
   m.fillRect(0, 0, w, Math.max(0, top));
   m.fillStyle = fade;
-  m.fillRect(0, top, w, w / 5);
+  m.fillRect(0, top, w, fadeH);
   // Le pied (tronc, racines) reste visible au centre de la dalle.
   m.globalCompositeOperation = "lighter";
   m.setTransform(1, 0, 0, 0.5, 0, h - w / 2);
   const foot = m.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
   foot.addColorStop(0, "rgba(0,0,0,1)");
-  foot.addColorStop(0.25, "rgba(0,0,0,0.95)");
-  foot.addColorStop(0.6, "rgba(0,0,0,0)");
+  foot.addColorStop(mtn ? 0.5 : 0.25, "rgba(0,0,0,0.95)");
+  foot.addColorStop(mtn ? 0.86 : 0.6, "rgba(0,0,0,0)");
   m.fillStyle = foot;
   m.fillRect(0, 0, w, w);
   ctx.globalCompositeOperation = "destination-in";

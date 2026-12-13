@@ -295,6 +295,73 @@ function scatterClusters(
   }
 }
 
+/** Plateau : plaine surélevée au milieu d'un anneau de montagnes. */
+export interface Plateau {
+  x: number;
+  y: number;
+  /** Rayon de l'anneau de montagnes. */
+  r: number;
+  /** Direction du col (0 : est, 1 : sud, 2 : ouest, 3 : nord). */
+  pass: number;
+}
+
+/**
+ * Taille un plateau dans le terrain (sauf sur les îles) : un anneau de
+ * montagnes ouvert par un col, et une plaine dégagée au milieu, qui sera
+ * plus haute que le reste de la carte. Tiré avec son propre hasard.
+ */
+export function carvePlateau(
+  terrain: Terrain[],
+  width: number,
+  height: number,
+  rng: RngHolder,
+  kind: MapKind = "fjord",
+): Plateau | null {
+  if (kind === "islands") return null;
+  const margin = 11;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const r = 5 + nextInt(rng, 2);
+    const cx = margin + nextInt(rng, Math.max(1, width - margin * 2));
+    const cy = margin + nextInt(rng, Math.max(1, height - margin * 2));
+    // Tout le disque (anneau compris) doit être de la terre.
+    let dry = true;
+    for (let dy = -r - 3; dy <= r + 3 && dry; dy++)
+      for (let dx = -r - 3; dx <= r + 3; dx++) {
+        if (dx * dx + dy * dy > (r + 3) * (r + 3)) continue;
+        if (terrain[(cy + dy) * width + cx + dx] === TERRAIN.Water) {
+          dry = false;
+          break;
+        }
+      }
+    if (!dry) continue;
+    const pass = nextInt(rng, 4);
+    const [px, py] = (
+      [
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+      ] as const
+    )[pass]!;
+    for (let dy = -r - 2; dy <= r + 2; dy++)
+      for (let dx = -r - 2; dx <= r + 2; dx++) {
+        const d = Math.sqrt(dx * dx + dy * dy);
+        const i = (cy + dy) * width + cx + dx;
+        if (d < r - 0.5) {
+          // Plaine du plateau : dégagée (les prés restent).
+          if (terrain[i] !== TERRAIN.Meadow) terrain[i] = TERRAIN.Grass;
+        } else if (d < r + 1.7) {
+          // Col de 3 cases de large dans la direction choisie.
+          const along = dx * px + dy * py;
+          const across = Math.abs(dx * py - dy * px);
+          terrain[i] = along > 0 && across <= 1 ? TERRAIN.Grass : TERRAIN.Mountain;
+        }
+      }
+    return { x: cx, y: cy, r, pass };
+  }
+  return null;
+}
+
 /**
  * Relief (comme dans Zeus) : la plaine reste plate, au niveau 0. Le sol ne
  * monte qu'autour des montagnes, en paliers séparés par des pentes rocheuses ;
@@ -307,6 +374,7 @@ export function generateElevation(
   height: number,
   rng: RngHolder,
   kind: MapKind = "fjord",
+  plateau: Plateau | null = null,
 ): number[] {
   const W = width + 1;
   const H = height + 1;
@@ -361,6 +429,12 @@ export function generateElevation(
     const d = dist[y * width + x]!;
     let h = d === 0 ? 2 : d <= 1 + jitter ? 1 : 0;
     if (d <= 4 && basin(x, y)) h += 1;
+    if (plateau) {
+      const dx = x - plateau.x;
+      const dy = y - plateau.y;
+      // Plaine du plateau, plus haute que le reste de la carte.
+      if (dx * dx + dy * dy < (plateau.r - 0.5) * (plateau.r - 0.5)) h = Math.max(h, 2);
+    }
     return Math.min(max, h);
   };
   const out: number[] = new Array<number>(W * H).fill(0);
