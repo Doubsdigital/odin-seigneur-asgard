@@ -212,7 +212,6 @@ export function paintMap(
   const meadow = pat(sources.meadow, 2);
   const sand = pat(sources.sand, 3);
   const rock = pat(sources.rock, 4);
-  const cliff = pat(sources.cliff, 5) ?? rock;
   const dryGrass = season.winter ? null : pat(sources.dry, 6);
   const lushGrass = season.winter ? null : pat(sources.lush, 7);
 
@@ -274,8 +273,8 @@ export function paintMap(
     },
     8,
   );
-  // Pentes du relief : éboulis et parois (image « falaise » si elle existe).
-  layer(cliff, (x, y) => (!water(x, y) && slope(x, y) ? 1 : 0), 16);
+  // Pentes du relief : pas de « falaise » peinte (floue, elle faisait des
+  // taches sales) ; l'éboulis net du sol (poids « roche ») les habille.
   // 6. Plages au bord de l'eau, plus larges en anses.
   layer(
     sand,
