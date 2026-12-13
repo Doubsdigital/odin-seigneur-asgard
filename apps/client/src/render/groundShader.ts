@@ -186,14 +186,15 @@ void main() {
   // Tracé ondulé : on décale un peu la lecture de la carte des routes.
   vec2 wob = (texture(uRock, vTile * 0.07).rg - uMeanRock.rg) * 0.9
            + (texture(uGrass, vTile * 0.19).gb - uMeanGrass.gb) * 0.5;
-  vec4 road = texture(uRoads, (vTile + wob * 0.35) / uMapSize);
+  vec4 road = texture(uRoads, (vTile + wob * 0.08) / uMapSize);
   if (road.r > 0.02) {
     float n = dot(texture(uGrass, vTile * 0.9).rgb, vec3(0.33)) - dot(uMeanGrass, vec3(0.33));
     float n2 = texture(uRock, vTile * 0.23).r - uMeanRock.r;
-    float q = road.g / max(road.r, 0.01) * 3.0;
-    // Route pavée : bords plus nets et réguliers qu'un chemin de terre.
-    float paved = smoothstep(1.4, 2.2, q);
-    float edge = road.r + (n * 0.9 + n2 * 0.6) * (1.0 - paved * 0.75);
+    // Routes d'Asgard : toujours pavées de blanc. Le cachet du quartier les fait
+    // passer des pavés clairs (niveau 0) aux grandes dalles blanches (niveau 3).
+    float q = 2.0 + road.g / max(road.r, 0.01);
+    float paved = 1.0;
+    float edge = road.r + (n * 0.9 + n2 * 0.6) * (1.0 - paved * 0.92);
     float m = smoothstep(0.40 - paved * 0.04, 0.56 - paved * 0.1, edge);
     float rim = smoothstep(0.26, 0.40, edge) * (1.0 - m);
     vec2 rp = vTile / 2.2;
@@ -203,11 +204,14 @@ void main() {
     vec3 flag = texture(uFlag, vTile / 1.8).rgb;
     vec3 surface = q < 1.0 ? mix(dirt, gravel, smoothstep(0.5, 1.0, q))
                  : q < 2.0 ? mix(gravel, cobble, smoothstep(1.5, 2.0, q))
-                 : mix(cobble, flag, smoothstep(2.5, 3.0, q));
+                 : mix(cobble, flag, smoothstep(2.3, 3.0, q));
+    // Pierre blanche : on désature et on éclaircit.
+    float sl = dot(surface, vec3(0.33));
+    surface = mix(surface, vec3(sl) * vec3(1.30, 1.28, 1.22) + 0.22, 0.8);
     // Terre piétinée au bord, plus sombre ; neige tassée l'hiver.
     vec3 worn = mix(rgb * vec3(0.78, 0.70, 0.58), rgb * 0.92 + 0.08, uWinter);
     // Bordure de pierres claires le long des routes pavées.
-    vec3 kerb = mix(worn, cobble * 1.15 + 0.04, paved);
+    vec3 kerb = mix(worn, vec3(dot(cobble, vec3(0.33))) * 1.1 + 0.30, paved);
     rgb = mix(rgb, kerb, rim * (0.85 + paved * 0.15));
     rgb = mix(rgb, surface, m);
   }
