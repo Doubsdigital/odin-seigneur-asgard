@@ -73,7 +73,7 @@
     "cost": 40,
     "employees": 6,
     "needsRoad": true,
-    "placement": "land",
+    "placement": "fertile",
     "production": {
       "resource": "food",
       "perDay": 24,
@@ -181,7 +181,7 @@
     "cost": 45,
     "employees": 3,
     "needsRoad": true,
-    "placement": "land",
+    "placement": "fertile",
     "production": {
       "resource": "food",
       "perDay": 12,
@@ -199,7 +199,7 @@
     "cost": 35,
     "employees": 6,
     "needsRoad": true,
-    "placement": "land",
+    "placement": "fertile",
     "production": {
       "resource": "food",
       "perDay": 18,

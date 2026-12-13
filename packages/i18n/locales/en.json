@@ -756,6 +756,7 @@
     "notOnShore": "Must be built on the shore.",
     "notNearForest": "Must be built near a forest.",
     "notNearRock": "Must be built near rocks.",
+    "notFertile": "Must be built on fertile land (meadows).",
     "notEnoughMoney": "Not enough gold.",
     "notEnoughMaterials": "Not enough materials.",
     "nothingToDemolish": "Nothing to demolish here.",

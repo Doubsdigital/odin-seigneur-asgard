@@ -756,6 +756,7 @@
     "notOnShore": "Doit être construit au bord de l'eau.",
     "notNearForest": "Doit être construit près d'une forêt.",
     "notNearRock": "Doit être construit près des rochers.",
+    "notFertile": "Doit être construit sur une terre fertile (prés).",
     "notEnoughMoney": "Trésor insuffisant.",
     "notEnoughMaterials": "Matériaux insuffisants.",
     "nothingToDemolish": "Rien à démolir ici.",

@@ -245,17 +245,18 @@ export function generateTerrain(
       for (let dx = -d; dx <= d; dx++) if (get(px + dx, py + dy) === TERRAIN.Water) return true;
     return false;
   };
-  const meadows = Math.floor((width * height) / 450);
+  // Peu de zones, mais grandes : de vraies plaines à cultiver.
+  const meadows = Math.max(3, Math.floor((width * height) / 900));
   for (let m = 0, tries = 0; m < meadows && tries < meadows * 40; tries++) {
     const cx = nextInt(rng, width);
     const cy = nextInt(rng, height);
     if (get(cx, cy) !== TERRAIN.Grass || !nearWater(cx, cy, 4)) continue;
     m++;
-    const r = 2 + nextInt(rng, 3);
+    const r = 4 + nextInt(rng, 3);
     for (let dy = -r; dy <= r; dy++) {
       for (let dx = -r; dx <= r; dx++) {
         if (dx * dx + dy * dy > r * r) continue;
-        if (get(cx + dx, cy + dy) === TERRAIN.Grass && nextInt(rng, 100) < 85)
+        if (get(cx + dx, cy + dy) === TERRAIN.Grass && nextInt(rng, 100) < 97)
           set(cx + dx, cy + dy, TERRAIN.Meadow);
       }
     }
@@ -348,8 +349,8 @@ export function carvePlateau(
         const d = Math.sqrt(dx * dx + dy * dy);
         const i = (cy + dy) * width + cx + dx;
         if (d < r - 0.5) {
-          // Plaine du plateau : dégagée (les prés restent).
-          if (terrain[i] !== TERRAIN.Meadow) terrain[i] = TERRAIN.Grass;
+          // Plaine du plateau : une vallée fertile, abritée par le cirque.
+          terrain[i] = TERRAIN.Meadow;
         } else if (d < r + 1.7) {
           // Col de 3 cases de large dans la direction choisie.
           const along = dx * px + dy * py;

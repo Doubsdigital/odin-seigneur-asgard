@@ -34,6 +34,20 @@ describe("ressources et porteurs", () => {
     expect(canPlace(state, rules, "woodcutter", 5, 5)).toEqual({ ok: true });
   });
 
+  it("une culture doit être posée sur une terre fertile", () => {
+    const rules = testRules();
+    const farm = rules.buildings.find((b) => b.id === "farm")!;
+    farm.placement = "fertile";
+    const state = flatGame(rules);
+    expect(canPlace(state, rules, "farm", 5, 5)).toEqual({ ok: false, error: "notFertile" });
+    // Au moins la moitié de l'emprise en prés suffit.
+    for (let dy = 0; dy < farm.size; dy++)
+      for (let dx = 0; dx < farm.size; dx++)
+        if ((dy * farm.size + dx) * 2 < farm.size * farm.size)
+          state.terrain[tileIndex(state, 5 + dx, 5 + dy)] = TERRAIN.Meadow;
+    expect(canPlace(state, rules, "farm", 5, 5)).toEqual({ ok: true });
+  });
+
   it("la construction consomme des matériaux", () => {
     const rules = testRules();
     const state = flatGame(rules);

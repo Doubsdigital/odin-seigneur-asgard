@@ -24,7 +24,7 @@ export interface PlannedBuild {
   y: number;
 }
 
-/** Carte de test : herbe, rivage à l'ouest, forêt et rochers à l'est. */
+/** Carte de test : herbe, rivage à l'ouest, prés fertiles au sud-ouest, forêt et rochers à l'est. */
 export function prepareReferenceMap(state: GameState, rules: Rules): void {
   state.terrain = state.terrain.map(() => TERRAIN.Grass);
   delete state.elevation;
@@ -37,6 +37,8 @@ export function prepareReferenceMap(state: GameState, rules: Rules): void {
   }
   for (let y = 0; y < 10; y++) for (let x = 40; x < 46; x++) set(x, y, TERRAIN.Forest);
   for (let y = 16; y < 26; y++) for (let x = 40; x < 46; x++) set(x, y, TERRAIN.Rock);
+  // Prés fertiles au sud-ouest, pour les fermes d'orge.
+  for (let y = 23; y < 32; y++) for (let x = 2; x < 20; x++) set(x, y, TERRAIN.Meadow);
   // Route d'entrée propre à cette carte : de l'est (rangée 27) vers le nord (colonne 39).
   for (const b of [...state.buildings]) removeBuilding(state, b);
   const tiles: Array<[number, number]> = [];

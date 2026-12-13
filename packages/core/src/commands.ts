@@ -66,6 +66,7 @@ export type CommandError =
   | "notOnShore"
   | "notNearForest"
   | "notNearRock"
+  | "notFertile"
   | "notEnoughMoney"
   | "notEnoughMaterials"
   | "unknownGod"
@@ -135,6 +136,8 @@ export function canPlace(
     return fail("notNearForest");
   if (rule.placement === "nearRock" && !terrainNear(state, rule, x, y, TERRAIN.Rock, 2))
     return fail("notNearRock");
+  if (rule.placement === "fertile" && !onFertileLand(state, x, y, rule.size))
+    return fail("notFertile");
   if (rule.unique && state.buildings.some((b) => b.type === rule.id)) return fail("alreadyBuilt");
   if (state.city.treasury < buildingCost(rules, rule, state.city.difficulty))
     return fail("notEnoughMoney");
@@ -144,6 +147,14 @@ export function canPlace(
 
 function hasMaterials(state: GameState, rule: BuildingRule): boolean {
   return RESOURCES.every((r) => state.city.stock[r] >= (rule.materials?.[r] ?? 0));
+}
+
+/** Au moins la moitié de l'emprise est-elle sur des prés fertiles ? */
+function onFertileLand(state: GameState, x: number, y: number, size: number): boolean {
+  let n = 0;
+  for (let dy = 0; dy < size; dy++)
+    for (let dx = 0; dx < size; dx++) if (terrainAt(state, x + dx, y + dy) === TERRAIN.Meadow) n++;
+  return n * 2 >= size * size;
 }
 
 /** Un terrain donné se trouve-t-il à `reach` cases au plus de l'emprise ? */

@@ -110,10 +110,11 @@ export type BuildingCategory =
 /**
  * - "land" : terrain constructible ;
  * - "shore" : doit toucher l'eau (pêcherie, comptoir…) ;
- * - "nearForest" / "nearRock" : une forêt / un rocher à 2 cases au plus (bûcheron, carrière…).
+ * - "nearForest" / "nearRock" : une forêt / un rocher à 2 cases au plus (bûcheron, carrière…) ;
+ * - "fertile" : au moins la moitié de l'emprise sur des prés fertiles (cultures, vergers).
  */
 /** `water` : sur l'eau (ponts). */
-export type Placement = "land" | "shore" | "nearForest" | "nearRock" | "water";
+export type Placement = "land" | "shore" | "nearForest" | "nearRock" | "fertile" | "water";
 
 /** Ce que les ouvriers d'un atelier vont exploiter. */
 export type GatherSource = "forest" | "rock" | "water" | "game" | "field";

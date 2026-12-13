@@ -254,8 +254,11 @@ export function paintMap(
     30,
     lushGrass ? "source-over" : "multiply",
   );
-  // 3. Prés fleuris.
+  // 3. Prés fleuris = terres fertiles (cultures, vergers) :
+  //    un vert plus riche et profond, bien lisible.
   layer(meadow, (x, y) => (T(x, y) === TERRAIN.Meadow ? 1 : 0), 14);
+  if (!season.winter)
+    layer("rgba(58,112,22,0.55)", (x, y) => (T(x, y) === TERRAIN.Meadow ? 1 : 0), 12);
   // 4. Sous-bois : herbe sombre sous les forêts.
   layer(
     season.winter ? "rgba(90,100,95,0.35)" : "rgba(40,62,22,0.75)",
