@@ -49,6 +49,7 @@ import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./
 import { SpriteBank } from "./sprites";
 import { paintMap } from "./paintedMap";
 import type { GroundSources, PaintedMap } from "./paintedMap";
+import { groundMesh, loadDetails } from "./groundShader";
 import {
   daylight,
   detailAt,
@@ -231,6 +232,9 @@ export class WorldRenderer {
   private readonly terrainLayer = new Graphics();
   private readonly terrainSprites = new Container();
   private readonly paintedGround = new Sprite();
+  /** Sol net (grain des textures ChatGPT par la carte graphique), si disponible. */
+  private readonly sharpGround = new Container();
+  private groundToken = 0;
   /** Océan tout autour de la carte (au lieu du noir). */
   private readonly ocean = new TilingSprite({
     texture: Texture.EMPTY,
@@ -279,6 +283,7 @@ export class WorldRenderer {
   async init(host: HTMLElement): Promise<void> {
     await this.app.init({
       resizeTo: host,
+      preference: "webgl",
       background: 0x22557f,
       antialias: true,
       autoDensity: true,
@@ -293,6 +298,7 @@ export class WorldRenderer {
       this.ocean,
       this.shallows,
       this.paintedGround,
+      this.sharpGround,
       this.cliffLayer,
       this.terrainLayer,
       this.terrainSprites,
@@ -426,11 +432,15 @@ export class WorldRenderer {
       if (old !== Texture.EMPTY) old.destroy(true);
       this.paintedGround.position.set(map.x, map.y);
       this.paintedGround.scale.set(1 / map.scale);
+      this.paintedGround.visible = true;
+      this.attachSharpGround(map, winter);
       blurredOverlay(this.patches, state, 1, () => null);
       blurredOverlay(this.undergrowth, state, 1, () => null);
       return;
     }
     this.paintedGround.scale.set(1);
+    this.paintedGround.visible = true;
+    this.attachSharpGround(null, winter);
     this.drawGroundPatches(state, winter);
     this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {
@@ -536,6 +546,22 @@ export class WorldRenderer {
   }
 
   /** Hauts-fonds : l'eau s'éclaircit près des rives, en dégradé flou. */
+  /** Remplace le sol peint par sa version nette dès que les textures sont chargées. */
+  private attachSharpGround(map: PaintedMap | null, winter: boolean): void {
+    const token = ++this.groundToken;
+    for (const c of this.sharpGround.removeChildren()) c.destroy();
+    if (!map) return;
+    void loadDetails(winter).then((details) => {
+      if (!details || token !== this.groundToken) return;
+      try {
+        this.sharpGround.addChild(groundMesh(map, map.weights, details));
+        this.paintedGround.visible = false;
+      } catch (err) {
+        console.warn("Sol net indisponible", err);
+      }
+    });
+  }
+
   private drawShallows(state: GameState, winter: boolean): void {
     const W = state.width;
     const H = state.height;

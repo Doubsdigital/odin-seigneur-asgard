@@ -30,6 +30,11 @@ export interface PaintedMap {
   y: number;
   /** Pixels du canevas par pixel du monde. */
   scale: number;
+  /**
+   * Poids des matières pour le grain (même cadrage) : rouge = roche,
+   * vert = sable, bleu = sol de forêt ; le reste est de l'herbe.
+   */
+  weights: HTMLCanvasElement;
 }
 
 /** Taille (monde) d'une cellule de matière avant le miroir. */
@@ -167,6 +172,7 @@ export function paintMap(
     pick: (x: number, y: number) => number,
     blur: number,
     composite: GlobalCompositeOperation = "source-over",
+    target: CanvasRenderingContext2D = ctx,
   ): void => {
     if (!fill) return;
     const [mask, m] = make();
@@ -188,11 +194,11 @@ export function paintMap(
     s.setTransform(S, 0, 0, S, -ox * S, -oy * S);
     s.fillStyle = fill;
     s.fillRect(ox, oy, cw / S, ch / S);
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = composite;
-    ctx.drawImage(soft, 0, 0);
-    ctx.restore();
+    target.save();
+    target.setTransform(1, 0, 0, 1, 0, 0);
+    target.globalCompositeOperation = composite;
+    target.drawImage(soft, 0, 0);
+    target.restore();
   };
 
   const pat = (img: CanvasImageSource | undefined, seed: number): CanvasPattern | null => {
@@ -350,5 +356,31 @@ export function paintMap(
     }
   }
 
-  return { canvas, x: ox, y: oy, scale: S };
+  // Poids des matières pour le grain net (shader du sol).
+  const [weights, wctx] = make();
+  wctx.save();
+  wctx.setTransform(1, 0, 0, 1, 0, 0);
+  wctx.fillStyle = "#000";
+  wctx.fillRect(0, 0, cw, ch);
+  wctx.restore();
+  const isRock = (x: number, y: number): boolean => {
+    const t = T(x, y);
+    return (
+      t === TERRAIN.Rock ||
+      t === TERRAIN.Mountain ||
+      t === TERRAIN.Volcano ||
+      (!water(x, y) && slope(x, y))
+    );
+  };
+  layer("#ff0000", (x, y) => (isRock(x, y) ? 1 : 0), 8, "lighter", wctx);
+  layer(
+    "#00ff00",
+    (x, y) => (water(x, y) || isRock(x, y) ? 0 : nearWater(x, y, 1) ? 1 : 0),
+    10,
+    "lighter",
+    wctx,
+  );
+  layer("#0000ff", (x, y) => (T(x, y) === TERRAIN.Forest ? 1 : 0), 18, "lighter", wctx);
+
+  return { canvas, x: ox, y: oy, scale: S, weights };
 }
