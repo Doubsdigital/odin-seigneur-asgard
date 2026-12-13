@@ -74,7 +74,9 @@ export function loadDetails(
       const imgs = await Promise.all(
         DETAIL_KINDS.map(
           async (k) =>
+            (winter ? await loadImage(`${base}ground/${k}@winter.webp`) : null) ??
             (winter ? await loadImage(`${base}ground/${k}@winter.png`) : null) ??
+            (await loadImage(`${base}ground/${k}.webp`)) ??
             (await loadImage(`${base}ground/${k}.png`)),
         ),
       );
@@ -157,6 +159,25 @@ void main() {
          + grain(uForest, uMeanForest, p * 1.2) * w.b;
   d /= max(0.001, g + w.r + w.g + w.b);
   vec3 rgb = base.rgb * mix(vec3(1.0), d, uStrength * base.a);
+
+  // Sable, roche, sol de forêt : la vraie texture, avec des bords irréguliers
+  // (bruit) au lieu d'un fondu flou. L'ombre et la lumière du sol peint sont
+  // gardées (rapport de luminosité).
+  float lum = dot(base.rgb, vec3(0.299, 0.587, 0.114));
+  float jag = (texture(uGrass, vTile * 0.31).g - uMeanGrass.g) * 1.4
+            + (texture(uRock, vTile * 0.13).r - uMeanRock.r) * 1.0;
+  float wr = smoothstep(0.32, 0.62, w.r + jag * 0.45);
+  float ws = smoothstep(0.30, 0.60, w.g + jag * 0.45);
+  float wf = smoothstep(0.25, 0.65, w.b + jag * 0.35);
+  vec3 rockC = sample2(uRock, p * 1.3);
+  vec3 sandC = sample2(uSand, p * 1.6);
+  vec3 forestC = sample2(uForest, p * 1.2);
+  float lr = dot(uMeanRock, vec3(0.299, 0.587, 0.114));
+  float ls = dot(uMeanSand, vec3(0.299, 0.587, 0.114));
+  float lf = dot(uMeanForest, vec3(0.299, 0.587, 0.114));
+  rgb = mix(rgb, sandC * clamp(lum / ls, 0.6, 1.0), ws * 0.7);
+  rgb = mix(rgb, forestC * clamp(lum / lf, 0.6, 1.3), wf * 0.7);
+  rgb = mix(rgb, rockC * clamp(lum / lr, 0.55, 1.3), wr * 0.9);
 
   // Chemins : forme lue dans la carte des routes, bords irréguliers.
   // Tracé ondulé : on décale un peu la lecture de la carte des routes.

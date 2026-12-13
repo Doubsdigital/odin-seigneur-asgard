@@ -15,6 +15,7 @@ import type { GameState } from "@odin/core";
 import { TERRAIN } from "@odin/core";
 import { footprint, tileToWorld } from "./iso";
 import { hash2 } from "./palette";
+import { smoothNoise } from "./ambience";
 
 export type GroundSources = Partial<
   Record<
@@ -298,53 +299,95 @@ export function paintMap(
     );
   }
 
-  // 8. Côtes : liseré de rochers clairs (rivages de Zeus) et ombre sur l'eau.
-  const edges: Array<[number, number, number, number]> = [];
+  // 8. Côtes naturelles : le rivage ne suit plus les cases. Il avance en
+  // petites pointes de sable et recule en anses (bruit doux le long de la
+  // côte), puis reçoit le liseré de rochers clairs des rivages de Zeus.
+  // [x0, y0, x1, y1, nx, ny] : arête terre/eau et direction de l'eau.
+  const edges: Array<[number, number, number, number, number, number]> = [];
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       if (water(x, y)) continue;
-      if (water(x + 1, y)) edges.push([x + 1, y, x + 1, y + 1]);
-      if (water(x - 1, y)) edges.push([x, y, x, y + 1]);
-      if (water(x, y + 1)) edges.push([x, y + 1, x + 1, y + 1]);
-      if (water(x, y - 1)) edges.push([x, y, x + 1, y]);
+      if (water(x + 1, y)) edges.push([x + 1, y, x + 1, y + 1, 1, 0]);
+      if (water(x - 1, y)) edges.push([x, y, x, y + 1, -1, 0]);
+      if (water(x, y + 1)) edges.push([x, y + 1, x + 1, y + 1, 0, 1]);
+      if (water(x, y - 1)) edges.push([x, y, x + 1, y, 0, -1]);
     }
+  const offset = (tx: number, ty: number): number =>
+    (smoothNoise(tx * 0.8, ty * 0.8, 5) - 0.5) * 1.15 +
+    (smoothNoise(tx * 2.3, ty * 2.3, 9) - 0.5) * 0.3;
+  const STEPS = 8;
+  /** Points du rivage d'une arête, décalés de `f(décalage)` vers l'eau. */
+  const shore = (
+    e: (typeof edges)[number],
+    f: (d: number) => number,
+  ): Array<{ x: number; y: number }> => {
+    const [ax, ay, bx, by, nx, ny] = e;
+    const pts = [];
+    for (let k = 0; k <= STEPS; k++) {
+      const u = k / STEPS;
+      const tx = ax + (bx - ax) * u;
+      const ty = ay + (by - ay) * u;
+      const d = f(offset(tx, ty));
+      pts.push(tileToWorld(tx + nx * d, ty + ny * d));
+    }
+    return pts;
+  };
+  const strip = (
+    e: (typeof edges)[number],
+    f: (d: number) => number,
+    c: CanvasRenderingContext2D = ctx,
+  ): void => {
+    const base = shore(e, () => 0);
+    const off = shore(e, f).reverse();
+    c.moveTo(base[0]!.x, base[0]!.y);
+    for (const p of [...base.slice(1), ...off]) c.lineTo(p.x, p.y);
+    c.closePath();
+  };
+  // Pointes de sable sur l'eau.
+  ctx.save();
+  ctx.fillStyle = sand ?? (season.winter ? "#e8eef2" : "#d9c48e");
+  ctx.beginPath();
+  for (const e of edges) strip(e, (d) => Math.max(0, d));
+  ctx.fill();
+  // Anses creusées dans la terre.
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = "#000";
+  ctx.beginPath();
+  for (const e of edges) strip(e, (d) => Math.min(0, d));
+  ctx.fill();
+  ctx.restore();
+
   const rimLight = season.winter ? "#f6fafc" : "#ece6d4";
   const rimDark = season.winter ? "#b8c6ce" : "#9c937c";
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+  const lines = edges.map((e) => shore(e, (d) => d));
   for (const pass of [0, 1, 2]) {
-    for (const [ax, ay, bx, by] of edges) {
-      const steps = 8;
-      ctx.beginPath();
-      for (let k = 0; k <= steps; k++) {
-        const u = k / steps;
-        const tx = ax + (bx - ax) * u;
-        const ty = ay + (by - ay) * u;
-        const p = tileToWorld(tx, ty);
-        const j = (hash2(Math.round(tx * 50), Math.round(ty * 50)) - 0.5) * 3.5;
-        if (k === 0) ctx.moveTo(p.x + j * 0.3, p.y + j);
-        else ctx.lineTo(p.x + j * 0.3, p.y + j);
-      }
-      if (pass === 0) {
-        // Ombre portée du bord sur l'eau.
-        ctx.strokeStyle = "rgba(10,40,50,0.16)";
-        ctx.lineWidth = 7;
-      } else if (pass === 1) {
-        ctx.strokeStyle = rimDark;
-        ctx.lineWidth = 3.2;
-      } else {
-        ctx.strokeStyle = rimLight;
-        ctx.lineWidth = 1.6;
-      }
-      ctx.stroke();
+    if (pass === 0) {
+      // Ombre portée du bord sur l'eau.
+      ctx.strokeStyle = "rgba(10,40,50,0.16)";
+      ctx.lineWidth = 7;
+    } else if (pass === 1) {
+      ctx.strokeStyle = rimDark;
+      ctx.lineWidth = 3.2;
+    } else {
+      ctx.strokeStyle = rimLight;
+      ctx.lineWidth = 1.6;
     }
+    ctx.beginPath();
+    for (const pts of lines) {
+      ctx.moveTo(pts[0]!.x, pts[0]!.y);
+      for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
   }
   // Petits rochers épars le long du rivage.
-  for (const [ax, ay, bx, by] of edges) {
+  lines.forEach((pts, i) => {
+    const e = edges[i]!;
     for (let k = 0; k < 2; k++) {
-      const u = hash2(ax * 7 + k, by * 13 + bx);
+      const u = hash2(e[0] * 7 + k, e[3] * 13 + e[2]);
       if (u < 0.4) continue;
-      const p = tileToWorld(ax + (bx - ax) * u, ay + (by - ay) * u);
+      const p = pts[Math.round(u * STEPS)]!;
       ctx.fillStyle = rimDark;
       ctx.beginPath();
       ctx.ellipse(p.x, p.y + 1, 3, 1.8, 0, 0, Math.PI * 2);
@@ -354,7 +397,7 @@ export function paintMap(
       ctx.ellipse(p.x - 0.6, p.y, 2, 1.1, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-  }
+  });
 
   // Poids des matières pour le grain net (shader du sol).
   const [weights, wctx] = make();
@@ -375,11 +418,23 @@ export function paintMap(
   layer("#ff0000", (x, y) => (isRock(x, y) ? 1 : 0), 8, "lighter", wctx);
   layer(
     "#00ff00",
-    (x, y) => (water(x, y) || isRock(x, y) ? 0 : nearWater(x, y, 1) ? 1 : 0),
+    (x, y) => {
+      if (water(x, y) || isRock(x, y)) return 0;
+      if (nearWater(x, y, 1)) return 1;
+      return hash2(x >> 2, (y >> 2) + 57) > 0.55 && nearWater(x, y, 2) ? 0.8 : 0;
+    },
     10,
     "lighter",
     wctx,
   );
+  // Les pointes de sable gagnées sur l'eau sont du sable aussi.
+  wctx.save();
+  wctx.globalCompositeOperation = "lighter";
+  wctx.fillStyle = "#00ff00";
+  wctx.beginPath();
+  for (const e of edges) strip(e, (d) => Math.max(0, d) + 0.05, wctx);
+  wctx.fill();
+  wctx.restore();
   layer("#0000ff", (x, y) => (T(x, y) === TERRAIN.Forest ? 1 : 0), 18, "lighter", wctx);
 
   return { canvas, x: ox, y: oy, scale: S, weights };
