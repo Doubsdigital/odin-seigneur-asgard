@@ -443,6 +443,9 @@
   "terrain/dirt": {
     "file": "terrain__dirt.png"
   },
+  "terrain/dirt@winter": {
+    "file": "terrain__dirt@winter.png"
+  },
   "terrain/dry": {
     "file": "terrain__dry.png"
   },
