@@ -791,6 +791,8 @@ export class WorldRenderer {
     };
     const ranked = [...this.waterfalls].sort((a, b) => score(b) - score(a));
     this.waterfalls = [];
+    // Pas de cascade dessinée par le code (jugée laide) : on attend l'image peinte.
+    if (!this.sprites.has("decor/waterfall")) return;
     for (const c of ranked) {
       if (this.waterfalls.length >= 2) break;
       if (this.waterfalls.every(([x, y]) => Math.abs(x - c[0]) + Math.abs(y - c[1]) >= 18))

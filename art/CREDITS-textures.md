@@ -8,7 +8,7 @@ obligatoire). Téléchargées le 13/12/2026 en 2k, réduites à 1024 px en WebP.
 | --- | --- |
 | grass.webp | leafy_grass |
 | forest.webp | forest_leaves_02 |
-| rock.webp | rock_ground |
+| rock.webp | aerial_rocks_01 |
 | sand.webp | coast_sand_01 |
 | dirt.webp | dirt |
 | gravel.webp | gravel_floor |

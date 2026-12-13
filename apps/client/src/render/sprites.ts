@@ -211,6 +211,7 @@ function processObject(texture: Texture, soften: "tree" | "mountain" | null): Te
     if (a === 0 || a > 235) continue;
     if (Math.min(d[i]!, d[i + 1]!, d[i + 2]!) > 165) d[i + 3] = 0;
   }
+  shadowFromWhite(d, w, h);
   ctx.putImageData(img, 0, 0);
   if (!soften) return PixiTexture.from(canvas);
   const mask = document.createElement("canvas");
@@ -267,4 +268,70 @@ function featherGround(texture: Texture): Texture {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, w);
   return PixiTexture.from(canvas);
+}
+
+/**
+ * Ombre portée peinte sur fond blanc : après détourage, elle reste en plaques
+ * gris clair (taches « neige » au pied des arbres). On part du vide autour de
+ * l'objet et on gagne les pixels gris clairs, neutres et lisses qui le
+ * touchent : chacun devient une ombre sombre transparente, d'autant plus
+ * opaque que le gris était foncé. L'écorce blanche des bouleaux, texturée,
+ * arrête la propagation.
+ */
+function shadowFromWhite(d: Uint8ClampedArray, w: number, h: number): void {
+  const lum = (i: number): number => (d[i]! + d[i + 1]! + d[i + 2]!) / 3;
+  const greyish = (i: number): boolean => {
+    if (d[i + 3]! === 0) return false;
+    const lo = Math.min(d[i]!, d[i + 1]!, d[i + 2]!);
+    const hi = Math.max(d[i]!, d[i + 1]!, d[i + 2]!);
+    return lo > 130 && hi - lo < 22;
+  };
+  const seen = new Uint8Array(w * h);
+  const queue: number[] = [];
+  for (let p = 0; p < w * h; p++) {
+    if (d[p * 4 + 3]! !== 0) continue;
+    seen[p] = 1;
+    queue.push(p);
+  }
+  // Fond blanc resté coincé entre les branches ou les troncs : on part aussi
+  // des plages blanches unies (blanc tout autour, à 3 pixels).
+  const white = (p: number): boolean =>
+    d[p * 4 + 3]! > 0 && Math.min(d[p * 4]!, d[p * 4 + 1]!, d[p * 4 + 2]!) > 236;
+  for (let y = 3; y < h - 3; y++) {
+    for (let x = 3; x < w - 3; x++) {
+      const p = y * w + x;
+      if (seen[p] || !white(p)) continue;
+      let flat = true;
+      for (let dy = -3; dy <= 3 && flat; dy += 3)
+        for (let dx = -3; dx <= 3 && flat; dx += 3) flat = white(p + dy * w + dx);
+      if (!flat) continue;
+      seen[p] = 2;
+      queue.push(p);
+    }
+  }
+  while (queue.length > 0) {
+    const p = queue.pop()!;
+    const x = p % w;
+    const from = p * 4;
+    const fromClear = d[from + 3]! === 0;
+    for (const q of [p - 1, p + 1, p - w, p + w]) {
+      if (q < 0 || q >= w * h || seen[q]) continue;
+      if ((q === p - 1 && x === 0) || (q === p + 1 && x === w - 1)) continue;
+      const i = q * 4;
+      if (!greyish(i)) continue;
+      // Lisse : peu d'écart avec le pixel d'où l'on vient (sauf depuis le vide).
+      if (!fromClear && Math.abs(lum(i) - lum(from)) > 9) continue;
+      seen[q] = 2;
+      queue.push(q);
+    }
+  }
+  for (let p = 0; p < w * h; p++) {
+    if (seen[p] !== 2) continue;
+    const i = p * 4;
+    const dark = Math.max(0, 255 - lum(i));
+    d[i] = 18;
+    d[i + 1] = 24;
+    d[i + 2] = 16;
+    d[i + 3] = Math.min(150, Math.round((dark * 1.6 * d[i + 3]!) / 255));
+  }
 }
