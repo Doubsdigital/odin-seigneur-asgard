@@ -166,7 +166,7 @@ void main() {
   float lum = dot(base.rgb, vec3(0.299, 0.587, 0.114));
   float jag = (texture(uGrass, vTile * 0.31).g - uMeanGrass.g) * 1.4
             + (texture(uRock, vTile * 0.13).r - uMeanRock.r) * 1.0;
-  float wr = smoothstep(0.32, 0.62, w.r + jag * 0.45);
+  float wr = smoothstep(0.30, 0.66, w.r + jag * 0.8);
   float ws = smoothstep(0.30, 0.60, w.g + jag * 0.45);
   float wf = smoothstep(0.25, 0.65, w.b + jag * 0.35);
   vec3 rockC = sample2(uRock, p * 1.3);

@@ -272,7 +272,7 @@ export function paintMap(
     8,
   );
   // Pentes du relief : éboulis et parois (image « falaise » si elle existe).
-  layer(cliff, (x, y) => (!water(x, y) && slope(x, y) ? 1 : 0), 5);
+  layer(cliff, (x, y) => (!water(x, y) && slope(x, y) ? 1 : 0), 16);
   // 6. Plages au bord de l'eau, plus larges en anses.
   layer(
     sand,
@@ -415,7 +415,7 @@ export function paintMap(
       (!water(x, y) && slope(x, y))
     );
   };
-  layer("#ff0000", (x, y) => (isRock(x, y) ? 1 : 0), 8, "lighter", wctx);
+  layer("#ff0000", (x, y) => (isRock(x, y) ? 1 : 0), 24, "lighter", wctx);
   layer(
     "#00ff00",
     (x, y) => {
