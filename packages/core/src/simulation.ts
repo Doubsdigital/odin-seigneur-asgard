@@ -53,7 +53,7 @@ import { monthlyDivineEvents, updateFavor } from "./systems/religion";
 import { announceSeason, heatHouses } from "./systems/seasons";
 import { updateWalkers } from "./systems/walkers";
 import { moveAnimals, updateNature } from "./systems/nature";
-import { emptyStorages, syncStock } from "./systems/stock";
+import { syncStock } from "./systems/stock";
 import { refreshCityStats } from "./systems/stats";
 import { updateRiots, updateStrikes } from "./systems/unrest";
 
@@ -99,7 +99,6 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   refreshRoadAccess(state, rules);
   allocateLabour(state, rules);
   produceResources(state, rules, winter);
-  emptyStorages(state, rules);
   buildSanctuaries(state, rules, ctx);
   paveAvenues(state, rules);
   computeCoverage(state, rules, ctx);

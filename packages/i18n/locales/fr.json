@@ -666,6 +666,8 @@
     "performers": "Artistes formés en réserve : {count} (il faut une école)",
     "school": "Envoie ses élèves à : {venues}",
     "emptying": "vidage",
+    "fetching": "va chercher",
+    "fetch": "Cliquer pour aller chercher : les charrettes ramènent cette ressource des autres entrepôts",
     "empty": "Cliquer pour vider : les charrettes portent ce stock aux autres entrepôts",
     "paving": "Pavage : {built}/{total} pierre — attend les artisans d'une guilde des tailleurs de pierre",
     "paved": "Avenue pavée",

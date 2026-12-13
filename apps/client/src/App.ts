@@ -119,8 +119,8 @@ export class App {
     this.info = new InfoPanel(
       byId("info"),
       () => this.select(null),
-      (building, resource, accept, empty) => {
-        this.session.issue({ type: "setStorage", building, resource, accept, empty });
+      (building, resource, accept, empty, fetch) => {
+        this.session.issue({ type: "setStorage", building, resource, accept, empty, fetch });
       },
     );
     this.tutorial = new Tutorial(byId("tutorial"), () => SaveStore.setTutorial(false));

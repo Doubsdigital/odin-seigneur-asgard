@@ -27,6 +27,7 @@ export class InfoPanel {
       resource: Resource,
       accept: boolean,
       empty: boolean,
+      fetch: boolean,
     ) => void,
   ) {}
 
@@ -210,26 +211,24 @@ export class InfoPanel {
       const resources = rule.storage.resources.map((r) => i18n.t(`resource.${r}`)).join(", ");
       line(i18n.t("inspect.storage", { resources }));
       for (const r of rule.storage.resources) {
-        // Accepter → refuser → vider → accepter (réglages de Zeus).
+        // Accepter → aller chercher → refuser → vider → accepter (réglages de Zeus).
         const emptying = building.emptying?.includes(r) ?? false;
+        const fetching = building.fetching?.includes(r) ?? false;
         const accepted = !building.refused.includes(r);
-        const toggle = el(
-          "button",
-          {
-            class: accepted ? "toggle on" : "toggle",
-            title: i18n.t(
-              accepted ? "inspect.refuse" : emptying ? "inspect.accept" : "inspect.empty",
-            ),
-          },
-          accepted
-            ? `✓ ${i18n.t("inspect.accepted")}`
+        const [label, cls, next] = fetching
+          ? [`⇩ ${i18n.t("inspect.fetching")}`, "toggle on", "inspect.refuse"]
+          : accepted
+            ? [`✓ ${i18n.t("inspect.accepted")}`, "toggle on", "inspect.fetch"]
             : emptying
-              ? `⇪ ${i18n.t("inspect.emptying")}`
-              : `✗ ${i18n.t("inspect.refused")}`,
-        );
-        toggle.addEventListener("click", () =>
-          this.onStorage(building.id, r, !accepted && emptying, !accepted && !emptying),
-        );
+              ? [`⇪ ${i18n.t("inspect.emptying")}`, "toggle", "inspect.accept"]
+              : [`✗ ${i18n.t("inspect.refused")}`, "toggle", "inspect.empty"];
+        const toggle = el("button", { class: cls, title: i18n.t(next) }, label);
+        toggle.addEventListener("click", () => {
+          if (fetching) this.onStorage(building.id, r, false, false, false);
+          else if (accepted) this.onStorage(building.id, r, true, false, true);
+          else if (emptying) this.onStorage(building.id, r, true, false, false);
+          else this.onStorage(building.id, r, false, true, false);
+        });
         lines.push(
           el(
             "p",

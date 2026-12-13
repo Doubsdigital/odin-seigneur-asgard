@@ -1,9 +1,8 @@
-/** Torg et étals, entrepôts à vider, festin des grands domaines. */
+/** Torg et étals, entrepôts à vider ou qui vont chercher, festin des grands domaines. */
 
 import { describe, expect, it } from "vitest";
 import { applyCommand, tradePrice } from "../src";
 import type { BuildingRule, Rules } from "../src";
-import { emptyStorages } from "../src/systems/stock";
 import { marketGoods } from "../src/systems/walkers";
 import { flatGame, runDays, testRules } from "./fixtures";
 import type { GameState } from "../src";
@@ -74,11 +73,12 @@ describe("Torg et entrepôts", () => {
     expect(marketGoods(state, r, torg, rule)).toEqual(["food", "wool"]);
   });
 
-  it("un entrepôt réglé sur « vider » envoie son stock aux autres", () => {
+  it("un entrepôt réglé sur « vider » envoie son stock aux autres par charrette", () => {
     const r = rules();
     const state = flatGame(r);
-    applyCommand(state, r, { type: "build", building: "store", x: 2, y: 2 });
-    applyCommand(state, r, { type: "build", building: "store", x: 10, y: 10 });
+    for (let x = 0; x < 14; x++) build(state, r, "road", x, 3);
+    build(state, r, "store", 2, 2);
+    build(state, r, "store", 10, 2);
     const [a, b] = state.buildings.filter((x) => x.type === "store");
     a!.goods.wood = 100;
     applyCommand(state, r, {
@@ -89,12 +89,37 @@ describe("Torg et entrepôts", () => {
       empty: true,
     });
     expect(a!.refused).toContain("wood");
-    emptyStorages(state, r);
-    expect(a!.goods.wood).toBe(20);
-    expect(b!.goods.wood).toBe(80);
+    runDays(state, r, 1);
+    expect(state.walkers.some((w) => w.kind === "cart") || b!.goods.wood! > 0).toBe(true);
+    runDays(state, r, 400);
+    expect(a!.goods.wood).toBe(0);
+    expect(b!.goods.wood).toBe(100);
     applyCommand(state, r, { type: "setStorage", building: a!.id, resource: "wood", accept: true });
     expect(a!.emptying).toBeUndefined();
     expect(a!.refused).not.toContain("wood");
+  });
+
+  it("un entrepôt réglé sur « aller chercher » rapporte la ressource des autres", () => {
+    const r = rules();
+    const state = flatGame(r);
+    for (let x = 0; x < 14; x++) build(state, r, "road", x, 3);
+    build(state, r, "store", 2, 2);
+    build(state, r, "store", 10, 2);
+    const [a, b] = state.buildings.filter((x) => x.type === "store");
+    b!.goods.wood = 60;
+    applyCommand(state, r, {
+      type: "setStorage",
+      building: a!.id,
+      resource: "wood",
+      accept: true,
+      fetch: true,
+    });
+    expect(a!.fetching).toEqual(["wood"]);
+    runDays(state, r, 400);
+    expect(a!.goods.wood).toBe(60);
+    expect(b!.goods.wood).toBe(0);
+    applyCommand(state, r, { type: "setStorage", building: a!.id, resource: "wood", accept: true });
+    expect(a!.fetching).toBeUndefined();
   });
 });
 

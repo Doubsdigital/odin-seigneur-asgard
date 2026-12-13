@@ -64,6 +64,12 @@ export interface Building {
   incoming: number;
   /** Tick à partir duquel un nouveau marcheur peut sortir. */
   nextWalkerTick: number;
+  /**
+   * Marcheurs errants : à chaque carrefour, tick où chaque sortie a été prise
+   * (clé `case:direction`). Le marcheur suivant prend la moins récente, pour
+   * couvrir tout le quartier régulièrement (comme Zeus).
+   */
+  crossings?: Record<string, number>;
   /** Entrepôts et marchés : marchandises réellement présentes dans le bâtiment. */
   goods: Partial<Record<Resource, number>>;
   /** Maisons : nourriture déposée par la marchande (laine, huile, hydromel : dans `goods`). */
@@ -78,6 +84,8 @@ export interface Building {
   refused: Resource[];
   /** Entrepôt : ressources à vider vers les autres entrepôts (réglage « vider » de Zeus). */
   emptying?: Resource[];
+  /** Entrepôt : ressources que ses charrettes vont chercher dans les autres entrepôts (« aller chercher »). */
+  fetching?: Resource[];
   /** Risque d'incendie (0–100), remis à zéro par le veilleur du guet. */
   risk: number;
   /** Usure (0–100), remise à zéro par le veilleur du guet ; à 100, le bâtiment s'effondre. */
@@ -148,7 +156,9 @@ export type WalkerKind =
   /** Acheteur du marché : va chercher la nourriture au grenier. */
   | "buyer"
   /** Élève d'une école : va jusqu'au lieu de spectacle, sans servir en chemin. */
-  | "trainee";
+  | "trainee"
+  /** Charrette d'entrepôt : va chercher (« aller chercher ») ou évacue (« vider ») une ressource. */
+  | "cart";
 
 export interface Walker {
   id: number;

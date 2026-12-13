@@ -666,6 +666,8 @@
     "performers": "Trained performers waiting: {count} (needs a school)",
     "school": "Sends its trainees to: {venues}",
     "emptying": "emptying",
+    "fetching": "fetching",
+    "fetch": "Click to fetch: carts bring this resource back from the other storehouses",
     "empty": "Click to empty: carts take this stock to the other storehouses",
     "paving": "Paving: {built}/{total} stone — waiting for a stonemasons' guild",
     "paved": "Paved avenue",

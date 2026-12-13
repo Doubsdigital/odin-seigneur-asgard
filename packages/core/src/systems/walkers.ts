@@ -119,6 +119,9 @@ function spawnWalkers(state: GameState, rules: Rules, ctx: Tick): void {
     if (count("buyer") === 0 && efficiencyPercent(b, rules) >= 50) {
       launchBuyerIfNeeded(state, rules, b, rule);
     }
+    if (rule.storage && count("cart") === 0 && efficiencyPercent(b, rules) >= 50) {
+      launchCart(state, rules, b, ctx.byId);
+    }
     const gather = rule.production?.gather;
     if (gather) spawnGatherer(state, rules, b, gather, count("gatherer"), ctx);
     if (rule.production && count("carrier") < W.maxCarriers && b.stored >= W.carrierLoad) {
@@ -631,7 +634,139 @@ function moveWalker(state: GameState, rules: Rules, w: Walker, ctx: Tick): boole
       return stepTowards(w, w.path[0] ?? 0, w.path[1] ?? 0);
     case "trader":
       return followPath(w);
+    case "cart":
+      return stepCart(state, rules, w, ctx.byId);
   }
+}
+
+/** Portes de chemin d'un bâtiment, sous forme d'ensemble d'ids de cases. */
+function doorSet(state: GameState, rules: Rules, b: Building): Set<number> {
+  const doors = accessTiles(state, rules, b);
+  const out = new Set<number>();
+  for (let i = 0; i < doors.length; i += 2) out.add(tileIndex(state, doors[i]!, doors[i + 1]!));
+  return out;
+}
+
+/** Garde les cases [x, y, …] qui ne sont pas dans `skip`. */
+function withoutDoors(state: GameState, tiles: number[], skip: Set<number>): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < tiles.length; i += 2) {
+    if (!skip.has(tileIndex(state, tiles[i]!, tiles[i + 1]!))) out.push(tiles[i]!, tiles[i + 1]!);
+  }
+  return out;
+}
+
+/** Entrepôt qui veut garder cette ressource (on ne vient pas la lui reprendre). */
+function keeps(b: Building, r: Resource): boolean {
+  return b.fetching?.includes(r) ?? false;
+}
+
+/**
+ * Charrette d'entrepôt (comme Zeus) : d'abord « vider » (elle emporte la
+ * ressource vers un autre entrepôt qui a de la place), sinon « aller chercher »
+ * (elle va la prendre dans un autre entrepôt et la rapporte).
+ */
+function launchCart(state: GameState, rules: Rules, b: Building, byId: ById): void {
+  const doors = accessTiles(state, rules, b);
+  if (doors.length === 0) return;
+  const own = doorSet(state, rules, b);
+  const from: [number, number] = [doors[0]!, doors[1]!];
+  const load = rules.walkers.carrierLoad;
+  for (const r of b.emptying ?? []) {
+    const amount = Math.min(load, b.goods[r] ?? 0);
+    if (amount <= 0) continue;
+    const targets = withoutDoors(state, storageDoors(state, rules, r, byId), own);
+    const path = findRoadPath(state, rules, from, targets, rules.walkers.maxCarrierPath);
+    if (!path) continue;
+    b.goods[r] = (b.goods[r] ?? 0) - amount;
+    const w = newWalker(state, rules, "cart", b.id, path[0]!, path[1]!);
+    w.path = path.slice(2);
+    w.resource = r;
+    w.amount = amount;
+    w.target = 0;
+    state.walkers.push(w);
+    syncStock(state, rules);
+    return;
+  }
+  for (const r of b.fetching ?? []) {
+    if (storageSpace(rules, b, r) <= 0) continue;
+    const sources: number[] = [];
+    for (const s of byId.values()) {
+      if (
+        s === b ||
+        keeps(s, r) ||
+        (s.goods[r] ?? 0) <= 0 ||
+        !getBuildingRule(rules, s.type).storage
+      )
+        continue;
+      sources.push(...accessTiles(state, rules, s));
+    }
+    const path = findRoadPath(
+      state,
+      rules,
+      from,
+      withoutDoors(state, sources, own),
+      rules.walkers.maxCarrierPath,
+    );
+    if (!path) continue;
+    const w = newWalker(state, rules, "cart", b.id, path[0]!, path[1]!);
+    w.path = path.slice(2);
+    w.resource = r;
+    w.amount = 0;
+    w.target = 1;
+    state.walkers.push(w);
+    return;
+  }
+}
+
+function stepCart(state: GameState, rules: Rules, w: Walker, byId: ById): boolean {
+  if (followPath(w)) return true;
+  const home = byId.get(w.home);
+  const r = w.resource;
+  if (!home || !r) return false;
+  if (w.returning) {
+    arriveHome(state, rules, w, home);
+    return false;
+  }
+  if (w.target === 1) {
+    // « Aller chercher » : elle charge dans l'entrepôt voisin et rentre.
+    const src = adjacentBuilding(
+      state,
+      w,
+      (b) =>
+        b !== home &&
+        !keeps(b, r) &&
+        (b.goods[r] ?? 0) > 0 &&
+        getBuildingRule(rules, b.type).storage !== undefined,
+    );
+    if (src) {
+      const taken = Math.min(
+        rules.walkers.carrierLoad,
+        src.goods[r] ?? 0,
+        storageSpace(rules, home, r),
+      );
+      src.goods[r] = (src.goods[r] ?? 0) - taken;
+      w.amount = taken;
+      syncStock(state, rules);
+    }
+    return startReturn(state, rules, w, byId);
+  }
+  // « Vider » : elle décharge dans l'entrepôt voisin, ou cherche plus loin s'il est plein.
+  const storage = adjacentBuilding(state, w, (b) => b !== home && storageSpace(rules, b, r) > 0);
+  w.amount = depositInto(state, rules, storage, r, w.amount);
+  if (w.amount > 0) {
+    const targets = withoutDoors(
+      state,
+      storageDoors(state, rules, r, byId),
+      doorSet(state, rules, home),
+    );
+    const path = findRoadPath(state, rules, [w.x, w.y], targets, rules.walkers.maxCarrierPath);
+    if (path && path.length > 2) {
+      w.path = path.slice(2);
+      return followPath(w);
+    }
+  }
+  return startReturn(state, rules, w, byId);
 }
 
 function followPath(w: Walker): boolean {
@@ -741,10 +876,42 @@ function stepRoamer(state: GameState, rules: Rules, w: Walker, byId: ById): bool
   }
   const choices = forward.length > 0 ? forward : options;
   if (choices.length === 0) return startReturn(state, rules, w, byId);
-  const pick = choices.length > 2 ? nextInt(state, choices.length / 2) * 2 : 0;
+  const pick = choices.length > 2 ? leastRecentExit(state, home, w, choices) : 0;
   w.nx = choices[pick]!;
   w.ny = choices[pick + 1]!;
   return true;
+}
+
+/** Index de la direction (dans DIRECTIONS) qui mène de (x, y) à (nx, ny). */
+function directionIndex(x: number, y: number, nx: number, ny: number): number {
+  return DIRECTIONS.findIndex(([dx, dy]) => x + dx === nx && y + dy === ny);
+}
+
+/**
+ * Au carrefour : la sortie que les marcheurs de ce bâtiment ont prise le moins
+ * récemment (au hasard entre les ex aequo). On note le passage dans les deux
+ * sens, pour que le retour par la même rue compte aussi.
+ */
+function leastRecentExit(state: GameState, home: Building, w: Walker, choices: number[]): number {
+  const memo = (home.crossings ??= {});
+  const here = tileIndex(state, w.x, w.y);
+  let best = Infinity;
+  const ties: number[] = [];
+  for (let i = 0; i < choices.length; i += 2) {
+    const t = memo[`${here}:${directionIndex(w.x, w.y, choices[i]!, choices[i + 1]!)}`] ?? -1;
+    if (t < best) {
+      best = t;
+      ties.length = 0;
+    }
+    if (t === best) ties.push(i);
+  }
+  const pick = ties.length > 1 ? ties[nextInt(state, ties.length)]! : ties[0]!;
+  const nx = choices[pick]!;
+  const ny = choices[pick + 1]!;
+  const dir = directionIndex(w.x, w.y, nx, ny);
+  memo[`${here}:${dir}`] = state.tick;
+  memo[`${tileIndex(state, nx, ny)}:${(dir + 2) % 4}`] = state.tick;
+  return pick;
 }
 
 function startReturn(state: GameState, rules: Rules, w: Walker, byId: ById): boolean {
@@ -764,9 +931,10 @@ function startReturn(state: GameState, rules: Rules, w: Walker, byId: ById): boo
 
 /** Retour au bâtiment : l'acheteur décharge, la marchande rapporte le reste de son panier. */
 function arriveHome(state: GameState, rules: Rules, w: Walker, home: Building): void {
-  if (w.kind === "buyer" && w.resource) {
+  if ((w.kind === "buyer" || w.kind === "cart") && w.resource) {
     home.goods[w.resource] = (home.goods[w.resource] ?? 0) + w.amount;
     w.amount = 0;
+    if (w.kind === "cart") syncStock(state, rules);
   }
   if (w.cargo) {
     for (const [r, n] of Object.entries(w.cargo) as Array<[Resource, number]>) {

@@ -55,7 +55,15 @@ export type Command =
   | { type: "setTradeOrder"; resource: Resource; mode: "none" | "sell" | "buy"; keep: number }
   /** Entrepôt : accepter ou refuser une ressource (comme les réglages de Zeus). */
   /** `empty` : refuser et faire sortir le stock vers les autres entrepôts (« vider »). */
-  | { type: "setStorage"; building: number; resource: Resource; accept: boolean; empty?: boolean };
+  | {
+      type: "setStorage";
+      building: number;
+      resource: Resource;
+      accept: boolean;
+      empty?: boolean;
+      /** Accepter ET envoyer les charrettes chercher cette ressource ailleurs. */
+      fetch?: boolean;
+    };
 
 export type CommandError =
   | "unknownBuilding"
@@ -332,6 +340,10 @@ export function applyCommand(state: GameState, rules: Rules, command: Command): 
       if (command.empty) emptying.push(command.resource);
       if (emptying.length > 0) b.emptying = emptying;
       else delete b.emptying;
+      const fetching = (b.fetching ?? []).filter((r) => r !== command.resource);
+      if (command.fetch && command.accept && !command.empty) fetching.push(command.resource);
+      if (fetching.length > 0) b.fetching = fetching;
+      else delete b.fetching;
       break;
     }
     case "requestHelp": {

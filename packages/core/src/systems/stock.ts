@@ -99,25 +99,3 @@ export function depositInto(
   syncStock(state, rules);
   return amount - put;
 }
-
-/** Charrettes d'un entrepôt qu'on vide : unités déplacées par jour et par ressource. */
-const EMPTY_PER_DAY = 80;
-
-/** Chaque jour : les entrepôts réglés sur « vider » envoient leur stock vers les autres. */
-export function emptyStorages(state: GameState, rules: Rules): void {
-  for (const b of state.buildings) {
-    if (!b.emptying?.length) continue;
-    for (const r of b.emptying) {
-      let left = Math.min(b.goods[r] ?? 0, EMPTY_PER_DAY);
-      for (const o of state.buildings) {
-        if (left <= 0) break;
-        if (o === b) continue;
-        const put = Math.min(storageSpace(rules, o, r), left);
-        if (put <= 0) continue;
-        o.goods[r] = (o.goods[r] ?? 0) + put;
-        b.goods[r] = (b.goods[r] ?? 0) - put;
-        left -= put;
-      }
-    }
-  }
-}

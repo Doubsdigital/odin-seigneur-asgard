@@ -66,6 +66,8 @@ function lookFor(w: Walker, job: GatherSource | undefined): Look {
   switch (w.kind) {
     case "carrier":
       return { body: 0x5f7f8f };
+    case "cart":
+      return { body: 0x6f5f3f, hat: 0x3a2f1f };
     case "buyer":
       return { body: 0x8a4a2e, hat: 0x5a2a1a };
     case "gatherer":
@@ -157,7 +159,11 @@ export function drawWalker(
     else if (job === "game") bow(g, X, Y, 0);
     return;
   }
-  if ((w.kind === "carrier" || w.kind === "buyer") && w.amount > 0 && w.resource) {
+  if (
+    (w.kind === "carrier" || w.kind === "buyer" || w.kind === "cart") &&
+    w.amount > 0 &&
+    w.resource
+  ) {
     // Charge sur le dos, couleur de la ressource (sacs de grain pour l'acheteur).
     const color = RESOURCE_COLORS[w.resource] ?? 0xffffff;
     g.roundRect(X(-1), Y(-18), 7 * S, 6 * S, S)
