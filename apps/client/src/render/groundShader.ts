@@ -150,6 +150,11 @@ vec3 grain(sampler2D t, vec3 mean, vec2 p) {
 void main() {
   vec4 base = texture(uPainted, vUV);
   if (base.a < 0.003) discard;
+  // Bord de l'eau : la peinture a une rampe d'alpha large et douce ; on la
+  // resserre ici pour un rivage net, lisse même de très près.
+  float edgeA = smoothstep(0.38, 0.62, base.a);
+  base = vec4(base.rgb / max(base.a, 0.001) * edgeA, edgeA);
+  if (base.a < 0.003) discard;
   vec2 p = vTile / uRepeat;
   vec3 w = texture(uWeights, vUV).rgb;
   float g = max(0.0, 1.0 - w.r - w.g - w.b);

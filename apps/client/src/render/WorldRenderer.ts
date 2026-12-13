@@ -56,7 +56,6 @@ import type { SharpGround } from "./groundShader";
 import {
   daylight,
   detailAt,
-  smoothNoise,
   drawCloudShadows,
   drawDetail,
   drawFish,
@@ -249,6 +248,12 @@ export class WorldRenderer {
     width: 60000,
     height: 30000,
   });
+  /**
+   * Terres hors carte (on est sur un continent, comme dans Zeus) : la prairie
+   * continue un peu au-delà du bord puis s'assombrit. Elle cache l'océan de
+   * fond, qui ne se voit plus qu'à travers l'eau de la carte.
+   */
+  private readonly beyond = new Graphics();
   /** Hauts-fonds turquoise le long des rives (flou, sans quadrillage). */
   private readonly shallows = new Sprite();
   /** Taches d'herbe sèche ou grasse (flou). */
@@ -304,6 +309,7 @@ export class WorldRenderer {
     this.ocean.position.set(-30000, -15000);
     this.world.addChild(
       this.ocean,
+      this.beyond,
       this.shallows,
       this.paintedGround,
       this.sharpGround,
@@ -717,49 +723,117 @@ export class WorldRenderer {
       const t = terrainAt(state, x, y);
       return t !== undefined && t !== TERRAIN.Water;
     };
-    // Bords de carte : une plage irrégulière s'avance dans la mer tout autour
-    // (plus de falaises dessinées, jugées laides).
-    const sides: Array<[number, number, number]> = [];
-    for (let i = 0; i < W; i++) {
-      if (land(i, 0)) sides.push([i, 0, 0]);
-      if (land(i, H - 1)) sides.push([i, H - 1, 2]);
-    }
-    for (let i = 0; i < H; i++) {
-      if (land(0, i)) sides.push([0, i, 3]);
-      if (land(W - 1, i)) sides.push([W - 1, i, 1]);
-    }
+    // Bords de carte : la terre continue au-delà (continent), de plus en plus
+    // sombre ; pas de mer infinie autour.
+    const b = this.beyond.clear();
+    const ring = (e: number): number[] =>
+      [
+        [-e, -e],
+        [W + e, -e],
+        [W + e, H + e],
+        [-e, H + e],
+      ].flatMap(([tx, ty]) => {
+        const p = tileToWorld(tx!, ty!);
+        return [p.x, p.y];
+      });
+    const grass = winter ? [0xd8, 0xdf, 0xe2] : [0x6e, 0x7c, 0x3a];
+    const sea = [0x2c, 0x5c, 0x86];
+    const dark = [0x14, 0x18, 0x0e];
+    const hex = (c: number[]): number => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
+    const BANDS = 20;
+    const REACH = 7;
+    b.rect(-40000, -20000, 80000, 40000)
+      .fill({ color: hex(dark) })
+      .poly(ring(REACH))
+      .cut();
+    // Chaque case du bord se prolonge vers l'extérieur avec sa couleur (prairie
+    // ou eau), qui s'assombrit en s'éloignant. Les coins suivent la case du coin.
     const OUT = [
       [0, -1],
       [1, 0],
       [0, 1],
       [-1, 0],
     ] as const;
-    const sand = winter ? 0xe8eef2 : 0xd9c48e;
-    for (const [x, y, dir] of sides) {
+    const strip = (x: number, y: number, dir: number): void => {
       const [ox, oy] = OUT[dir]!;
-      // Arête extérieure de la case, de a vers b.
       const ax = x + (dir === 1 ? 1 : 0);
       const ay = y + (dir === 2 ? 1 : 0);
       const bx = ax + (dir === 0 || dir === 2 ? 1 : 0);
       const by = ay + (dir === 1 || dir === 3 ? 1 : 0);
-      const base: Vec[] = [];
-      const shore: Vec[] = [];
-      for (let k = 0; k <= 6; k++) {
-        const u = k / 6;
-        const tx = ax + (bx - ax) * u;
-        const ty = ay + (by - ay) * u;
-        const d = 0.18 + smoothNoise(tx * 0.7, ty * 0.7, 23) * 0.55;
-        // La plage mord aussi un peu sur la terre : pas de limite droite.
-        const e = 0.05 + smoothNoise(tx * 0.9, ty * 0.9, 31) * 0.4;
-        base.push(tileToWorld(tx - ox * e, ty - oy * e));
-        shore.push(tileToWorld(tx + ox * d, ty + oy * d));
+      // Les cases du coin débordent sur le coin extérieur.
+      const along = dir === 0 || dir === 2 ? [1, 0] : [0, 1];
+      const first = (dir === 0 || dir === 2 ? x : y) === 0;
+      const last = dir === 0 || dir === 2 ? x === W - 1 : y === H - 1;
+      const base = land(x, y) ? grass : sea;
+      for (let k = 0; k < BANDS; k++) {
+        const d0 = (REACH * k) / BANDS;
+        const d1 = (REACH * (k + 1)) / BANDS;
+        const f = 0.55 + 0.45 * ((k + 0.5) / BANDS) ** 1.2;
+        const c = base.map((v, i) => Math.round(v + (dark[i]! - v) * f));
+        const s0 = first ? -d0 : 0;
+        const s1 = first ? -d1 : 0;
+        const e0 = last ? d0 : 0;
+        const e1 = last ? d1 : 0;
+        const pts = [
+          [ax + ox * d0 + along[0]! * s0, ay + oy * d0 + along[1]! * s0],
+          [bx + ox * d0 + along[0]! * e0, by + oy * d0 + along[1]! * e0],
+          [bx + ox * d1 + along[0]! * e1, by + oy * d1 + along[1]! * e1],
+          [ax + ox * d1 + along[0]! * s1, ay + oy * d1 + along[1]! * s1],
+        ].flatMap(([tx, ty]) => {
+          const p = tileToWorld(tx!, ty!);
+          return [p.x, p.y];
+        });
+        b.poly(pts).fill({ color: hex(c) });
       }
-      g.poly([...base, ...shore.reverse()].flatMap((p) => [p.x, p.y])).fill({ color: sand });
-      shore.reverse();
-      g.poly(
-        shore.flatMap((p) => [p.x, p.y]),
-        false,
-      ).stroke({ color: 0xffffff, alpha: 0.55, width: 1.6 });
+      // La route d'entrée (ou de sortie) continue hors carte et se perd au loin.
+      const gate = [state.entry, state.exit].some((p) => p && p.x === x && p.y === y);
+      if (gate) {
+        const stone = [0xd6, 0xd2, 0xc6];
+        const m = 0.22;
+        for (let k = 0; k < BANDS; k++) {
+          const d0 = (REACH * k) / BANDS;
+          const d1 = (REACH * (k + 1)) / BANDS;
+          const f = 0.4 + 0.6 * ((k + 0.5) / BANDS) ** 1.2;
+          const c = stone.map((v, i) => Math.round(v + (dark[i]! - v) * f));
+          const lo = [ax + (bx - ax) * m, ay + (by - ay) * m];
+          const hi = [ax + (bx - ax) * (1 - m), ay + (by - ay) * (1 - m)];
+          const pts = [
+            [lo[0]! + ox * d0, lo[1]! + oy * d0],
+            [hi[0]! + ox * d0, hi[1]! + oy * d0],
+            [hi[0]! + ox * d1, hi[1]! + oy * d1],
+            [lo[0]! + ox * d1, lo[1]! + oy * d1],
+          ].flatMap(([tx, ty]) => {
+            const p = tileToWorld(tx!, ty!);
+            return [p.x, p.y];
+          });
+          b.poly(pts).fill({ color: hex(c) });
+        }
+      }
+      // Côté carte : le sol s'assombrit doucement vers le bord, pour que la
+      // jointure avec la terre hors carte ne se voie pas.
+      const IN = 3;
+      for (let k = 0; k < 8; k++) {
+        const d0 = (-IN * k) / 8;
+        const d1 = (-IN * (k + 1)) / 8;
+        const pts = [
+          [ax + ox * d0, ay + oy * d0],
+          [bx + ox * d0, by + oy * d0],
+          [bx + ox * d1, by + oy * d1],
+          [ax + ox * d1, ay + oy * d1],
+        ].flatMap(([tx, ty]) => {
+          const p = tileToWorld(tx!, ty!);
+          return [p.x, p.y];
+        });
+        g.poly(pts).fill({ color: hex(dark), alpha: 0.55 * (1 - (k + 0.5) / 8) ** 1.6 });
+      }
+    };
+    for (let i = 0; i < W; i++) {
+      strip(i, 0, 0);
+      strip(i, H - 1, 2);
+    }
+    for (let i = 0; i < H; i++) {
+      strip(0, i, 3);
+      strip(W - 1, i, 1);
     }
     this.waterfalls = [];
     this.volcanoes = [];

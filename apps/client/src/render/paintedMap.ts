@@ -13,7 +13,7 @@
 
 import type { GameState } from "@odin/core";
 import { TERRAIN } from "@odin/core";
-import { footprint, tileToWorld } from "./iso";
+import { footprint, tileToWorld, worldToTileExact } from "./iso";
 import { hash2 } from "./palette";
 import { smoothNoise } from "./ambience";
 
@@ -222,12 +222,6 @@ export function paintMap(
     const h = e[y * R + x];
     return e[y * R + x + 1] !== h || e[(y + 1) * R + x] !== h || e[(y + 1) * R + x + 1] !== h;
   };
-  const nearWater = (x: number, y: number, r: number): boolean => {
-    for (let dy = -r; dy <= r; dy++)
-      for (let dx = -r; dx <= r; dx++)
-        if (Math.abs(dx) + Math.abs(dy) <= r && water(x + dx, y + dy)) return true;
-    return false;
-  };
 
   // 1. Herbe partout sur la terre (bord net : la côte est dessinée après).
   layer(grass, (x, y) => (water(x, y) ? 0 : 1), 0);
@@ -275,16 +269,6 @@ export function paintMap(
   );
   // Pentes du relief : pas de « falaise » peinte (floue, elle faisait des
   // taches sales) ; l'éboulis net du sol (poids « roche ») les habille.
-  // 6. Plages au bord de l'eau, plus larges en anses.
-  layer(
-    sand,
-    (x, y) => {
-      if (water(x, y)) return 0;
-      if (nearWater(x, y, 1)) return 1;
-      return hash2(x >> 2, (y >> 2) + 57) > 0.55 && nearWater(x, y, 2) ? 0.8 : 0;
-    },
-    10,
-  );
   // 7. Pentes à l'ombre (sud-est) un peu plus sombres.
   if (state.elevation) {
     const e = state.elevation;
@@ -301,105 +285,141 @@ export function paintMap(
     );
   }
 
-  // 8. Côtes naturelles : le rivage ne suit plus les cases. Il avance en
-  // petites pointes de sable et recule en anses (bruit doux le long de la
-  // côte), puis reçoit le liseré de rochers clairs des rivages de Zeus.
-  // [x0, y0, x1, y1, nx, ny] : arête terre/eau et direction de l'eau.
-  const edges: Array<[number, number, number, number, number, number]> = [];
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      if (water(x, y)) continue;
-      if (water(x + 1, y)) edges.push([x + 1, y, x + 1, y + 1, 1, 0]);
-      if (water(x - 1, y)) edges.push([x, y, x, y + 1, -1, 0]);
-      if (water(x, y + 1)) edges.push([x, y + 1, x + 1, y + 1, 0, 1]);
-      if (water(x, y - 1)) edges.push([x, y, x + 1, y, 0, -1]);
+  // 8. Rivages lisses : on floute le masque de l'eau puis on le seuille, avec
+  // un peu de bruit, au lieu de suivre les cases (plus d'escaliers ni de
+  // raccords ratés aux angles). La plage est une bande étroite de largeur
+  // régulière, l'écume un fin liseré côté eau.
+  // Champ « eau » lissé, calculé sur une grille fine (4 points par case) puis
+  // lu en bilinéaire : courbe douce, sans les marches du flou du navigateur.
+  const SUB = 4;
+  const PADT = 4;
+  const GW = (W + 2 * PADT) * SUB;
+  const GH = (H + 2 * PADT) * SUB;
+  const wet = (tx: number, ty: number): boolean =>
+    water(Math.min(W - 1, Math.max(0, tx)), Math.min(H - 1, Math.max(0, ty)));
+  let grid: Float32Array = new Float32Array(GW * GH);
+  for (let gy = 0; gy < GH; gy++)
+    for (let gx = 0; gx < GW; gx++)
+      grid[gy * GW + gx] = wet(
+        Math.floor((gx + 0.5) / SUB - PADT),
+        Math.floor((gy + 0.5) / SUB - PADT),
+      )
+        ? 1
+        : 0;
+  {
+    const sigma = 0.45 * SUB;
+    const R = Math.ceil(sigma * 3);
+    const k: number[] = [];
+    let sum = 0;
+    for (let i = -R; i <= R; i++) {
+      const v = Math.exp(-(i * i) / (2 * sigma * sigma));
+      k.push(v);
+      sum += v;
     }
-  const offset = (tx: number, ty: number): number =>
-    (smoothNoise(tx * 0.8, ty * 0.8, 5) - 0.5) * 1.15 +
-    (smoothNoise(tx * 2.3, ty * 2.3, 9) - 0.5) * 0.3;
-  const STEPS = 8;
-  /** Points du rivage d'une arête, décalés de `f(décalage)` vers l'eau. */
-  const shore = (
-    e: (typeof edges)[number],
-    f: (d: number) => number,
-  ): Array<{ x: number; y: number }> => {
-    const [ax, ay, bx, by, nx, ny] = e;
-    const pts = [];
-    for (let k = 0; k <= STEPS; k++) {
-      const u = k / STEPS;
-      const tx = ax + (bx - ax) * u;
-      const ty = ay + (by - ay) * u;
-      const d = f(offset(tx, ty));
-      pts.push(tileToWorld(tx + nx * d, ty + ny * d));
-    }
-    return pts;
-  };
-  const strip = (
-    e: (typeof edges)[number],
-    f: (d: number) => number,
-    c: CanvasRenderingContext2D = ctx,
-  ): void => {
-    const base = shore(e, () => 0);
-    const off = shore(e, f).reverse();
-    c.moveTo(base[0]!.x, base[0]!.y);
-    for (const p of [...base.slice(1), ...off]) c.lineTo(p.x, p.y);
-    c.closePath();
-  };
-  // Pointes de sable sur l'eau.
-  ctx.save();
-  ctx.fillStyle = sand ?? (season.winter ? "#e8eef2" : "#d9c48e");
-  ctx.beginPath();
-  for (const e of edges) strip(e, (d) => Math.max(0, d));
-  ctx.fill();
-  // Anses creusées dans la terre.
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.fillStyle = "#000";
-  ctx.beginPath();
-  for (const e of edges) strip(e, (d) => Math.min(0, d));
-  ctx.fill();
-  ctx.restore();
-
-  const rimLight = season.winter ? "#f6fafc" : "#ece6d4";
-  const rimDark = season.winter ? "#b8c6ce" : "#9c937c";
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  const lines = edges.map((e) => shore(e, (d) => d));
-  for (const pass of [0, 1, 2]) {
-    if (pass === 0) {
-      // Ombre portée du bord sur l'eau.
-      ctx.strokeStyle = "rgba(10,40,50,0.16)";
-      ctx.lineWidth = 7;
-    } else if (pass === 1) {
-      ctx.strokeStyle = rimDark;
-      ctx.lineWidth = 3.2;
-    } else {
-      ctx.strokeStyle = rimLight;
-      ctx.lineWidth = 1.6;
-    }
-    ctx.beginPath();
-    for (const pts of lines) {
-      ctx.moveTo(pts[0]!.x, pts[0]!.y);
-      for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y);
-    }
-    ctx.stroke();
+    const kn = k.map((v) => v / sum);
+    const pass = (src: Float32Array, horizontal: boolean): Float32Array => {
+      const out = new Float32Array(GW * GH);
+      for (let y = 0; y < GH; y++)
+        for (let x = 0; x < GW; x++) {
+          let acc = 0;
+          for (let i = -R; i <= R; i++) {
+            const xx = horizontal ? Math.min(GW - 1, Math.max(0, x + i)) : x;
+            const yy = horizontal ? y : Math.min(GH - 1, Math.max(0, y + i));
+            acc += src[yy * GW + xx]! * kn[i + R]!;
+          }
+          out[y * GW + x] = acc;
+        }
+      return out;
+    };
+    grid = pass(pass(grid, true), false);
   }
-  // Petits rochers épars le long du rivage.
-  lines.forEach((pts, i) => {
-    const e = edges[i]!;
-    for (let k = 0; k < 2; k++) {
-      const u = hash2(e[0] * 7 + k, e[3] * 13 + e[2]);
-      if (u < 0.4) continue;
-      const p = pts[Math.round(u * STEPS)]!;
-      ctx.fillStyle = rimDark;
-      ctx.beginPath();
-      ctx.ellipse(p.x, p.y + 1, 3, 1.8, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = rimLight;
-      ctx.beginPath();
-      ctx.ellipse(p.x - 0.6, p.y, 2, 1.1, 0, 0, Math.PI * 2);
-      ctx.fill();
+  const field = (tx: number, ty: number): number => {
+    const fx = Math.min(GW - 1.001, Math.max(0, (tx + PADT) * SUB - 0.5));
+    const fy = Math.min(GH - 1.001, Math.max(0, (ty + PADT) * SUB - 0.5));
+    const x0 = Math.floor(fx);
+    const y0 = Math.floor(fy);
+    const ax = fx - x0;
+    const ay = fy - y0;
+    const g = (x: number, y: number): number => grid[y * GW + x]!;
+    const top = g(x0, y0) + (g(x0 + 1, y0) - g(x0, y0)) * ax;
+    const bot = g(x0, y0 + 1) + (g(x0 + 1, y0 + 1) - g(x0, y0 + 1)) * ax;
+    return top + (bot - top) * ay;
+  };
+  // Cases proches d'un rivage (à 2 cases) : seules à demander le calcul fin.
+  const near = new Uint8Array((W + 2 * PADT) * (H + 2 * PADT));
+  const NW = W + 2 * PADT;
+  for (let ty = -PADT; ty < H + PADT; ty++)
+    for (let tx = -PADT; tx < W + PADT; tx++) {
+      const me = wet(tx, ty);
+      let edge = false;
+      for (let dy = -2; dy <= 2 && !edge; dy++)
+        for (let dx = -2; dx <= 2 && !edge; dx++) edge = wet(tx + dx, ty + dy) !== me;
+      if (edge) near[(ty + PADT) * NW + tx + PADT] = 1;
     }
-  });
+  const beachImg = new ImageData(cw, ch);
+  const waterImg = new ImageData(cw, ch);
+  const foamImg = new ImageData(cw, ch);
+  const BEACH = 0.3;
+  for (let py = 0; py < ch; py++)
+    for (let px = 0; px < cw; px++) {
+      const i = (py * cw + px) * 4;
+      const wx = px / S + ox;
+      const wy = py / S + oy;
+      const flat = worldToTileExact(wx, wy);
+      const tx = Math.floor(flat.x);
+      const ty = Math.floor(flat.y);
+      if (tx < -PADT || ty < -PADT || tx >= W + PADT || ty >= H + PADT) continue;
+      if (!near[(ty + PADT) * NW + tx + PADT]) {
+        if (wet(tx, ty)) waterImg.data[i + 3] = 255;
+        continue;
+      }
+      const v = field(flat.x, flat.y);
+      const t =
+        0.5 +
+        (smoothNoise(wx / 90, wy / 45, 5) - 0.5) * 0.22 +
+        (smoothNoise(wx / 24, wy / 12, 9) - 0.5) * 0.06;
+      // Rampe large : le shader la resserre (bord net mais sans escalier).
+      const wa = Math.min(1, Math.max(0, (v - t) / 0.12 + 0.5));
+      waterImg.data[i + 3] = Math.round(wa * 255);
+      const ba = Math.min(1, Math.max(0, (v - (t - BEACH)) / 0.05)) * (1 - wa);
+      beachImg.data[i + 3] = Math.round(ba * 255);
+      const fd = Math.abs(v - (t + 0.05));
+      if (fd < 0.035) {
+        foamImg.data[i] = 255;
+        foamImg.data[i + 1] = 255;
+        foamImg.data[i + 2] = 250;
+        foamImg.data[i + 3] = Math.round((1 - fd / 0.035) * 150);
+      }
+    }
+  const fromImage = (img: ImageData): HTMLCanvasElement => {
+    const [c, x] = make();
+    x.putImageData(img, 0, 0);
+    return c;
+  };
+  const beachMask = fromImage(beachImg);
+  // Sable de la plage.
+  if (sand) {
+    const [soft, sc] = make();
+    sc.setTransform(1, 0, 0, 1, 0, 0);
+    sc.drawImage(beachMask, 0, 0);
+    sc.globalCompositeOperation = "source-in";
+    sc.setTransform(S, 0, 0, S, -ox * S, -oy * S);
+    sc.fillStyle = sand;
+    sc.fillRect(ox, oy, cw / S, ch / S);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(soft, 0, 0);
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // L'eau : on découpe le sol (l'océan de fond se voit au travers).
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.drawImage(fromImage(waterImg), 0, 0);
+  // Écume sur le bord de l'eau.
+  ctx.globalCompositeOperation = "source-over";
+  ctx.drawImage(fromImage(foamImg), 0, 0);
+  ctx.restore();
 
   // Poids des matières pour le grain net (shader du sol).
   const [weights, wctx] = make();
@@ -418,25 +438,20 @@ export function paintMap(
     );
   };
   layer("#ff0000", (x, y) => (isRock(x, y) ? 1 : 0), 24, "lighter", wctx);
-  layer(
-    "#00ff00",
-    (x, y) => {
-      if (water(x, y) || isRock(x, y)) return 0;
-      if (nearWater(x, y, 1)) return 1;
-      return hash2(x >> 2, (y >> 2) + 57) > 0.55 && nearWater(x, y, 2) ? 0.8 : 0;
-    },
-    10,
-    "lighter",
-    wctx,
-  );
-  // Les pointes de sable gagnées sur l'eau sont du sable aussi.
-  wctx.save();
-  wctx.globalCompositeOperation = "lighter";
-  wctx.fillStyle = "#00ff00";
-  wctx.beginPath();
-  for (const e of edges) strip(e, (d) => Math.max(0, d) + 0.05, wctx);
-  wctx.fill();
-  wctx.restore();
+  // Plage : le grain net du sable suit la même bande que la peinture.
+  {
+    const [g, gc] = make();
+    gc.setTransform(1, 0, 0, 1, 0, 0);
+    gc.drawImage(beachMask, 0, 0);
+    gc.globalCompositeOperation = "source-in";
+    gc.fillStyle = "#00ff00";
+    gc.fillRect(0, 0, cw, ch);
+    wctx.save();
+    wctx.setTransform(1, 0, 0, 1, 0, 0);
+    wctx.globalCompositeOperation = "lighter";
+    wctx.drawImage(g, 0, 0);
+    wctx.restore();
+  }
   layer("#0000ff", (x, y) => (T(x, y) === TERRAIN.Forest ? 1 : 0), 18, "lighter", wctx);
 
   return { canvas, x: ox, y: oy, scale: S, weights };
