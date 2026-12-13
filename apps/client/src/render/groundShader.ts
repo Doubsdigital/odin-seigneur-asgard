@@ -8,16 +8,27 @@
  * elles, rien ne change : le sol peint seul est affiché.
  */
 
+import type { GameState } from "@odin/core";
 import { Geometry, GlProgram, Mesh, Shader, Texture } from "pixi.js";
+import { tileToWorld } from "./iso";
 import type { PaintedMap } from "./paintedMap";
 
-export const DETAIL_KINDS = ["grass", "rock", "sand", "forest"] as const;
+export const DETAIL_KINDS = [
+  "grass",
+  "rock",
+  "sand",
+  "forest",
+  "dirt",
+  "gravel",
+  "cobble",
+  "flagstone",
+] as const;
 export type DetailKind = (typeof DETAIL_KINDS)[number];
 
 export interface DetailSet {
-  textures: Record<DetailKind, Texture>;
+  textures: Partial<Record<DetailKind, Texture>>;
   /** Couleur moyenne de chaque texture : le grain = texture / moyenne. */
-  means: Record<DetailKind, [number, number, number]>;
+  means: Partial<Record<DetailKind, [number, number, number]>>;
 }
 
 const cache = new Map<string, Promise<DetailSet | null>>();
@@ -50,7 +61,7 @@ function meanColor(img: HTMLImageElement): [number, number, number] {
   return [Math.max(0.05, r / n), Math.max(0.05, g / n), Math.max(0.05, b / n)];
 }
 
-/** Charge les textures de grain (version hiver si elle existe). */
+/** Charge les textures de grain (version hiver si elle existe). Sans herbe : null. */
 export function loadDetails(
   winter: boolean,
   base = import.meta.env.BASE_URL,
@@ -59,30 +70,26 @@ export function loadDetails(
   let p = cache.get(key);
   if (!p) {
     p = (async () => {
-      const textures = {} as Record<DetailKind, Texture>;
-      const means = {} as Record<DetailKind, [number, number, number]>;
-      for (const k of DETAIL_KINDS) {
-        const img =
-          (winter ? await loadImage(`${base}ground/${k}@winter.png`) : null) ??
-          (await loadImage(`${base}ground/${k}.png`));
-        if (!img) {
-          if (k === "grass") return null;
-          continue;
-        }
+      const set: DetailSet = { textures: {}, means: {} };
+      const imgs = await Promise.all(
+        DETAIL_KINDS.map(
+          async (k) =>
+            (winter ? await loadImage(`${base}ground/${k}@winter.png`) : null) ??
+            (await loadImage(`${base}ground/${k}.png`)),
+        ),
+      );
+      DETAIL_KINDS.forEach((k, i) => {
+        const img = imgs[i];
+        if (!img) return;
         const t = Texture.from(img);
         t.source.addressMode = "repeat";
         t.source.scaleMode = "linear";
         t.source.autoGenerateMipmaps = true;
         t.source.updateMipmaps();
-        textures[k] = t;
-        means[k] = meanColor(img);
-      }
-      // Matière absente : on prend l'herbe (grain neutre plutôt que rien).
-      for (const k of DETAIL_KINDS) {
-        textures[k] ??= textures.grass;
-        means[k] ??= means.grass;
-      }
-      return { textures, means };
+        set.textures[k] = t;
+        set.means[k] = meanColor(img);
+      });
+      return set.textures.grass ? set : null;
     })();
     cache.set(key, p);
   }
@@ -92,8 +99,9 @@ export function loadDetails(
 const vertex = /* glsl */ `
 in vec2 aPosition;
 in vec2 aUV;
+in vec2 aTile;
 out vec2 vUV;
-out vec2 vWorld;
+out vec2 vTile;
 uniform mat3 uProjectionMatrix;
 uniform mat3 uWorldTransformMatrix;
 uniform mat3 uTransformMatrix;
@@ -101,40 +109,46 @@ void main() {
   mat3 mvp = uProjectionMatrix * uWorldTransformMatrix * uTransformMatrix;
   gl_Position = vec4((mvp * vec3(aPosition, 1.0)).xy, 0.0, 1.0);
   vUV = aUV;
-  vWorld = aPosition;
+  vTile = aTile;
 }
 `;
 
 const fragment = /* glsl */ `
 in vec2 vUV;
-in vec2 vWorld;
+in vec2 vTile;
 out vec4 finalColor;
 uniform sampler2D uPainted;
 uniform sampler2D uWeights;
+uniform sampler2D uRoads;
 uniform sampler2D uGrass;
 uniform sampler2D uRock;
 uniform sampler2D uSand;
 uniform sampler2D uForest;
+uniform sampler2D uDirt;
+uniform sampler2D uGravel;
+uniform sampler2D uCobble;
+uniform sampler2D uFlag;
 uniform vec3 uMeanGrass;
 uniform vec3 uMeanRock;
 uniform vec3 uMeanSand;
 uniform vec3 uMeanForest;
+uniform vec2 uMapSize;
 uniform float uRepeat;
 uniform float uStrength;
+uniform float uWinter;
 
 // Deux lectures à des échelles et décalages différents : la répétition ne se voit plus.
+vec3 sample2(sampler2D t, vec2 p) {
+  return mix(texture(t, p).rgb, texture(t, p * 0.381 + vec2(0.37, 0.61)).rgb, 0.4);
+}
 vec3 grain(sampler2D t, vec3 mean, vec2 p) {
-  vec3 a = texture(t, p).rgb;
-  vec3 b = texture(t, p * 0.381 + vec2(0.37, 0.61)).rgb;
-  return clamp(mix(a, b, 0.4) / mean, 0.35, 1.9);
+  return clamp(sample2(t, p) / mean, 0.35, 1.9);
 }
 
 void main() {
   vec4 base = texture(uPainted, vUV);
   if (base.a < 0.003) discard;
-  // Monde -> cases (sans relief) : la texture est posée à plat sur le sol.
-  vec2 tile = vec2(vWorld.x / 32.0 + vWorld.y / 16.0, vWorld.y / 16.0 - vWorld.x / 32.0) * 0.5;
-  vec2 p = tile / uRepeat;
+  vec2 p = vTile / uRepeat;
   vec3 w = texture(uWeights, vUV).rgb;
   float g = max(0.0, 1.0 - w.r - w.g - w.b);
   vec3 d = grain(uGrass, uMeanGrass, p) * g
@@ -143,50 +157,121 @@ void main() {
          + grain(uForest, uMeanForest, p * 1.2) * w.b;
   d /= max(0.001, g + w.r + w.g + w.b);
   vec3 rgb = base.rgb * mix(vec3(1.0), d, uStrength * base.a);
+
+  // Chemins : forme lue dans la carte des routes, bords irréguliers.
+  // Tracé ondulé : on décale un peu la lecture de la carte des routes.
+  vec2 wob = (texture(uRock, vTile * 0.07).rg - uMeanRock.rg) * 0.9
+           + (texture(uGrass, vTile * 0.19).gb - uMeanGrass.gb) * 0.5;
+  vec4 road = texture(uRoads, (vTile + wob * 0.35) / uMapSize);
+  if (road.r > 0.02) {
+    float n = dot(texture(uGrass, vTile * 0.9).rgb, vec3(0.33)) - dot(uMeanGrass, vec3(0.33));
+    float n2 = texture(uRock, vTile * 0.23).r - uMeanRock.r;
+    float edge = road.r + n * 0.9 + n2 * 0.6;
+    float m = smoothstep(0.40, 0.56, edge);
+    float rim = smoothstep(0.26, 0.40, edge) * (1.0 - m);
+    float q = road.g * 3.0;
+    vec2 rp = vTile / 2.2;
+    vec3 dirt = sample2(uDirt, rp);
+    vec3 gravel = sample2(uGravel, rp * 1.2);
+    vec3 cobble = sample2(uCobble, vTile / 1.6);
+    vec3 flag = sample2(uFlag, vTile / 2.0);
+    vec3 surface = q < 1.0 ? mix(dirt, gravel, smoothstep(0.5, 1.0, q))
+                 : q < 2.0 ? mix(gravel, cobble, smoothstep(1.5, 2.0, q))
+                 : mix(cobble, flag, smoothstep(2.5, 3.0, q));
+    // Terre piétinée au bord, plus sombre ; neige tassée l'hiver.
+    vec3 worn = mix(rgb * vec3(0.78, 0.70, 0.58), rgb * 0.92 + 0.08, uWinter);
+    rgb = mix(rgb, worn, rim * 0.85);
+    rgb = mix(rgb, surface, m);
+  }
   finalColor = vec4(rgb, base.a);
 }
 `;
 
 let program: GlProgram | null = null;
 
-/** Maillage du sol : un rectangle couvrant la carte peinte. */
-export function groundMesh(
+export interface SharpGround {
+  mesh: Mesh<Geometry, Shader>;
+  /** Carte des routes (4 pixels par case) : à redessiner puis `refreshRoads()`. */
+  roads: HTMLCanvasElement;
+  refreshRoads: () => void;
+}
+
+/** Pixels par case de la carte des routes. */
+export const ROAD_RES = 4;
+
+/** Maillage du sol, une maille par case (relief compris). */
+export function sharpGround(
+  state: GameState,
   map: PaintedMap,
-  weights: HTMLCanvasElement,
   details: DetailSet,
-): Mesh<Geometry, Shader> {
+  winter: boolean,
+): SharpGround {
   program ??= GlProgram.from({ vertex, fragment, name: "odin-ground" });
-  const x0 = map.x;
-  const y0 = map.y;
-  const x1 = map.x + map.canvas.width / map.scale;
-  const y1 = map.y + map.canvas.height / map.scale;
+  const W = state.width;
+  const H = state.height;
+  const cw = map.canvas.width;
+  const ch = map.canvas.height;
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const tile: number[] = [];
+  for (let y = 0; y <= H; y++)
+    for (let x = 0; x <= W; x++) {
+      const p = tileToWorld(x, y);
+      pos.push(p.x, p.y);
+      uv.push(((p.x - map.x) * map.scale) / cw, ((p.y - map.y) * map.scale) / ch);
+      tile.push(x, y);
+    }
+  const index: number[] = [];
+  const R = W + 1;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const a = y * R + x;
+      index.push(a, a + 1, a + R + 1, a, a + R + 1, a + R);
+    }
   const geometry = new Geometry({
-    attributes: {
-      aPosition: [x0, y0, x1, y0, x1, y1, x0, y1],
-      aUV: [0, 0, 1, 0, 1, 1, 0, 1],
-    },
-    indexBuffer: [0, 1, 2, 0, 2, 3],
+    attributes: { aPosition: pos, aUV: uv, aTile: tile },
+    indexBuffer: new Uint32Array(index),
   });
+  const roads = document.createElement("canvas");
+  roads.width = W * ROAD_RES;
+  roads.height = H * ROAD_RES;
+  const roadTex = Texture.from(roads);
   const t = details.textures;
   const m = details.means;
+  const grass = t.grass!;
+  const pick = (k: DetailKind, fb: Texture): Texture => t[k] ?? fb;
+  const dirt = pick("dirt", pick("sand", grass));
+  const gravel = pick("gravel", dirt);
+  const cobble = pick("cobble", gravel);
   const shader = new Shader({
     glProgram: program,
     resources: {
       uPainted: Texture.from(map.canvas).source,
-      uWeights: Texture.from(weights).source,
-      uGrass: t.grass.source,
-      uRock: t.rock.source,
-      uSand: t.sand.source,
-      uForest: t.forest.source,
+      uWeights: Texture.from(map.weights).source,
+      uRoads: roadTex.source,
+      uGrass: grass.source,
+      uRock: pick("rock", grass).source,
+      uSand: pick("sand", grass).source,
+      uForest: pick("forest", grass).source,
+      uDirt: dirt.source,
+      uGravel: gravel.source,
+      uCobble: cobble.source,
+      uFlag: pick("flagstone", cobble).source,
       groundUniforms: {
-        uMeanGrass: { value: m.grass, type: "vec3<f32>" },
-        uMeanRock: { value: m.rock, type: "vec3<f32>" },
-        uMeanSand: { value: m.sand, type: "vec3<f32>" },
-        uMeanForest: { value: m.forest, type: "vec3<f32>" },
+        uMeanGrass: { value: m.grass!, type: "vec3<f32>" },
+        uMeanRock: { value: m.rock ?? m.grass!, type: "vec3<f32>" },
+        uMeanSand: { value: m.sand ?? m.grass!, type: "vec3<f32>" },
+        uMeanForest: { value: m.forest ?? m.grass!, type: "vec3<f32>" },
+        uMapSize: { value: [W, H], type: "vec2<f32>" },
         uRepeat: { value: 5, type: "f32" },
         uStrength: { value: 0.85, type: "f32" },
+        uWinter: { value: winter ? 1 : 0, type: "f32" },
       },
     },
   });
-  return new Mesh({ geometry, shader });
+  return {
+    mesh: new Mesh({ geometry, shader }),
+    roads,
+    refreshRoads: () => roadTex.source.update(),
+  };
 }

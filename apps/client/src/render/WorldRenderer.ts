@@ -30,6 +30,7 @@ import {
   tileIndex,
 } from "@odin/core";
 import type { Building, GameState, Rules } from "@odin/core";
+import { appealAt } from "@odin/core";
 import { drawBuilding, marketBaskets, roadblock, roofHeight } from "./buildings";
 import {
   TILE_H,
@@ -49,7 +50,8 @@ import { birch, boulder, cliff, mountain, pine, ruins, stump, volcano } from "./
 import { SpriteBank } from "./sprites";
 import { paintMap } from "./paintedMap";
 import type { GroundSources, PaintedMap } from "./paintedMap";
-import { groundMesh, loadDetails } from "./groundShader";
+import { ROAD_RES, loadDetails, sharpGround } from "./groundShader";
+import type { SharpGround } from "./groundShader";
 import {
   daylight,
   detailAt,
@@ -235,6 +237,7 @@ export class WorldRenderer {
   /** Sol net (grain des textures ChatGPT par la carte graphique), si disponible. */
   private readonly sharpGround = new Container();
   private groundToken = 0;
+  private sharp: SharpGround | null = null;
   /** Océan tout autour de la carte (au lieu du noir). */
   private readonly ocean = new TilingSprite({
     texture: Texture.EMPTY,
@@ -433,14 +436,14 @@ export class WorldRenderer {
       this.paintedGround.position.set(map.x, map.y);
       this.paintedGround.scale.set(1 / map.scale);
       this.paintedGround.visible = true;
-      this.attachSharpGround(map, winter);
+      this.attachSharpGround(state, map, winter);
       blurredOverlay(this.patches, state, 1, () => null);
       blurredOverlay(this.undergrowth, state, 1, () => null);
       return;
     }
     this.paintedGround.scale.set(1);
     this.paintedGround.visible = true;
-    this.attachSharpGround(null, winter);
+    this.attachSharpGround(state, null, winter);
     this.drawGroundPatches(state, winter);
     this.drawUndergrowth(state, winter);
     if (!this.sprites.has("terrain/grass")) {
@@ -547,19 +550,93 @@ export class WorldRenderer {
 
   /** Hauts-fonds : l'eau s'éclaircit près des rives, en dégradé flou. */
   /** Remplace le sol peint par sa version nette dès que les textures sont chargées. */
-  private attachSharpGround(map: PaintedMap | null, winter: boolean): void {
+  private attachSharpGround(state: GameState, map: PaintedMap | null, winter: boolean): void {
     const token = ++this.groundToken;
     for (const c of this.sharpGround.removeChildren()) c.destroy();
+    this.sharp = null;
     if (!map) return;
     void loadDetails(winter).then((details) => {
       if (!details || token !== this.groundToken) return;
       try {
-        this.sharpGround.addChild(groundMesh(map, map.weights, details));
+        this.sharp = sharpGround(state, map, details, winter);
+        this.sharpGround.addChild(this.sharp.mesh);
         this.paintedGround.visible = false;
+        // Redessine le décor : les chemins passent dans le sol net.
+        this.drawnObjectsKey = "";
       } catch (err) {
         console.warn("Sol net indisponible", err);
       }
     });
+  }
+
+  /**
+   * Chemins dans le sol net : un tracé de terre aux bords irréguliers d'une case
+   * à l'autre. Leur revêtement suit le cachet du quartier, comme dans Zeus :
+   * terre, puis gravier, pavés, et dalles près des plus beaux bâtiments.
+   */
+  private paintRoads(state: GameState, rules: Rules, sharp: SharpGround): void {
+    const R = ROAD_RES;
+    const W = state.width;
+    const c = sharp.roads.getContext("2d")!;
+    c.clearRect(0, 0, sharp.roads.width, sharp.roads.height);
+    const roadAt = new Set<number>();
+    const pathAt = new Set<number>();
+    for (const b of state.buildings)
+      if (isRoadType(rules, b.type)) {
+        roadAt.add(b.y * W + b.x);
+        if (b.type === rules.roadBuildingId) pathAt.add(b.y * W + b.x);
+      }
+    const sources = state.buildings.filter((b) => getBuildingRule(rules, b.type).appeal);
+    const level = (x: number, y: number): number => {
+      let q = 0;
+      for (const s of sources) {
+        const a = getBuildingRule(rules, s.type).appeal!;
+        const dx = Math.max(0, s.x - x, x - (s.x + s.size - 1));
+        const dy = Math.max(0, s.y - y, y - (s.y + s.size - 1));
+        q += appealAt(a.value, a.range, Math.max(dx, dy));
+      }
+      return q >= 16 ? 3 : q >= 9 ? 2 : q >= 4 ? 1 : 0;
+    };
+    const tmp = document.createElement("canvas");
+    tmp.width = sharp.roads.width;
+    tmp.height = sharp.roads.height;
+    const t = tmp.getContext("2d")!;
+    t.lineCap = "round";
+    for (const i of pathAt) {
+      const x = i % W;
+      const y = (i - x) / W;
+      const col = `rgb(255,${level(x, y) * 85},0)`;
+      t.strokeStyle = col;
+      t.fillStyle = col;
+      const cx = (x + 0.5) * R;
+      const cy = (y + 0.5) * R;
+      let n = 0;
+      for (const [dx, dy] of [
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+      ] as const) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= state.height || !roadAt.has(ny * W + nx)) continue;
+        n++;
+        // Largeur qui varie un peu d'un tronçon à l'autre.
+        t.lineWidth = R * (0.5 + hash2(x * 3 + dx, y * 5 + dy) * 0.18);
+        t.beginPath();
+        t.moveTo(cx, cy);
+        t.lineTo(cx + dx * R * 0.5, cy + dy * R * 0.5);
+        t.stroke();
+      }
+      // Carrefours plus larges, culs-de-sac arrondis.
+      t.beginPath();
+      t.arc(cx, cy, R * (n >= 3 ? 0.42 : 0.3), 0, Math.PI * 2);
+      t.fill();
+    }
+    c.filter = "blur(1px)";
+    c.drawImage(tmp, 0, 0);
+    c.filter = "none";
+    sharp.refreshRoads();
   }
 
   private drawShallows(state: GameState, winter: boolean): void {
@@ -742,7 +819,11 @@ export class WorldRenderer {
   }
 
   private drawObjects(state: GameState, rules: Rules, winter: boolean): void {
-    this.drawRoadWear(state, rules, winter);
+    const sharp = this.sharp;
+    if (sharp) {
+      this.paintRoads(state, rules, sharp);
+      blurredOverlay(this.roadWear, state, 1, () => null);
+    } else this.drawRoadWear(state, rules, winter);
     for (const band of [this.ground, ...this.staticBands.values()]) {
       for (const child of band.removeChildren()) child.destroy();
     }
@@ -963,15 +1044,11 @@ export class WorldRenderer {
     const roadG = new Graphics();
     this.ground.addChild(roadG);
     for (const b of roads) {
-      const sprite = this.sprites.make(
-        "building/road",
-        1,
-        southCorner(b.x, b.y, 1),
-        hash2(b.x, b.y),
-        winter,
-      );
+      const sprite = sharp
+        ? null
+        : this.sprites.make("building/road", 1, southCorner(b.x, b.y, 1), hash2(b.x, b.y), winter);
       if (sprite) this.ground.addChild(sprite);
-      else drawBuilding(roadG, b, env);
+      else if (!sharp) drawBuilding(roadG, b, env);
       if (b.roadblock) {
         items.push({
           depth: depthAt(b.x + 0.5, b.y + 0.5),
