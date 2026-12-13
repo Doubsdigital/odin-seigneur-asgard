@@ -68,6 +68,9 @@ import type { ViewMode } from "./viewModes";
 import { drawDeer, drawWalker, jobOf, walkerPosition } from "./walkers";
 import { drawGod, drawHero } from "./gods";
 
+/** Neige sur la carte en hiver (désactivée pour l'instant). */
+export const SNOW_VISUALS = false;
+
 /** Clé d'image du sol pour chaque terrain. */
 /** Agrandissement des images de sol pour que les tuiles se recouvrent (pas de jointures). */
 const GROUND_OVERLAP = 1.04;
@@ -366,7 +369,9 @@ export class WorldRenderer {
   ): void {
     setElevation(state.elevation, state.width, state.height);
     const date = dateFromTick(state.tick, rules);
-    const winter = isWinterMonth(rules, date.month);
+    // Pas de carte enneigée pour l'instant (choix du joueur, Zeus n'en a pas) :
+    // l'hiver reste une saison du jeu, mais le décor garde ses couleurs d'été.
+    const winter = SNOW_VISUALS && isWinterMonth(rules, date.month);
 
     const winters = rules.seasons.winterMonths;
     this.autumn =

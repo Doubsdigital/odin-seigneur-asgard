@@ -4,6 +4,7 @@
  */
 
 import { TERRAIN, dateFromTick, isHouse, isWinterMonth, tileIndex, isRoadType } from "@odin/core";
+import { SNOW_VISUALS } from "../render/WorldRenderer";
 import type { GameState, Rules } from "@odin/core";
 import { fromView, toView, viewRotation } from "../render/iso";
 import type { Vec } from "../render/iso";
@@ -90,7 +91,7 @@ export class Minimap {
       this.baseKey = "";
     }
     this.scale = cw / (this.width + this.height);
-    const winter = isWinterMonth(rules, dateFromTick(state.tick, rules).month);
+    const winter = SNOW_VISUALS && isWinterMonth(rules, dateFromTick(state.tick, rules).month);
     const key = `${state.seed}:${state.revision}:${winter}:${Math.floor(state.tick / 200)}:${viewRotation()}`;
     if (key !== this.baseKey) {
       this.baseKey = key;
