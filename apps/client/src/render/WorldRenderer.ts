@@ -56,6 +56,7 @@ import type { SharpGround } from "./groundShader";
 import {
   daylight,
   detailAt,
+  smoothNoise,
   drawCloudShadows,
   drawDetail,
   drawFish,
@@ -598,7 +599,7 @@ export class WorldRenderer {
         const dy = Math.max(0, s.y - y, y - (s.y + s.size - 1));
         q += appealAt(a.value, a.range, Math.max(dx, dy));
       }
-      return q >= 16 ? 3 : q >= 9 ? 2 : q >= 4 ? 1 : 0;
+      return q >= 12 ? 3 : q >= 6 ? 2 : q >= 2 ? 1 : 0;
     };
     const tmp = document.createElement("canvas");
     tmp.width = sharp.roads.width;
@@ -608,7 +609,8 @@ export class WorldRenderer {
     for (const i of pathAt) {
       const x = i % W;
       const y = (i - x) / W;
-      const col = `rgb(255,${level(x, y) * 85},0)`;
+      const lv = level(x, y);
+      const col = `rgb(255,${lv * 85},0)`;
       t.strokeStyle = col;
       t.fillStyle = col;
       const cx = (x + 0.5) * R;
@@ -625,7 +627,7 @@ export class WorldRenderer {
         if (nx < 0 || ny < 0 || nx >= W || ny >= state.height || !roadAt.has(ny * W + nx)) continue;
         n++;
         // Largeur qui varie un peu d'un tronçon à l'autre.
-        t.lineWidth = R * (0.5 + hash2(x * 3 + dx, y * 5 + dy) * 0.18);
+        t.lineWidth = R * (0.5 + hash2(x * 3 + dx, y * 5 + dy) * 0.18 + lv * 0.06);
         t.beginPath();
         t.moveTo(cx, cy);
         t.lineTo(cx + dx * R * 0.5, cy + dy * R * 0.5);
@@ -710,13 +712,56 @@ export class WorldRenderer {
       const t = terrainAt(state, x, y);
       return t !== undefined && t !== TERRAIN.Water;
     };
+    // Bords de carte : falaise sur les bords de devant (vus de face) ; sur ceux
+    // du fond, la falaise retomberait sur la terre : une plage irrégulière
+    // s'avance plutôt dans la mer.
+    const sides: Array<[number, number, number]> = [];
     for (let i = 0; i < W; i++) {
-      if (land(i, 0)) cliff(g, i, 0, 0, 34);
-      if (land(i, H - 1)) cliff(g, i, H - 1, 2, 34);
+      if (land(i, 0)) sides.push([i, 0, 0]);
+      if (land(i, H - 1)) sides.push([i, H - 1, 2]);
     }
     for (let i = 0; i < H; i++) {
-      if (land(0, i)) cliff(g, 0, i, 3, 34);
-      if (land(W - 1, i)) cliff(g, W - 1, i, 1, 34);
+      if (land(0, i)) sides.push([0, i, 3]);
+      if (land(W - 1, i)) sides.push([W - 1, i, 1]);
+    }
+    const OUT = [
+      [0, -1],
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+    ] as const;
+    const sand = winter ? 0xe8eef2 : 0xd9c48e;
+    for (const [x, y, dir] of sides) {
+      const [ox, oy] = OUT[dir]!;
+      const inside = tileToWorld(x + 0.5, y + 0.5);
+      const outside = tileToWorld(x + 0.5 + ox, y + 0.5 + oy);
+      if (outside.y > inside.y + 1) {
+        cliff(g, x, y, dir, 34);
+        continue;
+      }
+      // Arête extérieure de la case, de a vers b.
+      const ax = x + (dir === 1 ? 1 : 0);
+      const ay = y + (dir === 2 ? 1 : 0);
+      const bx = ax + (dir === 0 || dir === 2 ? 1 : 0);
+      const by = ay + (dir === 1 || dir === 3 ? 1 : 0);
+      const base: Vec[] = [];
+      const shore: Vec[] = [];
+      for (let k = 0; k <= 6; k++) {
+        const u = k / 6;
+        const tx = ax + (bx - ax) * u;
+        const ty = ay + (by - ay) * u;
+        const d = 0.18 + smoothNoise(tx * 0.7, ty * 0.7, 23) * 0.55;
+        // La plage mord aussi un peu sur la terre : pas de limite droite.
+        const e = 0.05 + smoothNoise(tx * 0.9, ty * 0.9, 31) * 0.4;
+        base.push(tileToWorld(tx - ox * e, ty - oy * e));
+        shore.push(tileToWorld(tx + ox * d, ty + oy * d));
+      }
+      g.poly([...base, ...shore.reverse()].flatMap((p) => [p.x, p.y])).fill({ color: sand });
+      shore.reverse();
+      g.poly(
+        shore.flatMap((p) => [p.x, p.y]),
+        false,
+      ).stroke({ color: 0xffffff, alpha: 0.55, width: 1.6 });
     }
     this.waterfalls = [];
     this.volcanoes = [];

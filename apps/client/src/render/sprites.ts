@@ -110,7 +110,10 @@ export class SpriteBank {
       const w = this.find(`${key}@winter`, pick, false);
       if (w) return w;
     }
-    const variants = this.groups.get(key)?.filter((k) => !k.endsWith("@winter"));
+    // Le groupe « x@winter » ne contient que des versions d'hiver : ne pas les écarter.
+    const variants = key.endsWith("@winter")
+      ? this.groups.get(key)
+      : this.groups.get(key)?.filter((k) => !k.endsWith("@winter"));
     if (!variants || variants.length === 0) return undefined;
     const chosen = variants[Math.floor(pick * variants.length) % variants.length]!;
     return this.loaded.get(chosen);

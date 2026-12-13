@@ -172,6 +172,9 @@ void main() {
   vec3 rockC = sample2(uRock, p * 1.3);
   vec3 sandC = sample2(uSand, p * 1.6);
   vec3 forestC = sample2(uForest, p * 1.2);
+  // Hiver : la neige de la texture telle quelle (le grain seul donne des taches).
+  float lg = dot(uMeanGrass, vec3(0.299, 0.587, 0.114));
+  rgb = mix(rgb, sample2(uGrass, p) * clamp(lum / lg, 0.8, 1.1), uWinter * 0.9 * g);
   float lr = dot(uMeanRock, vec3(0.299, 0.587, 0.114));
   float ls = dot(uMeanSand, vec3(0.299, 0.587, 0.114));
   float lf = dot(uMeanForest, vec3(0.299, 0.587, 0.114));
@@ -187,21 +190,25 @@ void main() {
   if (road.r > 0.02) {
     float n = dot(texture(uGrass, vTile * 0.9).rgb, vec3(0.33)) - dot(uMeanGrass, vec3(0.33));
     float n2 = texture(uRock, vTile * 0.23).r - uMeanRock.r;
-    float edge = road.r + n * 0.9 + n2 * 0.6;
-    float m = smoothstep(0.40, 0.56, edge);
+    float q = road.g / max(road.r, 0.01) * 3.0;
+    // Route pavée : bords plus nets et réguliers qu'un chemin de terre.
+    float paved = smoothstep(1.4, 2.2, q);
+    float edge = road.r + (n * 0.9 + n2 * 0.6) * (1.0 - paved * 0.75);
+    float m = smoothstep(0.40 - paved * 0.04, 0.56 - paved * 0.1, edge);
     float rim = smoothstep(0.26, 0.40, edge) * (1.0 - m);
-    float q = road.g * 3.0;
     vec2 rp = vTile / 2.2;
     vec3 dirt = sample2(uDirt, rp);
-    vec3 gravel = sample2(uGravel, rp * 1.2);
-    vec3 cobble = sample2(uCobble, vTile / 1.6);
-    vec3 flag = sample2(uFlag, vTile / 2.0);
+    vec3 gravel = texture(uGravel, rp * 1.2).rgb;
+    vec3 cobble = texture(uCobble, vTile / 1.4).rgb;
+    vec3 flag = texture(uFlag, vTile / 1.8).rgb;
     vec3 surface = q < 1.0 ? mix(dirt, gravel, smoothstep(0.5, 1.0, q))
                  : q < 2.0 ? mix(gravel, cobble, smoothstep(1.5, 2.0, q))
                  : mix(cobble, flag, smoothstep(2.5, 3.0, q));
     // Terre piétinée au bord, plus sombre ; neige tassée l'hiver.
     vec3 worn = mix(rgb * vec3(0.78, 0.70, 0.58), rgb * 0.92 + 0.08, uWinter);
-    rgb = mix(rgb, worn, rim * 0.85);
+    // Bordure de pierres claires le long des routes pavées.
+    vec3 kerb = mix(worn, cobble * 1.15 + 0.04, paved);
+    rgb = mix(rgb, kerb, rim * (0.85 + paved * 0.15));
     rgb = mix(rgb, surface, m);
   }
   finalColor = vec4(rgb, base.a);
