@@ -373,15 +373,23 @@ export function paintMap(
         if (wet(tx, ty)) waterImg.data[i + 3] = 255;
         continue;
       }
-      const v = field(flat.x, flat.y);
-      const t =
-        0.5 +
-        (smoothNoise(wx / 90, wy / 45, 5) - 0.5) * 0.22 +
-        (smoothNoise(wx / 24, wy / 12, 9) - 0.5) * 0.06;
+      // Le rivage ondule : on lit le champ un peu à côté (déformation douce),
+      // ce qui casse les côtes droites sans couper les rivières étroites.
+      const v = field(
+        flat.x +
+          (smoothNoise(flat.x * 0.45, flat.y * 0.45, 5) - 0.5) * 0.9 +
+          (smoothNoise(flat.x * 1.6, flat.y * 1.6, 11) - 0.5) * 0.25,
+        flat.y +
+          (smoothNoise(flat.x * 0.45, flat.y * 0.45, 7) - 0.5) * 0.9 +
+          (smoothNoise(flat.x * 1.6, flat.y * 1.6, 13) - 0.5) * 0.25,
+      );
+      const t = 0.5 + (smoothNoise(wx / 24, wy / 12, 9) - 0.5) * 0.06;
       // Rampe large : le shader la resserre (bord net mais sans escalier).
       const wa = Math.min(1, Math.max(0, (v - t) / 0.12 + 0.5));
       waterImg.data[i + 3] = Math.round(wa * 255);
-      const ba = Math.min(1, Math.max(0, (v - (t - BEACH)) / 0.05)) * (1 - wa);
+      // Largeur de plage variable : anses de sable et bouts de rivage herbeux.
+      const bw = BEACH * (0.45 + 1.1 * smoothNoise(wx / 70, wy / 35, 21));
+      const ba = Math.min(1, Math.max(0, (v - (t - bw)) / 0.1)) * (1 - wa);
       beachImg.data[i + 3] = Math.round(ba * 255);
       const fd = Math.abs(v - (t + 0.05));
       if (fd < 0.035) {

@@ -183,7 +183,8 @@ void main() {
   float lr = dot(uMeanRock, vec3(0.299, 0.587, 0.114));
   float ls = dot(uMeanSand, vec3(0.299, 0.587, 0.114));
   float lf = dot(uMeanForest, vec3(0.299, 0.587, 0.114));
-  rgb = mix(rgb, sandC * clamp(lum / ls, 0.6, 1.0), ws * 0.7);
+  // Sable de plage plus chaud et plus clair que la texture (grise).
+  rgb = mix(rgb, sandC * vec3(1.12, 1.04, 0.86) * clamp(lum / ls, 0.75, 1.1), ws * 0.75);
   rgb = mix(rgb, forestC * clamp(lum / lf, 0.6, 1.3), wf * 0.7);
   rgb = mix(rgb, rockC * clamp(lum / lr, 0.55, 1.3), wr * 0.9);
 

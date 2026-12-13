@@ -740,7 +740,7 @@ export class WorldRenderer {
     const sea = [0x2c, 0x5c, 0x86];
     const dark = [0x14, 0x18, 0x0e];
     const hex = (c: number[]): number => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
-    const BANDS = 20;
+    const BANDS = 14;
     const REACH = 7;
     b.rect(-40000, -20000, 80000, 40000)
       .fill({ color: hex(dark) })
@@ -764,26 +764,64 @@ export class WorldRenderer {
       const along = dir === 0 || dir === 2 ? [1, 0] : [0, 1];
       const first = (dir === 0 || dir === 2 ? x : y) === 0;
       const last = dir === 0 || dir === 2 ? x === W - 1 : y === H - 1;
-      const base = land(x, y) ? grass : sea;
+      // Part d'eau le long du bord, moyennée et de plus en plus floue en
+      // s'éloignant : rivières et côtes se fondent dans la terre sans angles.
+      const len = dir === 0 || dir === 2 ? W : H;
+      const at = (i: number): boolean => {
+        const c = Math.min(len - 1, Math.max(0, i));
+        return dir === 0
+          ? !land(c, 0)
+          : dir === 2
+            ? !land(c, H - 1)
+            : dir === 1
+              ? !land(W - 1, c)
+              : !land(0, c);
+      };
+      const pos = dir === 0 || dir === 2 ? x : y;
+      const wetAt = (u: number, r: number): number => {
+        let acc = 0;
+        let sum = 0;
+        for (let i = Math.floor(u - r - 1); i <= Math.ceil(u + r); i++) {
+          const wgt = Math.max(0, 1 - Math.abs(i + 0.5 - u) / (r + 0.5));
+          acc += (at(i) ? 1 : 0) * wgt;
+          sum += wgt;
+        }
+        return sum > 0 ? acc / sum : 0;
+      };
+      const SUBS = 3;
       for (let k = 0; k < BANDS; k++) {
         const d0 = (REACH * k) / BANDS;
         const d1 = (REACH * (k + 1)) / BANDS;
-        const f = 0.55 + 0.45 * ((k + 0.5) / BANDS) ** 1.2;
-        const c = base.map((v, i) => Math.round(v + (dark[i]! - v) * f));
-        const s0 = first ? -d0 : 0;
-        const s1 = first ? -d1 : 0;
-        const e0 = last ? d0 : 0;
-        const e1 = last ? d1 : 0;
-        const pts = [
-          [ax + ox * d0 + along[0]! * s0, ay + oy * d0 + along[1]! * s0],
-          [bx + ox * d0 + along[0]! * e0, by + oy * d0 + along[1]! * e0],
-          [bx + ox * d1 + along[0]! * e1, by + oy * d1 + along[1]! * e1],
-          [ax + ox * d1 + along[0]! * s1, ay + oy * d1 + along[1]! * s1],
-        ].flatMap(([tx, ty]) => {
-          const p = tileToWorld(tx!, ty!);
-          return [p.x, p.y];
-        });
-        b.poly(pts).fill({ color: hex(c) });
+        const f0 = 0.55 + 0.45 * ((k + 0.5) / BANDS) ** 1.2;
+        for (let j = 0; j < SUBS; j++) {
+          const u0 = j / SUBS;
+          const u1 = (j + 1) / SUBS;
+          const wet = wetAt(pos + (u0 + u1) / 2, 0.4 + (d0 + d1) * 0.45);
+          // L'eau s'éteint plus vite que la terre : pas de mer infinie.
+          const f = Math.min(1, f0 + wet * 0.3 * ((k + 1) / BANDS) ** 0.5);
+          const c = grass.map((v, i) => {
+            const base = v + (sea[i]! - v) * wet;
+            return Math.round(base + (dark[i]! - base) * f);
+          });
+          const p0x = ax + (bx - ax) * u0;
+          const p0y = ay + (by - ay) * u0;
+          const p1x = ax + (bx - ax) * u1;
+          const p1y = ay + (by - ay) * u1;
+          const s0 = first && j === 0 ? -d0 : 0;
+          const s1 = first && j === 0 ? -d1 : 0;
+          const e0 = last && j === SUBS - 1 ? d0 : 0;
+          const e1 = last && j === SUBS - 1 ? d1 : 0;
+          const pts = [
+            [p0x + ox * d0 + along[0]! * s0, p0y + oy * d0 + along[1]! * s0],
+            [p1x + ox * d0 + along[0]! * e0, p1y + oy * d0 + along[1]! * e0],
+            [p1x + ox * d1 + along[0]! * e1, p1y + oy * d1 + along[1]! * e1],
+            [p0x + ox * d1 + along[0]! * s1, p0y + oy * d1 + along[1]! * s1],
+          ].flatMap(([tx, ty]) => {
+            const p = tileToWorld(tx!, ty!);
+            return [p.x, p.y];
+          });
+          b.poly(pts).fill({ color: hex(c) });
+        }
       }
       // La route d'entrée (ou de sortie) continue hors carte et se perd au loin.
       const gate = [state.entry, state.exit].some((p) => p && p.x === x && p.y === y);
