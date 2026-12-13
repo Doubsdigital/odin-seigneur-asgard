@@ -23,6 +23,7 @@ import {
   getBuildingRule,
   isEliteHouse,
   isHouse,
+  isPaved,
   isRoadType,
   isWinterMonth,
   sanctuaryRemaining,
@@ -584,9 +585,11 @@ export class WorldRenderer {
     for (const b of state.buildings)
       if (isRoadType(rules, b.type)) {
         roadAt.add(b.y * W + b.x);
-        if (b.type === rules.roadBuildingId) pathAt.add(b.y * W + b.x);
+        if (b.type === rules.roadBuildingId || !isPaved(b, rules)) pathAt.add(b.y * W + b.x);
       }
-    const sources = state.buildings.filter((b) => getBuildingRule(rules, b.type).appeal);
+    const sources = state.buildings.filter(
+      (b) => getBuildingRule(rules, b.type).appeal && isPaved(b, rules),
+    );
     const level = (x: number, y: number): number => {
       let q = 0;
       for (const s of sources) {
@@ -911,24 +914,28 @@ export class WorldRenderer {
             flowers: "decor/flowers",
             log: "decor/log",
           }[kind];
-          const px = x + 0.3 + hash2(x, y) * 0.4;
-          const py = y + 0.3 + hash2(y, x) * 0.4;
-          const p = tileToWorld(px, py);
-          const size = 0.42;
-          items.push({
-            depth: depthAt(px, py),
-            ...(this.sprites.has(key) && !(winter && kind === "flowers")
-              ? {
-                  sprite: {
-                    key,
-                    size,
-                    south: { x: p.x, y: p.y + size * (TILE_H / 2) },
-                    pick: hash2(y + 3, x),
-                  },
-                }
-              : {}),
-            draw: (g) => drawDetail(g, kind, x, y, winter, autumn),
-          });
+          // Au cœur d'un groupe : deux ou trois éléments par case, tailles variées.
+          const count = hash2(x + 11, y + 5) < 0.35 ? 2 : 1;
+          for (let k = 0; k < count; k++) {
+            const px = x + 0.2 + hash2(x + k * 7, y) * 0.6;
+            const py = y + 0.2 + hash2(y, x + k * 13) * 0.6;
+            const p = tileToWorld(px, py);
+            const size = (kind === "rock" ? 0.34 : 0.36) + hash2(x * 5 + k, y * 3) * 0.2;
+            items.push({
+              depth: depthAt(px, py),
+              ...(this.sprites.has(key) && !(winter && kind === "flowers")
+                ? {
+                    sprite: {
+                      key,
+                      size,
+                      south: { x: p.x, y: p.y + size * (TILE_H / 2) },
+                      pick: hash2(y + 3 + k, x),
+                    },
+                  }
+                : {}),
+              draw: (g) => (k === 0 ? drawDetail(g, kind, x, y, winter, autumn) : undefined),
+            });
+          }
         } else if (
           t === TERRAIN.Grass &&
           !state.occupancy[tileIndex(state, x, y)] &&
@@ -1023,7 +1030,8 @@ export class WorldRenderer {
     const env = { winter, houseId: rules.houseBuildingId, rules };
     const roads: Building[] = [];
     for (const b of state.buildings) {
-      if (b.type === rules.roadBuildingId) {
+      // Avenue en chantier : un simple chemin de terre jusqu'au pavage.
+      if (b.type === rules.roadBuildingId || !isPaved(b, rules)) {
         roads.push(b);
         continue;
       }

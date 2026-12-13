@@ -20,6 +20,7 @@ export { hasLabourAccess } from "./systems/labour";
 export { accessTiles, findRoadPath } from "./world/roads";
 export { goodsTotal, storageSpace, syncStock } from "./systems/stock";
 export { appealAt, footprintDistance } from "./systems/appeal";
+export { avenuesToPave } from "./systems/paving";
 export { FIRE_LIMIT, FIRE_WARNING } from "./systems/fire";
 export { storedCap } from "./systems/walkers";
 export { averageFavor } from "./systems/religion";

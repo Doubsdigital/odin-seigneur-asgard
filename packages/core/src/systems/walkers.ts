@@ -36,6 +36,7 @@ import { dateFromTick } from "../time";
 import { DIRECTIONS, accessTiles, findRoadPath, isRoad, roadNeighbours } from "../world/roads";
 import { findWalkPath, footprintTiles } from "../world/walk";
 import { efficiencyPercent } from "./labour";
+import { avenuesToPave } from "./paving";
 import { goodsPerRound } from "./food";
 import { fellTree } from "./nature";
 import { depositInto, storageSpace, syncStock, takeStock } from "./stock";
@@ -270,6 +271,7 @@ function buyerCapacity(
   if (rule.supply && marketGoods(state, rules, b, rule).includes(resource))
     return rule.supply.capacity;
   if (rule.production?.input?.resource === resource) return rule.production.input.capacity;
+  if (rule.paving && resource === "stone") return rule.paving.capacity;
   return 0;
 }
 
@@ -298,6 +300,9 @@ function launchBuyerIfNeeded(
       wanted.push([r, rule.sanctuary.buyLoad]);
     }
   }
+  // Guilde des tailleurs de pierre : sa pierre, s'il reste des avenues à paver.
+  if (rule.paving && avenuesToPave(state, rules, b, rule.paving.range).length > 0)
+    wanted.push(["stone", rule.paving.buyLoad]);
   wanted.sort((x, y) => (b.goods[x[0]] ?? 0) - (b.goods[y[0]] ?? 0));
   for (const [resource, load] of wanted) {
     const room = buyerCapacity(state, rules, rule, resource, b) - (b.goods[resource] ?? 0);

@@ -170,7 +170,20 @@ export class App {
 
   /** Développement : `?demo=120` lance la cité de référence après 120 jours. */
   private async devDemo(): Promise<void> {
-    const days = Number(new URLSearchParams(location.search).get("demo"));
+    const params = new URLSearchParams(location.search);
+    // `?seed=9&map=highlands` : une carte générée vierge, pour juger le paysage.
+    const seed = Number(params.get("seed"));
+    if (seed) {
+      const map = params.get("map");
+      this.session.replaceState(
+        createGame(this.rules, { seed, ...(map ? { map: map as MapKind } : {}) }),
+      );
+      this.playing = true;
+      this.centerOnCity();
+      this.modal.close();
+      return;
+    }
+    const days = Number(params.get("demo"));
     if (!days) return;
     const { ReferenceBuilder, prepareReferenceMap } = await import("@odin/data");
     const { step } = await import("@odin/core");

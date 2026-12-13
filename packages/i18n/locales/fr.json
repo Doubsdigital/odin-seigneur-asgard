@@ -330,6 +330,10 @@
       "name": "Forge",
       "desc": "Son acheteur va chercher le fer à l'entrepôt ; elle forge des armes pour la halle des guerriers et le commerce. Bruyante."
     },
+    "masons_guild": {
+      "name": "Guilde des tailleurs de pierre",
+      "desc": "Ses artisans pavent les avenues de son rayon avec la pierre que son acheteur rapporte de l'entrepôt. Une avenue posée reste un chemin de terre tant qu'elle n'est pas pavée."
+    },
     "sauna": {
       "name": "Sauna",
       "desc": "La gardienne du sauna invite les maisons sur son passage : hygiène (moitié moins d'épidémies), exigée par les grands domaines."
@@ -380,7 +384,7 @@
     },
     "avenue": {
       "name": "Avenue",
-      "desc": "Chemin dallé bordé d'arbres : les habitants y passent comme sur un chemin, et il embellit le quartier. Se trace en glissant."
+      "desc": "Chemin dallé bordé d'arbres : posé en chantier, il est pavé par les artisans d'une guilde des tailleurs de pierre (2 pierres par case), puis embellit le quartier. Les habitants y passent comme sur un chemin. Se trace en glissant."
     },
     "bridge": {
       "name": "Pont",
@@ -662,7 +666,10 @@
     "performers": "Artistes formés en réserve : {count} (il faut une école)",
     "school": "Envoie ses élèves à : {venues}",
     "emptying": "vidage",
-    "empty": "Cliquer pour vider : les charrettes portent ce stock aux autres entrepôts"
+    "empty": "Cliquer pour vider : les charrettes portent ce stock aux autres entrepôts",
+    "paving": "Pavage : {built}/{total} pierre — attend les artisans d'une guilde des tailleurs de pierre",
+    "paved": "Avenue pavée",
+    "pavingQueue": "Avenues à paver dans son rayon : {count} (pierre sur place : {here})"
   },
   "event": {
     "newMonth": "Nouveau mois : +{taxes} d'impôts, +{trade} de commerce, −{wages} de salaires.",

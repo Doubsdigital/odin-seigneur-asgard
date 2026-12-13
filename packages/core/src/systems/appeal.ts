@@ -12,7 +12,7 @@
 
 import { getBuildingRule } from "../rules";
 import type { Rules } from "../rules";
-import { TERRAIN, isHouse, terrainAt } from "../state";
+import { TERRAIN, isHouse, isPaved, terrainAt } from "../state";
 import type { Building, GameState } from "../state";
 
 /** Distance en cases entre deux emprises (0 = elles se touchent ou se chevauchent). */
@@ -45,7 +45,10 @@ function landscape(state: GameState, rules: Rules, house: Building): number {
 }
 
 export function computeAppeal(state: GameState, rules: Rules): void {
-  const sources = state.buildings.filter((b) => getBuildingRule(rules, b.type).appeal);
+  // Une avenue encore en chantier n'embellit rien.
+  const sources = state.buildings.filter(
+    (b) => getBuildingRule(rules, b.type).appeal && isPaved(b, rules),
+  );
   for (const house of state.buildings) {
     if (!isHouse(house, rules)) continue;
     let total = landscape(state, rules, house);

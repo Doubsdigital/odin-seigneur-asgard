@@ -241,6 +241,16 @@ export interface BuildingRule {
    * acheteur apporte de l'entrepôt. Achevé, il nourrit la faveur du dieu, qui
    * vient vivre dans la cité et marche dans ses rues.
    */
+  /**
+   * Avenue pavée : posée en chantier, elle ne compte (passage dallé, cachet)
+   * qu'une fois pavée par les artisans d'une guilde des tailleurs de pierre.
+   */
+  pave?: { stone: number };
+  /**
+   * Guilde des tailleurs de pierre : son acheteur rapporte la pierre de
+   * l'entrepôt, et ses artisans pavent chaque jour les avenues de son rayon.
+   */
+  paving?: { stonePerDay: number; range: number; capacity: number; buyLoad: number };
   sanctuary?: {
     god: string;
     materials: ResourceAmounts;

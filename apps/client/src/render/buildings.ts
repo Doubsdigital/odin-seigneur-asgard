@@ -523,6 +523,15 @@ const PAINTERS: Record<string, Painter> = {
     g.circle(p[0]!, p[1]!, 3.5).fill({ color: 0xe8702a });
   },
 
+  masons_guild: (g, b, env) => {
+    flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xd8dadb : 0x8a8070);
+    longhouse(g, b.x + 0.2, b.y + 0.2, 1.3, 0.9, 9, 12, 0x6e4a2c, TURF, env);
+    // Blocs de pierre taillée et dalles empilées dans la cour.
+    prism(g, b.x + 1.3, b.y + 1.3, 0.35, 0.35, 5, STONE);
+    prism(g, b.x + 1.35, b.y + 1.35, 0.25, 0.25, 9, 0xb8b2a8);
+    prism(g, b.x + 0.4, b.y + 1.4, 0.6, 0.35, 3, 0xa8a296);
+  },
+
   sauna: (g, b, env) => {
     flat(g, b.x + 0.05, b.y + 0.05, 1.9, 1.9, env.winter ? 0xe0e8ea : 0x6f8a5a);
     longhouse(g, b.x + 0.3, b.y + 0.3, 1.2, 1.0, 8, 10, 0x8a5a30, TURF, env);

@@ -424,6 +424,12 @@ export function doubledCenter(b: Pick<Building, "x" | "y" | "size">): { cx2: num
   return { cx2: b.x * 2 + b.size - 1, cy2: b.y * 2 + b.size - 1 };
 }
 
+/** Une avenue est-elle pavée ? (vrai pour tout ce qui n'a pas à l'être) */
+export function isPaved(b: Building, rules: Rules): boolean {
+  const pave = rules.buildings.find((r) => r.id === b.type)?.pave;
+  return !pave || (b.built.stone ?? 0) >= pave.stone;
+}
+
 /** Matériaux restant à incorporer à un sanctuaire (0 : achevé ; -1 : pas un sanctuaire). */
 export function sanctuaryRemaining(b: Building, rules: Rules): number {
   const sanctuary = rules.buildings.find((r) => r.id === b.type)?.sanctuary;

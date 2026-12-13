@@ -31,6 +31,7 @@ import { updateCollapse, updateFire } from "./systems/fire";
 import { updateHealth } from "./systems/health";
 import { updateHousing } from "./systems/housing";
 import { allocateLabour } from "./systems/labour";
+import { paveAvenues } from "./systems/paving";
 import {
   applyPendingHelp,
   buildSanctuaries,
@@ -100,6 +101,7 @@ function runDay(state: GameState, rules: Rules, events: GameEvent[]): void {
   produceResources(state, rules, winter);
   emptyStorages(state, rules);
   buildSanctuaries(state, rules, ctx);
+  paveAvenues(state, rules);
   computeCoverage(state, rules, ctx);
   computeAppeal(state, rules);
   distributeFoodAndNeeds(state, rules, ctx);

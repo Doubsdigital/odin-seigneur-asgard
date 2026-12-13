@@ -13,10 +13,31 @@ export type GroundDetail = "rock" | "bush" | "flowers" | "log";
 
 /** Quel détail (ou aucun) pour la case (x, y) ? Environ une case sur huit. */
 export function detailAt(x: number, y: number): GroundDetail | null {
+  // Regroupés comme dans un vrai paysage : bosquets de buissons, amas de
+  // rochers, taches de fleurs… et de grandes étendues d'herbe vides entre eux.
+  const c = smoothNoise(x / 6, y / 6, 17);
   const n = hash2(x * 3 + 1, y * 5 + 2);
-  if (n < 0.9) return null;
-  const k = hash2(y + 9, x + 4);
-  return k < 0.3 ? "flowers" : k < 0.6 ? "bush" : k < 0.85 ? "rock" : "log";
+  const dense = c > 0.6 ? ((c - 0.6) / 0.4) * 0.85 : 0;
+  if (n > Math.max(dense, 0.012)) return null;
+  // Une matière dominante par groupe, quelques intrus.
+  const zone = smoothNoise(x / 9, y / 9, 41);
+  const main: GroundDetail =
+    zone < 0.3 ? "rock" : zone < 0.55 ? "bush" : zone < 0.8 ? "flowers" : "log";
+  if (hash2(y + 9, x + 4) < 0.78) return main;
+  return hash2(x + 2, y + 7) < 0.5 ? "bush" : "rock";
+}
+
+/** Bruit doux (0–1) : interpolation de valeurs aléatoires sur une grille. */
+export function smoothNoise(x: number, y: number, seed: number): number {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const fx = x - x0;
+  const fy = y - y0;
+  const s = (t: number): number => t * t * (3 - 2 * t);
+  const v = (i: number, j: number): number => hash2(x0 + i + seed * 31, y0 + j + seed * 17);
+  const a = v(0, 0) + (v(1, 0) - v(0, 0)) * s(fx);
+  const b = v(0, 1) + (v(1, 1) - v(0, 1)) * s(fx);
+  return a + (b - a) * s(fy);
 }
 
 /** Dessin vectoriel d'un détail (le rocher peut aussi venir d'une image). */

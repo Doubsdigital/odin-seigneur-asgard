@@ -604,6 +604,14 @@
       "variants": 1
     },
     {
+      "key": "building/masons_guild",
+      "size": 2,
+      "fr": "Guilde des tailleurs de pierre",
+      "subject": "a Norse stonemasons' guild: timber workshop with turf roof, a yard with stacked cut stone blocks, flagstones and a wooden lifting crane",
+      "winterVariant": true,
+      "variants": 1
+    },
+    {
       "key": "building/sauna",
       "size": 2,
       "fr": "Sauna",

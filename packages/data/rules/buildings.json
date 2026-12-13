@@ -18,12 +18,12 @@
     "placement": "land",
     "road": true,
     "drag": true,
-    "materials": {
-      "stone": 1
-    },
     "appeal": {
       "value": 3,
       "range": 2
+    },
+    "pave": {
+      "stone": 2
     }
   },
   {
@@ -440,6 +440,30 @@
       "range": 3
     },
     "fireRisk": 2,
+    "collapseRisk": 1
+  },
+  {
+    "id": "masons_guild",
+    "category": "industry",
+    "size": 2,
+    "cost": 60,
+    "employees": 6,
+    "needsRoad": true,
+    "placement": "land",
+    "materials": {
+      "wood": 10
+    },
+    "paving": {
+      "stonePerDay": 6,
+      "range": 14,
+      "capacity": 40,
+      "buyLoad": 10
+    },
+    "appeal": {
+      "value": -3,
+      "range": 2
+    },
+    "fireRisk": 1,
     "collapseRisk": 1
   },
   {

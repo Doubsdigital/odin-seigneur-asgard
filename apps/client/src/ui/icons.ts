@@ -38,6 +38,7 @@ export const BUILDING_ICONS: Record<string, string> = {
   sealer: "🦭",
   mead_brewery: "🍯",
   smithy: "⚒️",
+  masons_guild: "🪨",
   sauna: "♨️",
   skald_hall: "📜",
   skald_school: "🪕",

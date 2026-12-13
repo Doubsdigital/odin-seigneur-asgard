@@ -10,6 +10,7 @@ import {
   isHouse,
   linkedToEntry,
   requirementMet,
+  avenuesToPave,
   sanctuaryRemaining,
 } from "@odin/core";
 import type { Building, GameState, Resource, Rules } from "@odin/core";
@@ -80,6 +81,20 @@ export class InfoPanel {
           line(`${ok ? "✅" : "❌"} ${text}`, ok ? "good" : "warn");
         }
       }
+    }
+
+    if (rule.pave) {
+      const built = building.built.stone ?? 0;
+      if (built >= rule.pave.stone) line(i18n.t("inspect.paved"), "good");
+      else line(i18n.t("inspect.paving", { built, total: rule.pave.stone }), "warn");
+    }
+    if (rule.paving) {
+      line(
+        i18n.t("inspect.pavingQueue", {
+          count: avenuesToPave(state, rules, building, rule.paving.range).length,
+          here: building.goods.stone ?? 0,
+        }),
+      );
     }
 
     const sanctuary = rule.sanctuary;

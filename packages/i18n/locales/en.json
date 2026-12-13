@@ -330,6 +330,10 @@
       "name": "Smithy",
       "desc": "Its buyer fetches iron from the storehouse; it forges weapons for the warrior hall and for trade. Noisy."
     },
+    "masons_guild": {
+      "name": "Stonemasons' guild",
+      "desc": "Its craftsmen pave the avenues in range with stone its buyer brings from the warehouse. A new avenue stays a dirt path until it is paved."
+    },
     "sauna": {
       "name": "Sauna",
       "desc": "The sauna keeper invites the houses she walks past: hygiene (half as many epidemics), required by estates."
@@ -380,7 +384,7 @@
     },
     "avenue": {
       "name": "Avenue",
-      "desc": "Tree-lined paved path: people walk it like a road, and it beautifies the district. Drag to lay."
+      "desc": "Paved, tree-lined path: laid as a building site, it is paved by the craftsmen of a stonemasons' guild (2 stone per tile), then makes the neighbourhood more appealing. People walk on it like a path. Drag to draw."
     },
     "bridge": {
       "name": "Bridge",
@@ -662,7 +666,10 @@
     "performers": "Trained performers waiting: {count} (needs a school)",
     "school": "Sends its trainees to: {venues}",
     "emptying": "emptying",
-    "empty": "Click to empty: carts take this stock to the other storehouses"
+    "empty": "Click to empty: carts take this stock to the other storehouses",
+    "paving": "Paving: {built}/{total} stone — waiting for a stonemasons' guild",
+    "paved": "Paved avenue",
+    "pavingQueue": "Avenues to pave in range: {count} (stone on site: {here})"
   },
   "event": {
     "newMonth": "New month: +{taxes} taxes, +{trade} trade, −{wages} wages.",
